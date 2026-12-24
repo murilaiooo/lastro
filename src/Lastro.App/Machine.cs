@@ -103,7 +103,7 @@ internal static class Machine
         catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException) { return null; }
     }
 
-    public static DiskState[] Disks() => Laptop ? [] : Sample ? Samples.Disks : DiskProbe.Read();
+    public static DiskState[] Disks() => Laptop ? Samples.Disks[..1] : Sample ? Samples.Disks : DiskProbe.Read();
 
     /// <summary>Discos SATA que pedem cuidado, para a tela inicial. Olha de novo a cada 6 horas.</summary>
     public static async void WatchDisks()

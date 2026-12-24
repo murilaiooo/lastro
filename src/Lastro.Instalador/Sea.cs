@@ -48,7 +48,7 @@ internal sealed class Sea : FrameworkElement
             using (var g = crest.Open()) { g.BeginFigure(at[0], false, false); g.PolyLineTo(at, true, true); }
             body.Freeze(); crest.Freeze();
             var fill = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(0, top), EndPoint = new Point(0, h) };
-            fill.GradientStops.Add(new GradientStop(Color.FromArgb((byte)(120 - 60 * back), c.R, c.G, c.B), 0)); fill.GradientStops.Add(new GradientStop(Color.FromArgb((byte)(40 - 15 * back), c.R, c.G, c.B), 1));
+            fill.GradientStops.Add(new GradientStop(Color.FromArgb((byte)(78 - 34 * back), c.R, c.G, c.B), 0)); fill.GradientStops.Add(new GradientStop(Color.FromArgb((byte)(14 - 6 * back), c.R, c.G, c.B), 1));
             byte Up(byte x) => (byte)(x + (255 - x) * .45);
             d.DrawGeometry(fill, null, body);
             d.DrawGeometry(null, new Pen(new SolidColorBrush(Color.FromArgb((byte)(230 - 140 * back), Up(c.R), Up(c.G), Up(c.B))), 2.2 - back), crest);

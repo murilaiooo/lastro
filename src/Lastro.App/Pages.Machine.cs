@@ -31,7 +31,7 @@ internal sealed class PartsHome : SimplePage
 
     private async void Power(string? said = null)
     {
-        var s = await Task.Run(GpuPower.Read); _power.Children.Clear();
+        var s = Machine.Laptop ? null : await Task.Run(GpuPower.Read); _power.Children.Clear();
         _powerBox!.Visibility = s is null ? Visibility.Collapsed : Visibility.Visible; if (s is null) return;
         var rival = GpuPower.Rival(); var factory = (int)Math.Round(s.FactoryW);
         _power.Children.Add(Title("Limite de potência da placa de vídeo"));
@@ -71,7 +71,7 @@ internal sealed class PartsHome : SimplePage
     public override void Show(View v)
     {
         if (Environment.TickCount64 - _voltsAt < 5000) return; _voltsAt = Environment.TickCount64;
-        var l = Machine.Sample ? Samples.Volts : W.Cool?.Sensors.Where(s => s is { Kind: Core.Thermal.SensorKind.Voltage, Present: true, Hidden: false }).Select(s => (s.Title, s.Why == Core.Thermal.Quality.Good ? s.Value : null)).ToArray() ?? [];
+        var l = Machine.Laptop ? [] : Machine.Sample ? Samples.Volts : W.Cool?.Sensors.Where(s => s is { Kind: Core.Thermal.SensorKind.Voltage, Present: true, Hidden: false }).Select(s => (s.Title, s.Why == Core.Thermal.Quality.Good ? s.Value : null)).ToArray() ?? [];
         _volts.Children.Clear(); _voltBox!.Visibility = l.Length == 0 ? Visibility.Collapsed : Visibility.Visible; if (l.Length == 0) return;
         foreach (var (name, volts) in l)
         {

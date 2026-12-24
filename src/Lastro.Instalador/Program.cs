@@ -10,6 +10,7 @@ namespace Lastro.Instalador;
 internal static class Program
 {
     // Sem argumento: a janela. --remover: a janela de desinstalar. --silencioso: sem janela, com as mesmas etapas.
+    // Com --silencioso, --dono <SID> instala para outra conta e --pelo-aviso passa pelo mesmo pedido de administrador da janela.
     // --servir é o lado elevado, chamado só pela própria janela. --capturar tira retratos das páginas, sem instalar nada.
     [STAThread]
     private static int Main(string[] args)
@@ -23,9 +24,11 @@ internal static class Program
         if (args.Contains("--silencioso"))
         {
             var o = new Order { Remove = args.Contains("--remover"), Owner = WindowsIdentity.GetCurrent().User!.Value, Fans = args.Contains("--ventoinhas"), Driver = args.Contains("--driver"), Erase = args.Contains("--apagar-historico") };
+            if (Array.IndexOf(args, "--dono") is > 0 and var d && d + 1 < args.Length) o.Owner = args[d + 1];
+            if (Order.Read(o.Words.Split(' ')) is null) return 2;
             var log = Path.Combine(Path.GetTempPath(), "lastro-instalador.txt"); File.WriteAllText(log, "");
             void Say(string l) => File.AppendAllText(log, l + Environment.NewLine);
-            return new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator) ? Work.Run(o, Say) : Ask.Go(o, Say);
+            return !args.Contains("--pelo-aviso") && new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator) ? Work.Run(o, Say) : Ask.Go(o, Say);
         }
         var shots = Array.IndexOf(args, "--capturar");
         var w = new Wizard(args.Contains("--remover"), shots >= 0 && shots + 1 < args.Length ? args[shots + 1] : null);

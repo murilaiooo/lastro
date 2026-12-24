@@ -59,7 +59,7 @@ internal sealed class Wizard : Window
         _sea.Level = .34; _sea.Rush = 1;
         var arm = RuntimeInformation.OSArchitecture == Architecture.Arm64; var old = Environment.OSVersion.Version.Build < 17763;
         var no = arm ? "Este PC tem processador ARM, e o Lastro ainda não funciona nele." : old ? "O Lastro precisa do Windows 10 versão 1809 ou mais novo." : !Work.HasPackage ? "Este arquivo só desinstala. Baixe o instalador completo na página do Lastro." : null;
-        var go = Primary(_old is null ? "Começar" : _old == _new ? "Reparar" : "Atualizar", Permissions); go.IsEnabled = no is null || _shots;
+        var go = Primary(_old is null || _shots ? "Começar" : _old == _new ? "Reparar" : "Atualizar", Permissions); go.IsEnabled = no is null || _shots;
         var foot = Row(go); if (_old is not null && !_shots) foot.Children.Add(Quiet("Desinstalar", () => { _order.Remove = true; Goodbye(); }));
         Show(Stack(Mark(), Text("Lastro", 58, Ink, 18, bold: true), Text("Temperaturas, ventoinhas, luzes, internet e atualizações do seu PC, num lugar só.", 19, Soft, 4),
             Text(no ?? (_old is null || _shots ? "Ele descobre sozinho as peças que você tem. Tudo fica guardado só neste PC, sem conta e sem anúncio." : _old == _new ? $"A versão {_new} já está aqui. Reparar repõe os programas e mantém o histórico." : $"Da {_old} para a {_new}. Histórico e ajustes continuam."), 14.5, no is null || _shots ? Ink : Warn, 22)), foot, go);
@@ -70,17 +70,17 @@ internal sealed class Wizard : Window
         _sea.Level = .1;
         var rows = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         void Add(string glyph, string title, string note, UIElement right) => rows.Children.Add(Item(glyph, title, note, right));
-        TextBlock Need() { var t = Text("Necessário", 12.5, Soft); t.VerticalAlignment = VerticalAlignment.Center; return t; }
+        TextBlock Need(string word = "Necessário") { var t = Text(word, 12.5, Soft); t.VerticalAlignment = VerticalAlignment.Center; return t; }
         Add("\uE823", "Funcionar em segundo plano", "Um serviço do Windows grava o histórico, mesmo com a janela fechada.", Need());
-        Add("\uE7EF", "Ler as peças como administrador", "Temperaturas e discos só respondem assim. Uma parte pequena e separada faz isso.", Need());
-        Add("\uE7E8", "Abrir junto com o Windows", "Um ícone perto do relógio. Dá para desligar nos Ajustes.", Need());
+        Add("\uE7EF", "Ler as peças como administrador", "Várias temperaturas só respondem assim. Uma parte pequena e separada faz isso.", Need());
+        Add("\uE7E8", "Abrir junto com o Windows", "Um ícone perto do relógio. Dá para desligar no Windows, em Aplicativos de inicialização.", Need("Pode desligar"));
         if (!Pawn || _shots) Add("\uE9CA", "Ler a temperatura do processador", "Baixa e instala o PawnIO, um driver gratuito de outro autor, do endereço oficial dele. Instalar é aceitar a licença dele.", Switch("Instalar o driver PawnIO", _order.Driver, v => _order.Driver = v));
         else _order.Driver = false;
         Add("\uE9F5", "Poder cuidar das ventoinhas", "Só em peças já conferidas, e nada muda até você escolher um modo. Em notebook, quase sempre o fabricante não deixa.", Switch("Permitir o controle das ventoinhas", _order.Fans, v => _order.Fans = v));
         var go = Primary("Instalar", Run); var shield = new TextBlock { Text = "\uEA18", FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), Margin = new Thickness(0, 1, 9, 0), VerticalAlignment = VerticalAlignment.Center };
         go.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { shield, new TextBlock { Text = "Instalar" } } }; AutomationProperties.SetName(go, "Instalar");
-        var note = Text("O Windows vai perguntar uma vez se você permite. Responda Sim.", 13, Soft); note.VerticalAlignment = VerticalAlignment.Center; note.Margin = new Thickness(16, 0, 0, 0);
-        Show(Stack(Text("O que o Lastro precisa", 30, Ink, 0, bold: true), Text("Nada é enviado para a internet. Você pode desinstalar quando quiser.", 14.5, Soft, 2), rows), Row(go, Quiet("Voltar", Welcome), note), go);
+        var note = Text("O Windows vai perguntar uma vez se você permite. Responda Sim.", 13.5, Ink); note.VerticalAlignment = VerticalAlignment.Center; note.Margin = new Thickness(16, 0, 0, 0);
+        Show(Stack(Text("O que o Lastro precisa", 30, Ink, 0, bold: true), Text("Suas medidas nunca saem deste PC. Você pode desinstalar quando quiser.", 14.5, Soft, 2), rows), Row(go, Quiet("Voltar", Welcome), note), go);
     }
 
     private void Goodbye()
@@ -93,17 +93,17 @@ internal sealed class Wizard : Window
 
     private void Working()
     {
-        _sea.Level = .2; _sea.Rush = 2.2;
-        _step = Text(_order.Remove ? "Desinstalando" : "Instalando", 34, Ink, 0, bold: true); _part = Text("Aceite o aviso do Windows para continuar", 16, Soft, 8);
+        _sea.Level = .12; _sea.Rush = 2.2;
+        _step = Text(_order.Remove ? "Desinstalando" : "Instalando", 34, Ink, 0, bold: true); _part = Text("Aceite o aviso do Windows para continuar", 16, Ink, 8);
         AutomationProperties.SetLiveSetting(_part, AutomationLiveSetting.Polite);
         _bar = new Rectangle { Fill = Accent, Height = 6, RadiusX = 3, RadiusY = 3, HorizontalAlignment = HorizontalAlignment.Left, Width = 0 };
         var track = new Grid { Height = 6, Margin = new Thickness(0, 26, 0, 0), Children = { new Rectangle { Fill = Line, RadiusX = 3, RadiusY = 3 }, _bar } };
-        var s = Stack(_step, _part, track, Text("Leva cerca de um minuto. Deixe esta janela aberta.", 13, Soft, 14)); s.VerticalAlignment = VerticalAlignment.Center;
+        var s = Stack(_step, _part, track, Text("Leva cerca de um minuto. Deixe esta janela aberta.", 13, Soft, 14)); s.VerticalAlignment = VerticalAlignment.Top; s.Margin = new Thickness(0, 8, 0, 0); s.Children.Insert(0, Mark()); _step.Margin = new Thickness(0, 18, 0, 0);
         Show(s, null, null);
     }
     private void Step(int n, string text)
     {
-        var all = _order.Remove ? 4.0 : 7.0; _part.Text = text; _sea.Level = .2 + .5 * n / all;
+        var all = _order.Remove ? 4.0 : 7.0; _part.Text = text; _sea.Level = .12 + .33 * n / all;
         _bar.BeginAnimation(WidthProperty, new DoubleAnimation(768 * Math.Min(1, n / all), TimeSpan.FromMilliseconds(SystemParameters.ClientAreaAnimation ? 700 : 0)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
     }
 

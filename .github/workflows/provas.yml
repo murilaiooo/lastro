@@ -77,4 +77,4 @@ jobs:
           path: .local/instalador
       - name: Instalar, falhar, desfazer e desinstalar
         shell: powershell
-        run: ./tests/instalacao-limpa.ps1 -Exe (Get-ChildItem .local/instalador -Filter *.exe).FullName -Descartavel
+        run: ./tests/instalacao-limpa.ps1 -Exe (Get-ChildItem .local/instalador -Filter *.exe).FullName -Descartavel ${{ matrix.maquina == 'windows-2025' && '-Driver' || '' }}

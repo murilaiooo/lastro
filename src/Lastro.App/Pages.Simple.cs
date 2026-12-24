@@ -227,7 +227,7 @@ internal sealed class StartPage : SimplePage
         var hero = new Grid { Children = { _sky, veil, side, over } }; Theme.OnlyDark(hero.Resources);
 
         // No meio, o que aconteceu nos últimos 10 minutos e quem fez o PC trabalhar
-        _hot.Margin = new(0, 8, 0, 0); var warm = Ui.Stack(Ui.Text("Calor nos últimos 10 minutos", 17), Pad(Ui.Across(Area("Processador", "ACpu"), Pad(Area("Placa de vídeo", "AGpu"), 18, 0, 0, 0)), 0, 6, 0, 0), _hot);
+        _hot.Margin = new(0, 8, 0, 0); var warm = Ui.Stack(Ui.Text("Calor nos últimos 10 minutos", 17), Pad(Ui.Across(Area("Processador", "ACpu"), _gpuKey), 0, 6, 0, 0), _hot);
         var who = Ui.Stack(Ui.Text("Quem pesou nos últimos 10 minutos", 17), Pad(Soft("Parte do trabalho do processador"), 0, 6, 0, 6), _heavy);
         var mid = Pair(warm, who); mid.Margin = new(0, 22, 0, 0);
         // Embaixo, uma faixa de medidas que ocupa a largura toda
@@ -256,7 +256,7 @@ internal sealed class StartPage : SimplePage
         Loaded += (_, _) => { Lamps(); Calm(_h); };
         Say_();
     }
-    private readonly Action _fit; private bool _few; private readonly StackPanel _pick;
+    private readonly Action _fit; private bool _few; private readonly StackPanel _pick; private readonly FrameworkElement _gpuKey = Pad(Area("Placa de vídeo", "AGpu"), 18, 0, 0, 0);
     private readonly Spark _hot = new("Temperatura do processador e da placa de vídeo nos últimos 10 minutos", "ACpu", v => Say.C(v), 170) { Min = 20, Max = ComfortScale.Of(Part.Gpu).VeryHot + 5, Mark = (ComfortScale.Of(Part.Gpu).Hot, "quente"), Ink2 = "AGpu", NameA = "Processador ", NameB = "placa de vídeo " };
     private static LightEffect[] Shown => [.. LedBoard.Effects.Where(e => e.Basic)];
 
@@ -264,7 +264,7 @@ internal sealed class StartPage : SimplePage
     private async void Lamps()
     {
         if (LightBook.Stamp == _stamp && _stamp != default) return; _stamp = LightBook.Stamp;
-        var book = LightBook.Load(); var now = Machine.Sample ? new LightSetup(LightArt.Neon, 255, 0, 110) : book.Now ?? await Task.Run(() => BoardLights.Read() is { } r ? LedBoard.Read(r) : null);
+        var book = LightBook.Load(); var now = Machine.Laptop ? null : Machine.Sample ? new LightSetup(LightArt.Neon, 255, 0, 110) : book.Now ?? await Task.Run(() => BoardLights.Read() is { } r ? LedBoard.Read(r) : null);
         _sky.Spots = book.Spots; _lit = now is not null; _lights.Visibility = _lit ? Visibility.Visible : Visibility.Collapsed;
         if (now is not null) Lamp(now); else Warm();
     }
@@ -319,8 +319,8 @@ internal sealed class StartPage : SimplePage
         _v = v;
         Put("Tempo de uso", Time.Ms(v.Sum.InputMs + v.Sum.PresentMs), v.Sum.AgentLostMs >= 600_000 ? $"{v.Name}. Faltam {Time.Ms(v.Sum.AgentLostMs)} sem medida" : $"{v.Name}. Ligado {Time.Ms(v.Sum.OnMs)}", v.Sum.AgentLostMs >= 600_000 ? "Warn" : "Ink2");
         // Nenhum contador de energia neste PC é ausência, não zero
-        if (v.Kwh <= 0) Put("Energia", "–", v.Sum.OnMs > 600_000 ? "Este PC não informa" : "Sem medida ainda"); else Put("Energia", View.Cost(v.Kwh), $"{v.Name}. {Time.Kwh(v.Kwh)}");
-        _cards["Tempo de uso"].Chart!.Use(v.S); _cards["Energia"].Chart!.Curve(v.S.FromUtcMs, v.S.StepS, v.S.SumW);
+        if (v.Kwh <= 0) Put("Energia", "–", v.Sum.OnMs > 600_000 ? "Este PC não informa" : "Sem medida ainda"); else Put("Energia", View.Cost(v.Kwh), $"{v.Name}. {Time.Kwh(v.Kwh)}{(v.Sum.GpuKwh <= 0 ? ", só do processador" : "")}");
+        _cards["Tempo de uso"].Chart!.Use(v.S); _cards["Energia"].Chart!.Curve(v.S.FromUtcMs, v.S.StepS, Array.Exists(v.S.SumW, float.IsFinite) ? v.S.SumW : v.S.CpuW);
         Say_();
     }
     public override void Calm(ThermalLive? h)
@@ -332,7 +332,7 @@ internal sealed class StartPage : SimplePage
     {
         _l = l;
         Put("Internet", l?.RxMbit is { } r ? $"{View.Speed(r)} Mbps" : "–", l?.TxMbit is { } t ? $"Baixando agora. Enviando {View.Speed(t)}" : "Sem leitura");
-        var total = _h?.Simulated == true ? 32 : GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1073741824.0;
+        var total = _h?.Simulated == true ? Machine.Laptop ? 16 : 32 : GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1073741824.0;
         Put("Memória", l?.RamMib is { } m ? $"{m / 1024.0 / total * 100:0} % em uso" : "–", l?.RamMib is { } g ? $"{Time.N(g / 1024.0, 1)} de {Time.N(total)} GB" : "Sem leitura");
         _cards["Memória"].Chart!.Now("ram"); _cards["Internet"].Chart!.Now("rx", "tx"); _cards["Disco"].Chart!.Now("disk");
         Say_();
@@ -355,6 +355,7 @@ internal sealed class StartPage : SimplePage
         if (parts.FirstOrDefault(x => x.Part == Part.Cpu).S is { } hotC && parts.FirstOrDefault(x => x.Part == Part.Gpu).S is { } hotG) _hot.Now(Trails.Key(hotC), Trails.Key(hotG));
         else if ((parts.FirstOrDefault(x => x.Part == Part.Cpu).S ?? parts.FirstOrDefault(x => x.Part == Part.Gpu).S) is { } one) _hot.Now(Trails.Key(one));
         else if (parts.Count > 0) _hot.Now(Trails.Key(parts[0].S));
+        _gpuKey.Visibility = parts.Any(x => x.Part == Part.Gpu) ? Visibility.Visible : Visibility.Collapsed;
         foreach (var x in parts.Where(x => ComfortScale.Of(x.Part, x.S.Value) == Comfort.VeryHot)) todo.Add(($"{x.Name} muito quente: {Say.C(x.S.Value)}", "Ver temperaturas", () => W.Go("Temperaturas")));
         if (_h is { } h)
         {
