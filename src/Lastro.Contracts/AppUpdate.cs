@@ -22,7 +22,11 @@ public static partial class AppUpdate
 #else
     private const string Source = "https://github.com/murilaiooo/lastro/releases";
     /// <summary>Chaves públicas: a de uso e a reserva, para o caso de a primeira se perder.</summary>
-    private static readonly string[] Keys = [];
+    private static readonly string[] Keys =
+    [
+        "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPWlYIznj5qHdbZ1iS1g6MuXypL6prmhRRGsTJTDWPT6UZcwZEfKoCOXUmtmBa+jw82g8ZQ1LAWnnWumGkeLLiA==",
+        "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEglU6b0AxfrSb3M4zAoaeWNoSFMZlO7hBtuL1YCzaZVyuggJajcLPzNjCFUIwG/09WQPTb/vkRrbXYFye6HBm1w==",
+    ];
 #endif
     private static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Lastro");
     private static string Saved => Path.Combine(Folder, List);
@@ -77,8 +81,8 @@ public static partial class AppUpdate
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }
     public static DateTime? LookedUtc => File.Exists(Saved) ? File.GetLastWriteTimeUtc(Saved) : null;
-    /// <summary>Uma vez por dia, e só com a procura ligada.</summary>
-    public static bool Due(bool on, DateTime? looked, DateTime now) => on && (looked is not { } l || now - l > TimeSpan.FromHours(24) || l > now);
+    /// <summary>De hora em hora, e só com a procura ligada. Ao abrir a janela basta ter passado dez minutos: abrir e fechar várias vezes não repete o pedido.</summary>
+    public static bool Due(bool on, DateTime? looked, DateTime now, bool opening = false) => on && (looked is not { } l || now - l >= TimeSpan.FromMinutes(opening ? 10 : 58) || l > now);
 
     /// <returns>Falso quando não deu para perguntar. Página sem aviso de versão não é erro.</returns>
     public static async Task<bool> Look()

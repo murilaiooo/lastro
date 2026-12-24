@@ -26,20 +26,20 @@ internal static class SelfUpdate
     }
     private static AppRelease? Example => Environment.GetEnvironmentVariable("LASTRO_VERSAO_NOVA") is { } v ? new(Version.Parse(v), "", 1, "", ["Exemplo do que mudou nesta versão"]) : null;
 
-    /// <summary>Procura ao abrir e de hora em hora confere se já passou um dia. O ícone faz o mesmo com a janela fechada.</summary>
+    /// <summary>Procura ao abrir e de hora em hora. O ícone faz o mesmo com a janela fechada.</summary>
     public static void Watch(Window w)
     {
-        void Check()
+        void Check(bool opening)
         {
             if (_working || _looking) return;
             var found = Machine.Sample ? Example : AppUpdate.Pending();
             if (found?.Version != _new?.Version) { (_new, _later) = (found, false); Changed?.Invoke(); }
-            if (!Machine.Sample && AppUpdate.Due(UserPrefs.Now.LookForUpdate, AppUpdate.LookedUtc, DateTime.UtcNow)) _ = Quiet();
+            if (!Machine.Sample && AppUpdate.Due(UserPrefs.Now.LookForUpdate, AppUpdate.LookedUtc, DateTime.UtcNow, opening)) _ = Quiet();
         }
         async Task Quiet() { await AppUpdate.Look(); if (!_working && AppUpdate.Pending() is { } r && r.Version != _new?.Version) { (_new, _later) = (r, false); Changed?.Invoke(); } }
-        var t = new DispatcherTimer { Interval = TimeSpan.FromHours(1) }; t.Tick += (_, _) => Check(); t.Start();
+        var t = new DispatcherTimer { Interval = TimeSpan.FromMinutes(10) }; t.Tick += (_, _) => Check(false); t.Start();
         w.Closed += (_, _) => t.Stop();
-        w.Dispatcher.BeginInvoke(Check, DispatcherPriority.ApplicationIdle);
+        w.Dispatcher.BeginInvoke(() => Check(true), DispatcherPriority.ApplicationIdle);
     }
 
     public static async Task Install()
@@ -95,10 +95,10 @@ internal static class SelfUpdate
     /// <summary>Em Configurações, Sobre.</summary>
     public static FrameworkElement Part(Action<UserPrefs> save)
     {
-        var state = SettingsPage.Note(""); AutomationProperties.SetLiveSetting(state, AutomationLiveSetting.Polite);
+        var state = SettingsPage.Note(" "); AutomationProperties.SetLiveSetting(state, AutomationLiveSetting.Polite);
         var act = Ui.Button("Procurar agora", () => _ = _new is null ? Look() : Install());
         var box = SettingsPage.Group("Versão do Lastro", SettingsPage.Line($"Versão {Installed}", state, act),
-            SettingsPage.Line("Procurar versão nova sozinho", "Uma vez por dia. Pergunta à página do Lastro no GitHub e não envia nada do PC. Instalar é sempre você quem decide",
+            SettingsPage.Line("Procurar versão nova sozinho", "Ao abrir e de hora em hora. Pergunta à página do Lastro no GitHub e não envia nada do PC. Instalar é sempre você quem decide",
                 Ui.Switch("Procurar versão nova sozinho", UserPrefs.Now.LookForUpdate, x => save(UserPrefs.Now with { LookForUpdate = x }))));
         Follow(box, () =>
         {

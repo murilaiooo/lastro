@@ -8,7 +8,7 @@ Fonte de verdade sobre permissões, ameaças e o que nunca se faz.
 2. Desligar ou enfraquecer proteção do Windows, criar exclusão no Defender ou instalar certificado raiz.
 3. Injetar código, ler memória de outro processo, desenhar sobre jogo, tocar em SMBus, SPD ou controlador da placa.
 4. Parar sessão ETW, serviço, driver ou programa de terceiros.
-5. Abrir porta de rede, enviar dados, pedir conta ou conferir atualização sozinho.
+5. Abrir porta de rede, enviar dados, ou pedir conta. A única consulta sem clique é a de versão nova do Lastro, ao abrir e de hora em hora, com chave para desligar.
 6. Gravar título de janela, URL, endereço remoto, linha de comando, texto digitado ou conteúdo de tela. Exceção: domínio de destino por aplicativo, opcional, desligado por padrão e só local (DECISION_LOG, 17/12/2026); nunca URL, conteúdo ou endereço cru.
 
 ## O que protegemos e de quem
@@ -96,9 +96,27 @@ Com L0 o Lastro não injeta, não abre processo de jogo com direito de memória 
 
 ## Distribuição
 
-Enquanto for um PC só: compilar localmente, sem assinatura e sem certificado próprio no Windows. Não existe atualizador. Smart App Control está desligado aqui [V]. Se ligado, pode bloquear o programa.
+Enquanto for um PC só: compilar localmente, sem assinatura e sem certificado próprio no Windows. O atualizador existe desde a 2.6.0 e está descrito abaixo. Smart App Control está desligado aqui [V]. Se ligado, pode bloquear o programa.
 
 Se distribuir: Azure Artifact Signing, cerca de US$ 9,99 por mês, pessoas físicas só nos EUA e Canadá [V], e isso exige decisão do dono. A assinatura não elimina o aviso do SmartScreen para arquivo novo.
+
+### Atualização por dentro do Lastro (2.6.0)
+
+O Lastro lê `atualizacao.txt` da versão mais recente na página do projeto. O arquivo traz versão, tamanho, SHA-256 e novidades, com assinatura ECDSA P-256. As chaves públicas, a de uso e a reserva, vêm dentro do programa. As privadas não ficam no repositório nem no GitHub.
+
+| Risco | Defesa |
+| --- | --- |
+| Conta do GitHub invadida, ou resposta trocada na rede | Sem assinatura certa o aviso é ignorado |
+| Volta forçada para uma versão antiga | Só versão maior que a instalada |
+| Arquivo trocado entre conferir e abrir | O arquivo fica aberto sem permitir escrita, troca nem exclusão, primeiro pelo Lastro e depois pelo próprio instalador |
+| Programa comum ganhar administrador | Nenhuma tarefa ou serviço instala sozinho. Quem eleva é o pedido do Windows, aceito pela pessoa |
+| Versão nova que não funciona | A mesma volta automática do instalador, com a conta das ventoinhas |
+
+O que fica de fora: quem já controla a conta da pessoa neste PC, e quem tiver uma chave privada. Perder as duas chaves obriga todos a baixar pela página outra vez.
+
+### Fechar por completo (2.6.0)
+
+O serviço para a si mesmo a pedido do dono, pelo canal que só o dono abre. Antes de parar, devolve as ventoinhas; o componente de sensores devolve o que faltar e sai. Uma anotação em pasta de administrador o mantém fechado até o serviço voltar ou o PC ligar. O dono ganhou um direito a mais, abrir a tarefa do componente, sem poder mudar o programa nem os argumentos dela.
 
 ## Verificações de segurança
 

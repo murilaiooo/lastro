@@ -114,13 +114,15 @@ internal sealed class Wizard : Window
 
     private async void Run()
     {
-        Working(); _busy = true; _close.Visibility = Visibility.Hidden; _log.Clear(); _notes.Clear(); string? wrong = null;
+        Working(); _busy = true; _close.Visibility = Visibility.Hidden; _log.Clear(); _notes.Clear(); try { File.Delete(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "lastro-instalador.txt")); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } string? wrong = null;
         var code = await Task.Run(() => { try { return Ask.Go(_order, l => Dispatcher.Invoke(() => Hear(l, ref wrong))); } catch (Exception e) { Dispatcher.Invoke(() => wrong ??= e.Message); return 1; } });
         _busy = false; _close.Visibility = Visibility.Visible;
         if (code == 0) Done(); else if (code == -1) Failed("Você não aceitou o aviso do Windows", "Sem ele não dá para continuar. Nada mudou neste PC."); else Failed(_order.Remove ? "A desinstalação não terminou" : "A instalação não terminou", wrong ?? "Motivo desconhecido.");
     }
     private void Hear(string l, ref string? wrong)
     {
+        // O mesmo diário do modo silencioso: sobra na pasta temporária da pessoa, para contar o que houve
+        try { File.AppendAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "lastro-instalador.txt"), l + Environment.NewLine); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         _log.Add(l); var p = l.Split(['|'], 3);
         if (p[0] == "@passo" && p.Length == 3 && int.TryParse(p[1], out var n)) Step(n, p[2]);
         else if (p[0] == "@aviso") { var t = l.Substring(7); _notes.Add(t); _part.Text = t; }

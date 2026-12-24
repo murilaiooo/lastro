@@ -50,11 +50,12 @@ public sealed class AppUpdateTests : IDisposable
     }
 
     [Fact]
-    public void Procura_uma_vez_por_dia_e_so_se_ligada()
+    public void Procura_de_hora_em_hora_e_so_se_ligada()
     {
         var now = new DateTime(2026, 12, 24, 12, 0, 0, DateTimeKind.Utc);
         Assert.True(AppUpdate.Due(true, null, now)); Assert.True(AppUpdate.Due(true, now.AddHours(-25), now)); Assert.True(AppUpdate.Due(true, now.AddDays(3), now));
-        Assert.False(AppUpdate.Due(true, now.AddHours(-2), now)); Assert.False(AppUpdate.Due(false, null, now));
+        Assert.False(AppUpdate.Due(true, now.AddMinutes(-30), now)); Assert.False(AppUpdate.Due(false, null, now));
+        Assert.True(AppUpdate.Due(true, now.AddMinutes(-30), now, true)); Assert.False(AppUpdate.Due(true, now.AddMinutes(-3), now, true));
     }
 
     [Fact]

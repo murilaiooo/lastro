@@ -39,7 +39,7 @@ Pode sem perguntar: código, compilação, pacotes NuGet do projeto, testes, son
 5. Nenhuma frase afirma causa.
 6. Só o serviço abre o banco. A interface usa o pipe.
 7. `Lastro.Core` não referencia Windows, banco nem relógio do sistema.
-8. Nenhum driver, injeção, rede, título de janela, linha de comando ou endereço remoto gravado. Única exceção: domínio de destino, opcional e desligado por padrão (DECISION_LOG, 17/12/2026). Rede só para procurar e instalar atualizações, e só no clique da pessoa (DECISION_LOG, 23/12/2026).
+8. Nenhum driver, injeção, rede, título de janela, linha de comando ou endereço remoto gravado. Única exceção: domínio de destino, opcional e desligado por padrão (DECISION_LOG, 17/12/2026). Rede só para procurar e instalar atualizações, e só no clique da pessoa (DECISION_LOG, 23/12/2026). Única consulta sozinha: a de versão nova do Lastro, ao abrir e de hora em hora, com chave para desligar (DECISION_LOG, 24/12/2026).
 9. Nunca parar processo, serviço ou sessão ETW de outro programa.
 10. Fórmula nova é versão nova de método. A história não muda em silêncio.
 
@@ -65,6 +65,7 @@ dotnet build Lastro.sln
 dotnet test
 dotnet run --project tools/Lastro.Ensaio -c Release      # quedas simuladas, sem hardware
 .\instalador\preparar.ps1                                # monta .local/entrega-<versão>
+pwsh .\instalador\publicar.ps1 -Exe <instalador> -Notas <arquivo> -Novidades '...'   # assina, confere e publica; só com o dono, e nunca pela página do GitHub
 .\instalador\telas.ps1 -Versao 2.1.1                    # atualiza só a janela, sem administrador; vale ao reabrir
 .\tests\instalador.ps1 -Entrega <pasta> -Anterior <pasta com os programas antigos>
 tools/Lastro.Bancada <pasta> [--so-leitura]              # hardware real, elevada: só com o dono

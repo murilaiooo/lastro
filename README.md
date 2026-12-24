@@ -1,6 +1,6 @@
 # Lastro
 
-Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. A internet só é usada quando você clica para procurar ou instalar alguma coisa.
+Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. Ao abrir e de hora em hora ele pergunta a esta página se saiu versão nova, e dá para desligar. Fora isso, a internet só é usada quando você clica para procurar ou instalar alguma coisa.
 
 ![Início do Lastro ao vivo: uma frase diz se está tudo certo, e os modos das ventoinhas e as luzes ficam a um clique](docs/imagens/inicio.gif)
 
@@ -8,7 +8,7 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 
 ## Baixar e instalar
 
-**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.5.1.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
+**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.6.0.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
 
 ![O instalador: explica cada permissão, instala e avisa quando está pronto](docs/imagens/instalador.gif)
 
@@ -25,10 +25,12 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 Abra o Terminal na pasta do arquivo e compare o resultado com o que está no `.sha256` da mesma página:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.5.1.exe
+Get-FileHash .\Instalar-Lastro-2.6.0.exe
 ```
 
 </details>
+
+**Depois disso, as versões novas chegam por dentro do Lastro**: uma faixa no topo avisa, você clica em **Atualizar**, aceita o aviso do Windows, e ele abre de novo já atualizado. Se a versão nova não funcionar, a anterior volta sozinha. O Lastro só aceita arquivo com a assinatura do projeto. Quem tem a 2.5.1 ou anterior precisa baixar por aqui mais esta vez.
 
 **Se algo falhar no meio**, o instalador desfaz o que fez e deixa o PC como estava. **Para tirar**, use Configurações do Windows, Aplicativos instalados, Lastro. As ventoinhas voltam para o controle do próprio PC, e você escolhe se apaga o histórico.
 
@@ -62,9 +64,9 @@ Get-FileHash .\Instalar-Lastro-2.5.1.exe
 
 </details>
 
-## Estado da 2.5.1
+## Estado da 2.6.0
 
-As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. A abertura mais rápida junto com o Windows também ainda não foi medida num reinício. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
+As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. Ligando o PC do zero, o serviço abriu em 18 segundos e as ventoinhas entraram nas curvas em cerca de 24, numa medição só. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
 ## Funciona no meu PC?
 
@@ -85,7 +87,7 @@ Peça que o Lastro não conhece nunca recebe comando: quem cuida dela continua s
 
 ## Tudo o que ele faz
 
-Vale para a versão 2.5.1. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
+Vale para a versão 2.6.0. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
 
 **Vá direto para:** [Instalar](#baixar-e-instalar) · [Notebook](#em-notebook) · [Ventoinhas](#ventoinhas) · [Temperaturas](#temperaturas) · [Peças e discos](#peças-e-discos) · [Drivers e atualizações](#drivers-e-atualizações) · [Energia](#energia) · [Internet](#internet) · [Programas e uso](#programas-e-uso) · [Jogos](#jogos) · [Histórico](#histórico-e-problemas) · [Avisos](#avisos-e-ícone-ao-lado-do-relógio) · [Aparência](#aparência-e-facilidade) · [Dados](#seus-dados) · [Automação](#automação) · [**O que vem por aí**](#o-que-vem-por-aí)
 
@@ -205,7 +207,7 @@ Funciona na MSI MAG B650 TOMAHAWK WIFI. A placa aceitou e confirmou os efeitos t
 - Programas com versão nova, pelo catálogo oficial do winget: atualizar um, todos ou ignorar
 - Lista do que foi atualizado, com a versão anterior
 
-Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela diz onde procurou. A atualização de um programa foi testada de verdade; a instalação de drivers ainda não.
+Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quando não dá para saber a versão mais nova, a tela diz onde procurou. A atualização de um programa foi testada de verdade; a instalação de drivers ainda não.
 
 <details>
 <summary>Mais telas de atualizações</summary>
@@ -309,6 +311,8 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 - Peça quente, ventoinha parada, disco enchendo, disco com a saúde pior, PC que desligou sozinho e gravação parada
 - Temperaturas em ícones ao lado do relógio
 - Pausar a gravação por 1 hora
+- 🧪 Fechar o Lastro por completo, com o botão direito no ícone. As ventoinhas voltam antes para o controle da placa, e ele volta inteiro quando você o abre ou entra no Windows
+- 🧪 Aviso de versão nova do Lastro, com atualização em um clique
 - 🧪 Trocar o perfil das ventoinhas ou devolvê-las ao automático pelo ícone
 
 ### Aparência e facilidade

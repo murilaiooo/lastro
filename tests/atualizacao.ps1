@@ -10,6 +10,7 @@ function Pede([string]$O, [int]$Ate = 60) {
     $acabou = $p.WaitForExit($Ate * 1000); $t = Get-Content $f -Raw -Encoding UTF8; Write-Host "        $O`: $(if ($acabou) { $p.ExitCode } else { 'ainda aberto' }) $t"
     [pscustomobject]@{ Codigo = $(if ($acabou) { $p.ExitCode } else { -1 }); Texto = "$t" }
 }
+function Conta { Get-Content (Join-Path ([IO.Path]::GetTempPath()) 'lastro-instalador.txt') -Encoding UTF8 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "          $_" } }
 function Versao { ([Diagnostics.FileVersionInfo]::GetVersionInfo("$programa\Lastro.Service.exe").ProductVersion -split '\+')[0] }
 function Espera([scriptblock]$O, [int]$Ate) { $r = [Diagnostics.Stopwatch]::StartNew(); while ($r.Elapsed.TotalSeconds -lt $Ate) { if (& $O) { return [math]::Round($r.Elapsed.TotalSeconds, 1) }; Start-Sleep -Milliseconds 250 }; $null }
 $de = [regex]::Match((Split-Path $Velha -Leaf), '\d+\.\d+\.\d+').Value; $para = [regex]::Match((Split-Path $Nova -Leaf), '\d+\.\d+\.\d+').Value
@@ -71,8 +72,9 @@ Confere (-not (Test-Path "$env:LOCALAPPDATA\Lastro\versao-nova")) 'e apagado'
 
 Write-Host 'Atualização que falha no meio'
 Copy-Item $Nova $destino -Force
-$mata = Start-Job { param($v) while ($true) { Get-Process Lastro.Service -ErrorAction SilentlyContinue | Where-Object { $_.FileVersion -like "$v*" } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 150 } } -ArgumentList $para
+$mata = Start-Job { param($v, $f) while ($true) { if ((Test-Path $f) -and [Diagnostics.FileVersionInfo]::GetVersionInfo($f).ProductVersion -like "$v*") { Get-Process Lastro.Service -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue }; Start-Sleep -Milliseconds 150 } } -ArgumentList $para, "$programa\Lastro.Service.exe"; Start-Sleep 3
 $r = Pede '--instalar-versao' 200 # na falha, a janela fica aberta e conta o que houve
+Conta
 Get-Process 'Instalar-Lastro-*' -ErrorAction SilentlyContinue | Stop-Process -Force
 Stop-Job $mata; Remove-Job $mata
 $t = Espera { (Get-Service Lastro).Status -eq 'Running' } 60
@@ -80,7 +82,8 @@ Confere ((Versao) -eq $de -and $null -ne $t) "a $de voltou sozinha e está grava
 
 Write-Host 'Atualização que dá certo'
 Get-Process Lastro -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Process $exe; Start-Sleep 5
-$r = Pede '--instalar-versao' 240
+$r = Pede '--instalar-versao' 240; Conta
+Confere ($r.Codigo -eq 0) 'e a janela da instalação fechou sozinha'
 Confere ((Versao) -eq $para) "a $para está no lugar"
 Confere ($null -ne (Espera { (Get-Service Lastro).Status -eq 'Running' -and (Aberto 'Lastro.Sensores') } 30)) 'gravando'
 Confere ($null -ne (Espera { Aberto 'Lastro' } 30)) 'e o Lastro abriu de novo sozinho'

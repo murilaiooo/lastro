@@ -235,7 +235,7 @@ internal static partial class Program
     /// <summary>Versão nova do Lastro, com a janela fechada ou não. Um aviso por versão a cada partida do ícone.</summary>
     private static async Task NewVersion(UserPrefs prefs, long now)
     {
-        if (_lastVersion != 0 && now - _lastVersion < 60 * 60_000 || _args.Contains("--dev")) return;
+        if (_lastVersion != 0 && now - _lastVersion < 10 * 60_000 || _args.Contains("--dev")) return;
         _lastVersion = now;
         if (!prefs.LookForUpdate) return;
         if (AppUpdate.Due(true, AppUpdate.LookedUtc, DateTime.UtcNow)) await AppUpdate.Look();

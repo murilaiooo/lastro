@@ -1,0 +1,23 @@
+# Toda versão publicada precisa aparecer dentro do Lastro. Esta prova reclama se faltar o aviso assinado ou se ele não bater com o instalador.
+name: Versão publicada
+on:
+  release:
+    types: [published, edited]
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Conferir como o Lastro confere
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release download $env:TAG -R $env:GITHUB_REPOSITORY -D .local/publicado
+          ./instalador/conferir-versao.ps1 -Pasta .local/publicado -Versao $env:TAG.TrimStart('v')

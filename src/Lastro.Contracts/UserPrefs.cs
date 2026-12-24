@@ -57,7 +57,7 @@ public sealed record OverlayPrefs(bool On = true, string Corner = "Superior esqu
 /// <param name="HeatShown">Sensores no gráfico de temperaturas. A posição é a cor. Zero é lugar vago.</param>
 /// <param name="HeatNotice">Notificação dos alertas de temperatura e ventoinha.</param>
 /// <param name="GpuAlertC">Zero desliga.</param>
-/// <param name="LookForUpdate">Procurar versão nova do Lastro uma vez por dia.</param>
+/// <param name="LookForUpdate">Procurar versão nova do Lastro ao abrir e de hora em hora.</param>
 /// <param name="DiskAlertPct">Aviso quando sobra menos que isto. Zero desliga.</param>
 public sealed record UserPrefs(string Theme = "sistema", double Tariff = 0.16, string Currency = "US$", string StartPage = "Visão geral", string StartPeriod = "Hoje", bool Compare = true,
     double RestW = 0, double Efficiency = 0.9, string[]? Cards = null, bool CrashNotice = true, int GpuAlertC = 0, int DiskAlertPct = 0, bool StoppedNotice = true, string Tray = "Energia e GPU", long[]? HeatShown = null, bool HeatNotice = true,
