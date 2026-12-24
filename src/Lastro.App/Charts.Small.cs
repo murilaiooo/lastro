@@ -41,11 +41,12 @@ internal sealed class Bars : Drawn
         H(dc, B("Rule"), y, 0, ActualWidth);
         if (_v.Length == 0) { dc.DrawText(T("Sem uso no período"), new(0, 24)); return; }
         dc.DrawText(T((_at < 0 ? "Maior · " : "") + Say(_v[_at >= 0 ? _at : _top]), _at < 0 ? "Ink2" : "Ink"), new(0, 0));
+        var bar = Fade("Acc", 1, 20, y, .45);
         for (var i = 0; i < _v.Length; i++)
         {
             var dim = _at >= 0 && i != _at;
             if (dim) dc.PushOpacity(.45);
-            dc.DrawRoundedRectangle(B("Acc"), null, Box(i), 2, 2);
+            dc.DrawRoundedRectangle(bar, null, Box(i), 4, 4);
             if (dim) dc.Pop();
         }
         var edge = -100.0;
@@ -99,11 +100,12 @@ internal sealed class Cores : Drawn
     {
         if (_v.Length == 0) { dc.DrawText(T("Sem leitura"), new(0, 18)); return; }
         double one = ActualWidth / _v.Length, w = Math.Max(1, one - Math.Clamp(one * .25, 1, 4));
+        var core = Fade("ACpu", 1, 0, ActualHeight, .5);
         for (var i = 0; i < _v.Length; i++)
         {
-            dc.DrawRoundedRectangle(B("Back"), null, new(i * one, 0, w, ActualHeight), 2, 2);
+            dc.DrawRoundedRectangle(B("Back"), null, new(i * one, 0, w, ActualHeight), 3, 3);
             var h = Math.Max(1.5, ActualHeight * _v[i] / 100);
-            dc.DrawRoundedRectangle(B("ACpu"), null, new(i * one, ActualHeight - h, w, h), Math.Min(2, h / 2), Math.Min(2, h / 2));
+            dc.DrawRoundedRectangle(core, null, new(i * one, ActualHeight - h, w, h), Math.Min(3, h / 2), Math.Min(3, h / 2));
         }
     }
 }

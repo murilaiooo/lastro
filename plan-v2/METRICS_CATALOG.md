@@ -64,6 +64,7 @@ Fonte de verdade sobre o significado de cada número. Nenhum número aparece na 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | L1 | Uso da CPU | Tempo ocupado ÷ capacidade de todos os processadores lógicos | % | M | `GetSystemTimes` | 2 s | ponderada por tempo, com máximo |
 | L2 | Tempo de CPU do app | Soma do tempo de todos os núcleos | tempo | M | `SystemProcessInformation` | 10 s | soma |
+| L2b | Parte do trabalho do processador | L2 do app dividido pela soma de L2 de todos os apps lidos, nos últimos 10 minutos | % | C | de L2 | 10 s | não se soma entre períodos |
 | L3 | Uso da GPU | Uso informado pelo driver | % | I | NVML | 2 a 10 s | ponderada, com máximo |
 | L4 | Tempo de GPU do app | Tempo do motor mais ocupado do app. Em jogo, uso total da GPU atribuído ao app em tela cheia | tempo | I | PDH `GPU Engine`, ou L3 em jogo | 10 s | soma |
 | L5 | RAM usada | Total visível menos disponível | GB | M | `GlobalMemoryStatusEx` | 2 s | média e máximo |

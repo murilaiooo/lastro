@@ -2,7 +2,7 @@
 
 Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. A internet só é usada quando você clica para procurar ou instalar atualizações.
 
-![Início do Lastro ao vivo: uma frase diz se está tudo certo, e oito cartões com gráfico mostram o resto](docs/imagens/inicio.gif)
+![Início do Lastro ao vivo: uma frase diz se está tudo certo, e os modos das ventoinhas e as luzes ficam a um clique](docs/imagens/inicio.gif)
 
 *Todas as telas desta página usam dados inventados e uma placa simulada. Nenhum número é de um PC real. As animações dos gráficos estão aceleradas dez vezes.*
 
@@ -259,8 +259,11 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 ![Início no tema claro](docs/imagens/simples-inicio-claro.png)
 
-- Modo simples, com nove telas, e modo completo, com tudo no menu
-- Gráficos ao vivo, com uma cor fixa para cada área
+- Modo simples, com dez telas, e modo completo, com tudo no menu
+- Busca no topo: escreva "barulho" ou "disco cheio" e chegue à tela certa
+- Fundo vivo no Início, Maré ou Aurora, na cor das luzes ou da temperatura, com chave para desligar o movimento
+- Letra e gráficos que crescem com a janela
+- Gráficos suaves e ao vivo, com uma cor fixa para cada área, sem esconder picos nem falhas de leitura
 - Tema claro, escuro ou igual ao do Windows
 - Celsius ou Fahrenheit
 

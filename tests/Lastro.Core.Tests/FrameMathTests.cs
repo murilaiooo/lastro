@@ -72,9 +72,21 @@ public sealed class FrameMathTests
     }
 
     [Fact]
-    public void Mediana_sem_alocacao_conserva_a_regra_v2()
+    public void Quadros_entregues_em_grupo_sao_ritmo_e_a_pausa_de_verdade_ainda_conta()
     {
-        var old = new Queue<double>();
+        // 1, 1, 36 ms sem parar: 79 FPS de média, nenhum engasgo. O método 2 contava 1 em cada 3 quadros
+        static IEnumerable<double> Groups(int n) => Enumerable.Range(0, n).Select(i => i % 3 == 2 ? 36.0 : 1.0);
+        static FrameSummary Of(IEnumerable<double> ms) => FrameMath.Summarize([.. ms.Select(x => new Frame(0, x, x, null))]);
+        Assert.Equal(0, Of(Groups(3000)).Stutters);
+        // O mesmo jogo trava 150 ms duas vezes: são dois
+        Assert.Equal(2, Of(Groups(300).Append(150).Concat(Groups(300)).Append(150).Concat(Groups(300))).Stutters);
+        Assert.Null(FrameMath.Believable(78_407, 231_000)); Assert.Equal(12, FrameMath.Believable(12, 231_000)); Assert.Null(FrameMath.Believable(null, 10));
+    }
+
+    [Fact]
+    public void Mediana_sem_alocacao_conserva_a_regra_v3()
+    {
+        var old = new Queue<double>(); var all = new List<double>();
         var expected = 0; var extra = 0.0; var inside = false;
         var actual = new StutterCounter();
         var rng = new Random(317);
@@ -84,14 +96,15 @@ public sealed class FrameMathTests
             if (old.Count == 30)
             {
                 var a = old.Order().ToArray(); var median = (a[14] + a[15]) / 2;
-                var hit = median > 0 && ms >= 2.5 * median && ms - median >= 20;
+                var hit = median > 0 && ms >= 2.5 * median && ms - median >= 20 && ms >= 1.5 * all.TakeLast(30).Order().ElementAt(26);
                 if (hit) { if (!inside) expected++; extra += ms - median; }
                 inside = hit;
                 if (!hit) { old.Dequeue(); old.Enqueue(ms); }
             }
             else old.Enqueue(ms);
-            actual.Add(ms);
+            actual.Add(ms); all.Add(ms);
         }
+        Assert.True(expected > 0);
         Assert.Equal(expected, actual.Count);
         Assert.Equal(extra, actual.ExtraMs, 9);
     }

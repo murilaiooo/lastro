@@ -17,11 +17,15 @@ Um instrumento, não um painel de propaganda. O lastro é o peso que mantém o n
 
 É o que abre. Serve a quem nunca viu um monitor de PC.
 
-- **Sete telas sem abas**: Início, Ventoinhas, Temperaturas, Internet, Programas, Histórico, Configurações.
+- **Dez telas sem abas**: Início, Ventoinhas, Temperaturas, Peças, Luzes, Drivers, Internet, Programas, Histórico, Configurações.
 - Cada tela começa com a resposta em uma frase ("Temperaturas normais", "O próprio PC está cuidando das ventoinhas") e só depois mostra os números.
 - **Ventoinhas é escolher um modo**: automático, silencioso, equilibrado, refrigerado ou um perfil da pessoa. A faixa diz o que o modo pediria agora e o que protege o PC, e o botão ao lado dela é a confirmação.
 - Palavra técnica não entra: nada de curva, histerese, Tctl, VRM, firmware ou cobertura.
 - O avançado fica em um botão no fim da tela e abre a tela completa, com "Voltar". Nada foi retirado.
+- **A resposta mora em uma faixa escura com ondas**, na cor da área, nos dois temas. O seletor de período fica dentro dela. O nome da tela não se repete: a aba já diz. O véu escuro acompanha o texto, e nenhuma onda passa atrás de letra.
+- **Início**: a frase, três números grandes, o modo das ventoinhas e as luzes em um clique, o calor e quem pesou nos últimos 10 minutos, e uma linha com memória, disco, internet, energia e tempo de uso. O fundo é a Maré ou a Aurora, com a cor das luzes ou da temperatura e o ritmo do uso do PC.
+- **Busca no topo** (Ctrl+K ou Ctrl+F): a pessoa escreve o que sente, como "barulho" ou "disco cheio", e chega à tela. Nada do que ela digita é guardado.
+- **A tela cresce com a janela**: letra, gráficos e espaços aumentam juntos em janelas grandes. Dá para escolher o tamanho em Configurações.
 - "Mostrar tudo sempre", em Configurações, troca para o menu completo descrito acima.
 
 ## Cor por área
@@ -44,17 +48,19 @@ Desde 23/12/2026, cada área do PC tem uma cor, a mesma em todas as telas e no m
 - Duas linhas da mesma área (baixar e enviar, ler e gravar) usam dois tons da cor dela.
 - **Gráfico ao vivo**: os últimos 10 minutos, sem eixo, com a linha interrompida onde não houve leitura. O mouse diz o valor e a hora. Em temperatura, uma linha tracejada marca onde começa o quente.
 - Os gráficos crescem até preencher a janela.
+- **Linha suave que não mente**: a curva passa pelas leituras e nunca vai além da vizinha maior ou menor. Quando há leituras demais para a largura, cada trecho mantém no lugar o seu maior e o seu menor valor, e uma faixa clara mostra os dois. Falta de leitura continua interrompendo a linha.
+- **A curva de comando das ventoinhas fica com retas**, porque é assim que a velocidade é calculada.
 
 ## Regras
 
 1. Cartão só quando há algo para separar. O padrão é linha fina e espaço.
-2. Cor é informação: séries de gráfico, atenção e erro. Nunca enfeite, nunca degradê.
+2. Cor é informação: séries de gráfico, atenção e erro. Degradê só no preenchimento dos gráficos, sempre na cor da área, e na faixa com ondas do modo simples.
 3. Número grande só na régua e onde a pessoa vai para ler aquele número.
 4. Ícone só onde a palavra não cabe ou para atenção.
 5. Tabela perde colunas pela direita quando a janela encolhe. Nunca o nome, nunca a coluna que ordena.
 6. Ausência aparece como traço, com o motivo. Nunca zero.
 7. Janela mínima de 750 × 500. Tema claro e escuro com o mesmo cuidado. Tudo alcançável pelo teclado.
-8. Movimento só responde a uma ação e respeita a preferência do Windows. Exceção: a tela Luzes, onde a luz em movimento é o conteúdo. Ali valem palco escuro nos dois temas, degradê e movimento contínuo, com botão para parar.
+8. Movimento só responde a uma ação e respeita a preferência do Windows. Exceções: a tela Luzes, onde a luz em movimento é o conteúdo, e as ondas do modo simples. Nas duas valem palco escuro nos dois temas, degradê e movimento contínuo, com botão para parar em Configurações. Com a janela coberta ou minimizada, tudo para.
 
 ## Como conferir
 

@@ -156,6 +156,7 @@ internal sealed class OverviewPage : Page
         var pop = new Popup { PlacementTarget = _arrange, Placement = PlacementMode.Bottom, VerticalOffset = 4, StaysOpen = false, AllowsTransparency = true, Child = box };
         box.KeyDown += (_, e) => { if (e.Key == Key.Escape) { pop.IsOpen = false; _arrange.Focus(); e.Handled = true; } };
         pop.Opened += (_, _) => box.MoveFocus(new(FocusNavigationDirection.First));
+        box.SetResourceReference(FrameworkElement.LayoutTransformProperty, "Zoom");
         pop.IsOpen = true;
         static IEnumerable<UIElement> All(Panel p) => p.Children.OfType<UIElement>().SelectMany(c => c is Panel q ? All(q).Prepend(c) : [c]);
     }
@@ -289,7 +290,7 @@ internal sealed class OverviewPage : Page
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         if (!await W.Ask(async p => l = await p.AskAsync<InsightRow[]>(Op.Insights, new RangeRequest(now - 7 * 86_400_000L, now + 1))) || turn != _ins) return;
         _insights.Children.Clear();
-        foreach (var i in l.Where(i => i.Vote != -1).Take(2))
+        foreach (var i in l.Where(i => i.Vote != -1).DistinctBy(i => i.Title).Take(2))
         {
             var title = new DockPanel();
             var dot = Dot(i.Severity >= 2 ? "Crit" : "Warn"); (dot.VerticalAlignment, dot.Margin) = (VerticalAlignment.Top, new(0, 6, 9, 0));

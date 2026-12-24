@@ -10,11 +10,21 @@ namespace Lastro.App;
 /// <summary>Peças do PC: o que é cada uma e como estão os discos.</summary>
 internal sealed class PartsHome : SimplePage
 {
-    private readonly Cards _cards = new(400, true); private readonly StackPanel _disks = new(), _power = new();
+    private readonly Cards _cards = new(400, true); private readonly StackPanel _disks = new(), _power = new(), _tune = new(); private readonly TextBlock _title = Ui.Text("As peças do seu PC", 26), _sub = Soft("Lendo as peças e a saúde dos discos.", 3); private FrameworkElement? _voltBox, _powerBox;
     private bool _read;
     public PartsHome(MainWindow w) : base(w)
     {
-        foreach (var x in new UIElement[] { _cards, _power, _volts, Title("Saúde dos discos"), _disks, More("Uso, velocidade, temperatura e histórico de cada peça.", "Hardware") }) Body.Children.Add(x);
+        foreach (var x in new UIElement[] { Band(43, ["AGpu", "ACpu"], _title, _sub), _cards, Pair(Ui.Stack(Title("Saúde dos discos"), _disks), _tune), More("Uso, velocidade, temperatura e histórico de cada peça.", "Hardware") }) Body.Children.Add(x);
+        _cards.Margin = new(0, 20, -12, 0);
+        // Ajuste e leitura técnica não ficam no meio da ficha: abrem quando a pessoa pede
+        void Fold(string name, string what, StackPanel body)
+        {
+            body.Visibility = Visibility.Collapsed; var arrow = Ui.Icon("\uE70D", 11); arrow.VerticalAlignment = VerticalAlignment.Center; DockPanel.SetDock(arrow, Dock.Right);
+            var b = Ui.Button(new DockPanel { Children = { arrow, Ui.Stack(Ui.Text(name, 14.5), Soft(what, 2)) } }, () => { var open = body.Visibility != Visibility.Visible; body.Visibility = open ? Visibility.Visible : Visibility.Collapsed; arrow.Text = open ? "\uE70E" : "\uE70D"; }, style: "Bare");
+            (b.Height, b.Padding, b.HorizontalContentAlignment) = (64, new(8, 0, 8, 0), HorizontalAlignment.Stretch); AutomationProperties.SetName(b, $"{name}. {what}"); body.Margin = new(8, 0, 0, 14);
+            var all = Ui.Stack(b, body, Ui.Rule()); _tune.Children.Add(all); if (body == _volts) _voltBox = all; else _powerBox = all; all.Visibility = Visibility.Collapsed;
+        }
+        _tune.Children.Add(Title("Ajustes e medidas")); Fold("Potência e velocidade da placa de vídeo", "Para deixar mais fria e silenciosa", _power); Fold("Tensões da placa-mãe", "O que a fonte entrega agora", _volts);
         _disks.Children.Add(Soft("Lendo os discos"));
         Loaded += (_, _) => { Load(); Power(); };
     }
@@ -22,7 +32,7 @@ internal sealed class PartsHome : SimplePage
     private async void Power(string? said = null)
     {
         var s = await Task.Run(GpuPower.Read); _power.Children.Clear();
-        if (s is null) return;
+        _powerBox!.Visibility = s is null ? Visibility.Collapsed : Visibility.Visible; if (s is null) return;
         var rival = GpuPower.Rival(); var factory = (int)Math.Round(s.FactoryW);
         _power.Children.Add(Title("Limite de potência da placa de vídeo"));
         var value = Ui.Text($"{s.NowW:0} W", 22); value.Width = 90; value.VerticalAlignment = VerticalAlignment.Center;
@@ -62,8 +72,7 @@ internal sealed class PartsHome : SimplePage
     {
         if (Environment.TickCount64 - _voltsAt < 5000) return; _voltsAt = Environment.TickCount64;
         var l = Machine.Sample ? Samples.Volts : W.Cool?.Sensors.Where(s => s is { Kind: Core.Thermal.SensorKind.Voltage, Present: true, Hidden: false }).Select(s => (s.Title, s.Why == Core.Thermal.Quality.Good ? s.Value : null)).ToArray() ?? [];
-        _volts.Children.Clear(); if (l.Length == 0) return;
-        _volts.Children.Add(Title("Tensões da placa-mãe"));
+        _volts.Children.Clear(); _voltBox!.Visibility = l.Length == 0 ? Visibility.Collapsed : Visibility.Visible; if (l.Length == 0) return;
         foreach (var (name, volts) in l)
         {
             // O padrão ATX aceita 5 % para cada lado nas três linhas da fonte. As outras mudam com o uso e não têm faixa única
@@ -85,17 +94,21 @@ internal sealed class PartsHome : SimplePage
         var disks = await Task.Run(Machine.Disks); DisksReply? r = null;
         if (!Machine.Sample) await W.Ask(async p => r = await p.AskAsync<DisksReply>(Op.Disks, new RangeRequest(DateTimeOffset.UtcNow.AddDays(-1).ToUnixTimeMilliseconds(), DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())));
         _disks.Children.Clear();
+        var worst = Health.Good; var blind = 0;
         foreach (var d in disks)
         {
             var row = r?.Disks.FirstOrDefault(x => x.Nvme == !d.Sata && x.Name == d.Name);
             var (level, why) = d.Sata ? DiskHealth.Of(d.Health) : DiskHealth.Of(row?.WearPct, row?.MediaErrors);
             if (d.Asleep && d.Health is null && d.Sata) why = "Está parado. O Lastro não acorda o disco só para olhar";
+            if (level == Health.Bad || level == Health.Watch && worst == Health.Good) worst = level; if (level is not (Health.Good or Health.Watch or Health.Bad)) blind++;
             var more = new List<string>();
             if ((d.Health?.Hours ?? row?.PowerHours) is { } h) more.Add($"{Time.N(h)} horas ligado");
             if (row?.WrittenB is { } wr) more.Add($"{Time.Bytes(wr)} gravados na vida");
             if (d.Health?.CableErrors > 0) more.Add($"{Time.N(d.Health.CableErrors.Value)} falhas de comunicação desde novo, em geral do cabo");
             _disks.Children.Add(Line(d.Name, $"{(d.SizeB > 0 ? Time.Bytes(d.SizeB) + ". " : "")}{why}.{(more.Count > 0 ? " " + string.Join(". ", more) + "." : "")}", level switch { Health.Good => ("Bom", "Acc"), Health.Watch => ("Atenção", "Warn"), Health.Bad => ("Ruim", "Crit"), _ => ("Sem leitura", "Ink2") }));
         }
+        _title.Text = worst == Health.Bad ? "Um disco precisa ser trocado" : worst == Health.Watch ? "Um disco pede atenção" : "O seu PC por dentro";
+        _title.SetResourceReference(TextBlock.ForegroundProperty, worst == Health.Bad ? "Crit" : "Ink"); _sub.Text = worst is Health.Bad or Health.Watch ? "Faça uma cópia do que é importante antes de qualquer outra coisa." : (disks.Length > blind ? "Discos saudáveis." : "") + (blind == 1 ? " 1 disco sem leitura." : blind > 1 ? $" {blind} discos sem leitura." : "");
         _disks.Children.Add(Soft(disks.Length == 0 ? "Nenhum disco respondeu." : "A nota usa o que o próprio disco informa. Um disco pode falhar sem avisar: mantenha cópia do que é importante.", 10));
     }
 
@@ -145,7 +158,7 @@ internal sealed class DriversHome : SimplePage
     {
         _look = Ui.Button("Procurar versões novas", () => _ = Updates.LookForDrivers(), "Procurar versões novas no Windows Update e na NVIDIA", "Main"); (_look.VerticalAlignment, _look.Height, _look.Padding, _look.Margin) = (VerticalAlignment.Center, 38, new(18, 0, 18, 0), new(16, 0, 0, 0)); DockPanel.SetDock(_look, Dock.Right);
         AutomationProperties.SetLiveSetting(_title, AutomationLiveSetting.Polite);
-        foreach (var x in new UIElement[] { new DockPanel { Children = { _look, Ui.Stack(_title, _sub) }, Margin = new(0, 0, 0, 18) }, _list, _own, _past }) Body.Children.Add(x);
+        foreach (var x in new UIElement[] { Band(51, ["AMem", "ACpu"], new DockPanel { Children = { _look, Ui.Stack(_title, _sub) } }), new FrameworkElement { Height = 18 }, _list, _own, _past }) Body.Children.Add(x);
         _title.Text = "Lendo os drivers";
         Loaded += (_, _) => { Updates.Changed -= Changed; Updates.Changed += Changed; Load(); }; Unloaded += (_, _) => Updates.Changed -= Changed;
     }
@@ -199,12 +212,13 @@ internal sealed class DriversHome : SimplePage
         _sub.Text = Updates.LookingDrivers ? "Costuma levar menos de 1 minuto." : Updates.DriversWhy is { } why ? why + "." : Updates.DriversWhen is { } t ? $"Procurei às {t:HH:mm} no Windows Update{(Updates.Card is not null ? " e na NVIDIA" : "")}. Os fabricantes podem ter versões que não estão lá." : "Procurar usa a internet. Nada é instalado sem você clicar.";
         _look.IsEnabled = !Updates.LookingDrivers && Updates.Installing is null;
         _list.Children.Clear();
-        foreach (var g in l.GroupBy(x => x.Rank == 0 ? "Precisam de você" : x.Area).OrderBy(g => g.Key == "Precisam de você" ? -1 : Array.IndexOf(Order, g.Key)))
+        // Uma tabela só. O que pede atenção vem primeiro, com título próprio
+        foreach (var g in l.GroupBy(x => x.Rank == 0).OrderByDescending(g => g.Key))
         {
-            var head = Row(Ui.Text(g.Key, 15.5), Ui.Text("Situação", 12.5, ink: "Ink2"), Ui.Text("Instalado", 12.5, ink: "Ink2"), Ui.Text("Versão mais nova", 12.5, ink: "Ink2"), null); head.Margin = new(0, 18, 0, 6);
+            var head = Row(Ui.Text(g.Key ? "Precisam de você" : l.Exists(x => x.Rank == 0) ? "Os outros" : "Peça", 15.5), Ui.Text("Situação", 12.5, ink: "Ink2"), Ui.Text("Instalado", 12.5, ink: "Ink2"), Ui.Text("Versão mais nova", 12.5, ink: "Ink2"), null); head.Margin = new(0, 18, 0, 6);
             foreach (FrameworkElement e in head.Children) e.VerticalAlignment = VerticalAlignment.Bottom;
             _list.Children.Add(head); _list.Children.Add(Ui.Rule());
-            foreach (var x in g.OrderBy(x => x.Name))
+            foreach (var x in g.OrderBy(x => Array.IndexOf(Order, x.Area)).ThenBy(x => x.Name))
             {
                 var (state, ink) = x.Key is { } k && Updates.State.TryGetValue(k, out var s) ? s : (x.State, x.Ink);
                 Button? b = null;
@@ -214,7 +228,7 @@ internal sealed class DriversHome : SimplePage
                     b = Ui.Button(x.Button, x.Go ?? (() => { _asking = _asking == x.Key ? null : x.Key; Draw(); }), $"{x.Button}: {x.Name}", ours ? "Main" : null);
                     b.IsEnabled = !ours || Updates.Installing is null && !(Updates.State.TryGetValue(x.Key!, out var st) && st.Ink == "Acc");
                 }
-                var row = Row(Ui.Stack(Ui.Text(x.Name, 14.5, wrap: true), Soft(x.Maker)), Ui.Text(state, 14, ink: ink, wrap: true), Two(x.Have), Two(x.Latest), b); row.Margin = new(0, 9, 0, 9);
+                var row = Row(Ui.Stack(Ui.Text(x.Name, 14.5, wrap: true), Soft(x.Maker.Length > 0 ? $"{x.Area}, {x.Maker}" : x.Area)), Ui.Text(state, 14, ink: ink, wrap: true), Two(x.Have), Two(x.Latest), b); row.Margin = new(0, 9, 0, 9);
                 _list.Children.Add(row);
                 if (ours && _asking == x.Key && Updates.Installing is null) _list.Children.Add(Ask(x.Offer));
                 _list.Children.Add(Ui.Rule());
@@ -258,7 +272,7 @@ internal sealed class UpdatesHome : SimplePage
         _look = Ui.Button("Procurar", () => _ = Updates.Look(), "Procurar programas com versão nova"); _every = Ui.Button("Atualizar todos", () => _ = Every(), style: "Main"); _every.Margin = new(10, 0, 0, 0);
         var both = Ui.Across(_look, _every); (both.VerticalAlignment, both.Margin) = (VerticalAlignment.Center, new(16, 0, 0, 0)); DockPanel.SetDock(both, Dock.Right);
         AutomationProperties.SetLiveSetting(_title, AutomationLiveSetting.Polite);
-        foreach (var x in new UIElement[] { new DockPanel { Children = { both, Ui.Stack(_title, _sub) }, Margin = new(0, 0, 0, 14) }, _list, _done }) Body.Children.Add(x);
+        foreach (var x in new UIElement[] { Band(59, ["ACpu", "ATime"], new DockPanel { Children = { both, Ui.Stack(_title, _sub) } }), _list, _done }) Body.Children.Add(x);
         Loaded += (_, _) => { Updates.Changed -= Changed; Updates.Changed += Changed; Draw(); }; Unloaded += (_, _) => Updates.Changed -= Changed;
     }
     private void Changed() => Dispatcher.BeginInvoke(Draw);
@@ -274,8 +288,11 @@ internal sealed class UpdatesHome : SimplePage
         _title.Text = Updates.Looking ? "Procurando versões novas" : Updates.NeedsTerms ? "Falta você aceitar os termos do catálogo" : Updates.ProgramsWhy is not null ? "Não deu para procurar" : Updates.Programs is null ? "Veja se há programas para atualizar" : left == 0 ? "Nenhum programa para atualizar" : left == 1 ? "1 programa tem versão nova" : $"{left} programas têm versão nova";
         _sub.Text = Updates.Looking ? "Costuma levar menos de 1 minuto." : Updates.NeedsTerms ? "O catálogo é da Microsoft. Os termos estão em aka.ms/microsoft-store-terms-of-transaction." : Updates.ProgramsWhy is { } w ? w + "." :
             Updates.When is { } t ? $"Procurei às {t:HH:mm} no catálogo oficial do winget, da Microsoft. Programas de fora dele não aparecem.{(Updates.Unread > 0 ? $" {Updates.Unread} não deram para ler." : "")}" : "Procurar usa a internet. Nada é instalado sem você clicar.";
-        (_look.IsEnabled, _every.IsEnabled) = (!busy, !busy); _every.Visibility = left > 1 ? Visibility.Visible : Visibility.Collapsed;
+        (_look.IsEnabled, _every.IsEnabled) = (!busy, !busy); if (l.Length == 0) _look.SetResourceReference(StyleProperty, "Main"); else _look.ClearValue(StyleProperty); _every.Visibility = left > 1 ? Visibility.Visible : Visibility.Collapsed;
         _list.Children.Clear();
+        // Antes da primeira procura, a tela conta o que vai acontecer em vez de ficar vazia
+        if (Updates.Programs is null && !Updates.Looking && !Updates.NeedsTerms && Updates.ProgramsWhy is null)
+            foreach (var (n, what) in new[] { ("1. Você manda procurar", "O Lastro compara os seus programas com o catálogo oficial da Microsoft."), ("2. Aparece a lista", "Cada programa com a versão que você tem e a nova."), ("3. Você escolhe", "Atualiza um, todos ou nenhum. Dá para ignorar os que não interessam.") }) { _list.Children.Add(Ui.Stack(Ui.Text(n, 14.5, margin: new(0, 12, 0, 0)), Soft(what, 2), new FrameworkElement { Height = 12 })); _list.Children.Add(Ui.Rule()); }
         if (Updates.NeedsTerms) { var ok = Ui.Button("Aceitar os termos e procurar", () => _ = Updates.Look(true), style: "Main"); ok.HorizontalAlignment = HorizontalAlignment.Left; _list.Children.Add(ok); }
         foreach (var p in l)
         {
@@ -306,7 +323,7 @@ internal sealed class RulesHome : SimplePage
     private static readonly string[] Priorities = [Keep, "Menor", "Maior", "Alta"], Halves = [Keep, "Só a primeira metade", "Só a segunda metade"];
     public RulesHome(MainWindow w) : base(w)
     {
-        foreach (var x in new UIElement[] { Ui.Text("Regras para cada programa", 26), Soft("Quando o programa abre, o Lastro muda o que você escolheu. O plano de energia volta quando ele fecha, e se você trocar o plano no meio, a sua escolha vale.", 3), _note, _new, _list }) Body.Children.Add(x);
+        foreach (var x in new UIElement[] { Band(63, ["APower", "ACpu"], Ui.Text("Regras para cada programa", 26), Soft("Quando o programa abre, o Lastro muda o que você escolheu. O plano de energia volta quando ele fecha, e se você trocar o plano no meio, a sua escolha vale.", 3)), _note, _new, _list }) Body.Children.Add(x);
         Loaded += (_, _) => Draw();
     }
     public override void Show(View v) { }
@@ -370,7 +387,7 @@ internal sealed class BlockHome : SimplePage
         var tell = new DockPanel { Margin = new(0, 22, 0, 0) };
         var on = Ui.Switch("Avisar quando um programa usar a internet pela primeira vez", UserPrefs.Now.NetNotice, x => UserPrefs.Save(UserPrefs.Now with { NetNotice = x })); on.VerticalAlignment = VerticalAlignment.Center; DockPanel.SetDock(on, Dock.Right); tell.Children.Add(on);
         tell.Children.Add(Ui.Stack(Ui.Text("Avisar quando um programa usar a internet pela primeira vez", 14.5), Soft(RulesHome.Trouble("Este aviso", "Ele") ?? "Quem avisa é o ícone do Lastro ao lado do relógio.", 2)));
-        foreach (var x in new UIElement[] { Ui.Text("Programas sem internet", 26), Soft("O bloqueio é do Firewall do Windows e vale mesmo com o Lastro fechado. Um clique desfaz.", 3), _said, _list, _new, tell }) Body.Children.Add(x);
+        foreach (var x in new UIElement[] { Band(67, ["ANet", "ADisk"], Ui.Text("Programas sem internet", 26), Soft("O bloqueio é do Firewall do Windows e vale mesmo com o Lastro fechado. Um clique desfaz.", 3)), _said, _list, _new, tell }) Body.Children.Add(x);
         Loaded += (_, _) => Draw();
     }
     public override void Show(View v) { }

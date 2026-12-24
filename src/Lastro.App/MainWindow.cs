@@ -47,7 +47,7 @@ internal sealed class MainWindow : Window
     private Grid _root = new();
     private ScrollViewer _scroll = new();
     private Border _banner = new();
-    private Button? _tray;
+    private Button? _tray, _search;
     private TextBlock _bannerText = new(), _periodText = new(), _footLeft = new(), _footRight = new();
     private Button _next = new(), _compare = new(), _hold = new();
     private TextBlock _holdText = new(), _state = new();
@@ -85,7 +85,8 @@ internal sealed class MainWindow : Window
         else if (_openIncident is null && !Mode.Full && SectionOf(_at).Length == 0) _at = "Visão geral";
         Build();
         _tick.Tick += (_, _) => Tick();
-        SizeChanged += (_, _) => _compact();
+        SizeChanged += (_, _) => { Size(); _compact(); };
+        Activated += (_, _) => { if (IsLoaded) Tick(); };
         StateChanged += (_, _) =>
         {
             _root.Margin = WindowState == WindowState.Maximized ? new(7) : default;
@@ -108,7 +109,7 @@ internal sealed class MainWindow : Window
             await Dispatcher.InvokeAsync(Close);
         };
         Closed += (_, _) => { _tick.Stop(); _pipe.Dispose(); _livePipe.Dispose(); };
-        if (args.Contains("--captura")) (WindowStartupLocation, Left, Top, ShowInTaskbar, ShowActivated, Width, Height) = (WindowStartupLocation.Manual, -6000, 0, false, false, args.Contains("--largo") ? 1920 : args.Contains("--minimo") ? 750 : args.Contains("--estreito") ? 980 : 1280, args.Contains("--largo") ? 1032 : args.Contains("--minimo") ? 500 : args.Contains("--estreito") ? 640 : 820);
+        if (args.Contains("--captura")) (WindowStartupLocation, Left, Top, ShowInTaskbar, ShowActivated, Width, Height) = (WindowStartupLocation.Manual, -9000, 0, false, false, args.Contains("--grande") ? 2560 : args.Contains("--largo") ? 1920 : args.Contains("--minimo") ? 750 : args.Contains("--estreito") ? 980 : 1280, args.Contains("--grande") ? 1390 : args.Contains("--largo") ? 1032 : args.Contains("--minimo") ? 500 : args.Contains("--estreito") ? 640 : 820);
     }
 
     // Montagem ------------------------------------------------------------------------------
@@ -152,17 +153,22 @@ internal sealed class MainWindow : Window
             _nav[section] = r;
             bar.Children.Add(r);
         }
+        // Quem não sabe em que aba está o que procura escreve com as próprias palavras
+        var hint = Ui.Text("Buscar", ink: "Ink2", margin: new(8, 0, 0, 0)); _search = Ui.Button(Ui.Across(Ui.Icon("\uE721", 13), hint), () => Finder.Open(this, _search!), "Buscar uma tela ou ajuste (Ctrl+K)", "Bare");
+        (_search.Height, _search.Padding, _search.VerticalAlignment, _search.Margin) = (32, new(12, 0, 12, 0), VerticalAlignment.Center, new(0, 0, 10, 0)); WindowChrome.SetIsHitTestVisibleInChrome(_search, true); DockPanel.SetDock(_search, Dock.Right); bar.Children.Insert(3, _search);
         // Janela estreita: as abas apertam antes de sumir
         _compact = () =>
         {
-            var w = ActualWidth;
+            var w = ActualWidth / Grow.Now;
+            hint.Visibility = w is > 0 and < 1120 ? Visibility.Collapsed : Visibility.Visible;
             name.Visibility = w is > 0 and < 960 ? Visibility.Collapsed : Visibility.Visible;
-            foreach (var r in _nav.Values) (r.Padding, r.FontSize) = w is > 0 and < 960 ? (new Thickness(w < 800 ? 4 : 7, 0, w < 800 ? 4 : 7, 0), w < 800 ? 11.5 : 12) : (new Thickness(13, 0, 13, 0), 13);
+            foreach (var r in _nav.Values) (r.Padding, r.FontSize) = w is > 0 and < 960 ? (new Thickness(w < 800 ? 3 : 7, 0, w < 800 ? 3 : 7, 0), w < 800 ? 11 : 12) : (new Thickness(13, 0, 13, 0), 13);
         };
         _compact();
 
         _gauges = new(this);
-        _root.Children.Add(Ui.Rows((0, bar), (1, Main())));
+        var all = Ui.Rows((0, bar), (1, Main())); all.SetResourceReference(LayoutTransformProperty, "Zoom");
+        _root.Children.Add(all);
         _gauges.Show(_live, Cool);
         Go(_at, null, _deep);
     }
@@ -174,7 +180,17 @@ internal sealed class MainWindow : Window
         if (!Mode.Set(full)) { Banner("Não deu para guardar o modo no seu perfil."); return; }
         _last.Clear(); _deep = false; Build();
     }
+    /// <summary>No modo simples, a linha de baixo só aparece quando há algo errado com a gravação.</summary>
+    private void Foot() { foreach (var e in _foot) e.Visibility = Mode.Full || _footLeft.Text.Length > 0 && !_footLeft.Text.StartsWith("Gravando", StringComparison.Ordinal) ? Visibility.Visible : Visibility.Collapsed; }
+    private DockPanel _head = new(); private UIElement[] _foot = [];
     private Action _compact = () => { };
+    /// <summary>Janela grande, letra e gráfico maiores. Sem isso, num monitor de 32 polegadas a tela fica pequena num canto.</summary>
+    public void Size()
+    {
+        if (ActualWidth <= 0 || !Grow.Fit(ActualWidth, ActualHeight)) return;
+        if (WindowChrome.GetWindowChrome(this) is { } c) c.CaptionHeight = 40 * Grow.Now;
+        _compact();
+    }
 
     private Grid Main()
     {
@@ -195,7 +211,7 @@ internal sealed class MainWindow : Window
         _periodBox = Ui.Across(_state, box, _compare, _hold);
         _tool = new() { Focusable = false, Margin = new(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
 
-        var head = new DockPanel { Height = 44 };
+        var head = _head = new DockPanel { Height = 44 }; Panel.SetZIndex(head, 1);
         _periodBox.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(_periodBox, Dock.Right); DockPanel.SetDock(_tool, Dock.Right);
         (_subs.Parent as Panel)?.Children.Remove(_subs);
@@ -218,7 +234,8 @@ internal sealed class MainWindow : Window
 
         var line = Ui.Rule();
         _gauges.Visibility = line.Visibility = Mode.Full ? Visibility.Visible : Visibility.Collapsed; // no simples, os números moram no Início
-        var g = Ui.Rows((0, _gauges), (0, line), (0, head), (0, _banner), (1, _scroll), (0, Ui.Rule()), (0, foot));
+        var under = Ui.Rule(); _foot = [under, foot]; Foot();
+        var g = Ui.Rows((0, _gauges), (0, line), (0, head), (0, _banner), (1, _scroll), (0, under), (0, foot));
         g.Margin = new(16, 0, 16, 0);
         var outer = new Grid();
         outer.SetResourceReference(Panel.BackgroundProperty, "Plot");
@@ -236,7 +253,14 @@ internal sealed class MainWindow : Window
                 var back = Ui.Button(Ui.Across(Ui.Icon("\uE72B", 12), Ui.Text("Voltar", margin: new(8, 0, 0, 0))), Shallow, "Voltar à tela simples (Esc)");
                 (back.Margin, back.VerticalAlignment) = (new(0, 0, 14, 0), VerticalAlignment.Center); _subs.Children.Add(back);
             }
-            var t = Ui.Text(_deep || SectionOf(page).Length == 0 ? page : SectionOf(page), 18); t.VerticalAlignment = VerticalAlignment.Center; _subs.Children.Add(t);
+            // A aba já diz onde a pessoa está: o título só aparece na tela aberta por cima dela
+            var inner = !_deep && Menu.FirstOrDefault(s => s.Pages.Contains(page)).Pages is { } l && l[0] != page;
+            if (inner) { var first = Menu.First(s => s.Pages.Contains(page)); var back = Ui.Button(Ui.Across(Ui.Icon("\uE72B", 12), Ui.Text(first.Name, margin: new(8, 0, 0, 0))), () => Go(first.Pages[0]), $"Voltar a {first.Name} (Esc)"); back.VerticalAlignment = VerticalAlignment.Center; _subs.Children.Add(back); }
+            if (_deep) { var t = Ui.Text(page, 18); t.VerticalAlignment = VerticalAlignment.Center; _subs.Children.Add(t); }
+            // Sem botão de voltar, o período fica na altura da primeira frase da tela, sem ocupar uma linha
+            var over = !_deep && !inner; _head.Margin = new(0, over ? 20 : 0, over ? 28 : 0, over ? -64 : 0);
+            // Dentro da faixa, que é escura nos dois temas
+            _head.Resources.Clear(); if (over) Theme.OnlyDark(_head.Resources);
             return;
         }
         var pages = Sections.First(s => s.Pages.Contains(page)).Pages;
@@ -283,7 +307,9 @@ internal sealed class MainWindow : Window
         _periodBox.Visibility = name is "Configurações" or "Peças" or "Drivers" or "Atualizar programas" or "Energia por programa" or "Bloquear internet" or "Luzes" || Plain && name is ("Visão geral" or "Ventoinhas") ? Visibility.Collapsed : Visibility.Visible;
         _compare.Visibility = !Plain && name is "Visão geral" or "Energia" or "Temperaturas" ? Visibility.Visible : Visibility.Collapsed; // só onde há comparação
         if (tab is not null) p.Tab(tab);
-        _scroll.Content = p;
+        var other = !ReferenceEquals(_scroll.Content, p); _scroll.Content = p;
+        // Troca de tela: aparece em um instante, sem corte seco. Nada se desloca, para não atrasar quem já sabe onde clicar
+        if (other && IsLoaded && Moving.On) _scroll.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(.25, 1, TimeSpan.FromMilliseconds(130)) { FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
         _scroll.ScrollToTop();
         Fit();
         // O que esta tela precisa e ainda não veio é pedido agora. Nada aparece vazio por falta de pedido
@@ -375,11 +401,12 @@ internal sealed class MainWindow : Window
         else if (ctrl && e.Key == Key.Tab) { var pages = Mode.Full ? Sections.First(x => x.Pages.Contains(_at)).Pages : [.. Short.Select(s => s.Pages[0])]; if (!pages.Contains(_at)) { Shallow(); e.Handled = true; return; } Go(pages[(Array.IndexOf(pages, _at) + (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? pages.Length - 1 : 1)) % pages.Length]); e.Handled = true; }
         else if (e.Key == Key.Escape && Keyboard.FocusedElement is not TimeChart { Marking: true })
         {
-            if (_sel is not null) Select(null); else if (_whole is not null) Whole(); else if (_page?.Back() != true) { if (Mode.Full || !_deep) return; Shallow(); }
+            if (_sel is not null) Select(null); else if (_whole is not null) Whole(); else if (_page?.Back() != true) { if (Mode.Full) return; if (_deep) Shallow(); else if (Menu.FirstOrDefault(s => s.Pages.Contains(_at)).Pages is { } l && l[0] != _at) Go(l[0]); else return; }
             e.Handled = true;
         }
         else if (e.Key == Key.PageUp && ctrl) { Shift(1); e.Handled = true; }
         else if (e.Key == Key.PageDown && ctrl) { Shift(-1); e.Handled = true; }
+        else if (ctrl && e.Key is Key.K or Key.F && ctrl) { Finder.Open(this, _search!); e.Handled = true; }
         else if (e.Key == Key.F5) { Load(); e.Handled = true; }
     }
 
@@ -396,9 +423,33 @@ internal sealed class MainWindow : Window
     }
     private void Banner(string? s) { _bannerText.Text = s ?? ""; _banner.Visibility = s is null ? Visibility.Collapsed : Visibility.Visible; }
 
+    /// <summary>Outra janela tapa a do Lastro inteira, como um jogo em tela cheia: desenhar para ninguém só gasta. Volta a andar em até meio segundo, ou na hora em que é ativada.</summary>
+    private bool Covered()
+    {
+        if (IsActive || Left < -5000 || new System.Windows.Interop.WindowInteropHelper(this).Handle is var me && (me == 0 || !GetWindowRect(me, out var r))) return false;
+        if (DwmGetWindowAttribute(me, 14, out var cloaked, 4) == 0 && cloaked != 0) return true; // em outra área de trabalho
+        for (var i = 0; i < 49; i++)
+        {
+            var at = WindowFromPoint(new() { X = r.L + (r.R - r.L) * (2 * (i % 7) + 1) / 14, Y = r.T + (r.B - r.T) * (2 * (i / 7) + 1) / 14 });
+            // Fora dos monitores não há janela. Janela translúcida, como um overlay, deixa ver o que está atrás
+            if (at != 0 && (GetAncestor(at, 2) is var top && top == me || (GetWindowLongPtrW(top, -20) & 0x80000) != 0)) return false;
+        }
+        return true;
+    }
+    private struct Spot { public int X, Y; }
+    private struct Box { public int L, T, R, B; }
+    [System.Runtime.InteropServices.DllImport("user32")] private static extern nint WindowFromPoint(Spot p);
+    [System.Runtime.InteropServices.DllImport("user32")] private static extern nint GetAncestor(nint h, int kind);
+    [System.Runtime.InteropServices.DllImport("user32")] private static extern nint GetWindowLongPtrW(nint h, int index);
+    [System.Runtime.InteropServices.DllImport("user32")] [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)] private static extern bool GetWindowRect(nint h, out Box r);
+    [System.Runtime.InteropServices.DllImport("dwmapi")] private static extern int DwmGetWindowAttribute(nint h, int what, out int value, int size);
+
     private async void Tick()
     {
         if (_ticking || WindowState == WindowState.Minimized) return;
+        // Tapada, só confere se já voltou a aparecer, mais depressa que a leitura normal
+        var covered = Covered(); Moving.Cover(covered); _tick.Interval = TimeSpan.FromMilliseconds(covered ? 500 : 2000);
+        if (covered) return;
         _ticking = true;
         try
         {
@@ -505,7 +556,7 @@ internal sealed class MainWindow : Window
         _compare.SetResourceReference(BackgroundProperty, _comparing ? "Sel" : "Plot");
         _page?.Show(v);
         _footLeft.Text = v.Status.Paused ? "Coleta pausada" : v.Status.Sources.FirstOrDefault(s => !s.Ok && !s.Detail.StartsWith("Desligada", StringComparison.Ordinal)) is { } bad ? bad.Name == "Uso" ? "Ícone da bandeja fechado: o uso não está sendo medido" : $"{bad.Name}: parado" : "Gravando a cada 2 s";
-        _tray!.Visibility = _footLeft.Text.StartsWith("Ícone", StringComparison.Ordinal) ? Visibility.Visible : Visibility.Collapsed;
+        _tray!.Visibility = _footLeft.Text.StartsWith("Ícone", StringComparison.Ordinal) ? Visibility.Visible : Visibility.Collapsed; Foot();
         _footRight.Visibility = Plain ? Visibility.Collapsed : Visibility.Visible;
         _footRight.Text = (v.Sel is { } s ? $"{v.Clock(s.From)} a {v.Clock(s.To)}" : v.Name) + (v.Empty ? " · sem medidas" : $" · {v.Since}cobertura {Time.N((_page?.Cover(v) ?? v.Sum.Coverage) * 100)} %");
     }
@@ -668,9 +719,9 @@ internal sealed class MainWindow : Window
             }
             await Picture(Path.Combine(dir, n + ".png"));
         }
-        async Task Picture(string file)
+        async Task Picture(string file, FrameworkElement? part = null)
         {
-            var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)_root.ActualWidth, (int)_root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+            FrameworkElement _root = part ?? this._root; var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)_root.ActualWidth, (int)_root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
             var v = new DrawingVisual();
             using (var dc = v.RenderOpen()) { dc.DrawRectangle((Brush)Application.Current.Resources["Back"], null, new(0, 0, bmp.Width, bmp.Height)); dc.DrawRectangle(new VisualBrush(_root) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new(0, 0, bmp.Width, bmp.Height), Stretch = Stretch.None }, null, new(0, 0, bmp.Width, bmp.Height)); }
             bmp.Render(v);
@@ -693,8 +744,9 @@ internal sealed class MainWindow : Window
             if (only is null || only.Contains("Atualizar programas")) { Go("Atualizar programas"); await Shot("s12-atualizar-programas"); }
             if (only is null || only.Contains("Energia por programa")) { Go("Energia por programa"); await Shot("s13-energia-por-programa"); }
             foreach (var (page, file) in new[] { ("Bloquear internet", "s14-bloquear"), ("Luzes", "s15-luzes") }) if (only is null || only.Contains(page)) { Go(page); await Shot(file); }
-            if (only?.Contains("Luzes") == true) { _page!.Tab("Avançado"); await Shot("s16-luzes-avancado"); }
+            if (only?.Contains("Luzes") == true) { _page!.Tab("Avançado"); await Shot("s16-luzes-avancado"); _page!.Tab("Cor fixa"); await Shot("s16b-luzes-cor"); }
             if (only is null || only.Contains("Luzes")) { Go("Luzes"); _page!.Tab("Minhas ventoinhas"); await Shot("s17-luzes-lugares"); }
+            if (only?.Contains("Busca") == true) foreach (var (typed, k) in new[] { ("", 1), ("barulho", 2), ("xyz", 3) }) { var box = Finder.Open(this, _search!, typed, false); await Picture(Path.Combine(dir, $"s18-busca-{k}.png"), box); }
             if (only?.Contains("Dica") == true) { Go("Visão geral"); await Task.Delay(2500); if (Find<Spark>(_page!, s => s.Ink2 is not null) is { } net) net.Peek(.4); if (Find<Spark>(_page!, _ => true) is { } heat) heat.Peek(.9); await Shot("s11-dica", 200); }
             if (only is null || only.Contains("Ventoinhas"))
             {

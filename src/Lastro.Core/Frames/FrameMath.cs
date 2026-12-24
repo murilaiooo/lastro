@@ -25,13 +25,15 @@ public sealed record FrameSummary(int Method, int Frames, double DurationMs, dou
 /// <item>FPS médio = quadros ÷ tempo coberto. Não é a média dos FPS instantâneos, que pesaria demais os quadros rápidos.</item>
 /// <item>Percentis por posição na lista ordenada (nearest-rank). 1 % baixo pede 100 quadros; 0,1 % baixo pede 1000.</item>
 /// <item>Engasgo: quadro com 2,5 vezes a mediana dos 30 anteriores ou mais, e pelo menos 20 ms acima dela. Quadros longos seguidos contam como um engasgo só.</item>
+/// <item>Método 3, 24/12/2026: e também 1,5 vez o percentil 90 dos últimos 30 quadros. Jogo que entrega dois quadros juntos e espera um longo (1, 1, 36 ms) tem ritmo, não engasgo:
+/// o método 2 contava um terço dos quadros.</item>
 /// </list>
 /// </summary>
 public static class FrameMath
 {
-    public const int Method = 2;
+    public const int Method = 3;
     public const int StutterWindow = 30;
-    public const double StutterRatio = 2.5, StutterMinExtraMs = 20.0;
+    public const double StutterRatio = 2.5, StutterMinExtraMs = 20.0, StutterOverRhythm = 1.5;
     public const int MinFramesLow1 = 100, MinFramesLow01 = 1000;
 
     /// <summary>Valor na posição ceil(p·n) da lista ordenada.</summary>
@@ -43,6 +45,9 @@ public static class FrameMath
     }
 
     public static bool IsStutter(double frameMs, double median) => median > 0 && frameMs >= median * StutterRatio && frameMs - median >= StutterMinExtraMs;
+
+    /// <summary>Engasgo é raro por definição. Contagem acima de 2 % dos quadros veio de ritmo irregular lido pelo método 2: não vale, e a tela diz isso.</summary>
+    public static int? Believable(int? stutters, double frames) => stutters > frames / 50 ? null : stutters;
 
     public static FrameSummary Summarize(IReadOnlyList<Frame> frames)
     {
@@ -81,6 +86,9 @@ public static class FrameMath
 public sealed class StutterCounter
 {
     private readonly Queue<double> _window = new(FrameMath.StutterWindow);
+    /// <summary>Os últimos 30 quadros, longos ou não: é o ritmo de verdade do jogo.</summary>
+    private readonly double[] _all = new double[FrameMath.StutterWindow];
+    private int _next;
     private bool _inside;
 
     public int Count { get; private set; }
@@ -96,20 +104,26 @@ public sealed class StutterCounter
             foreach (var v in _window) samples[i++] = v;
             samples.Sort();
             var median = (samples[FrameMath.StutterWindow / 2 - 1] + samples[FrameMath.StutterWindow / 2]) / 2;
-            var hit = FrameMath.IsStutter(frameMs, median);
+            var hit = FrameMath.IsStutter(frameMs, median) && frameMs >= Rhythm() * FrameMath.StutterOverRhythm;
             if (hit) { if (!_inside) Count++; ExtraMs += frameMs - median; }
             _inside = hit;
             // O quadro longo não entra na janela: senão um engasgo comprido puxaria a mediana para cima
-            if (hit) return;
+            if (hit) { Remember(frameMs); return; }
             _window.Dequeue();
         }
-        _window.Enqueue(frameMs);
+        _window.Enqueue(frameMs); Remember(frameMs);
+    }
+    private void Remember(double ms) { _all[_next] = ms; _next = (_next + 1) % _all.Length; }
+    private double Rhythm()
+    {
+        Span<double> s = stackalloc double[FrameMath.StutterWindow]; _all.CopyTo(s); s = s[..FrameMath.StutterWindow]; s.Sort();
+        return s[(int)Math.Ceiling(.9 * FrameMath.StutterWindow) - 1];
     }
 
     /// <summary>Zera as contagens, mantendo a janela e a sequência.</summary>
     public void TakeCounts() { Count = 0; ExtraMs = 0; }
 
-    public void Reset() { _window.Clear(); _inside = false; TakeCounts(); }
+    public void Reset() { _window.Clear(); _inside = false; _next = 0; TakeCounts(); }
 }
 
 /// <summary>

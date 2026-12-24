@@ -17,7 +17,7 @@ internal sealed class LightsHome : SimplePage
 {
     private static readonly (string Name, byte R, byte G, byte B)[] Inks = [("Branco", 255, 255, 255), ("Vermelho", 255, 0, 0), ("Laranja", 255, 80, 0), ("Amarelo", 255, 200, 0), ("Verde", 0, 255, 0), ("Ciano", 0, 255, 255), ("Azul", 0, 0, 255), ("Roxo", 130, 0, 255), ("Rosa", 255, 0, 110)];
     private static readonly string[] Speeds = ["Devagar", "Média", "Rápida"], Places = ["Tudo", "Conector JRAINBOW1", "Conector JRAINBOW2"];
-    private readonly Stage _fan = new(); private readonly StackPanel _s = new(), _form = new(), _act = new(); private readonly WrapPanel _effects = new(), _native = new(); private readonly StackPanel _plain = new(); private readonly Border _spill = new() { IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Top, Height = 220 };
+    private readonly Stage _fan = new(); private readonly StackPanel _s = new(), _form = new(), _act = new(); private readonly WrapPanel _effects = new(), _native = new(), _row = new(), _low = new(); private readonly StackPanel _plain = new(); private readonly Border _spill = new() { IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Top, Height = 220 };
     private readonly TextBlock _now = Ui.Text("", 13.5, ink: "Ink2"), _name = Ui.Text("", 40, wrap: true), _look = Ui.Text("", 14.5, ink: "Ink2", margin: new(0, 4, 0, 0), wrap: true), _said = Ui.Text("", 13.5, margin: new(0, 10, 0, 0), wrap: true);
     private LightBook _book = LightBook.Load(); private LightSetup _pick = new(); private LightSetup? _lit; private int _board; private bool _found, _busy, _more, _exact, _build;
     public LightsHome(MainWindow w) : base(w)
@@ -25,7 +25,7 @@ internal sealed class LightsHome : SimplePage
         AutomationProperties.SetLiveSetting(_said, AutomationLiveSetting.Polite); Body.Children.Add(_s);
         Loaded += (_, _) => { if (!_found) Find(); };
     }
-    public override void Tab(string name) { if (name == "Minhas ventoinhas" && _found) { _build = true; Draw(); Show(); return; } if (name != "Avançado") return; (_exact, _more) = (true, true); if (_found) { Effects(); Draw(); } }
+    public override void Tab(string name) { if (name == "Minhas ventoinhas" && _found) { _build = true; Draw(); Show(); return; } if (name == "Cor fixa" && _found) { Change(_pick with { Effect = LedBoard.Effects.First(x => x.Name == name).Id, Rainbow = false }); return; } if (name != "Avançado") return; (_exact, _more) = (true, true); if (_found) { Effects(); Draw(); } }
     private async void Find()
     {
         _s.Children.Clear(); _s.Children.Add(Ui.Text("Lendo as luzes", 26));
@@ -48,11 +48,21 @@ internal sealed class LightsHome : SimplePage
         if (_pick.Effect == LightArt.Locate) _pick = _was = _pick with { Effect = LightArt.Neon, Rainbow = true }; // fechado no meio da procura
         // O palco usa as cores do tema escuro nos dois temas
         var words = new StackPanel { Children = { _now, _name, _look, _act, _said }, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left, Width = 280, Margin = new(28, 0, 0, 0) };
-        var stage = new Grid { Height = 384, Margin = new(0, 4, 0, 0), Children = { _fan, words } }; Theme.OnlyDark(stage.Resources);
+        var stage = new Grid { Height = 384, Margin = new(0, 4, 0, 0), Children = { _fan, words, _row } }; Theme.OnlyDark(stage.Resources);
         _fan.Lit += c => { var glow = new LinearGradientBrush(Color.FromArgb((byte)(Math.Max(c.R, Math.Max(c.G, c.B)) * .3), c.R, c.G, c.B), Color.FromArgb(0, c.R, c.G, c.B), 90); glow.Freeze(); _spill.Background = glow; };
         _spill.OpacityMask = new LinearGradientBrush { StartPoint = new(0, 0), EndPoint = new(1, 0), GradientStops = { new(Colors.Transparent, 0), new(Colors.Black, .3), new(Colors.Black, .7), new(Colors.Transparent, 1) } };
         AutomationProperties.SetName(_effects, "Efeito"); _effects.Margin = new(0, 14, 0, 0);
-        _s.Children.Add(stage); _s.Children.Add(new Grid { Children = { _spill, Ui.Stack(_effects, _plain, _form) } });
+        // O palco fica baixo, e o espaço é dos desenhos e dos controles
+        void Tall() => stage.Height = Math.Clamp(_view.ActualHeight * .38, 270, 340);
+        // Os controles ficam dentro do palco quando há largura. Na janela estreita, descem
+        void Seat(bool inside)
+        {
+            _fan.Side = inside ? 330 : 0; var home = inside ? (Panel)stage : _low; if (_row.Parent is Panel now && now != home) { now.Children.Remove(_row); home.Children.Add(_row); }
+            (_row.Width, _row.HorizontalAlignment, _row.VerticalAlignment, _row.Margin) = inside ? (290, HorizontalAlignment.Right, VerticalAlignment.Center, new Thickness(0, 0, 14, 0)) : (double.NaN, HorizontalAlignment.Stretch, VerticalAlignment.Top, new Thickness(0));
+        }
+        Seat(true); stage.SizeChanged += (_, e) => Seat(e.NewSize.Width >= 1100); _view.SizeChanged += (_, _) => Tall(); Tall();
+        _s.Children.Add(stage); _s.Children.Add(new Grid { Children = { _spill, Ui.Stack(_low, _effects, _plain, _form) } });
+        if (_view.ActualHeight >= 700) _more = true; // cabe tudo: a pessoa vê os desenhos sem procurar
         Effects(); Draw();
     }
     /// <summary>Quantas luzes a placa percorria antes do Lastro. Todo efeito escolhido começa nesse ritmo.</summary>
@@ -81,12 +91,12 @@ internal sealed class LightsHome : SimplePage
     private void Draw()
     {
         var focus = Keyboard.FocusedElement is Button { Tag: string on } && IsKeyboardFocusWithin ? on : null;
-        Preview(); _form.Children.Clear(); _act.Children.Clear(); var e = LedBoard.Effect(_pick.Effect)!; var row = new WrapPanel(); _form.Children.Add(row);
+        Preview(); _form.Children.Clear(); _act.Children.Clear(); var e = LedBoard.Effect(_pick.Effect)!; var row = _row; row.Children.Clear();
         void Part(string name, FrameworkElement x) { var h = Ui.Text(name, 14.5, true, margin: new(0, 12, 0, 8)); x.HorizontalAlignment = HorizontalAlignment.Left; row.Children.Add(new StackPanel { Children = { h, x }, Margin = new(0, 0, 44, 0) }); }
         if (e.Color)
         {
             // Uma fita de luz: cada pedaço é uma cor, e o escolhido acende
-            var strip = Ui.Across(); AutomationProperties.SetName(strip, "Cor");
+            var strip = new WrapPanel { MaxWidth = 272 }; AutomationProperties.SetName(strip, "Cor");
             if (e.Rainbow) strip.Children.Add(Lamp(LightArt.Is(e.Id) ? "Cores do desenho" : "Arco-íris", null, _pick.Rainbow, () => Change(_pick with { Rainbow = true })));
             foreach (var c in Inks) strip.Children.Add(Lamp(c.Name, Color.FromRgb(c.R, c.G, c.B), !_pick.Rainbow && (_pick.R, _pick.G, _pick.B) == (c.R, c.G, c.B), () => Change(_pick with { R = c.R, G = c.G, B = c.B, Rainbow = false })));
             Part("Cor", new Border { Child = strip, Background = Disc.Solid(8, 9, 11), CornerRadius = new(8), Padding = new(6) });
@@ -115,7 +125,7 @@ internal sealed class LightsHome : SimplePage
             string[] of = ["Como a placa faz", "Sem pausa"]; var none = (_pick.Lights is 0 ? _board : _pick.Lights) <= _fan.Row.Lights;
             var tabs = Ui.Tabs("Pausa entre as voltas", of, of[none ? 1 : 0], x => Change(_pick with { Lights = x == of[1] ? _fan.Row.Lights : Original })); tabs.Height = 46; foreach (FrameworkElement x in tabs.Children) x.VerticalAlignment = VerticalAlignment.Center; Part("Pausa entre as voltas", tabs);
         }
-        if (Maker()) _form.Children.Add(Soft("O programa de luzes do fabricante está aberto e também manda nelas. Vale a última mudança, feita aqui ou lá. Ele pode repor o efeito dele quando o PC liga.", 12));
+        _maker = Maker(); if (_maker) _form.Children.Add(Soft("O programa de luzes do fabricante está aberto e também manda nelas. Vale a última mudança, feita aqui ou lá. Ele pode repor o efeito dele quando o PC liga.", 12));
         var open = Ui.Button(_exact ? "Fechar opções avançadas" : "Cor exata, perfis e mais", () => { _exact = !_exact; Draw(); }); open.Margin = new(0, 0, 10, 8); var line = new WrapPanel { Children = { open }, Margin = new(0, 20, 0, 0), IsEnabled = !_busy };
         if (!Machine.Sample && _book.Before is { } old)
         {
@@ -123,7 +133,7 @@ internal sealed class LightsHome : SimplePage
         }
         var build = Ui.Button(_build ? "Fechar minhas ventoinhas" : "Minhas ventoinhas", () => { _build = !_build; Draw(); if (_build) Show(); }); build.Margin = new(0, 0, 10, 8); line.Children.Insert(0, build);
         _form.Children.Add(line); if (_build) Build(); if (_exact) Advanced(e);
-        var pause = Ui.Switch("Desenho em movimento", Moving.On, Moving.Switch); var label = Ui.Text("Desenho em movimento", 13.5, ink: "Ink2"); (label.VerticalAlignment, label.Margin) = (VerticalAlignment.Center, new(10, 0, 0, 0)); var move = Ui.Across(pause, label); move.Margin = new(0, 14, 0, 0); _form.Children.Add(move);
+        var pause = Ui.Switch("Desenho em movimento", Moving.On, Moving.Switch); var label = Ui.Text("Desenho em movimento", 13.5, ink: "Ink2"); (label.VerticalAlignment, label.Margin) = (VerticalAlignment.Center, new(10, 0, 0, 0)); var move = Ui.Across(pause, label); move.Margin = new(14, 0, 0, 8); move.VerticalAlignment = VerticalAlignment.Center; line.Children.Add(move);
         _form.Children.Add(Soft(LightArt.Is(e.Id) ? "O que aparece aqui é a mesma conta que vai para as ventoinhas." : "O desenho segue o que foi filmado em um PC de verdade com esta placa, no devagar. O Piscar duplo e parte das outras velocidades são aproximados.", 6));
     }
     private LightSetup? _was; private FrameworkElement? _seat;
@@ -198,9 +208,18 @@ internal sealed class LightsHome : SimplePage
 
     private void Keep(LightBook b) { if (Machine.Sample) _book = b; else if (b.Save()) _book = b; else Say("Não deu para gravar a sua escolha.", "Warn"); }
     /// <summary>Roda fora da tela. Antes da primeira mudança, guarda o que a placa tinha.</summary>
-    private string? Send(LightSetup s, bool save = false)
+    private string? Send(LightSetup s, bool save = false) { var bad = Write(s, save, out var book); if (book is not null) _book = book; return bad; }
+    /// <summary>Troca só o desenho, com a cor, a velocidade e o brilho que a pessoa já usa. É o atalho do Início.</summary>
+    internal static (string? Bad, LightSetup Now) Quick(int id)
     {
-        if (Machine.Sample) return null;
+        var book = LightBook.Load(); var row = Machine.Sample ? null : BoardLights.Read(); if (!Machine.Sample && row is null) return ("O controlador de luz não respondeu. Nada mudou", new());
+        var now = book.Now ?? (row is null ? null : LedBoard.Read(row)) ?? new();
+        var s = As(now, LedBoard.Effect(id)!) with { Lights = row is null ? 0 : Math.Max(book.Before is { } b ? LedBoard.Lights(b) : 0, LedBoard.Lights(row)) };
+        return (Write(s, false, out _), s);
+    }
+    private static string? Write(LightSetup s, bool save, out LightBook? kept)
+    {
+        kept = null; if (Machine.Sample) return null;
         var book = LightBook.Load();
         if (book.Before is null)
         {
@@ -210,7 +229,7 @@ internal sealed class LightsHome : SimplePage
         }
         // Primeiro o arquivo: o ícone para o efeito dele antes de a placa receber o novo
         book = book with { Now = s }; if (!book.Save()) return "Não deu para guardar a sua escolha. Nada mudou";
-        _book = book;
+        kept = book;
         if (!LedBoard.Effect(s.Effect)!.Live) return BoardLights.Set(s, save);
         if (LightArt.Is(s.Effect)) return null; // desenho: só o ícone escreve. Uma cor mandada daqui ficaria por cima dele
         // O ícone cuida do efeito; o tamanho da fila vai daqui, e fica quando ele escreve
@@ -227,6 +246,10 @@ internal sealed class LightsHome : SimplePage
     /// <summary>Um efeito que não está entre os principais abre a lista inteira, para aparecer marcado.</summary>
     private void Reveal(LightSetup s) { if (_more || LedBoard.Effect(s.Effect)!.Basic) return; _more = true; Effects(); }
     private void Say(string s, string ink) { _said.Text = s; _said.SetResourceReference(TextBlock.ForegroundProperty, ink); }
+    private bool _maker;
+    /// <summary>O aviso some quando o outro programa fecha, sem precisar sair da tela.</summary>
+    public override void Live(LiveReply? l) { var now = Environment.TickCount64; if (now - _asked < 10_000) return; _asked = now; if (Maker() != _maker) Draw(); }
+    private long _asked;
     private static bool Maker() { if (Machine.Sample) return false; var l = Process.GetProcessesByName("LEDKeeper2"); foreach (var p in l) p.Dispose(); return l.Length > 0; }
 
     /// <param name="c">Nulo é o arco-íris.</param>
@@ -293,18 +316,34 @@ internal sealed class Disc
             _white[k] = (float)(Math.Exp(-Math.Pow((r - .27) / .075, 2)) * (1 - hub));
             _blade[k] = (float)(r is > .25 and < .97 ? .1 * Math.Clamp((r - .25) * 4, 0, 1) * Math.Max(0, Math.Sin(9 * (a + r * .9))) : 0);
         }
+        _lit = [.. Enumerable.Range(0, _slice.Length).Where(k => _gain[k] > 0 || _white[k] > 0)];
+    }
+    private (byte R, byte G, byte B)[]? _last;
+    /// <summary>Só os pontos onde a luz chega. Os cantos ficam sempre transparentes.</summary>
+    private readonly int[] _lit;
+    private static readonly Dictionary<int, double[]> Table = [];
+    /// <summary>Quanto de cada luz chega a cada fatia do círculo. Só depende de quantas luzes há: a conta é feita uma vez.</summary>
+    private static double[] Weights(int n)
+    {
+        if (Table.TryGetValue(n, out var t)) return t;
+        t = new double[Slices * n]; var wide = Math.Max(.36, 2.2 / n);
+        for (var s = 0; s < Slices; s++)
+            for (var i = 0; i < n; i++) { var d = (s + .5) / Slices * 2 * Math.PI - ((i + .5) / n * 2 * Math.PI - .79); d = Math.IEEERemainder(d, 2 * Math.PI); t[s * n + i] = Math.Exp(-d * d / (2 * wide * wide)); }
+        return Table[n] = t;
     }
     /// <summary>A primeira luz fica logo à esquerda do topo e as outras seguem o relógio, como no vídeo de referência.</summary>
     public Disc Show((byte R, byte G, byte B)[] led)
     {
-        Span<float> c = stackalloc float[Slices * 3]; var wide = Math.Max(.36, 2.2 / led.Length);
+        if (_last is { } was && was.AsSpan().SequenceEqual(led)) return this; // cor parada: a imagem já é esta
+        _last = [.. led];
+        Span<float> c = stackalloc float[Slices * 3]; var weigh = Weights(led.Length);
         for (var s = 0; s < Slices; s++)
         {
             double r = 0, g = 0, b = 0, sum = 0;
-            for (var i = 0; i < led.Length; i++) { var d = (s + .5) / Slices * 2 * Math.PI - ((i + .5) / led.Length * 2 * Math.PI - .79); d = Math.IEEERemainder(d, 2 * Math.PI); var w = Math.Exp(-d * d / (2 * wide * wide)); sum += w; r += led[i].R * w; g += led[i].G * w; b += led[i].B * w; }
+            for (var i = 0; i < led.Length; i++) { var w = weigh[s * led.Length + i]; sum += w; r += led[i].R * w; g += led[i].G * w; b += led[i].B * w; }
             (c[s * 3], c[s * 3 + 1], c[s * 3 + 2]) = ((float)(r / sum), (float)(g / sum), (float)(b / sum));
         }
-        for (var k = 0; k < _slice.Length; k++)
+        foreach (var k in _lit)
         {
             var s = _slice[k] * 3; float r = c[s], g = c[s + 1], b = c[s + 2], top = Math.Max(r, Math.Max(g, b)), w = _white[k] * top * .85f, m = _gain[k] * (1 - _blade[k]); var o = k * 4;
             float R = Math.Min(255, r * m + w), G = Math.Min(255, g * m + w), B = Math.Min(255, b * m + w);
@@ -331,6 +370,9 @@ internal abstract class Moving : FrameworkElement
     public static bool On { get; private set; } = SystemParameters.ClientAreaAnimation;
     private static event Action? Switched;
     public static void Switch(bool on) { On = on; Switched?.Invoke(); }
+    /// <summary>Outra janela tapa a do Lastro inteira. Quem descobre é a janela.</summary>
+    public static bool Covered { get; private set; }
+    public static void Cover(bool covered) { if (Covered == covered) return; Covered = covered; Switched?.Invoke(); }
     protected double T => On ? _clock.Elapsed.TotalSeconds + 1.3 : _still;
     protected Moving(int fps)
     {
@@ -340,7 +382,7 @@ internal abstract class Moving : FrameworkElement
     }
     protected void Again() { if (On && _clock.IsRunning) _clock.Restart(); }
     private void State(object? s, EventArgs e) => Run();
-    private void Run() { if (!On && _clock.IsRunning) _still = _clock.Elapsed.TotalSeconds + 1.3; if (On && IsVisible && _w is { WindowState: not WindowState.Minimized }) { _clock.Start(); _beat.Start(); } else { _clock.Stop(); _beat.Stop(); } InvalidateVisual(); }
+    private void Run() { if (!On && _clock.IsRunning) _still = _clock.Elapsed.TotalSeconds + 1.3; if (On && !Covered && IsVisible && _w is { WindowState: not WindowState.Minimized }) { _clock.Start(); _beat.Start(); } else { _clock.Stop(); _beat.Stop(); } if (!Covered) InvalidateVisual(); }
 }
 
 /// <summary>As ventoinhas de frente, na ordem em que a luz passa por elas. O fundo é sempre escuro, porque luz só se vê no escuro.</summary>
@@ -348,21 +390,25 @@ internal sealed class Stage : Moving
 {
     private static readonly Brush Night = Disc.Solid(8, 9, 11), Frame = Disc.Solid(17, 18, 21), Well = Disc.Solid(10, 11, 13), Blade = Disc.Solid(27, 28, 32), Hub = Disc.Solid(19, 20, 23);
     private static readonly Pen Rim = Disc.Line(Disc.Solid(46, 49, 56), .008); private static readonly Rect Whole = new(-Disc.Reach, -Disc.Reach, 2 * Disc.Reach, 2 * Disc.Reach);
-    private readonly Disc[] _disc = [.. Enumerable.Range(0, 2 * LightArt.MostSeats).Select(_ => new Disc(300))]; private LightSetup _s = new(); private FanRow _row = new();
+    private readonly Disc[] _disc; private LightSetup _s = new(); private FanRow _row = new();
     public LightSetup Setup { get => _s; set { if (_s.Effect != value.Effect) Again(); _s = value; InvalidateVisual(); } }
     public FanRow Row { get => _row; set { _row = value; InvalidateVisual(); } }
     private FanSpot[] _spots = LightArt.Home; public FanSpot[] Spots { get => _spots; set { _spots = value; InvalidateVisual(); } }
     /// <summary>Espaço à esquerda, do nome e do botão.</summary>
-    public const double Clear = 320;
+    public double Clear { get; init; } = 320;
+    /// <summary>Espaço à direita, dos controles.</summary>
+    public double Side { get => _side; set { if (_side == value) return; _side = value; InvalidateVisual(); } }
+    private double _side;
     public event Action<Color>? Lit;
-    public Stage() : base(30) { AutomationProperties.SetName(this, "Ventoinhas desenhadas com o efeito escolhido"); ClipToBounds = true; }
+    public Stage(int fps = 30, int size = 300) : base(fps) { _disc = [.. Enumerable.Range(0, 2 * LightArt.MostSeats).Select(_ => new Disc(size))]; AutomationProperties.SetName(this, "Ventoinhas desenhadas com o efeito escolhido"); ClipToBounds = true; }
 
     protected override void OnRender(DrawingContext d)
     {
         double w = ActualWidth, h = ActualHeight; if (w < 80 || h < 80) return;
+        var t = T;
         d.PushClip(new RectangleGeometry(new(0, 0, w, h), 10, 10)); d.DrawRectangle(Night, null, new(0, 0, w, h));
         if (LightArt.Is(_s.Effect)) { Scene(d, w, h); d.Pop(); return; }
-        var n = Math.Clamp(_row.Fans, 1, LightArt.MostSeats); const double Half = 1.07, Gap = .1; double room = w - Clear - 32, r = Math.Min((h - 64) / 2 / Half, room / (n * 2 * Half + (n - 1) * Gap)), step = r * (2 * Half + Gap), x0 = Clear + (room - (n - 1) * step) / 2, y = h / 2;
+        var n = Math.Clamp(_row.Fans, 1, LightArt.MostSeats); const double Half = 1.07, Gap = .1; double room = w - Clear - Side - 32, r = Math.Min(h * .28 / Half, room / (n * 2 * Half + (n - 1) * Gap)), step = r * (2 * Half + Gap), x0 = Clear + (room - (n - 1) * step) / 2, y = h / 2;
         // A luz sai de uma ventoinha e entra na seguinte. O resto da fila é o que a placa acha que existe
         var strand = Math.Max(n, (_s.Lights is > 0 and var k ? k : LedBoard.MostLights) / (double)_row.Leds); var led = Enumerable.Range(0, n).Select(i => LightPreview.Frame(_s, T, _row.Leds, null, i, strand)).ToArray();
         for (var i = 0; i < n; i++) Disc.Glow(d, Disc.Mean(led[i]), new(x0 + i * step, y), r * 2.1, r * 1.9, .55);
@@ -378,12 +424,13 @@ internal sealed class Stage : Moving
         const double Half = 1.07; d.PushTransform(new MatrixTransform(r, 0, 0, r, at.X, at.Y)); d.DrawRoundedRectangle(Frame, Rim, new(-Half, -Half, 2 * Half, 2 * Half), .17, .17);
         foreach (var (sx, sy) in new[] { (-1, -1), (1, -1), (-1, 1), (1, 1) }) d.DrawEllipse(Well, Rim, new(sx * .93, sy * .93), .05, .05);
         d.DrawEllipse(Well, Rim, new(), 1, 1); d.DrawEllipse(Blade, null, new(), .97, .97); d.DrawEllipse(Hub, null, new(), .225, .225);
-        d.PushClip(new RectangleGeometry(new(-Half, -Half, 2 * Half, 2 * Half), .17, .17)); d.DrawImage(_disc[i].Show(led).Image, Whole); d.Pop(); d.Pop();
+        d.PushClip(new RectangleGeometry(new(-Half, -Half, 2 * Half, 2 * Half), .17, .17)); d.DrawImage(_disc[i].Show(led).Image, Whole); d.Pop();
+        d.Pop();
     }
     /// <summary>Um desenho do Lastro: cada ventoinha no lugar que ela tem no PC, para a cena fazer sentido.</summary>
     private void Scene(DrawingContext d, double w, double h)
     {
-        var fans = _spots; double left = fans.Min(f => f.X) - 1.07, right = fans.Max(f => f.X) + 1.07, top = fans.Min(f => f.Y) - 1.07, low = fans.Max(f => f.Y) + 1.07, room = w - Clear - 28;
+        var fans = _spots; double left = fans.Min(f => f.X) - 1.07, right = fans.Max(f => f.X) + 1.07, top = fans.Min(f => f.Y) - 1.07, low = fans.Max(f => f.Y) + 1.07, room = w - Clear - Side - 28;
         var r = Math.Min((h - 32) / (low - top), room / (right - left)); double x0 = Clear + (room - r * (right - left)) / 2 - left * r, y0 = (h - r * (low - top)) / 2 - top * r; var led = LightArt.Frame(_s, T, fans, _row.Leds);
         Point At(int i) => new(x0 + fans[i].X * r, y0 + fans[i].Y * r);
         for (var i = 0; i < fans.Length; i++) Disc.Glow(d, Disc.Mean(led[i]), At(i), r * 2.2, r * 2, .5);

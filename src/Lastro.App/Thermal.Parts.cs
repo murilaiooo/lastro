@@ -69,6 +69,7 @@ internal static class Parts
         var box = new Border { Padding = new(14), CornerRadius = new(6), BorderThickness = new(1), Child = Ui.Stack(Ui.Text(label, 12, true, "Ink2", new(0, 0, 0, 4)), Ui.Across(t, go)) };
         box.SetResourceReference(Border.BackgroundProperty, "Plot"); box.SetResourceReference(Border.BorderBrushProperty, "Ctl");
         box.PreviewKeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; Go(); } else if (e.Key == Key.Escape) { e.Handled = true; pop.IsOpen = false; at.Focus(); } };
+        box.SetResourceReference(FrameworkElement.LayoutTransformProperty, "Zoom");
         pop.Child = box;
         pop.Opened += (_, _) => { t.Focus(); t.SelectAll(); };
         pop.IsOpen = true;
@@ -252,7 +253,8 @@ internal sealed class CurveBoard : Drawn
                     if (area) c.LineTo(new(right, T0 + High), false, false);
                 }
             g.Freeze(); fill.Freeze();
-            dc.PushOpacity(Theme.Dark ? .16 : .1); dc.DrawGeometry(ink, null, fill); dc.Pop();
+            // Reta entre os pontos, porque é assim que a velocidade é calculada. Só a cor segue os outros gráficos
+            dc.DrawGeometry(Fade("Acc", .36, T0, T0 + High), null, fill);
             dc.DrawGeometry(null, pen, g);
         }
         if (Now is { } n && n.C >= _x0 && n.C <= _x1)

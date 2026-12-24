@@ -2,7 +2,9 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using Lastro.Contracts;
+using Lastro.Core;
 using Lastro.Core.Thermal;
 
 namespace Lastro.App;
@@ -81,6 +83,11 @@ internal sealed class Spark : Drawn
     public string NameA { get; init; } = "";
     public string NameB { get; init; } = "";
 
+    private readonly TranslateTransform _slide = new(); private readonly ScaleTransform _rise = new(); private double _peak = 1;
+    private static readonly DependencyProperty TopProperty = DependencyProperty.Register(nameof(Top), typeof(double), typeof(Spark), new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender));
+    private double Top { get => (double)GetValue(TopProperty); set => SetValue(TopProperty, value); }
+    private static DoubleAnimation Ease(double from, double to, int ms, FillBehavior end = FillBehavior.Stop) { var a = new DoubleAnimation(from, to, TimeSpan.FromMilliseconds(ms)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }, FillBehavior = end }; Timeline.SetDesiredFrameRate(a, 30); return a; }
+
     public Spark(string name, string ink, Func<double, string> say, double height = 64)
     {
         (_ink, _say, Height, ClipToBounds) = (ink, say, height, true);
@@ -114,7 +121,13 @@ internal sealed class Spark : Drawn
     }
     private void Draw(long from, long to)
     {
-        (_from, _to) = (from, Math.Max(from + 1, to));
+        // A borda anda e a escala muda aos poucos, sem salto. Os valores são sempre os lidos
+        var step = _to > 0 ? (double)(to - _to) / Math.Max(1, to - from) * ActualWidth : 0; var fresh = Math.Abs((to - from) - (_to - _from)) > 1000 || Math.Abs(step) > ActualWidth / 10; (_from, _to) = (from, Math.Max(from + 1, to));
+        if (fresh) Rise(_rise); else if (_live && step > .2 && Moving.On && IsVisible) _slide.BeginAnimation(TranslateTransform.XProperty, Ease(step, 0, 900));
+        var now = Math.Max(Least, _a.Concat(_b).Where(p => p.T >= _from && float.IsFinite(p.V)).Select(p => (double)p.V).DefaultIfEmpty(0).Max() * 1.12);
+        // Subiu: a escala abre na hora, para o pico nunca sair cortado. Desceu: fecha devagar
+        if (Max is null && _live && !fresh && now < _peak * .98 && Moving.On && IsVisible) BeginAnimation(TopProperty, Ease(Top, now, 700, FillBehavior.HoldEnd)); else if (Max is null && _live && Math.Abs(now - _peak) > 1e-9) { BeginAnimation(TopProperty, null); Top = now; }
+        _peak = now;
         var seen = _a.Where(p => p.T >= _from && float.IsFinite(p.V)).Select(p => p.V).ToArray();
         AutomationProperties.SetHelpText(this, seen.Length == 0 ? "Sem leitura" : $"{(_live ? "Últimos 10 minutos" : "Período")}: de {_say(seen.Min())} a {_say(seen.Max())}");
         InvalidateVisual();
@@ -124,7 +137,7 @@ internal sealed class Spark : Drawn
     protected override void OnRender(DrawingContext dc)
     {
         double w = ActualWidth, h = ActualHeight; if (w < 20 || h < 16) return;
-        double top = Max ?? Math.Max(Least, _a.Concat(_b).Where(p => p.T >= _from && float.IsFinite(p.V)).Select(p => (double)p.V).DefaultIfEmpty(0).Max() * 1.12), foot = h - 1;
+        double top = Max ?? (_live ? Top : _peak), foot = h - 1;
         double Y(double v) => foot - Math.Clamp((v - Min) / (top - Min), 0, 1) * (foot - 4);
         H(dc, B("Rule"), foot, 0, w);
         if (!_a.Any(p => p.T >= _from && float.IsFinite(p.V))) { var none = T("Sem leitura"); dc.DrawText(none, new(0, Math.Max(0, h - none.Height - 6))); return; }
@@ -133,17 +146,20 @@ internal sealed class Spark : Drawn
             var pen = new Pen(B("Ctl"), 1) { DashStyle = new([3, 4], 0) }; var y = Math.Round(Y(m.V)) + .5; dc.DrawLine(pen, new(0, y), new(w, y));
             var t = T(m.Name, "Ink2", 11); if (_at < 0 && h >= 50) dc.DrawText(t, new(0, y + 2));
         }
+        dc.PushTransform(_slide); dc.PushTransform(_rise); _rise.CenterY = foot;
         if (_bars)
         {
+            var bar = Fade(_ink, 1, 4, foot, .45);
             double one = w / _a.Count, gap = Math.Min(3, one * .25);
-            for (var i = 0; i < _a.Count; i++) if (_a[i].V > 0) { var y = Math.Min(foot - 2, Y(_a[i].V)); var r = Math.Min(3, (one - gap) / 2); dc.DrawRoundedRectangle(B(_ink), null, new(i * one, y, Math.Max(1, one - gap), foot - y), r, r); }
+            for (var i = 0; i < _a.Count; i++) if (_a[i].V > 0) { var y = Math.Min(foot - 2, Y(_a[i].V)); var r = Math.Min(4, (one - gap) / 2); dc.DrawRoundedRectangle(bar, null, new(i * one, y, Math.Max(1, one - gap), foot - y), r, r); }
         }
         else
         {
-            if (Ink2 is { } two) Trace(dc, _b, two, false, Y, foot);
-            Trace(dc, _a, _ink, true, Y, foot);
-            if (_live && _a[^1] is var last && float.IsFinite(last.V)) { dc.DrawEllipse(B("Plot"), null, new(X(last.T), Y(last.V)), 5, 5); dc.DrawEllipse(B(_ink), null, new(X(last.T), Y(last.V)), 3.5, 3.5); }
+            if (Ink2 is { } two) Flow(dc, Runs(_b, Y), two, .12, 2, foot, 1.6);
+            Flow(dc, Runs(_a, Y), _ink, .42, 2, foot);
+            if (_live && _a[^1] is var last && float.IsFinite(last.V)) { Point tipAt = new(X(last.T), Y(last.V)); dc.PushOpacity(.22); dc.DrawEllipse(B(_ink), null, tipAt, 7, 7); dc.Pop(); dc.DrawEllipse(B(_ink), null, new(X(last.T), Y(last.V)), 3.5, 3.5); }
         }
+        dc.Pop(); dc.Pop();
         if (_at < 0) return;
         var when = _from + (long)(_at / w * (_to - _from)); var p = _a.Where(q => float.IsFinite(q.V)).MinBy(q => Math.Abs(q.T - when)); if (p.T == 0) return;
         var ago = (_to - p.T) / 1000; var time = _live ? ago < 5 ? "agora" : ago < 60 ? $"há {ago} s" : $"há {ago / 60} min" : Time.Local(p.T).ToString(_to - _from > 2 * 86_400_000L ? "d MMM, HH:mm" : "HH:mm", Time.Pt);
@@ -154,26 +170,16 @@ internal sealed class Spark : Drawn
         var tip = T($"{words} · {time}", "Ink"); tip.MaxTextWidth = Math.Max(40, w - 16); var bx = Math.Clamp(x + 8, 0, Math.Max(0, w - tip.Width - 12)); if (x + 20 + tip.Width > w) bx = Math.Max(0, x - tip.Width - 20);
         dc.DrawRoundedRectangle(B("Back"), new Pen(B("Ctl"), 1), new(Math.Round(bx) + .5, .5, Math.Round(tip.Width) + 12, Math.Round(tip.Height) + 4), 4, 4); dc.DrawText(tip, new(Math.Round(bx) + 6.5, 2.5));
     }
-    private void Trace(DrawingContext dc, IReadOnlyList<(long T, float V)> l, string ink, bool fill, Func<double, double> y, double foot)
+    private IEnumerable<Knot[]> Runs(IReadOnlyList<(long T, float V)> l, Func<double, double> y)
     {
-        StreamGeometry line = new(), area = new();
-        using (var a = area.Open()) using (var g = line.Open())
+        var run = new List<(double, double)>(); var was = 0L;
+        foreach (var p in l)
         {
-            (long T, float V) was = (0, float.NaN); double lastX = 0; var open = false;
-            foreach (var p in l)
-            {
-                if (p.T < _from) continue;
-                if (!float.IsFinite(p.V)) { if (open) a.LineTo(new(lastX, foot), false, false); open = false; was = p; continue; }
-                Point at = new(X(p.T), y(p.V));
-                if (!open || p.T - was.T > _gap) { if (open) a.LineTo(new(lastX, foot), false, false); g.BeginFigure(at, false, false); a.BeginFigure(new(at.X, foot), true, true); a.LineTo(at, false, false); open = true; }
-                else { g.LineTo(at, true, true); a.LineTo(at, false, false); }
-                (was, lastX) = (p, at.X);
-            }
-            if (open) a.LineTo(new(lastX, foot), false, false);
+            if (p.T < _from) continue; var cut = !float.IsFinite(p.V) || run.Count > 0 && p.T - was > _gap;
+            if (cut && run.Count > 0) { yield return Smooth.Group(run, 5); run.Clear(); }
+            if (float.IsFinite(p.V)) { run.Add((X(p.T), y(p.V))); was = p.T; }
         }
-        area.Freeze(); line.Freeze();
-        if (fill) { dc.PushOpacity(.16); dc.DrawGeometry(B(ink), null, area); dc.Pop(); }
-        dc.DrawGeometry(null, new Pen(B(ink), fill ? 2 : 1.5) { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }, line);
+        if (run.Count > 0) yield return Smooth.Group(run, 5);
     }
     /// <summary>Mostra a dica num ponto, de 0 a 1. Só para a captura de conferência.</summary>
     internal void Peek(double part) { _at = part * ActualWidth; InvalidateVisual(); }

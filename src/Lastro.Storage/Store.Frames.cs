@@ -23,10 +23,10 @@ public sealed partial class Store
     /// <summary>Partida sem quadros anotados: procura os minutos medidos dentro dela.</summary>
     private GameRow WithFrames(GameRow g)
     {
-        if (g.AvgFps is not null) return g;
+        if (g.AvgFps is { } had) return g with { Stutters = FrameMath.Believable(g.Stutters, had * g.PlayedMs / 1000) };
         // O minuto do fim entra inteiro: a partida termina no fim do último minuto com o jogo na frente
         var f = Frames(g.AppId, g.FromUtcMs - 60_000, g.ToUtcMs + 60_000);
-        return f?.AvgFps is null ? g : g with { AvgFps = f.AvgFps, Low1Fps = f.Low1Fps, Low01Fps = f.Low01Fps, Stutters = f.Stutters, PresentMode = f.PresentMode };
+        return f?.AvgFps is null ? g : g with { AvgFps = f.AvgFps, Low1Fps = f.Low1Fps, Low01Fps = f.Low01Fps, Stutters = FrameMath.Believable(f.Stutters, f.Frames), PresentMode = f.PresentMode };
     }
 
     internal void CleanFrames(long utcMs, int appDays, int limit) =>

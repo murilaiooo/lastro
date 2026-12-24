@@ -11,22 +11,29 @@ using Lastro.Core.Thermal;
 namespace Lastro.App;
 
 /// <summary>Cartões do mesmo tamanho, em quantas colunas couberem.</summary>
-internal sealed class Cards : UniformGrid
+internal sealed class Cards : Panel
 {
+    private readonly double _least; private readonly bool _even; private double[] _rows = [];
+    public int Columns { get; private set; } = 1;
     /// <param name="least">Menor largura de um cartão.</param>
     /// <param name="even">Usa menos colunas quando o número de linhas não muda: 5 cartões ficam 3 e 2, e não 4 e 1.</param>
-    public Cards(double least = 264, bool even = false)
+    public Cards(double least = 264, bool even = false) { (_least, _even) = (least, even); VerticalAlignment = VerticalAlignment.Top; Margin = new(0, 0, -12, 0); }
+    /// <summary>Cartões da mesma linha têm a mesma altura. Linhas diferentes, não: uma ficha comprida não estica as outras.</summary>
+    protected override Size MeasureOverride(Size s)
     {
-        VerticalAlignment = VerticalAlignment.Top; Margin = new(0, 0, -12, 0);
-        void Fit(double width)
-        {
-            var n = InternalChildren.Count; var c = Math.Clamp((int)(width / least), 1, 6);
-            if (even && n > c) while (c > 1 && (n + c - 2) / (c - 1) == (n + c - 1) / c) c--;
-            if (Columns != c) Columns = c;
-        }
-        SizeChanged += (_, e) => { if (e.WidthChanged) Fit(e.NewSize.Width); };
-        if (even) LayoutUpdated += (_, _) => { if (ActualWidth > 0) Fit(ActualWidth); };
-        Columns = 4;
+        var l = InternalChildren.Cast<UIElement>().Where(x => x.Visibility != Visibility.Collapsed).ToArray(); var n = l.Length; if (n == 0) { _rows = []; return new(0, 0); }
+        var w = double.IsFinite(s.Width) ? s.Width : _least * Math.Min(n, 4); var c = Math.Clamp((int)(w / _least), 1, 6);
+        if (_even && n < c) c = Math.Max(2, n); // poucos cartões dividem a largura toda
+        if (_even && n > c) while (c > 1 && (n + c - 2) / (c - 1) == (n + c - 1) / c) c--;
+        Columns = c; _rows = new double[(n + c - 1) / c];
+        for (var i = 0; i < n; i++) { l[i].Measure(new(w / c, double.PositiveInfinity)); _rows[i / c] = Math.Max(_rows[i / c], l[i].DesiredSize.Height); }
+        return new(w, _rows.Sum());
+    }
+    protected override Size ArrangeOverride(Size s)
+    {
+        var l = InternalChildren.Cast<UIElement>().Where(x => x.Visibility != Visibility.Collapsed).ToArray(); var w = s.Width / Columns; double y = 0;
+        for (var i = 0; i < l.Length && i / Columns < _rows.Length; i++) { if (i > 0 && i % Columns == 0) y += _rows[i / Columns - 1]; l[i].Arrange(new(i % Columns * w, y, w, _rows[i / Columns])); }
+        return s;
     }
 }
 

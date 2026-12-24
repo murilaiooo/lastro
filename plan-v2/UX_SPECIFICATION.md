@@ -79,6 +79,7 @@ As pranchas mostram o produto completo. Na fase em que um elemento ainda não ex
 | Comparar a seleção | Botão Comparar | C. Sem seleção, compara com o período anterior |
 | Hoje, ao vivo | Botões do título | H, L |
 | Gráfico ou tabela | Aba Valores | T |
+| Buscar uma tela pelo que se quer fazer (2.4.0) | Buscar, no topo | Ctrl+K ou Ctrl+F. ↑ ↓ escolhem, Enter abre, Esc fecha |
 | Filtrar tabela, ir para data ou app, exportar | Campo e botão do título | Ctrl+F, Ctrl+G, Ctrl+E |
 | Destinos, regiões, ajuda | | Ctrl+1 a 4, F6, F1 |
 

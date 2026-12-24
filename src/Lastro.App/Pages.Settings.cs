@@ -243,8 +243,9 @@ internal sealed class SettingsPage : Page
                     Build();
                 }));
                 body = Two(Group("Aparência e abertura",
-                        Line("Mostrar tudo sempre", Mode.Full ? "Desligado, o Lastro volta ao modo simples, com sete telas e o avançado à parte" : "Troca o modo simples pelo menu completo, com todas as telas", Ui.Switch("Mostrar tudo sempre", Mode.Full, x => W.Dispatcher.BeginInvoke(() => W.SetFull(x)))),
+                        Line("Mostrar tudo sempre", Mode.Full ? "Desligado, o Lastro volta ao modo simples, com o essencial na frente e o avançado à parte" : "Troca o modo simples pelo menu completo, com todas as telas", Ui.Switch("Mostrar tudo sempre", Mode.Full, x => W.Dispatcher.BeginInvoke(() => W.SetFull(x)))),
                         Line("Tema", "Sistema acompanha o Windows", Ui.Picker("Tema", ["Sistema", "Claro", "Escuro"], () => Cap(UserPrefs.Now.Theme), t => { Save(UserPrefs.Now with { Theme = t.ToLowerInvariant() }); W.Dispatcher.BeginInvoke(W.Retheme); })),
+                        Line("Tamanho da tela", "Automático cresce junto com a janela", Grow.Picker()),
                         Line("Unidade de temperatura", "Na tela, nas notificações de GPU e nos ícones dos sensores",
                             Ui.Picker("Unidade de temperatura", ["Celsius (°C)", "Fahrenheit (°F)"], () => UserPrefs.Now.Fahrenheit ? "Fahrenheit (°F)" : "Celsius (°C)",
                                 x => { Save(UserPrefs.Now with { Fahrenheit = x == "Fahrenheit (°F)" }); W.RefreshTemperatures(); Build(); })),

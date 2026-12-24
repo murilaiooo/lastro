@@ -4,7 +4,9 @@ using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using Lastro.Contracts;
+using Lastro.Core;
 
 namespace Lastro.App;
 
@@ -28,6 +30,48 @@ internal abstract class Drawn : FrameworkElement
     protected FormattedText T(string s, string ink = "Ink2", double size = 12, bool bold = false) => new(s, Time.Pt, FlowDirection.LeftToRight, bold ? Bold : Face, size, B(ink), VisualTreeHelper.GetDpi(this).PixelsPerDip);
     protected static void H(DrawingContext dc, Brush b, double y, double x0, double x1) => dc.DrawRectangle(b, null, new(x0, Math.Round(y), Math.Max(0, x1 - x0), 1));
     protected static void V(DrawingContext dc, Brush b, double x, double y0, double y1, double w = 1) => dc.DrawRectangle(b, null, new(Math.Round(x), y0, w, Math.Max(0, y1 - y0)));
+
+    /// <summary>A cor da área, forte em cima e sumindo na base.</summary>
+    protected static Brush Fade(string ink, double top, double y0, double y1, double foot = .02)
+    {
+        var c = ((SolidColorBrush)B(ink)).Color; if (!Theme.Dark) top *= .8; var b = new LinearGradientBrush(Color.FromArgb((byte)(top * 255), c.R, c.G, c.B), Color.FromArgb((byte)(foot * 255), c.R, c.G, c.B), new Point(0, y0), new(0, y1)) { MappingMode = BrushMappingMode.Absolute }; b.Freeze(); return b;
+    }
+    /// <summary>
+    /// O traço de todos os gráficos: curva que passa pelas leituras sem ultrapassá-las, com a cor descendo até a base.
+    /// Quando há mais leituras que pontos na tela, a faixa clara em volta vai da menor à maior de cada grupo.
+    /// </summary>
+    protected static void Flow(DrawingContext dc, IEnumerable<Knot[]> runs, string ink, double fill, double head, double foot, double thick = 2)
+    {
+        StreamGeometry line = new(), area = new(), band = new(); var wide = false; var high = foot;
+        using (var g = line.Open()) using (var a = area.Open()) using (var e = band.Open())
+            foreach (var k in runs)
+            {
+                if (k.Length == 0) continue; foreach (var q in k) high = Math.Min(high, Math.Min(q.Y, q.Low));
+                Point first = new(k[0].X, k[0].Y); g.BeginFigure(first, false, false);
+                if (k.Length == 1) { g.LineTo(new(first.X + 1.5, first.Y), true, false); continue; } // leitura isolada também aparece
+                double[] x = [.. k.Select(q => q.X)], y = [.. k.Select(q => q.Y)]; var to = Bend(x, y); g.PolyBezierTo(to, true, true);
+                if (fill > 0) { a.BeginFigure(new(first.X, foot), true, true); a.LineTo(first, false, false); a.PolyBezierTo(to, false, true); a.LineTo(new(x[^1], foot), false, false); }
+                if (k.All(q => Math.Abs(q.High - q.Low) < 3)) continue; wide = true;
+                double[] back = [.. x.Reverse().Select(v => -v)], low = [.. k.Select(q => q.Low)], up = [.. k.Reverse().Select(q => q.High)];
+                e.BeginFigure(new(x[0], low[0]), true, true); e.PolyBezierTo(Bend(x, low), false, true); e.LineTo(new(x[^1], up[0]), false, true); e.PolyBezierTo([.. Bend(back, up).Select(p => new Point(-p.X, p.Y))], false, true);
+            }
+        line.Freeze(); area.Freeze(); band.Freeze();
+        if (fill > 0) dc.DrawGeometry(Fade(ink, fill, Math.Max(head, high), foot), null, area);
+        if (wide && thick > 1) { var c = ((SolidColorBrush)B(ink)).Color; var soft = new SolidColorBrush(Color.FromArgb(70, c.R, c.G, c.B)); soft.Freeze(); dc.DrawGeometry(soft, null, band); }
+        dc.DrawGeometry(null, new Pen(B(ink), thick) { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }, line);
+    }
+    private static Point[] Bend(double[] x, double[] y)
+    {
+        var m = Smooth.Slopes(x, y); var to = new Point[(x.Length - 1) * 3];
+        for (var i = 0; i < x.Length - 1; i++) { var h = (x[i + 1] - x[i]) / 3; (to[i * 3], to[i * 3 + 1], to[i * 3 + 2]) = (new(x[i] + h, y[i] + m[i] * h), new(x[i + 1] - h, y[i + 1] - m[i + 1] * h), new(x[i + 1], y[i + 1])); }
+        return to;
+    }
+    /// <summary>Entrada: o desenho sobe da base uma vez. Quem anima é a composição do Windows, sem redesenhar.</summary>
+    protected void Rise(ScaleTransform s)
+    {
+        if (!Moving.On || !IsVisible) return;
+        s.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(.0, 1, TimeSpan.FromMilliseconds(420)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }, FillBehavior = FillBehavior.Stop });
+    }
 
     protected static IEnumerable<(DateTime At, string Text)> Ticks(long from, long to, double width)
     {
@@ -61,7 +105,7 @@ internal sealed class TimeChart : Drawn
     private double[] _events = [];
     private readonly DrawingVisual _hover = new();
     private double _cursor = -1, _down = -1, _anchor = -1;
-    private double _max = 1, _min;
+    private double _max = 1, _min; private readonly ScaleTransform _rise = new();
 
     public string Unit { get; set; } = "W";
     /// <summary>Faixa baixa sem eixo, usada em pilha na tela de Saúde.</summary>
@@ -95,6 +139,8 @@ internal sealed class TimeChart : Drawn
 
     public void Show(long from, long to, byte[] ground, double[] events, params Line[] lines)
     {
+        // Período novo: a curva sobe da base. Atualização do mesmo período não repete a entrada
+        if (Math.Abs(from - _from) > (to - from) / 10 || Math.Abs((to - from) - (_to - _from)) > (to - from) / 10) Rise(_rise);
         (_from, _to, _ground, _events, _lines) = (from, Math.Max(from + 1, to), ground, events, lines);
         float low = float.PositiveInfinity, high = float.NegativeInfinity;
         if (Fit || FixedMax is null)
@@ -167,7 +213,6 @@ internal sealed class TimeChart : Drawn
                 var t = T(v.ToString(_max < 4 ? "0.##" : _max < 40 ? "0.#" : "N0", Time.Pt));
                 dc.DrawText(t, new(L - 9 - t.Width, Y(v) - t.Height / 2));
             }
-            V(dc, rule, L, 4, Bottom); V(dc, rule, L + W, 4, Bottom);
         }
         if (ShowTimes)
         {
@@ -181,7 +226,7 @@ internal sealed class TimeChart : Drawn
             {
                 var x = X(Time.Utc(at));
                 var t = T(text);
-                if (!Lane && x > L + 1) V(dc, rule, x, 4, Bottom);
+                if (!Lane && x > L + 1) V(dc, rule, x, Bottom, Bottom + 4);
                 var tx = Math.Clamp(x - (x <= L + 1 ? 0 : t.Width / 2), L, ActualWidth - t.Width);
                 if (tx < edge + 10) continue;
                 dc.DrawText(t, new(tx, Bottom + 7));
@@ -190,9 +235,10 @@ internal sealed class TimeChart : Drawn
         }
 
         foreach (var (t, p) in notes) { dc.DrawRectangle(gap, null, new(p.X - 6, p.Y - 1, t.Width + 12, t.Height + 2)); dc.DrawText(t, p); } // a grade não risca o texto
-        foreach (var l in _lines) if (l.Area) Fill(dc, l);
-        foreach (var l in _lines) if (l.Faint) Trace(dc, l);
-        foreach (var l in _lines) if (!l.Faint) Trace(dc, l);
+        dc.PushClip(new RectangleGeometry(new(L, 0, W + 1, Bottom))); dc.PushTransform(_rise); _rise.CenterY = Bottom;
+        var few = _lines.Count(l => !l.Faint) <= 2;
+        foreach (var l in _lines.OrderBy(l => !l.Area).ThenBy(l => !l.Faint)) Flow(dc, Runs(l), l.Ink, l.Faint ? 0 : l.Area ? .42 : few && !Lane ? .16 : 0, 4, Bottom, l.Faint ? 1 : 2);
+        dc.Pop(); dc.Pop();
         foreach (var e in _events) if (e >= _from && e <= _to) V(dc, B("Warn"), X(e), 4, Bottom, 1.5);
         if (Moment is { } m && m >= _from && m <= _to) V(dc, B("Warn"), X(m), 0, Bottom, 1.5);
         if (Selection is { } s)
@@ -207,42 +253,15 @@ internal sealed class TimeChart : Drawn
         if (IsKeyboardFocused) dc.DrawRoundedRectangle(null, new Pen(B("Focus"), 2), new(1, 1, ActualWidth - 2, ActualHeight - 2), 4, 4);
     }
 
-    private void Fill(DrawingContext dc, Line l)
+    /// <summary>Os trechos com leitura. Onde não houve, a curva se interrompe.</summary>
+    private IEnumerable<Knot[]> Runs(Line l)
     {
-        var n = l.V.Length;
-        var g = new StreamGeometry();
-        using (var c = g.Open())
-            for (int i = 0, a = -1; i <= n; i++)
-            {
-                var on = i < n && !float.IsNaN(l.V[i]);
-                if (on && a < 0) { a = i; c.BeginFigure(new(L + (i + .5) / n * W, Bottom), true, true); }
-                if (on) c.LineTo(new(L + (i + .5) / n * W, Y(l.V[i])), false, false);
-                else if (a >= 0) { c.LineTo(new(L + (i - .5) / n * W, Bottom), false, false); a = -1; }
-            }
-        g.Freeze();
-        dc.PushOpacity(Theme.Dark ? .2 : .14);
-        dc.DrawGeometry(B(l.Ink), null, g);
-        dc.Pop();
-    }
-
-    private void Trace(DrawingContext dc, Line l)
-    {
-        var n = l.V.Length;
-        var g = new StreamGeometry();
-        using (var c = g.Open())
-            for (int i = 0, open = 0; i < n; i++)
-            {
-                if (float.IsNaN(l.V[i])) { open = 0; continue; }
-                var p = new Point(L + (i + .5) / n * W, Y(l.V[i]));
-                if (open++ == 0)
-                {
-                    c.BeginFigure(p, false, false);
-                    if (i + 1 >= n || float.IsNaN(l.V[i + 1])) c.LineTo(new(p.X + 1.5, p.Y), true, false); // leitura isolada também aparece
-                }
-                else c.LineTo(p, true, false);
-            }
-        g.Freeze();
-        dc.DrawGeometry(null, new Pen(B(l.Ink), l.Faint ? 1 : 1.7) { LineJoin = PenLineJoin.Round }, g);
+        var run = new List<(double, double)>(); var n = l.V.Length;
+        for (var i = 0; i <= n; i++)
+        {
+            if (i < n && float.IsFinite(l.V[i])) { run.Add((L + (i + .5) / n * W, Y(l.V[i]))); continue; }
+            if (run.Count > 0) yield return Smooth.Group(run, 5); run.Clear();
+        }
     }
 
     private static string Short(float v) => v.ToString(v < 10 ? "0.##" : "N0", Time.Pt);
