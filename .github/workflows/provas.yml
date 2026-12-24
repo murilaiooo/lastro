@@ -1,0 +1,31 @@
+# Compila e prova o Lastro em máquinas Windows do GitHub. São virtuais: sem ventoinha, bateria nem luzes.
+# Servem de prova para "PC sem isso", nunca de prova em hardware de verdade.
+name: Provas
+on:
+  push:
+    branches: [lastro-2.0, 'obra/**']
+    paths-ignore: ['**.md', 'docs/imagens/**']
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: provas-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+jobs:
+  testes:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Testes das contas
+        run: dotnet test tests/Lastro.Core.Tests -c Release --nologo
+      - name: Testes do histórico
+        run: dotnet test tests/Lastro.Storage.Tests -c Release --nologo
