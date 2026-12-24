@@ -1,12 +1,68 @@
 # Lastro
 
-Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. A internet só é usada quando você clica para procurar ou instalar atualizações.
+Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. A internet só é usada quando você clica para procurar ou instalar alguma coisa.
 
 ![Início do Lastro ao vivo: uma frase diz se está tudo certo, e os modos das ventoinhas e as luzes ficam a um clique](docs/imagens/inicio.gif)
 
-*Todas as telas desta página usam dados inventados e uma placa simulada. Nenhum número é de um PC real. As animações dos gráficos estão aceleradas dez vezes.*
+*Todas as telas desta página usam dados inventados e uma placa simulada. Nenhum número é de um PC real.*
 
-## Estado da 2.4.0
+## Baixar e instalar
+
+**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.5.0.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
+
+![O instalador: explica cada permissão, instala e avisa quando está pronto](docs/imagens/instalador.gif)
+
+1. Abra o arquivo baixado e clique em **Começar**.
+2. Leia o que o Lastro precisa. Cada permissão diz para que serve, e as opcionais têm uma chave.
+3. Clique em **Instalar**. O Windows pergunta uma vez se você permite: responda **Sim**.
+4. Em cerca de um minuto aparece **Tudo pronto**. O Lastro procura as peças sozinho e esconde o que o seu PC não tem.
+
+**O Windows pode mostrar "O Windows protegeu o computador".** Isso acontece porque o instalador ainda não tem assinatura digital paga, então o Windows não conhece o autor. Não desligue nenhuma proteção. Se você baixou desta página e quer continuar, clique em **Mais informações** e em **Executar assim mesmo**. Na dúvida, não abra.
+
+<details>
+<summary>Conferir se o arquivo é o mesmo que foi publicado</summary>
+
+Abra o Terminal na pasta do arquivo e compare o resultado com o que está no `.sha256` da mesma página:
+
+```powershell
+Get-FileHash .\Instalar-Lastro-2.5.0.exe
+```
+
+</details>
+
+**Se algo falhar no meio**, o instalador desfaz o que fez e deixa o PC como estava. **Para tirar**, use Configurações do Windows, Aplicativos instalados, Lastro. As ventoinhas voltam para o controle do próprio PC, e você escolhe se apaga o histórico.
+
+### O que o instalador pede, e por quê
+
+| Permissão | Para quê | Dá para recusar? |
+| --- | --- | --- |
+| Funcionar em segundo plano | Um serviço grava o histórico com a janela fechada | Não |
+| Ler as peças como administrador | Várias temperaturas só respondem assim | Não |
+| Abrir junto com o Windows | O ícone ao lado do relógio, com os avisos | Sim, no Windows, em Aplicativos de inicialização |
+| Driver [PawnIO](https://pawnio.eu) | Ler a temperatura do processador. É de outro autor, gratuito, e baixado do endereço oficial dele | Sim |
+| Cuidar das ventoinhas | Só em peças já conferidas, e nada muda até você escolher um modo | Sim |
+
+## Em notebook
+
+![O Início num notebook: bateria no lugar das ventoinhas](docs/imagens/notebook-inicio.gif)
+
+- Mostra a bateria: carga, quanto deve durar, quanto está gastando, saúde e cargas completas, conforme o que ela informa
+- Placa de vídeo integrada, dedicada ou as duas. A dedicada que o Windows desligou para poupar bateria aparece como dormindo, e o Lastro não a acorda
+- Ventoinhas e luzes somem do menu quando o Lastro não as alcança. Na maioria dos notebooks o fabricante não deixa outro programa mexer nas ventoinhas
+- Temperatura que o notebook não informa aparece como falta, com o motivo
+
+**Nenhum notebook de verdade foi testado ainda.** As contas foram provadas com dados simulados, e o instalador, em Windows limpos numa nuvem. Se o seu for o primeiro, [conte como foi](https://github.com/murilaiooo/lastro/issues/new/choose).
+
+<details>
+<summary>Mais telas em notebook</summary>
+
+| | |
+| --- | --- |
+| **Peças, com a bateria**<br>![Peças, com a bateria](docs/imagens/notebook-simples-pecas.gif) | **Temperaturas**<br>![Temperaturas](docs/imagens/notebook-temperaturas-simples.gif) |
+
+</details>
+
+## Estado da 2.5.0
 
 As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -19,22 +75,23 @@ O Lastro foi feito e provado em **um PC só**: Ryzen 9000, GeForce RTX 5060, pla
 | Uso, programas, internet, histórico, discos | O PC acima | Qualquer PC com Windows 11 de 64 bits | Windows 10 e ARM não foram tentados |
 | Temperatura do processador | Ryzen 9000 | Ryzen e Threadripper de famílias próximas; Intel com sensor do conjunto | AMD antigos |
 | Consumo do processador | Ryzen 9000 | Onde o Windows mostrar o contador de energia | |
-| Temperatura, potência e ventoinhas da placa de vídeo | GeForce RTX 5060 | Outras GeForce | Radeon e Intel: só uso, nome e driver |
+| Temperatura, potência e ventoinhas da placa de vídeo | GeForce RTX 5060 | Outras GeForce | Radeon e Intel: uso e, onde o Windows informar, temperatura. Sem potência nem ventoinhas |
 | Ventoinhas e tensões da placa-mãe | MSI MAG B650 TOMAHAWK WIFI (MS-7D75) | | Qualquer outra: nada é lido nem comandado |
 | Luzes da placa-mãe | A mesma MSI | | Qualquer outra |
+| Bateria | | Notebooks com Windows 11, conforme o que a bateria informa | |
 | Temperatura da memória | DDR5 em plataforma AMD | | Intel e DDR4 |
 
 Peça que o Lastro não conhece nunca recebe comando: quem cuida dela continua sendo a própria placa. Em **Configurações, Sobre** há um relatório de compatibilidade, sem dados pessoais, para copiar e colar na página do projeto.
 
 ## Tudo o que ele faz
 
-Vale para a versão 2.4.0. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
+Vale para a versão 2.5.0. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
 
-**Vá direto para:** [Ventoinhas](#ventoinhas) · [Temperaturas](#temperaturas) · [Peças e discos](#peças-e-discos) · [Drivers e atualizações](#drivers-e-atualizações) · [Energia](#energia) · [Internet](#internet) · [Programas e uso](#programas-e-uso) · [Jogos](#jogos) · [Histórico](#histórico-e-problemas) · [Avisos](#avisos-e-ícone-ao-lado-do-relógio) · [Aparência](#aparência-e-facilidade) · [Dados](#seus-dados) · [Automação](#automação) · [**O que vem por aí**](#o-que-vem-por-aí)
+**Vá direto para:** [Instalar](#baixar-e-instalar) · [Notebook](#em-notebook) · [Ventoinhas](#ventoinhas) · [Temperaturas](#temperaturas) · [Peças e discos](#peças-e-discos) · [Drivers e atualizações](#drivers-e-atualizações) · [Energia](#energia) · [Internet](#internet) · [Programas e uso](#programas-e-uso) · [Jogos](#jogos) · [Histórico](#histórico-e-problemas) · [Avisos](#avisos-e-ícone-ao-lado-do-relógio) · [Aparência](#aparência-e-facilidade) · [Dados](#seus-dados) · [Automação](#automação) · [**O que vem por aí**](#o-que-vem-por-aí)
 
 ### Ventoinhas
 
-![Ventoinhas com o modo Silencioso ligado: a rotação sobe quando o PC esquenta](docs/imagens/ventoinhas.gif)
+![Ventoinhas com o modo Silencioso ligado: a rotação sobe quando o PC esquenta](docs/imagens/ventoinhas-modos.gif)
 
 - Rotação de cada ventoinha ao vivo, com gráfico e histórico
 - Modos prontos: Automático do PC, Silencioso, Equilibrado e Refrigerado
@@ -53,16 +110,15 @@ O comando passou em seis ventoinhas reais, com falhas provocadas de propósito (
 
 | | |
 | --- | --- |
-| **Escolher um modo**<br>![Escolher um modo](docs/imagens/simples-ventoinhas.png) | **Um cartão por ventoinha**<br>![Um cartão por ventoinha](docs/imagens/ventoinhas-comando.png) |
-| **Curva com o ponto de agora**<br>![Curva com o ponto de agora](docs/imagens/ventoinhas-curvas.png) | **Ajustes de uma ventoinha**<br>![Ajustes de uma ventoinha](docs/imagens/ventoinhas-detalhe.png) |
-| **Escolha inicial**<br>![Escolha inicial](docs/imagens/ventoinhas-inicio.png) | **Perfis guardados**<br>![Perfis guardados](docs/imagens/ventoinhas-perfis.png) |
-| **Calibração em etapas**<br>![Calibração em etapas](docs/imagens/ventoinhas-calibracao.png) | |
+| **Um cartão por ventoinha**<br>![Um cartão por ventoinha](docs/imagens/ventoinhas-comando.gif) | **Arrastar a curva**<br>![Um ponto da curva é arrastado](docs/imagens/ventoinhas-curvas.gif) |
+| **Escolha inicial**<br>![Escolha inicial](docs/imagens/ventoinhas-inicio.gif) | **Ajustes de uma ventoinha**<br>![Ajustes de uma ventoinha](docs/imagens/ventoinhas-detalhe.gif) |
+| **Começar um perfil**<br>![Começar um perfil](docs/imagens/ventoinhas-perfis.gif) | **Calibração em etapas**<br>![Calibração em etapas](docs/imagens/ventoinhas-calibracao.gif) |
 
 </details>
 
 ### Temperaturas
 
-![Temperaturas ao vivo: cada peça com uma palavra e um gráfico](docs/imagens/temperaturas.gif)
+![Temperaturas ao vivo: cada peça com uma palavra e um gráfico](docs/imagens/temperaturas-simples.gif)
 
 - Processador, placa de vídeo, placa-mãe, SSD e HD, conforme o que cada peça informa
 - Uma palavra para cada peça: normal, quente ou muito quente
@@ -76,13 +132,13 @@ O comando passou em seis ventoinhas reais, com falhas provocadas de propósito (
 
 | | |
 | --- | --- |
-| **Todos os sensores**<br>![Todos os sensores](docs/imagens/temperaturas.png) | **Alertas por sensor**<br>![Alertas por sensor](docs/imagens/temperaturas-alertas.png) |
+| **Todos os sensores**<br>![Todos os sensores](docs/imagens/temperaturas.gif) | **Alertas por sensor**<br>![Alertas por sensor](docs/imagens/temperaturas-alertas.gif) |
 
 </details>
 
 ### Peças e discos
 
-![Peças: a ficha de cada uma e a saúde dos discos](docs/imagens/simples-pecas.png)
+![Peças: a ficha de cada uma e a saúde dos discos](docs/imagens/simples-pecas.gif)
 
 - Uso do processador, da placa de vídeo e da memória, com histórico
 - Velocidade (clock) do processador e da placa de vídeo, e o uso de cada núcleo
@@ -97,9 +153,9 @@ O comando passou em seis ventoinhas reais, com falhas provocadas de propósito (
 
 | | |
 | --- | --- |
-| **Resumo**<br>![Resumo](docs/imagens/hardware.png) | **Processador**<br>![Processador](docs/imagens/hardware-processador.png) |
-| **Placa de vídeo**<br>![Placa de vídeo](docs/imagens/hardware-video.png) | **Memória**<br>![Memória](docs/imagens/hardware-memoria.png) |
-| **Discos**<br>![Discos](docs/imagens/hardware-discos.png) | **Espaço e saúde dos discos**<br>![Espaço e saúde dos discos](docs/imagens/armazenamento.png) |
+| **Resumo**<br>![Resumo](docs/imagens/hardware.gif) | **Processador**<br>![Processador](docs/imagens/hardware-processador.gif) |
+| **Placa de vídeo**<br>![Placa de vídeo](docs/imagens/hardware-video.gif) | **Memória**<br>![Memória](docs/imagens/hardware-memoria.gif) |
+| **Discos**<br>![Discos](docs/imagens/hardware-discos.gif) | **Espaço e saúde dos discos**<br>![Espaço e saúde dos discos](docs/imagens/armazenamento.gif) |
 
 </details>
 
@@ -125,13 +181,13 @@ Funciona na MSI MAG B650 TOMAHAWK WIFI. A placa aceitou e confirmou os efeitos t
 
 | | |
 | --- | --- |
-| **Todos os efeitos**<br>![Todos os efeitos](docs/imagens/luzes-avancado.png) | **Onde ficam as suas ventoinhas**<br>![Onde ficam as suas ventoinhas](docs/imagens/simples-luzes-lugares.png) |
+| **Todos os efeitos**<br>![Todos os efeitos](docs/imagens/luzes-avancado.gif) | **Onde ficam as suas ventoinhas**<br>![Onde ficam as suas ventoinhas](docs/imagens/simples-luzes-lugares.gif) |
 
 </details>
 
 ### Ajustes
 
-![Regras: plano de energia, prioridade e núcleos para cada programa](docs/imagens/simples-regras.png)
+![Regras: plano de energia, prioridade e núcleos para cada programa](docs/imagens/simples-regras.gif)
 
 - 🧪 Limite de potência de placas GeForce, na faixa que a placa aceita, com volta ao padrão em um clique. Some ao reiniciar e não funciona com outro programa de ajuste da placa aberto
 - 🧪 Velocidade máxima (clock) de placas GeForce, com as mesmas regras. Acima da velocidade de fábrica o Lastro não vai
@@ -139,7 +195,7 @@ Funciona na MSI MAG B650 TOMAHAWK WIFI. A placa aceitou e confirmou os efeitos t
 
 ### Drivers e atualizações
 
-![Drivers: situação, versão instalada e versão mais nova](docs/imagens/simples-drivers.png)
+![Drivers: situação, versão instalada e versão mais nova](docs/imagens/simples-drivers.gif)
 
 - Uma tela só de drivers: situação, versão instalada, data e versão mais nova que se conhece
 - Procura no Windows Update e, para placas GeForce, na própria NVIDIA
@@ -156,13 +212,13 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 | | |
 | --- | --- |
-| **Programas com versão nova**<br>![Programas com versão nova](docs/imagens/simples-atualizar.png) | |
+| **Programas com versão nova**<br>![Programas com versão nova](docs/imagens/simples-atualizar.gif) | |
 
 </details>
 
 ### Energia
 
-![Energia medida e custo](docs/imagens/energia.png)
+![Energia medida e custo](docs/imagens/energia.gif)
 
 - Consumo medido do processador e da placa de vídeo, que não é o do PC inteiro
 - Custo na conta de luz, com o seu preço do kWh
@@ -170,7 +226,7 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 ### Internet
 
-![Internet ao vivo: velocidade de agora e quem usou](docs/imagens/internet.gif)
+![Internet ao vivo: velocidade de agora e quem usou](docs/imagens/internet-simples.gif)
 
 - Velocidade de agora, baixando e enviando
 - Quanto cada programa usou, com histórico
@@ -183,14 +239,14 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 | | |
 | --- | --- |
-| **Tráfego por aplicativo**<br>![Tráfego por aplicativo](docs/imagens/rede.png) | **Bloquear um programa**<br>![Bloquear um programa](docs/imagens/simples-bloquear.png) |
-| **Destinos, opcional**<br>![Destinos, opcional](docs/imagens/rede-destinos.png) | |
+| **Tráfego por aplicativo**<br>![Tráfego por aplicativo](docs/imagens/rede.gif) | **Bloquear um programa**<br>![Bloquear um programa](docs/imagens/simples-bloquear.gif) |
+| **Destinos, opcional**<br>![Destinos, opcional](docs/imagens/rede-destinos.gif) | |
 
 </details>
 
 ### Programas e uso
 
-![Programas: os mais usados e os que mais exigiram do PC](docs/imagens/simples-programas.png)
+![Programas: os mais usados e os que mais exigiram do PC](docs/imagens/simples-programas.gif)
 
 - Tempo com cada programa na frente
 - Quanto cada um exigiu de processador, placa de vídeo, memória e disco
@@ -202,13 +258,13 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 | | |
 | --- | --- |
-| **Detalhe de cada aplicativo**<br>![Detalhe de cada aplicativo](docs/imagens/aplicativos.png) | **Uso por hora e linha do tempo**<br>![Uso por hora e linha do tempo](docs/imagens/atividade.png) |
+| **Detalhe de cada aplicativo**<br>![Detalhe de cada aplicativo](docs/imagens/aplicativos.gif) | **Uso por hora e linha do tempo**<br>![Uso por hora e linha do tempo](docs/imagens/atividade.gif) |
 
 </details>
 
 ### Jogos
 
-![Comparação de duas medições de um jogo](docs/imagens/jogos-comparar.png)
+![Comparação de duas medições de um jogo](docs/imagens/jogos-comparar.gif)
 
 - Lista de partidas, com duração, temperatura e potência
 - 🧪 Quadros por segundo (FPS), 1 % mais baixo e engasgos
@@ -221,13 +277,13 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 | | |
 | --- | --- |
-| **Partidas**<br>![Partidas](docs/imagens/jogos.png) | **Ajustes dos números por cima do jogo**<br>![Ajustes dos números por cima do jogo](docs/imagens/sobreposicao.png) |
+| **Partidas**<br>![Partidas](docs/imagens/jogos.gif) | **Ajustes dos números por cima do jogo**<br>![Ajustes dos números por cima do jogo](docs/imagens/sobreposicao.gif) |
 
 </details>
 
 ### Histórico e problemas
 
-![Histórico: resumo do período e problemas registrados](docs/imagens/simples-historico.png)
+![Histórico: resumo do período e problemas registrados](docs/imagens/simples-historico.gif)
 
 - Desligamentos inesperados, travamentos e erros do Windows
 - O que acontecia no PC antes e depois de cada problema, sem afirmar a causa
@@ -241,14 +297,14 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 | | |
 | --- | --- |
-| **Antes e depois de um problema**<br>![Antes e depois de um problema](docs/imagens/saude.png) | **Cada vez que o PC ficou ligado**<br>![Cada vez que o PC ficou ligado](docs/imagens/sessoes.png) |
-| **Relatório do período**<br>![Relatório do período](docs/imagens/relatorios.png) | |
+| **Antes e depois de um problema**<br>![Antes e depois de um problema](docs/imagens/saude.gif) | **Cada vez que o PC ficou ligado**<br>![Cada vez que o PC ficou ligado](docs/imagens/sessoes.gif) |
+| **Relatório do período**<br>![Relatório do período](docs/imagens/relatorios.gif) | |
 
 </details>
 
 ### Avisos e ícone ao lado do relógio
 
-![Escolha dos avisos e do ícone](docs/imagens/config-avisos.png)
+![Escolha dos avisos e do ícone](docs/imagens/config-avisos.gif)
 
 - Peça quente, ventoinha parada, disco enchendo, disco com a saúde pior, PC que desligou sozinho e gravação parada
 - Temperaturas em ícones ao lado do relógio
@@ -257,7 +313,7 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 ### Aparência e facilidade
 
-![Início no tema claro](docs/imagens/simples-inicio-claro.png)
+![Início no tema claro](docs/imagens/simples-inicio-claro.gif)
 
 - Modo simples, com dez telas, e modo completo, com tudo no menu
 - Busca no topo: escreva "barulho" ou "disco cheio" e chegue à tela certa
@@ -272,14 +328,14 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 | | |
 | --- | --- |
-| **Configurações principais**<br>![Configurações principais](docs/imagens/simples-configuracoes.png) | **Painel do modo completo**<br>![Painel do modo completo](docs/imagens/painel.png) |
-| **Painel no tema claro**<br>![Painel no tema claro](docs/imagens/painel-claro.png) | **Configurações do modo completo**<br>![Configurações do modo completo](docs/imagens/config-geral.png) |
+| **Configurações principais**<br>![Configurações principais](docs/imagens/simples-configuracoes.gif) | **Painel do modo completo**<br>![Painel do modo completo](docs/imagens/painel.gif) |
+| **Painel no tema claro**<br>![Painel no tema claro](docs/imagens/painel-claro.gif) | **Configurações do modo completo**<br>![Configurações do modo completo](docs/imagens/config-geral.gif) |
 
 </details>
 
 ### Seus dados
 
-![Prazos e cópias de segurança](docs/imagens/config-dados.png)
+![Prazos e cópias de segurança](docs/imagens/config-dados.gif)
 
 - Tudo fica no PC: sem conta, sem nuvem e sem envio
 - Limite de espaço e prazo, com previsão de quanto vai ocupar
@@ -290,13 +346,13 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 | | |
 | --- | --- |
-| **O que o Lastro grava**<br>![O que o Lastro grava](docs/imagens/config-gravacao.png) | **Preço da energia**<br>![Preço da energia](docs/imagens/config-energia.png) |
+| **O que o Lastro grava**<br>![O que o Lastro grava](docs/imagens/config-gravacao.gif) | **Preço da energia**<br>![Preço da energia](docs/imagens/config-energia.gif) |
 
 </details>
 
 ### Automação
 
-![Sobre, com o relatório de compatibilidade para copiar](docs/imagens/config-sobre.png)
+![Sobre, com o relatório de compatibilidade para copiar](docs/imagens/config-sobre.gif)
 
 - Comandos no terminal para ver leituras, trocar de perfil e controlar a janela
 - Consultas em JSON ou CSV, só leitura
@@ -316,8 +372,9 @@ E falta terminar o que está marcado com 🧪, começando pelas ventoinhas no di
 
 ## Limites
 
+- O instalador e os programas ainda não têm assinatura digital, por isso o aviso do Windows ao abrir.
 - O comando das ventoinhas da placa-mãe só é liberado na MSI MAG B650 TOMAHAWK WIFI (MS-7D75), com chip NCT6687D. Em outra placa, o Lastro não lê nem comanda essas ventoinhas.
-- A temperatura do processador e as ventoinhas da placa-mãe dependem do driver [PawnIO](https://pawnio.eu). O Lastro não instala drivers. Sem ele, o resto funciona.
+- A temperatura do processador e as ventoinhas da placa-mãe dependem do driver [PawnIO](https://pawnio.eu). O instalador oferece baixá-lo do endereço oficial, e você pode recusar. Sem ele, o resto funciona.
 - Com o Windows inteiro congelado, a última velocidade fica até reiniciar.
 - Com outro programa de ventoinhas conhecido aberto, o Lastro não comanda as dele.
 
@@ -334,10 +391,10 @@ Windows 11 de 64 bits e SDK do .NET 10. O componente de sensores usa NativeAOT e
 ```powershell
 dotnet build Lastro.sln
 dotnet test
-.\instalador\preparar.ps1
+.\instalador\preparar.ps1 -Instalador
 ```
 
-O último comando monta o pacote em `.local/entrega-<versão>`. Dentro dele, `Instalar.cmd` instala e `Voltar para a anterior.cmd` desfaz.
+O último comando monta o pacote em `.local/entrega-<versão>` e o instalador ao lado.
 
 ## Por dentro
 
