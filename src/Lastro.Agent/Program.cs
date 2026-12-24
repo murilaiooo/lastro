@@ -28,7 +28,9 @@ internal static partial class Program
     [STAThread]
     private static void Main(string[] args)
     {
-        _args = args;
+        // --entrada: aberto pela tarefa de entrada, antes da fila de inicialização. Quem desligou o Lastro na lista do Windows continua mandando
+        if (args.Contains("--entrada") && !AtLogon()) return;
+        _args = args = [.. args.Where(a => a != "--entrada")];
         var dev = args.Contains("--dev");
         using var one = new Mutex(true, dev ? @"Local\Lastro.Agente.dev" : @"Local\Lastro.Agente", out var first);
         if (!first) return;
@@ -48,6 +50,23 @@ internal static partial class Program
         RegisterHotKey(_hwnd, 7, 0x2 | 0x4 | 0x4000, 0x79); // Ctrl+Shift+F10, sem repetir enquanto segura
         RegisterHotKey(_hwnd, 8, 0x2 | 0x4 | 0x4000, 0x7A); // Ctrl+Shift+F11: medição de benchmark
         while (GetMessageW(out var m, 0, 0, 0) > 0) DispatchMessageW(ref m);
+    }
+    /// <summary>O Lastro está ligado em Aplicativos de inicialização. O Windows marca o desligado com o primeiro byte ímpar.</summary>
+    private static bool AtLogon()
+    {
+        try
+        {
+            using var run = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run");
+            if (run?.GetValue("Lastro") is null) return false;
+            const string choice = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
+            foreach (var hive in new[] { Microsoft.Win32.Registry.LocalMachine, Microsoft.Win32.Registry.CurrentUser })
+            {
+                using var k = hive.OpenSubKey(choice);
+                if (k?.GetValue("Lastro") is byte[] { Length: > 0 } b && (b[0] & 1) == 1) return false;
+            }
+            return true;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { return false; }
     }
     private static int _taskbar;
     private static long _opened;

@@ -338,7 +338,10 @@ public sealed partial class Recorder : IDisposable
     {
         var now = Clock.Now();
         _offset = now.UtcMs - now.InterruptMs;
+        var from = Environment.TickCount64;
         LoadSettings();
+        // As ventoinhas não esperam o histórico: ler eventos e consertar partidas antigas pode levar segundos num disco lento
+        ThermalBegin(now.UtcMs);
         _processesOk = _processes.MatchesDocumentedApi();
         if (!_processesOk) _log("A lista de processos não bateu com a API documentada. Fonte desligada.");
         var gpu = _gpu.Read(5000);
@@ -369,12 +372,11 @@ public sealed partial class Recorder : IDisposable
             _components = [.. disks.Select(d => _store.Component(d.Nvme ? "nvme" : "sata", d.Model + d.Serial, d.Model, now.UtcMs))];
         });
         if (_session is not null && !_settings.NetByApp) NetworkTrace.StopOrphan(_session);
-        ThermalBegin(now.UtcMs);
         _gpuOpened = _gpu.Opened;
         _unresolvedUntil = now.InterruptMs + 15 * 60_000;
         _nextDay = now.InterruptMs + 86_400_000;
         _nextHealth = now.InterruptMs;
-        _log($"Gravando. Partida {_boot}, época {_epoch}, {events.Count} eventos novos.");
+        _log($"Gravando. Partida {_boot}, época {_epoch}, {events.Count} eventos novos. Pronto em {(Environment.TickCount64 - from) / 1000.0:0.0} s.");
     }
 
     private void Loop()

@@ -8,7 +8,7 @@ $programa = "$env:ProgramFiles\Lastro"; $sensores = "$env:ProgramFiles\Lastro Se
 $linha = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Lastro'
 function Confere([bool]$Certo, [string]$O) { if (-not $Certo) { $script:falhas++ }; Write-Host $(if ($Certo) { "  OK    $O" } else { "  FALHA $O" }) }
 function Roda([string]$Que, [string[]]$Mais) { $p = Start-Process -FilePath $Que -ArgumentList (@('--silencioso') + $Mais) -Wait -PassThru; Get-Content -LiteralPath $registro -Encoding UTF8 | ForEach-Object { Write-Host "        $_" }; $p.ExitCode }
-function Limpo { -not (Get-Service Lastro -ErrorAction SilentlyContinue) -and -not (Get-ScheduledTask 'Lastro Sensores' -ErrorAction SilentlyContinue) -and -not (Test-Path $programa) -and -not (Test-Path $sensores) -and -not (Test-Path 'HKLM:\SOFTWARE\Lastro') -and -not (Test-Path $linha) -and -not @(Get-ChildItem $env:ProgramFiles -Directory -Filter 'Lastro.*' | Where-Object Name -notlike '*-pacote').Count }
+function Limpo { -not (Get-Service Lastro -ErrorAction SilentlyContinue) -and -not (Get-ScheduledTask 'Lastro Sensores', 'Lastro Icone' -ErrorAction SilentlyContinue) -and -not (Test-Path $programa) -and -not (Test-Path $sensores) -and -not (Test-Path 'HKLM:\SOFTWARE\Lastro') -and -not (Test-Path $linha) -and -not @(Get-ChildItem $env:ProgramFiles -Directory -Filter 'Lastro.*' | Where-Object Name -notlike '*-pacote').Count }
 
 Write-Host 'Primeira instalação que não dá certo'
 # Uma pasta de sensores que pertence a outra conta é recusada antes de qualquer mudança
@@ -27,6 +27,13 @@ Confere ((Roda $Exe @('--ventoinhas'; if ($Driver) { '--driver' })) -eq 0) 'inst
 Confere ((Get-Service Lastro).Status -eq 'Running') 'gravador aberto'
 Confere ((Get-ScheduledTask 'Lastro Sensores').State -eq 'Running') 'componente de sensores aberto'
 Confere ((Get-CimInstance Win32_Service -Filter "Name='Lastro'").StartName -eq 'NT AUTHORITY\LocalService') 'gravador em conta sem privilégio'
+function SemAtraso { $s = Get-CimInstance Win32_Service -Filter "Name='Lastro'"; $s.StartMode -eq 'Auto' -and -not $s.DelayedAutoStart }
+Confere (SemAtraso) 'gravador abre com o Windows, sem atraso'
+Confere ((Get-ScheduledTask 'Lastro Icone').Principal.RunLevel -eq 'Limited') 'ícone abre na entrada, sem elevação'
+# Abre o serviço de novo e conta até o primeiro dado, como numa partida
+Restart-Service Lastro; $r = [Diagnostics.Stopwatch]::StartNew(); $e = 3
+while ($r.Elapsed.TotalSeconds -lt 30) { & "$programa\Lastro.exe" --estado | Out-Null; $e = $LASTEXITCODE; if ($e -eq 0) { break }; Start-Sleep -Milliseconds 200 }
+Write-Host "        canal: código $e em $([math]::Round($r.Elapsed.TotalSeconds, 1)) s"
 if ($Driver) { Confere (Test-Path 'HKLM:\SYSTEM\CurrentControlSet\Services\PawnIO') 'driver PawnIO instalado' }
 $velho = (Get-Item "$dados\lastro.db").Length; Start-Sleep 45
 Confere ((Get-Item "$dados\lastro.db").Length + (Get-Item "$dados\lastro.db-wal" -ErrorAction SilentlyContinue).Length -gt 0) "histórico sendo gravado ($velho bytes no começo)"
@@ -35,7 +42,9 @@ $acl = (Get-Acl $programa).Access | Where-Object { $_.IdentityReference -like '*
 Confere (-not $acl) 'conta comum não escreve na pasta dos programas'
 
 Write-Host 'Por cima da mesma versão'
+& sc.exe config Lastro start= delayed-auto | Out-Null # como nas versões até a 2.4
 Confere ((Roda $Exe @('--ventoinhas')) -eq 0 -and (Get-Service Lastro).Status -eq 'Running') 'reparou e voltou a gravar'
+Confere (SemAtraso) 'e tirou o atraso das versões antigas'
 Confere (@(Get-ChildItem "$dados\backup" -Recurse -Filter lastro.db).Count -ge 1) 'histórico copiado antes'
 
 Write-Host 'Desinstalação'

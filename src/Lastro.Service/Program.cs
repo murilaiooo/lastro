@@ -78,7 +78,7 @@ namespace Lastro.Service
 
     internal sealed class LastroService : ServiceBase
     {
-        private Host? _host;
+        private Host? _host; private Timer? _calm;
         public LastroService() { ServiceName = "Lastro"; CanShutdown = true; CanStop = true; AutoLog = false; }
 
         protected override void OnStart(string[] args)
@@ -86,11 +86,23 @@ namespace Lastro.Service
             using var k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Lastro") ?? throw new InvalidOperationException("Configuração ausente. Rode o instalador.");
             string V(string n) => k.GetValue(n) as string ?? throw new InvalidOperationException($"Configuração {n} ausente.");
             var self = (SecurityIdentifier)new NTAccount(@"NT SERVICE\Lastro").Translate(typeof(SecurityIdentifier));
-            _host = new(V("Dados"), V("Backup"), PipeClient.Installed, new(V("Dono")), self);
+            // Ao ligar o PC, o Lastro passa na frente até as ventoinhas e a tela terem dados. Depois volta a ser discreto
+            Priority(System.Diagnostics.ProcessPriorityClass.High);
+            _calm = new(_ => Priority(System.Diagnostics.ProcessPriorityClass.Normal), null, 60_000, Timeout.Infinite);
+            // O disco do histórico pode aparecer depois do serviço
+            RequestAdditionalTime(120_000);
+            var data = V("Dados");
+            for (var i = 0; i < 240 && !Directory.Exists(data); i++) Thread.Sleep(250);
+            _host = new(data, V("Backup"), PipeClient.Installed, new(V("Dono")), self);
             // Sem gravador não há por que ficar de pé: o SCM reinicia
             _host.Failed += _ => Environment.Exit(1);
         }
-        protected override void OnStop() { _host?.Dispose(); _host = null; }
+        private static void Priority(System.Diagnostics.ProcessPriorityClass p)
+        {
+            try { using var me = System.Diagnostics.Process.GetCurrentProcess(); me.PriorityClass = p; }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { /* sem prioridade, só demora um pouco mais */ }
+        }
+        protected override void OnStop() { _calm?.Dispose(); _host?.Dispose(); _host = null; }
         protected override void OnShutdown() => OnStop();
     }
 }

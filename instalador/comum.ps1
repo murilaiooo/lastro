@@ -9,6 +9,7 @@ $DadosSensores = Join-Path $env:ProgramData 'Lastro-Sensores'
 $Atalho = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Lastro.lnk'
 $Chave = 'HKLM:\SOFTWARE\Lastro'
 $Tarefa = 'Lastro Sensores'
+$Entrada = 'Lastro Icone'
 $SoAdministrador = 'O:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)'
 $Donos = 'S-1-5-32-544', 'S-1-5-18', 'S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464' # administradores, sistema, TrustedInstaller
 
@@ -119,6 +120,18 @@ function Register-Sensores([string]$Sid, [switch]$Sistema) {
     $quem.UserId
 }
 
+# O Windows segura a fila de inicialização por alguns segundos depois da entrada. Por tarefa, o ícone abre logo, sem elevação e na conta de quem entrou.
+# A linha em Run continua: é por ela que a pessoa liga e desliga o Lastro em Aplicativos de inicialização, e o ícone obedece. Se a tarefa falhar, ela basta
+function Register-Entrada {
+    try {
+        Register-ScheduledTask $Entrada -Force -Description 'Abre o ícone do Lastro logo que alguém entra no Windows.' `
+            -Action (New-ScheduledTaskAction -Execute "$Programa\Lastro.Agent.exe" -Argument '--entrada' -WorkingDirectory $Programa) `
+            -Trigger (New-ScheduledTaskTrigger -AtLogOn) -Principal (New-ScheduledTaskPrincipal -GroupId 'S-1-5-32-545' -RunLevel Limited) `
+            -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances Parallel -Priority 4) | Out-Null
+    } catch { Aviso "O ícone vai abrir um pouco depois da entrada no Windows: $_" }
+}
+function Unregister-Entrada { if (Get-ScheduledTask $Entrada -ErrorAction SilentlyContinue) { Unregister-ScheduledTask $Entrada -Confirm:$false } }
+
 # Aplicativos instalados, do Windows: nome, versão e o botão de desinstalar
 function Set-Registrado([string]$Versao) {
     $exe = "$Programa\instalador\Lastro.Instalador.exe"
@@ -134,6 +147,7 @@ function Set-Registrado([string]$Versao) {
 function Remove-Tudo {
     Stop-Tudo
     if (Get-ScheduledTask $Tarefa -ErrorAction SilentlyContinue) { Unregister-ScheduledTask $Tarefa -Confirm:$false }
+    Unregister-Entrada
     if (Get-Service Lastro -ErrorAction SilentlyContinue) { Invoke-Sc delete Lastro }
     Remove-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' Lastro -ErrorAction SilentlyContinue
     foreach ($p in $Programa, $Sensores, $DadosSensores) {
@@ -166,12 +180,14 @@ function Save-Estado([string]$Pasta) {
         Versao = Get-Versao "$Programa\Lastro.Service.exe"
         Tarefa = if ($t) { Export-ScheduledTask -TaskName $Tarefa } else { $null }
         TarefaLigada = [bool]($t -and $t.State -ne 'Disabled')
+        Entrada = [bool](Get-ScheduledTask $Entrada -ErrorAction SilentlyContinue)
         Sensores = Get-Config 'Sensores'
         ControleVentoinhas = Get-Config 'ControleVentoinhas'
     } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $Pasta 'estado.json') -Encoding UTF8
 }
 function Restore-Estado([string]$Pasta) {
     $e = Get-Content -LiteralPath (Join-Path $Pasta 'estado.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($e.Entrada) { Register-Entrada } else { Unregister-Entrada }
     Set-Config 'Sensores' $e.Sensores
     Set-Config 'ControleVentoinhas' $(if ($null -ne $e.ControleVentoinhas) { [int]$e.ControleVentoinhas })
     if ($e.Tarefa) {

@@ -31,7 +31,9 @@ function Start-Service {
     if ($env:ENSAIO_FALHA -and (Get-Versao "$Programa\Lastro.Service.exe") -eq $env:ENSAIO_FALHA) { return }
     Muda 'Servico' 'Running'
 }
-function Get-ScheduledTask { $e = Estado; if ($e.Tarefa) { [pscustomobject]@{ State = $e.TarefaEstado } } }
+function Register-Entrada { Set-Content "$env:ENSAIO\entrada.txt" 'sim' }
+function Unregister-Entrada { Remove-Item "$env:ENSAIO\entrada.txt" -ErrorAction SilentlyContinue }
+function Get-ScheduledTask { if ($args[0] -eq $Entrada) { if (Test-Path "$env:ENSAIO\entrada.txt") { 'sim' }; return }; $e = Estado; if ($e.Tarefa) { [pscustomobject]@{ State = $e.TarefaEstado } } }
 function Export-ScheduledTask { (Estado).Tarefa }
 function Register-ScheduledTask { param([Parameter(Position = 0)]$TaskName, $Xml, $Action, $Trigger, $Principal, $Settings, $Description, [switch]$Force)
     Muda 'Tarefa' $(if ($Xml) { $Xml } else { "nova:$($Action.Execute):$(@($Trigger).Count)" }); Muda 'TarefaEstado' 'Ready' }
@@ -77,6 +79,7 @@ try {
     $e = Le $p
     Confere ((Versao $p) -eq $nova) 'programas novos no lugar'
     Confere ($e.Servico -eq 'Running' -and $e.TarefaEstado -eq 'Running' -and $e.Tarefa -like 'nova:*Lastro.Sensores.exe:2') 'serviço e componente abertos'
+    Confere ((Test-Path "$p\entrada.txt") -and (Get-Content "$p\sc.txt" -Raw) -match 'start= auto depend' -and (Get-Content "$p\sc.txt" -Raw) -notmatch 'delayed') 'serviço sem atraso e ícone na entrada'
     Confere ($e.Config.ControleVentoinhas -eq 1 -and $e.Config.Dados -eq "$p\Dados") 'autorização gravada e pasta de dados mantida'
     Confere (@(Get-ChildItem "$p\Dados\backup" -Recurse -File).Count -eq 2) 'histórico copiado'
     $n = @(Get-ChildItem "$p\Programas" -Directory).Name
@@ -87,6 +90,7 @@ try {
     $e = Le $p
     Confere ((Versao $p) -eq $antiga -and (Get-Content "$p\Programas\Lastro Sensores\Lastro.Sensores.exe") -eq 'antigo') 'programas e componente antigos no lugar'
     Confere ($e.Tarefa -eq '<antiga/>' -and $e.Servico -eq 'Running' -and $e.Config.Sensores -eq 'antes' -and $null -eq $e.Config.ControleVentoinhas) 'tarefa e autorização como eram'
+    Confere (-not (Test-Path "$p\entrada.txt")) 'a tarefa do ícone saiu junto'
     Confere ((Roda $p 'voltar.ps1' '-SemPerguntar') -eq 0 -and (Versao $p) -eq $nova) "e de novo para a $nova"
 
     Write-Host 'Versão nova que não fica de pé'

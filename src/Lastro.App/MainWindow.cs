@@ -437,7 +437,7 @@ internal sealed class MainWindow : Window
         catch (ServiceError e) { Banner("O gravador respondeu: " + e.Message); }
         catch (Exception e) when (e is IOException or TimeoutException or OperationCanceledException or InvalidDataException or UnauthorizedAccessException or ObjectDisposedException)
         {
-            Banner(_view is null ? "O gravador não está respondendo. Esta tela volta sozinha quando ele responder." : "O gravador não está respondendo. O que já estava na tela continua aqui.");
+            Banner(_view is null && Environment.TickCount64 < 180_000 ? "O Lastro está ligando junto com o Windows. Os dados aparecem aqui em alguns segundos." : _view is null ? "O gravador não está respondendo. Esta tela volta sozinha quando ele responder." : "O gravador não está respondendo. O que já estava na tela continua aqui.");
         }
         return false;
     }
@@ -468,7 +468,7 @@ internal sealed class MainWindow : Window
     {
         if (_ticking || WindowState == WindowState.Minimized) return;
         // Tapada, só confere se já voltou a aparecer, mais depressa que a leitura normal
-        var covered = Covered(); Moving.Cover(covered); _tick.Interval = TimeSpan.FromMilliseconds(covered ? 500 : 2000);
+        var covered = Covered(); Moving.Cover(covered); _tick.Interval = TimeSpan.FromMilliseconds(covered || _live is null && _view is null ? 500 : 2000);
         if (covered) return;
         _ticking = true;
         try

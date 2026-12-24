@@ -8,8 +8,9 @@
 #   C:\Program Files\Lastro            programas
 #   C:\Program Files\Lastro Sensores   o componente que roda como administrador
 #   C:\ProgramData\Lastro-Sensores     diário e anotação do componente
-#   Serviço "Lastro"                   conta LocalService, um privilégio, partida automática atrasada
+#   Serviço "Lastro"                   conta LocalService, um privilégio, partida automática, sem atraso
 #   Tarefa "Lastro Sensores"           abre o componente ao ligar o PC
+#   Tarefa "Lastro Icone"              abre o ícone logo na entrada, sem elevação
 #   HKLM\SOFTWARE\Lastro               dono, pastas e autorização das ventoinhas
 #   HKLM\...\CurrentVersion\Run        ícone da bandeja ao entrar, só na primeira instalação
 #   HKLM\...\Uninstall\Lastro          a linha em Aplicativos instalados
@@ -107,7 +108,7 @@ try {
 
     Passo 4 'Criando o serviço que grava o histórico'
     if (-not $servico) { New-Service -Name Lastro -BinaryPathName "`"$Programa\Lastro.Service.exe`"" -DisplayName 'Lastro' -Description 'Grava energia, uso, rede, temperaturas e eventos deste PC. Só local.' -StartupType Automatic | Out-Null }
-    Invoke-Sc config Lastro obj= 'NT AUTHORITY\LocalService' start= delayed-auto
+    Invoke-Sc config Lastro obj= 'NT AUTHORITY\LocalService' start= auto depend= EventLog # sem atraso: até o serviço abrir, quem cuida das ventoinhas é a placa
     Invoke-Sc sidtype Lastro unrestricted
     Invoke-Sc privs Lastro SeChangeNotifyPrivilege
     Invoke-Sc failure Lastro reset= 86400 actions= restart/5000/restart/60000/restart/300000
@@ -128,6 +129,7 @@ try {
 
     if ($PawnIO -and -not (Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services\PawnIO')) { Passo 5 'Instalando o driver PawnIO, do endereço oficial dele'; Install-PawnIO }
     $quem = try { Register-Sensores $Dono } catch { Register-Sensores $Dono -Sistema }
+    Register-Entrada
     if (-not (Test-Path -LiteralPath $Atalho)) { $a = (New-Object -ComObject WScript.Shell).CreateShortcut($Atalho); $a.TargetPath = "$Programa\Lastro.exe"; $a.Save() }
 
     Passo 6 'Abrindo o Lastro e conferindo'

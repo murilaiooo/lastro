@@ -60,6 +60,8 @@ public static class EventLogSource
 /// Uma thread por fornecedor. Se o driver travar, a leitura fica ausente e o laço segue.
 /// Depois de uma falha, tenta abrir de novo após 60 s.
 /// </summary>
+internal static class Opening { public static readonly long At = Environment.TickCount64; }
+
 public sealed class Isolated<TDevice, TReading> : IDisposable where TDevice : class where TReading : class
 {
     private readonly Func<TDevice> _open;
@@ -125,7 +127,9 @@ public sealed class Isolated<TDevice, TReading> : IDisposable where TDevice : cl
                 Error = e.Message;
                 Close();
                 // Reabrir logo cobre um componente que reiniciou. Se insistir em falhar, espaça até um minuto
-                Interlocked.Exchange(ref _retryAt, Environment.TickCount64 + (_wait = Math.Min(60_000, _wait == 0 ? 3000 : _wait * 2)));
+                // Ao ligar o PC, drivers e o componente de sensores ainda estão chegando: no primeiro minuto tenta a cada segundo
+                var now = Environment.TickCount64;
+                Interlocked.Exchange(ref _retryAt, now + (now - Opening.At < 60_000 ? 1000 : _wait = Math.Min(60_000, _wait == 0 ? 3000 : _wait * 2)));
             }
             _done.Release();
         }

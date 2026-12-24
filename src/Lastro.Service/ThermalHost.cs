@@ -267,7 +267,9 @@ public sealed class ThermalHost : IControlWriter, IDisposable
             catch (Exception e) { Event(new(_clock(), null, "leitura", 1, "Térmica, volta perdida: " + e.Message)); }
             var watching = began - Interlocked.Read(ref _watched) < 10_000;
             // Comandando ou com a tela aberta, 1 s. Senão 2 s: os picos continuam aparecendo, e custa a metade
-            var wait = (int)Math.Max(50, (_engine.Active || Measuring || watching ? 1000 : 2000) - (Environment.TickCount64 - began));
+            // Na partida, há um perfil esperando as peças responderem: confere mais depressa
+            var starting = _profile is null && _keep.Wanted is not null && began - _opened < 60_000;
+            var wait = (int)Math.Max(50, (starting ? 250 : _engine.Active || Measuring || watching ? 1000 : 2000) - (Environment.TickCount64 - began));
             _wake.WaitOne(wait);
         }
         StopMeasurement("O serviço está parando");
@@ -380,13 +382,19 @@ public sealed class ThermalHost : IControlWriter, IDisposable
         if (_keep.Wanted is not { } p || Measuring || now < _pauseUntil) return;
         var lost = _profile is null || ProfileKeeper.Lost(p, _engine.Channels);
         string? bad = lost ? WhyNoControl ?? p.Check(inv, CalibratedControls(p)).FirstOrDefault(i => i.Fatal)?.Text : null;
-        if (_keep.Due(now, bad is null, lost)) { _engine.Activate(p, now); _profile = _keep.Revision; }
+        if (_keep.Due(now, bad is null, lost))
+        {
+            _engine.Activate(p, now); _profile = _keep.Revision;
+            if (!_took) Event(new(now, null, "perfil", 0, $"O perfil {p.Name} voltou {(Environment.TickCount64 - _opened) / 1000.0:0.0} s depois de o serviço abrir"));
+            _took = true;
+        }
         else if (_keep.GaveUp && !_gaveUp) { _gaveUp = true; Event(new(now, null, "perfil", 2, $"O perfil {p.Name} caiu várias vezes seguidas. As ventoinhas ficaram com a placa até você ligar o perfil de novo")); }
         if (bad is null) _badSince = -1;
         else if (_badSince < 0) _badSince = now;
         else if (now - _badSince > 120_000 && _saidBad != bad) { _saidBad = bad; Event(new(now, null, "perfil", 1, $"O perfil {p.Name} está esperando: {bad}")); }
     }
     private long _badSince = -1; private string? _saidBad;
+    private readonly long _opened = Environment.TickCount64; private bool _took;
 
     public void Dispose()
     {
