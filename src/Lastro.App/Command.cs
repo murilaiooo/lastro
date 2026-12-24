@@ -12,7 +12,7 @@ internal static class Command
     private static readonly string[] Words = ["--perfil", "--perfil-revisao", "--firmware", "--ventoinha", "--listar", "--sensores", "--estado", "--atualizar", "--compatibilidade", "--ajuda", "--consulta", "--mcp"];
     // As de baixo são para as provas das telas
     private static readonly string[] Window = ["--abrir", "--minimizar", "--fechar-ui", "--tela", "--ocorrencia", "--sem-bandeja", "--dev",
-        "--captura", "--claro", "--escuro", "--largo", "--grande", "--estreito", "--minimo", "--principais", "--rede", "--novas", "--termica", "--auditar", "--so", "--fim", "--filme", "--roteiro", "--parado", "--procurar", "--importar", "--simples", "--completo"];
+        "--captura", "--claro", "--escuro", "--largo", "--grande", "--estreito", "--minimo", "--principais", "--rede", "--novas", "--termica", "--auditar", "--so", "--parte", "--fim", "--filme", "--roteiro", "--parado", "--procurar", "--importar", "--simples", "--completo"];
     /// <summary>Palavra desconhecida também cai aqui: responde que não entendeu, em vez de abrir a janela.</summary>
     public static bool Wanted(string[] a) => a.Any(x => Words.Contains(x) || x.StartsWith("--", StringComparison.Ordinal) && !Window.Contains(x));
 

@@ -92,7 +92,10 @@ internal static class Film
         EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler((m, _) => Popup = m as ContextMenu));
         EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.ClosedEvent, new RoutedEventHandler((_, _) => Popup = null));
         void Paint(string theme) { UserPrefs.Save(UserPrefs.Now with { Theme = theme }); w.Retheme(); }
-        foreach (var s in All.Where(s => s.Full == Mode.Full && (only is null || only.Contains(s.File))))
+        // --parte n: de oito em oito cenas. O gravador para sozinho depois de uns 2.400 retratos no mesmo processo
+        var args = Environment.GetCommandLineArgs(); var part = Array.IndexOf(args, "--parte") is > 0 and var k ? int.Parse(args[k + 1]) : 0;
+        var scenes = All.Where(s => s.Full == Mode.Full && (only is null || only.Contains(s.File))).ToArray();
+        foreach (var s in part > 0 ? scenes.Chunk(8).ElementAtOrDefault(part - 1) ?? [] : scenes)
         {
             if (s.Light) Paint("claro");
             w.Set(Period.Of(s.Period ?? "Últimas 24 horas")); w.Go(s.Page, null, s.Deep); await Task.Delay(2500); if (s.Tab is { } tab) { w.Shown!.Tab(tab); await Task.Delay(2500); }
