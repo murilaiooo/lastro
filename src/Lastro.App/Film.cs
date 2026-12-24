@@ -39,12 +39,12 @@ internal static class Film
         new("simples-inicio-claro", "Visão geral", "espera:1200;passa;clica:Equilibrado;espera:1800", Light: true),
         new("painel-claro", "Visão geral", "espera:900;passa;rola:300;espera:900", Full: true, Light: true),
         new("painel", "Visão geral", "espera:900;passa;rola:300;espera:900", Full: true),
-        new("ventoinhas-comando", "Ventoinhas", "espera:900;passa;rola:260;espera:900", Full: true),
+        new("ventoinhas-comando", "Ventoinhas", "espera:700;menu:Opções de|;espera:600;rola:260;espera:900;rola:-260;espera:300", "Agora", true),
         new("ventoinhas-perfis", "Ventoinhas", "espera:900;clica:Novo perfil;espera:1800", "Perfis", true),
-        new("ventoinhas-calibracao", "Ventoinhas", "espera:900;clica:Atualizar;espera:900;clica:Continuar;espera:1800", "Configurar", true),
-        new("ventoinhas-inicio", "Ventoinhas", "espera:900;clica:Equilibrado;espera:1200;rola:360;espera:1200", Full: true),
-        new("ventoinhas-curvas", "Ventoinhas", "espera:600;clica:Editar ;espera:1000;ponto:24;espera:900;ponto:-24;espera:700", Full: true),
-        new("ventoinhas-detalhe", "Ventoinhas", "espera:600;clica:Voltar para todas;espera:700;menu:Opções de|Limites e proteção;espera:1100;rola:200;espera:900", Full: true),
+        new("ventoinhas-inicio", "Ventoinhas", "espera:900;clica:Equilibrado;espera:1200;rola:360;espera:1200", "Agora", true),
+        new("ventoinhas-curvas", "Ventoinhas", "espera:600;clica:Editar ;espera:1000;ponto:24;espera:900;ponto:-24;espera:700", "Agora", true),
+        new("ventoinhas-detalhe", "Ventoinhas", "espera:600;clica:Voltar para todas;espera:700;menu:Opções de|Limites e proteção;espera:1100;rola:200;espera:900", "Agora", true),
+        new("ventoinhas-calibracao", "Ventoinhas", "espera:900;clica:Continuar;espera:1300;clica:Voltar;espera:1300", "Configurar", true),
         new("temperaturas", "Temperaturas", "espera:900;passa;rola:240;espera:900", Full: true),
         new("temperaturas-alertas", "Temperaturas", "espera:900;linha:0;espera:1200;linha:2;espera:1000", "Alertas", true),
         new("hardware", "Hardware", "espera:900;passa;rola:240;espera:900", Full: true),
@@ -148,6 +148,7 @@ internal static class Film
                 var (label, option) = arg.Split('|') is [var one, var two] ? (one, two) : (arg, "");
                 if (!await Do(w, root, "clica:" + label)) return false;
                 await Task.Delay(700); if (Popup is not { } open) return false;
+                if (option.Length == 0) { await Task.Delay(1100); open.IsOpen = false; return true; }
                 if (open.Items.OfType<MenuItem>().FirstOrDefault(x => Equals(x.Header, option)) is not { } item) { open.IsOpen = false; return false; }
                 var spot = ((FrameworkElement)open.PlacementTarget).TranslatePoint(new(0, ((FrameworkElement)open.PlacementTarget).ActualHeight + 4), root); var inside = item.TranslatePoint(new(item.ActualWidth / 2, item.ActualHeight / 2), open);
                 await Glide(new(spot.X + inside.X, spot.Y + inside.Y)); _press = 1; await Task.Delay(300); item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); open.IsOpen = false; return true;
