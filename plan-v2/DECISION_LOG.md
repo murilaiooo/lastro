@@ -219,3 +219,5 @@ Resultados e correções em [AUDIT_REPORT.md](AUDIT_REPORT.md), seção "Segunda
 **24/12/2026, fechar é fechar.** O menu do ícone só fechava o ícone, e o resto seguia aberto. Agora ele fecha janela, serviço e componente, com as ventoinhas devolvidas antes, e diz isso ao perguntar. Pausar continua no menu para quem só quer parar de gravar.
 
 **24/12/2026, uma marca só.** O ícone dos programas ainda era o desenho antigo, e a janela do instalador já mostrava a marca de quatro barras. Os dois arquivos de ícone passam a sair de `tools/icone/icone.py`, com cada tamanho pequeno desenhado nos pixels dele.
+
+**24/12/2026, bancada no próprio Windows.** `tools/bancada/abrir.ps1` prova instalação, atualização, falha com volta e desinstalação na Área Restrita do Windows, sem internet e sem programa novo. Achou duas coisas: a janela do instalador passava da tela num notebook pequeno com letra ampliada (agora diminui inteira) e uma instalação cortada deixava 140 MB em Arquivos de Programas (a seguinte apaga). Não prova ventoinhas, luzes nem sensores.

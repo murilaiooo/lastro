@@ -22,8 +22,13 @@ Stop-Job $mata; Remove-Job $mata
 Confere (Limpo) 'e o PC ficou como estava'
 Confere (-not (Test-Path $dados)) 'sem pasta de histórico sobrando'
 
+# Sobra de uma instalação que a falta de luz cortou: a velha sai, a de agora há pouco pode estar em uso e fica
+$sobra = "$env:ProgramFiles\Lastro.preparo-20260101-000000-pacote"; $nova = "$env:ProgramFiles\Lastro.preparo-20260101-000001-pacote"
+New-Item -ItemType Directory $sobra, $nova | Out-Null; (Get-Item $sobra).CreationTime = (Get-Date).AddHours(-3)
+
 Write-Host 'Instalação limpa'
 Confere ((Roda $Exe @('--ventoinhas'; if ($Driver) { '--driver' })) -eq 0) 'instalou'
+Confere (-not (Test-Path $sobra) -and (Test-Path $nova)) 'sobra de instalação cortada apagada, e só ela'; Remove-Item $nova -ErrorAction SilentlyContinue
 Confere ((Get-Service Lastro).Status -eq 'Running') 'gravador aberto'
 Confere ((Get-ScheduledTask 'Lastro Sensores').State -eq 'Running') 'componente de sensores aberto'
 Confere ((Get-CimInstance Win32_Service -Filter "Name='Lastro'").StartName -eq 'NT AUTHORITY\LocalService') 'gravador em conta sem privilégio'

@@ -59,6 +59,7 @@ internal static class Work
             // Nasce fechada: conta comum não escreve onde o administrador vai executar
             var acl = new DirectorySecurity(); acl.SetSecurityDescriptorSddlForm("O:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)");
             Directory.CreateDirectory(folder, acl);
+            Leftovers(folder);
             string script; var more = new List<string>();
             if (o.Remove)
             {
@@ -87,6 +88,18 @@ internal static class Work
         }
         catch (Exception e) { say("@erro|" + e.Message); return 1; }
         finally { if (folder is not null) Clean(folder, o.Remove); }
+    }
+
+    /// <summary>Se a luz caiu no meio de uma instalação, a pasta de passagem dela ficou. Uma hora de idade separa a sobra de uma instalação aberta agora.</summary>
+    private static void Leftovers(string mine)
+    {
+        try
+        {
+            foreach (var d in new DirectoryInfo(Programs).GetDirectories("Lastro.preparo-*-pacote"))
+                if (Regex.IsMatch(d.Name, @"^Lastro\.preparo-\d{8}-\d{6}-pacote$") && !d.FullName.Equals(mine, StringComparison.OrdinalIgnoreCase) && DateTime.UtcNow - d.CreationTimeUtc > TimeSpan.FromHours(1) && !d.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                    try { d.Delete(true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* fica para a próxima */ }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* limpar não pode impedir de instalar */ }
     }
 
     private static int Script(string file, string owner, List<string> more, Action<string> say)

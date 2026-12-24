@@ -31,7 +31,8 @@ function Publica([string]$Texto) { [IO.File]::WriteAllText($aviso, $Texto) }
 $servidor = Start-Job -ArgumentList $site { param($site)
     $l = [Net.HttpListener]::new(); $l.Prefixes.Add('http://localhost:8765/'); $l.Start()
     while ($true) {
-        $c = $l.GetContext(); $f = Join-Path $site $c.Request.Url.AbsolutePath.TrimStart('/')
+        $c = $l.GetContext(); if ($c.Request.Url.AbsolutePath -eq '/fim') { $c.Response.Close(); break }
+        $f = Join-Path $site $c.Request.Url.AbsolutePath.TrimStart('/')
         try { if (Test-Path -LiteralPath $f -PathType Leaf) { $s = [IO.File]::OpenRead($f); $c.Response.ContentLength64 = $s.Length; $s.CopyTo($c.Response.OutputStream); $s.Dispose() } else { $c.Response.StatusCode = 404 } } catch { }
         try { $c.Response.Close() } catch { }
     } }
@@ -80,6 +81,8 @@ Confere ($r.Codigo -eq 0) 'a janela da instalação abriu'
 # Na falha, a janela fica aberta e conta o que houve
 $t = Espera { "$(Get-Content $diario -Encoding UTF8 -ErrorAction SilentlyContinue)" -match 'voltou a rodar|volta tamb' } 180
 Conta; Confere ($null -ne $t -and (Instalando)) "a falha foi contada na janela, em $t s"
+# A parte elevada ainda apaga a pasta de passagem depois de contar a falha
+Confere ($null -ne (Espera { -not (Test-Path "$env:ProgramFiles\Lastro.preparo-*-pacote") } 30)) 'a pasta de passagem foi apagada'
 Get-Process 'Instalar-Lastro-*' -ErrorAction SilentlyContinue | Stop-Process -Force
 Stop-Job $mata; Remove-Job $mata
 $t = Espera { (Get-Service Lastro).Status -eq 'Running' } 60
@@ -95,6 +98,8 @@ Confere ($null -ne (Espera { (Get-Service Lastro).Status -eq 'Running' -and (Abe
 Confere ($null -ne (Espera { Aberto 'Lastro' } 30)) 'e o Lastro abriu de novo sozinho'
 Confere ((Get-ItemProperty 'HKLM:\SOFTWARE\Lastro').ControleVentoinhas -eq 1) 'a escolha das ventoinhas continuou'
 Confere ((Pede '--versao-nova').Texto -like '*é a mais nova*') 'e não oferece a mesma versão de novo'
-Stop-Job $servidor; Remove-Job $servidor -Force
+# Parar o trabalho enquanto ele espera um pedido ficaria preso: ele sai sozinho com este
+try { Invoke-WebRequest 'http://localhost:8765/fim' -UseBasicParsing -TimeoutSec 5 | Out-Null } catch { }
+Wait-Job $servidor -Timeout 10 | Out-Null; Remove-Job $servidor -Force
 Write-Host $(if ($falhas) { "$falhas falhas" } else { 'Sem falhas' })
 exit $falhas

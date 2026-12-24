@@ -75,7 +75,7 @@ internal sealed class MainWindow : Window
     public MainWindow(PipeClient pipe, string[] args)
     {
         (_pipe, _livePipe) = (pipe, PipeClient.FromArgs(args));
-        (Title, MinWidth, MinHeight, Width, Height) = ("Lastro", 750, 500, Math.Min(1440, SystemParameters.WorkArea.Width * .9), Math.Min(920, SystemParameters.WorkArea.Height * .92));
+        (Title, MinWidth, MinHeight, Width, Height) = ("Lastro", Math.Min(750, SystemParameters.WorkArea.Width), Math.Min(500, SystemParameters.WorkArea.Height), Math.Min(1440, SystemParameters.WorkArea.Width * .9), Math.Min(920, SystemParameters.WorkArea.Height * .92));
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         UseLayoutRounding = true;
         SetResourceReference(BackgroundProperty, "Back");

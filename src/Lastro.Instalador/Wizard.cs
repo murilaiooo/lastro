@@ -49,7 +49,10 @@ internal sealed class Wizard : Window
         Icon = BitmapFrame.Create(new Uri("pack://application:,,,/lastro.ico"));
         TextOptions.SetTextFormattingMode(this, TextFormattingMode.Ideal);
         _close = Glyph("\uE8BB", "Fechar", Close); _close.HorizontalAlignment = HorizontalAlignment.Right; _close.VerticalAlignment = VerticalAlignment.Top;
-        Content = new Grid { Children = { _sea, _page, _close } };
+        var all = new Grid { Children = { _sea, _page, _close } }; Content = all;
+        // Notebook com letra ampliada pode ter menos de 600 de altura útil: a janela inteira diminui junto, sem cortar botão
+        var fit = Fit(_shots && Environment.GetEnvironmentVariable("LASTRO_TELA_ENSAIO") is { } z ? Size.Parse(z) : SystemParameters.WorkArea.Size);
+        if (fit < 1) (all.LayoutTransform, Width, Height) = (new ScaleTransform(fit, fit), 880 * fit, 600 * fit);
         MouseLeftButtonDown += (_, e) => { if (e.ButtonState == MouseButtonState.Pressed) DragMove(); };
         Closed += (_, _) => _held?.Dispose(); Closing += (_, e) => { if (_busy) e.Cancel = true; };
         SourceInitialized += (_, _) => { var round = 2; _ = DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 33, ref round, 4); };
@@ -57,6 +60,8 @@ internal sealed class Wizard : Window
         if (_shots) { (WindowStartupLocation, Left, Top, ShowInTaskbar) = (WindowStartupLocation.Manual, -9000, 0, false); Loaded += async (_, _) => await Shoot(shots!); }
         if (_update) { _order.Driver = false; Loaded += (_, _) => Run(); Working(); } else if (remove) Goodbye(); else Welcome();
     }
+
+    private static double Fit(Size area) => Math.Max(.5, Math.Min(1, Math.Min((area.Width - 16) / 880, (area.Height - 16) / 600)));
 
     // Páginas -----------------------------------------------------------------------------------------
     private void Welcome()
