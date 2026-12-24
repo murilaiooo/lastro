@@ -110,7 +110,7 @@ internal sealed class MainWindow : Window
             await Dispatcher.InvokeAsync(Close);
         };
         Closed += (_, _) => { _tick.Stop(); _pipe.Dispose(); _livePipe.Dispose(); };
-        if (args.Contains("--captura")) (WindowStartupLocation, Left, Top, ShowInTaskbar, ShowActivated, Width, Height) = (WindowStartupLocation.Manual, -9000, 0, false, false, args.Contains("--grande") ? 2560 : args.Contains("--largo") ? 1920 : args.Contains("--minimo") ? 750 : args.Contains("--estreito") ? 980 : 1280, args.Contains("--grande") ? 1390 : args.Contains("--largo") ? 1032 : args.Contains("--minimo") ? 500 : args.Contains("--estreito") ? 640 : 820);
+        if (args.Contains("--captura")) (WindowStartupLocation, Left, Top, ShowInTaskbar, ShowActivated, Width, Height) = (WindowStartupLocation.Manual, args.Contains("--roteiro") && Film.Cloud ? 0 : -9000, 0, false, false, args.Contains("--grande") ? 2560 : args.Contains("--largo") ? 1920 : args.Contains("--minimo") ? 750 : args.Contains("--estreito") ? 980 : 1280, args.Contains("--grande") ? 1390 : args.Contains("--largo") ? 1032 : args.Contains("--minimo") ? 500 : args.Contains("--estreito") ? 640 : 820);
     }
 
     // Montagem ------------------------------------------------------------------------------
@@ -743,7 +743,7 @@ internal sealed class MainWindow : Window
         {
             FrameworkElement _root = part ?? this._root; var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)_root.ActualWidth, (int)_root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
             var v = new DrawingVisual();
-            using (var dc = v.RenderOpen()) { dc.DrawRectangle((Brush)Application.Current.Resources["Back"], null, new(0, 0, bmp.Width, bmp.Height)); dc.DrawRectangle(new VisualBrush(_root) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new(0, 0, bmp.Width, bmp.Height), Stretch = Stretch.None }, null, new(0, 0, bmp.Width, bmp.Height)); }
+            using (var dc = v.RenderOpen()) { dc.DrawRectangle((Brush)Application.Current.Resources["Back"], null, new(0, 0, bmp.Width, bmp.Height)); dc.DrawRectangle(new VisualBrush(_root) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new(0, 0, bmp.Width, bmp.Height), Stretch = Stretch.None }, null, new(0, 0, bmp.Width, bmp.Height)); if (part is null) Film.Draw(dc); }
             bmp.Render(v);
             var png = new System.Windows.Media.Imaging.PngBitmapEncoder();
             png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
@@ -756,6 +756,7 @@ internal sealed class MainWindow : Window
         if (Environment.GetCommandLineArgs().Contains("--novas")) { await CaptureNew(Shot); Close(); return; }
         // --so "Ventoinhas,Rede": uma parte das telas, para conferir depressa
         var only = Environment.GetCommandLineArgs() is var given && Array.IndexOf(given, "--so") is > 0 and var o && o + 1 < given.Length ? given[o + 1].Split(',') : null;
+        if (given!.Contains("--roteiro")) { await Film.Run(this, _root, f => Picture(f), dir, only); Close(); return; }
         if (!Mode.Full)
         {
             if (Array.IndexOf(given!, "--parado") is > 0 and var still && still + 1 < given!.Length) { Go(given[still + 1]); await Task.Delay(75_000); Close(); return; } // para medir o custo da tela aberta

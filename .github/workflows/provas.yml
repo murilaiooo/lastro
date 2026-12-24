@@ -3,7 +3,7 @@
 name: Provas
 on:
   push:
-    branches: [lastro-2.0, 'obra/**']
+    branches: [lastro-2.0, 'obra/**', '!obra/telas']
     paths-ignore: ['**.md', 'docs/imagens/**']
   pull_request:
 permissions:

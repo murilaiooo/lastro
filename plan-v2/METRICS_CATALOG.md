@@ -201,6 +201,6 @@ Fonte de verdade sobre o significado de cada número. Nenhum número aparece na 
 | B3 | Potência da bateria | O que entra ou sai agora. Sem informação do firmware, não há valor | W | I | a mesma | 5 s |
 | B4 | Tempo restante | Previsão do próprio Windows, só fora da tomada | min | E | `GetSystemPowerStatus` | 5 s |
 | B5 | Cargas completas | Contagem do firmware. Zero é tratado como não informado | contagem | I | a mesma de B1 | 5 s |
-| C1 zona | Interior do notebook | Zona térmica que o firmware declara. Não se sabe de que peça é | °C | I | contador "Thermal Zone Information" | 10 s |
-| L14 | Uso de vídeo pelo Windows | Motor mais ocupado da placa, somando os programas. Para placa que não é NVIDIA | % | C | contador "GPU Engine" | 2 s |
-| L15 | Temperatura de vídeo pelo Windows | O que o driver informa ao Windows. Zero é tratado como não informado | °C | I | `D3DKMTQueryAdapterInfo` | 2 s |
+| C1 zona | Interior do notebook | Zona térmica que o firmware declara. Não se sabe de que peça é | °C | I | contador "Thermal Zone Information" | 5 s |
+| L14 | Uso de vídeo pelo Windows | Motor mais ocupado da placa, somando os programas. Para placa que não é NVIDIA | % | C | contador "GPU Engine" | 5 s |
+| L15 | Temperatura de vídeo pelo Windows | O que o driver informa ao Windows. Zero é tratado como não informado | °C | I | `D3DKMTQueryAdapterInfo` | 5 s |

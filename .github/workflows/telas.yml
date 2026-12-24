@@ -1,0 +1,60 @@
+# Grava as telas da página do projeto, em uso, sempre com dados inventados. O resultado sai como anexo, para alguém olhar antes de publicar.
+name: Telas
+on:
+  push:
+    branches: ['obra/telas']
+permissions:
+  contents: read
+concurrency:
+  group: telas
+  cancel-in-progress: true
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+jobs:
+  gravar:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        modo: [simples, completo, notebook]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Compilar
+        shell: pwsh
+        run: |
+          foreach ($p in 'src/Lastro.App', 'tools/Lastro.Vitrine') { dotnet build $p -c Release --nologo -v q; if ($LASTEXITCODE) { exit 1 } }
+      - name: Gravar
+        shell: pwsh
+        run: ./tools/telas/gravar.ps1 -Modo ${{ matrix.modo }} -Saida .local/telas
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: quadros-${{ matrix.modo }}
+          path: .local/telas
+          retention-days: 3
+  animar:
+    needs: gravar
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: quadros
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: sh tools/telas/animar.sh quadros gifs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gifs
+          path: gifs
+          retention-days: 5
