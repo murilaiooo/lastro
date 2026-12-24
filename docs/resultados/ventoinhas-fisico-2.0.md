@@ -100,3 +100,5 @@ Cerca de 50 minutos de carga real, sem outro programa de ventoinhas. Números li
 | Processador gasto por todos os processos do Lastro | 4,6 % de um núcleo, 0,15 % do total de 32 |
 
 **Defeito achado.** Outro programa de hardware segura a trava comum do barramento do processador por até 244 ms, em cerca de 8 % das tentativas. O Lastro esperava 200 ms e perdia a leitura. As ventoinhas seguiram no último comando, como previsto, mas a temperatura sumia da tela. Na 2.4.0 a espera é de 700 ms, e a tela usa o sensor da placa-mãe quando o principal atrasa. **A correção ainda não foi provada em hardware.**
+
+Depois que esse programa foi removido, 367 tentativas com o PC parado não tiveram nenhuma espera. Antes, eram 21 acima de 200 ms em 269. Falta repetir sob carga.

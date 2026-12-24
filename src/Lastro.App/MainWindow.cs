@@ -658,13 +658,25 @@ internal sealed class MainWindow : Window
                 File.WriteAllLines(Path.Combine(dir, n + ".csv"), rows);
             }
             if (Environment.GetCommandLineArgs().Contains("--fim") && Find<ScrollViewer>(_page!, x => x.ScrollableHeight > 0) is { } end) { end.ScrollToEnd(); await Task.Delay(400); }
+            // --filme 90,80: noventa quadros, um a cada 80 ms, para as animações da página do projeto
+            if (Environment.GetCommandLineArgs() is var film && Array.IndexOf(film, "--filme") is > 0 and var at && at + 1 < film.Length && film[at + 1].Split(',') is [var many, var every])
+            {
+                Directory.CreateDirectory(Path.Combine(dir, n)); var begin = Environment.TickCount64;
+                for (var i = 0; i < int.Parse(many); i++) { await Picture(Path.Combine(dir, n, $"{i:000}.png")); await Task.Delay((int)Math.Max(1, begin + (i + 1L) * int.Parse(every) - Environment.TickCount64)); }
+                File.WriteAllText(Path.Combine(dir, n, "ms.txt"), ((Environment.TickCount64 - begin) / int.Parse(many)).ToString());
+                return;
+            }
+            await Picture(Path.Combine(dir, n + ".png"));
+        }
+        async Task Picture(string file)
+        {
             var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)_root.ActualWidth, (int)_root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
             var v = new DrawingVisual();
             using (var dc = v.RenderOpen()) { dc.DrawRectangle((Brush)Application.Current.Resources["Back"], null, new(0, 0, bmp.Width, bmp.Height)); dc.DrawRectangle(new VisualBrush(_root) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new(0, 0, bmp.Width, bmp.Height), Stretch = Stretch.None }, null, new(0, 0, bmp.Width, bmp.Height)); }
             bmp.Render(v);
             var png = new System.Windows.Media.Imaging.PngBitmapEncoder();
             png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
-            await using var f = File.Create(Path.Combine(dir, n + ".png"));
+            await using var f = File.Create(file);
             png.Save(f);
         }
         await Task.Delay(2500);

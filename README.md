@@ -2,9 +2,9 @@
 
 Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. A internet só é usada quando você clica para procurar ou instalar atualizações.
 
-![Início do Lastro: uma frase diz se está tudo certo, e oito cartões mostram o resto](docs/imagens/simples-inicio.png)
+![Início do Lastro ao vivo: uma frase diz se está tudo certo, e oito cartões com gráfico mostram o resto](docs/imagens/inicio.gif)
 
-*Todas as telas desta página usam dados inventados e uma placa simulada. Nenhum número é de um PC real.*
+*Todas as telas desta página usam dados inventados e uma placa simulada. Nenhum número é de um PC real. As animações dos gráficos estão aceleradas dez vezes.*
 
 ## Estado da 2.4.0
 
@@ -34,6 +34,8 @@ Vale para a versão 2.4.0. O sinal 🧪 marca o que está pronto, mas **ainda fa
 
 ### Ventoinhas
 
+![Ventoinhas com o modo Silencioso ligado: a rotação sobe quando o PC esquenta](docs/imagens/ventoinhas.gif)
+
 - Rotação de cada ventoinha ao vivo, com gráfico e histórico
 - Modos prontos: Automático do PC, Silencioso, Equilibrado e Refrigerado
 - Velocidade fixa ou curva para cada ventoinha
@@ -46,7 +48,21 @@ Vale para a versão 2.4.0. O sinal 🧪 marca o que está pronto, mas **ainda fa
 
 O comando passou em seis ventoinhas reais, com falhas provocadas de propósito ([resultado](docs/resultados/ventoinhas-fisico-2.0.md)). Reiniciar passou uma vez: as curvas voltaram sozinhas. Ainda faltam suspender, hibernar e o uso por vários dias. **Não troque seu controle de ventoinhas por ele ainda.** Só uma placa-mãe é aceita para comandar: veja [Funciona no meu PC?](#funciona-no-meu-pc).
 
+<details>
+<summary>Mais telas de ventoinhas</summary>
+
+| | |
+| --- | --- |
+| **Escolher um modo**<br>![Escolher um modo](docs/imagens/simples-ventoinhas.png) | **Um cartão por ventoinha**<br>![Um cartão por ventoinha](docs/imagens/ventoinhas-comando.png) |
+| **Curva com o ponto de agora**<br>![Curva com o ponto de agora](docs/imagens/ventoinhas-curvas.png) | **Ajustes de uma ventoinha**<br>![Ajustes de uma ventoinha](docs/imagens/ventoinhas-detalhe.png) |
+| **Escolha inicial**<br>![Escolha inicial](docs/imagens/ventoinhas-inicio.png) | **Perfis guardados**<br>![Perfis guardados](docs/imagens/ventoinhas-perfis.png) |
+| **Calibração em etapas**<br>![Calibração em etapas](docs/imagens/ventoinhas-calibracao.png) | |
+
+</details>
+
 ### Temperaturas
+
+![Temperaturas ao vivo: cada peça com uma palavra e um gráfico](docs/imagens/temperaturas.gif)
 
 - Processador, placa de vídeo, placa-mãe, SSD e HD, conforme o que cada peça informa
 - Uma palavra para cada peça: normal, quente ou muito quente
@@ -55,7 +71,18 @@ O comando passou em seis ventoinhas reais, com falhas provocadas de propósito (
 - Alertas por sensor: acima, abaixo, parado ou sem leitura
 - Temperatura dos pentes de memória DDR5
 
+<details>
+<summary>Mais telas de temperaturas</summary>
+
+| | |
+| --- | --- |
+| **Todos os sensores**<br>![Todos os sensores](docs/imagens/temperaturas.png) | **Alertas por sensor**<br>![Alertas por sensor](docs/imagens/temperaturas-alertas.png) |
+
+</details>
+
 ### Peças e discos
+
+![Peças: a ficha de cada uma e a saúde dos discos](docs/imagens/simples-pecas.png)
 
 - Uso do processador, da placa de vídeo e da memória, com histórico
 - Velocidade (clock) do processador e da placa de vídeo, e o uso de cada núcleo
@@ -65,7 +92,20 @@ O comando passou em seis ventoinhas reais, com falhas provocadas de propósito (
 - Lista das peças, da BIOS e dos drivers, com o que mudou
 - 🧪 Tensões medidas pela placa-mãe, ao vivo: 12 V, 5 V, 3,3 V, processador e memória. Sem histórico, e só na placa conferida
 
+<details>
+<summary>Mais telas de peças e discos</summary>
+
+| | |
+| --- | --- |
+| **Resumo**<br>![Resumo](docs/imagens/hardware.png) | **Processador**<br>![Processador](docs/imagens/hardware-processador.png) |
+| **Placa de vídeo**<br>![Placa de vídeo](docs/imagens/hardware-video.png) | **Memória**<br>![Memória](docs/imagens/hardware-memoria.png) |
+| **Discos**<br>![Discos](docs/imagens/hardware-discos.png) | **Espaço e saúde dos discos**<br>![Espaço e saúde dos discos](docs/imagens/armazenamento.png) |
+
+</details>
+
 ### Luzes
+
+![Luzes: o desenho se move entre as ventoinhas, igual ao que vai para o PC](docs/imagens/luzes.gif)
 
 - 21 desenhos que usam todas as ventoinhas como uma tela só, cada uma com o seu papel. No eclipse, a de cima é o Sol, a de baixo é o horizonte e as de trás são o céu com estrelas. No prisma, a luz branca vem de trás e se abre em cores na frente. Tem também lâmpada de lava, buraco negro, maré, vaga-lumes, seda, aurora e outros
 - Cada desenho tem as suas próprias cores. Em 16 deles dá para trocar pela sua, e o Lastro cria sombra, vizinha e brilho a partir dela
@@ -80,13 +120,26 @@ Os desenhos precisam do ícone do Lastro aberto.
 
 Funciona na MSI MAG B650 TOMAHAWK WIFI. A placa aceitou e confirmou os efeitos testados. Não precisa do programa do fabricante: se ele estiver aberto, manda nas mesmas luzes, e vale a última mudança. Outra placa-mãe ainda não tem luzes no Lastro. Luzes de memória, teclado e mouse ficam de fora.
 
+<details>
+<summary>Mais telas de luzes</summary>
+
+| | |
+| --- | --- |
+| **Todos os efeitos**<br>![Todos os efeitos](docs/imagens/luzes-avancado.png) | **Onde ficam as suas ventoinhas**<br>![Onde ficam as suas ventoinhas](docs/imagens/simples-luzes-lugares.png) |
+
+</details>
+
 ### Ajustes
+
+![Regras: plano de energia, prioridade e núcleos para cada programa](docs/imagens/simples-regras.png)
 
 - 🧪 Limite de potência de placas GeForce, na faixa que a placa aceita, com volta ao padrão em um clique. Some ao reiniciar e não funciona com outro programa de ajuste da placa aberto
 - 🧪 Velocidade máxima (clock) de placas GeForce, com as mesmas regras. Acima da velocidade de fábrica o Lastro não vai
 - 🧪 Regras por programa: plano de energia, prioridade e metade dos núcleos. O plano volta quando o programa fecha, com aviso se ele apagar a tela ou suspender o PC
 
 ### Drivers e atualizações
+
+![Drivers: situação, versão instalada e versão mais nova](docs/imagens/simples-drivers.png)
 
 - Uma tela só de drivers: situação, versão instalada, data e versão mais nova que se conhece
 - Procura no Windows Update e, para placas GeForce, na própria NVIDIA
@@ -98,7 +151,18 @@ Funciona na MSI MAG B650 TOMAHAWK WIFI. A placa aceitou e confirmou os efeitos t
 
 Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela diz onde procurou. A atualização de um programa foi testada de verdade; a instalação de drivers ainda não.
 
+<details>
+<summary>Mais telas de atualizações</summary>
+
+| | |
+| --- | --- |
+| **Programas com versão nova**<br>![Programas com versão nova](docs/imagens/simples-atualizar.png) | |
+
+</details>
+
 ### Energia
+
+![Energia medida e custo](docs/imagens/energia.png)
 
 - Consumo medido do processador e da placa de vídeo, que não é o do PC inteiro
 - Custo na conta de luz, com o seu preço do kWh
@@ -106,20 +170,45 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 ### Internet
 
+![Internet ao vivo: velocidade de agora e quem usou](docs/imagens/internet.gif)
+
 - Velocidade de agora, baixando e enviando
 - Quanto cada programa usou, com histórico
 - 🧪 Bloquear a internet de um programa, pelo Firewall do Windows, e liberar em um clique
 - 🧪 Aviso quando um programa usa a internet pela primeira vez: opcional, desligado de fábrica
 - Domínios com que cada programa falou: opcional, desligado de fábrica e guardado só no PC
 
+<details>
+<summary>Mais telas de internet</summary>
+
+| | |
+| --- | --- |
+| **Tráfego por aplicativo**<br>![Tráfego por aplicativo](docs/imagens/rede.png) | **Bloquear um programa**<br>![Bloquear um programa](docs/imagens/simples-bloquear.png) |
+| **Destinos, opcional**<br>![Destinos, opcional](docs/imagens/rede-destinos.png) | |
+
+</details>
+
 ### Programas e uso
+
+![Programas: os mais usados e os que mais exigiram do PC](docs/imagens/simples-programas.png)
 
 - Tempo com cada programa na frente
 - Quanto cada um exigiu de processador, placa de vídeo, memória e disco
 - Tempo de PC ligado, em uso e sem ninguém
 - Mapa de uso por hora e linha do tempo do dia
 
+<details>
+<summary>Mais telas de uso</summary>
+
+| | |
+| --- | --- |
+| **Detalhe de cada aplicativo**<br>![Detalhe de cada aplicativo](docs/imagens/aplicativos.png) | **Uso por hora e linha do tempo**<br>![Uso por hora e linha do tempo](docs/imagens/atividade.png) |
+
+</details>
+
 ### Jogos
+
+![Comparação de duas medições de um jogo](docs/imagens/jogos-comparar.png)
 
 - Lista de partidas, com duração, temperatura e potência
 - 🧪 Quadros por segundo (FPS), 1 % mais baixo e engasgos
@@ -127,7 +216,18 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 - 🧪 Medição de um trecho e comparação de antes e depois
 - 🧪 Texto entregue a um programa de sobreposição que você já use, para tela cheia exclusiva
 
+<details>
+<summary>Mais telas de jogos</summary>
+
+| | |
+| --- | --- |
+| **Partidas**<br>![Partidas](docs/imagens/jogos.png) | **Ajustes dos números por cima do jogo**<br>![Ajustes dos números por cima do jogo](docs/imagens/sobreposicao.png) |
+
+</details>
+
 ### Histórico e problemas
+
+![Histórico: resumo do período e problemas registrados](docs/imagens/simples-historico.png)
 
 - Desligamentos inesperados, travamentos e erros do Windows
 - O que acontecia no PC antes e depois de cada problema, sem afirmar a causa
@@ -136,7 +236,19 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 - Relatório do período e dia a dia, para copiar ou salvar em planilha (CSV)
 - Falta de leitura aparece como falta, nunca como zero
 
+<details>
+<summary>Mais telas de histórico</summary>
+
+| | |
+| --- | --- |
+| **Antes e depois de um problema**<br>![Antes e depois de um problema](docs/imagens/saude.png) | **Cada vez que o PC ficou ligado**<br>![Cada vez que o PC ficou ligado](docs/imagens/sessoes.png) |
+| **Relatório do período**<br>![Relatório do período](docs/imagens/relatorios.png) | |
+
+</details>
+
 ### Avisos e ícone ao lado do relógio
+
+![Escolha dos avisos e do ícone](docs/imagens/config-avisos.png)
 
 - Peça quente, ventoinha parada, disco enchendo, disco com a saúde pior, PC que desligou sozinho e gravação parada
 - Temperaturas em ícones ao lado do relógio
@@ -145,18 +257,43 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 ### Aparência e facilidade
 
+![Início no tema claro](docs/imagens/simples-inicio-claro.png)
+
 - Modo simples, com nove telas, e modo completo, com tudo no menu
 - Gráficos ao vivo, com uma cor fixa para cada área
 - Tema claro, escuro ou igual ao do Windows
 - Celsius ou Fahrenheit
 
+<details>
+<summary>Mais telas de aparência</summary>
+
+| | |
+| --- | --- |
+| **Configurações principais**<br>![Configurações principais](docs/imagens/simples-configuracoes.png) | **Painel do modo completo**<br>![Painel do modo completo](docs/imagens/painel.png) |
+| **Painel no tema claro**<br>![Painel no tema claro](docs/imagens/painel-claro.png) | **Configurações do modo completo**<br>![Configurações do modo completo](docs/imagens/config-geral.png) |
+
+</details>
+
 ### Seus dados
+
+![Prazos e cópias de segurança](docs/imagens/config-dados.png)
 
 - Tudo fica no PC: sem conta, sem nuvem e sem envio
 - Limite de espaço e prazo, com previsão de quanto vai ocupar
 - Cópia de segurança automática, conferida antes de trocar a antiga
 
+<details>
+<summary>Mais telas de dados</summary>
+
+| | |
+| --- | --- |
+| **O que o Lastro grava**<br>![O que o Lastro grava](docs/imagens/config-gravacao.png) | **Preço da energia**<br>![Preço da energia](docs/imagens/config-energia.png) |
+
+</details>
+
 ### Automação
+
+![Sobre, com o relatório de compatibilidade para copiar](docs/imagens/config-sobre.png)
 
 - Comandos no terminal para ver leituras, trocar de perfil e controlar a janela
 - Consultas em JSON ou CSV, só leitura
@@ -173,115 +310,6 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 | **Histórico das tensões** | Guardar e comparar, como nas temperaturas |
 
 E falta terminar o que está marcado com 🧪, começando pelas ventoinhas no dia a dia.
-
-## Telas
-
-### Modo simples
-
-É o que abre. Cada tela começa com a resposta em uma frase, e o principal fica à vista.
-
-Cada área tem a sua cor, em todas as telas, e um gráfico ao vivo dos últimos 10 minutos.
-
-**Ventoinhas:** escolha um modo, veja o que ele pediria agora e clique em Usar este modo.
-
-![Ventoinhas no modo simples, com o modo Silencioso escolhido](docs/imagens/simples-ventoinhas.png)
-
-**Temperaturas:** cada peça com uma palavra, normal, quente ou muito quente.
-
-![Temperaturas no modo simples](docs/imagens/simples-temperaturas.png)
-
-| Internet | Programas |
-| --- | --- |
-| ![Internet: velocidade de agora e quem usou](docs/imagens/simples-internet.png) | ![Programas: os mais usados e os que mais exigiram do PC](docs/imagens/simples-programas.png) |
-| **Histórico** | **Configurações** |
-| ![Histórico: resumo do período e problemas registrados](docs/imagens/simples-historico.png) | ![Configurações principais](docs/imagens/simples-configuracoes.png) |
-| **Peças** | **Drivers** |
-| ![Peças: a ficha de cada uma e a saúde dos discos](docs/imagens/simples-pecas.png) | ![Drivers: situação, versão instalada e versão mais nova](docs/imagens/simples-drivers.png) |
-| **Luzes** | **Regras por programa** |
-| ![Luzes: ventoinhas desenhadas com o efeito em movimento e uma miniatura de cada efeito](docs/imagens/simples-luzes.png) | ![Regras: plano de energia, prioridade e núcleos para cada programa](docs/imagens/simples-regras.png) |
-| **Onde ficam as suas ventoinhas** | **Bloquear a internet de um programa** |
-| ![Minhas ventoinhas: quantas há em cada conector e o lugar de cada uma](docs/imagens/simples-luzes-lugares.png) | ![Programas bloqueados e botão Liberar](docs/imagens/simples-bloquear.png) |
-| **Atualizar programas** | **Início no tema claro** |
-| ![Programas com versão nova e botão Atualizar](docs/imagens/simples-atualizar.png) | ![Início no tema claro](docs/imagens/simples-inicio-claro.png) |
-
-### Opções avançadas e menu completo
-
-Curvas, sensores, limites, gráficos e tabelas abrem pelo botão **Opções avançadas** de cada tela. Quem prefere tudo sempre no menu liga **Mostrar tudo sempre** em Configurações.
-
-<details>
-<summary>Ver as telas completas</summary>
-
-![Painel do Lastro, com temperaturas, potência, ventoinhas e aplicativos](docs/imagens/painel.png)
-
-#### Refrigeração
-
-Um cartão por ventoinha: automático, velocidade fixa ou curva. Embaixo, as curvas, com o ponto de agora.
-
-![Ventoinhas sob o comando do Lastro](docs/imagens/ventoinhas-comando.png)
-
-Na primeira vez, a tela pergunta o que você quer, com três modelos prontos e a opção de trazer as curvas de outro programa.
-
-![Escolha inicial das ventoinhas](docs/imagens/ventoinhas-inicio.png)
-
-| Curva editável, com o ponto de agora | Temperaturas de cada sensor |
-| --- | --- |
-| ![Editor de curva](docs/imagens/ventoinhas-curvas.png) | ![Temperaturas](docs/imagens/temperaturas.png) |
-| **Ajustes de uma ventoinha** | **Perfis e versões guardadas** |
-| ![Ajustes de uma ventoinha: teste, limites e resposta](docs/imagens/ventoinhas-detalhe.png) | ![Perfis guardados](docs/imagens/ventoinhas-perfis.png) |
-| **Calibração em etapas** | **Alertas de temperatura** |
-| ![Primeira etapa da calibração](docs/imagens/ventoinhas-calibracao.png) | ![Alertas por sensor](docs/imagens/temperaturas-alertas.png) |
-
-#### Desempenho e rede
-
-| Energia medida e custo | Tráfego por aplicativo |
-| --- | --- |
-| ![Energia](docs/imagens/energia.png) | ![Rede](docs/imagens/rede.png) |
-| **Resumo das peças** | **Processador** |
-| ![Temperatura e uso das peças](docs/imagens/hardware.png) | ![Uso e potência do processador](docs/imagens/hardware-processador.png) |
-| **Placa de vídeo** | **Memória** |
-| ![Uso e memória da placa de vídeo](docs/imagens/hardware-video.png) | ![Memória em uso](docs/imagens/hardware-memoria.png) |
-| **Discos** | **Espaço e saúde dos discos** |
-| ![Leitura, gravação e temperatura dos discos](docs/imagens/hardware-discos.png) | ![Espaço livre e desgaste dos discos](docs/imagens/armazenamento.png) |
-| **Destinos da rede, opcional** | **Todos os efeitos de luz** |
-| ![Domínios por aplicativo](docs/imagens/rede-destinos.png) | ![Lista aberta com os efeitos de luz](docs/imagens/luzes-avancado.png) |
-
-#### Uso e jogos
-
-| Aplicativos | Atividade por hora |
-| --- | --- |
-| ![Aplicativos](docs/imagens/aplicativos.png) | ![Atividade](docs/imagens/atividade.png) |
-| **Partidas** | **Comparação de duas medições** |
-| ![Partidas](docs/imagens/jogos.png) | ![Comparação de medições](docs/imagens/jogos-comparar.png) |
-
-#### Histórico
-
-O que acontecia no PC antes e depois de cada evento.
-
-![Saúde do sistema, com o instante de um evento](docs/imagens/saude.png)
-
-| Cada vez que o PC ficou ligado | Relatório do período |
-| --- | --- |
-| ![Sessões](docs/imagens/sessoes.png) | ![Relatório](docs/imagens/relatorios.png) |
-
-#### Sobreposição e tema claro
-
-| Ajustes da sobreposição | Painel no tema claro |
-| --- | --- |
-| ![Ajustes da sobreposição](docs/imagens/sobreposicao.png) | ![Painel claro](docs/imagens/painel-claro.png) |
-
-#### Configurações
-
-| Geral | Energia e custo |
-| --- | --- |
-| ![Configurações gerais](docs/imagens/config-geral.png) | ![Tarifa e estimativa do PC inteiro](docs/imagens/config-energia.png) |
-| **Gravação** | **Avisos** |
-| ![O que o Lastro grava](docs/imagens/config-gravacao.png) | ![Notificações e ícone](docs/imagens/config-avisos.png) |
-| **Dados e cópias** | **Sobre, com o relatório de compatibilidade** |
-| ![Prazos e cópias de segurança](docs/imagens/config-dados.png) | ![Sobre e relatório de compatibilidade](docs/imagens/config-sobre.png) |
-
-</details>
-
-Clique em uma imagem para ampliar.
 
 ## Limites
 
