@@ -81,7 +81,9 @@ public sealed class ThermalHost : IControlWriter, IDisposable
         _engine = new(this);
     }
 
-    public SourceState[] Sources => [.. _sources.Select(s => new SourceState(s.Name, s.Device.Error is null, s.Device.Error ?? "Lendo"))];
+    /// <summary>Começo do motivo quando a peça não existe neste PC. Não é falha.</summary>
+    public const string Absent = "Este PC não tem", Resting = "Dormindo para poupar bateria";
+    public SourceState[] Sources => [.. _sources.Select(s => new SourceState(s.Name, s.Device.Error is not { } e || e.StartsWith(Absent, StringComparison.Ordinal), s.Device.Error ?? "Lendo"))];
     /// <summary>Por que o Lastro não pode comandar ventoinha nenhuma. Nulo quando pode.</summary>
     public string? WhyNoControl
     {

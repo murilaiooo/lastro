@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET Framework 4.8 já vem no Windows 10 e no 11: a janela abre sem baixar nada. As referências (MIT) só entram na compilação. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net48</TargetFramework><PlatformTarget>x64</PlatformTarget><UseWPF>true</UseWPF><ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationIcon>..\assets\lastro.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest><AssemblyTitle>Instalador do Lastro</AssemblyTitle><Product>Lastro</Product><Company>Lastro (código aberto)</Company><FileDescription>Instalador do Lastro</FileDescription>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects><GenerateSupportedRuntime>false</GenerateSupportedRuntime><SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.IO.Compression" />
+    <Resource Include="..\assets\lastro.ico" Link="lastro.ico" />
+  </ItemGroup>
+  <!-- Com o pacote dentro é o instalador que a pessoa baixa. Sem ele é o desinstalador que fica no PC -->
+  <ItemGroup Condition="'$(Pacote)' != ''"><EmbeddedResource Include="$(Pacote)" LogicalName="pacote.zip" /></ItemGroup>
+</Project>

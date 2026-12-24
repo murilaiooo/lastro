@@ -243,7 +243,7 @@ public sealed partial class Store
         double dt = s.Clock.InterruptMs - p.Clock.InterruptMs;
         var ok = dt <= 5000;
         double? Rate(long? a, long? b, double k) => ok && a >= b ? (a - b) * k / dt : null;
-        var gpu = rows.FirstOrDefault(x => x.GpuMw is not null);
+        var gpu = rows.FirstOrDefault(x => x.GpuMw is not null || x.GpuC is not null || x.GpuUtil is not null);
         double? cpu = ok && s.SysTotal100ns > p.SysTotal100ns ? 100 * (1 - (s.SysIdle100ns - p.SysIdle100ns) / (double)(s.SysTotal100ns - p.SysTotal100ns)!) : null;
         var app = s.FgAppId is { } id ? Query("SELECT name FROM app WHERE app_id=$0", r => r.GetString(0), id).FirstOrDefault() : null;
         return new(s.Clock.UtcMs, Rate(s.CpuPwh, p.CpuPwh, 3.6e-6), gpu?.GpuMw / 1000.0, gpu?.GpuC, Rate(s.RxB, p.RxB, .008), Rate(s.TxB, p.TxB, .008), cpu, gpu?.GpuUtil, s.RamMib, (int)s.State, app,

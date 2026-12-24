@@ -2,6 +2,8 @@
 #   .\instalar.ps1                 pergunta e instala
 #   .\instalar.ps1 -Ventoinhas     sem perguntar, com o comando das ventoinhas liberado
 #   .\instalar.ps1 -SoLeitura      sem perguntar, só lendo temperaturas e rotações
+#   -PawnIO                        também instala o driver PawnIO, se ele não estiver no PC
+#   -Tela                          quem chama é a janela do instalador: sem perguntas, mensagens para ela
 # O que muda no Windows, e nada além disso:
 #   C:\Program Files\Lastro            programas
 #   C:\Program Files\Lastro Sensores   o componente que roda como administrador
@@ -10,9 +12,10 @@
 #   Tarefa "Lastro Sensores"           abre o componente ao ligar o PC
 #   HKLM\SOFTWARE\Lastro               dono, pastas e autorização das ventoinhas
 #   HKLM\...\CurrentVersion\Run        ícone da bandeja ao entrar, só na primeira instalação
+#   HKLM\...\Uninstall\Lastro          a linha em Aplicativos instalados
 #   Menu Iniciar                       atalho Lastro
 [CmdletBinding()]
-param([switch]$Ventoinhas, [switch]$SoLeitura, [string]$Dono, [switch]$Elevado)
+param([switch]$Ventoinhas, [switch]$SoLeitura, [switch]$PawnIO, [string]$Dono, [switch]$Elevado, [switch]$Tela)
 . (Join-Path $PSScriptRoot 'comum.ps1')
 $manifesto = Join-Path $PSScriptRoot 'MANIFESTO.sha256'
 if ($Ventoinhas -and $SoLeitura) { throw 'Escolha -Ventoinhas ou -SoLeitura.' }
@@ -20,7 +23,7 @@ if ($Ventoinhas -and $SoLeitura) { throw 'Escolha -Ventoinhas ou -SoLeitura.' }
 if (-not $Elevado) {
     if (-not (Test-Path -LiteralPath $manifesto)) { throw 'Rode de dentro da pasta de entrega, feita por preparar.ps1.' }
     Assert-Pacote $PSScriptRoot $manifesto
-    if ((Start-Elevado $PSCommandPath @($(if ($Ventoinhas) { '-Ventoinhas' }), $(if ($SoLeitura) { '-SoLeitura' }) | Where-Object { $_ })) -eq 0) {
+    if ((Start-Elevado $PSCommandPath @($(if ($Ventoinhas) { '-Ventoinhas' }), $(if ($SoLeitura) { '-SoLeitura' }), $(if ($PawnIO) { '-PawnIO' }) | Where-Object { $_ })) -eq 0) {
         Start-Process explorer.exe "`"$Programa\Lastro.exe`"" # pelo Explorer: conta normal, e não fecha com este terminal. O Lastro abre o ícone da bandeja
     } else { Write-Warning 'A instalação não terminou. O que havia antes continua no lugar.' }
     return
@@ -29,14 +32,17 @@ if (-not $Elevado) {
 $id = '{0:yyyyMMdd-HHmmss}' -f (Get-Date)
 $preparo = Join-Path $Pai "Lastro.preparo-$id"
 $guardado = Join-Path $Pai "Lastro.retorno-$id"
-$parado = $false; $novo = $false; $codigo = 1
+$parado = $false; $novo = $false; $primeira = $false; $criou = $false; $codigo = 1
 try {
     if (-not (Test-Administrador)) { throw 'Sem permissão de administrador.' }
     if (-not [Environment]::Is64BitProcess) { throw 'Use o PowerShell de 64 bits.' }
-    $conta = [Security.Principal.SecurityIdentifier]::new($Dono).Translate([Security.Principal.NTAccount]).Value
+    if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64' -or (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment').PROCESSOR_ARCHITECTURE -eq 'ARM64') { throw 'O Lastro ainda não funciona em PC com processador ARM.' }
+    $sid = [Security.Principal.SecurityIdentifier]::new($Dono)
+    $conta = try { $sid.Translate([Security.Principal.NTAccount]).Value } catch { $Dono }
     $servico = Get-CimInstance Win32_Service -Filter "Name='Lastro'"
     if ($servico -and $servico.PathName.Trim('"') -ine "$Programa\Lastro.Service.exe") { throw 'Já existe um serviço Lastro em outro lugar.' }
     $antes = Get-Versao "$Programa\Lastro.Service.exe"
+    $primeira = -not $servico
     $agora = Get-Versao (Join-Path $PSScriptRoot 'app\Lastro.Service.exe')
     $dados = Get-Config 'Dados'
     if ($dados) {
@@ -44,16 +50,18 @@ try {
     } else { $dados = Join-Path $env:ProgramData 'Lastro' }
     foreach ($p in $dados, $DadosSensores, $Sensores) { Assert-Protegida $p }
 
+    if (-not $Tela) {
     Write-Host ''
     Write-Host "  Lastro $agora, para a conta $conta"
     Write-Host $(if ($antes) { "  No lugar da $antes, que fica guardada. Histórico e ajustes continuam em $dados" } else { "  Primeira instalação. Histórico em $dados" })
     Write-Host ''
-    if (-not (Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services\PawnIO')) {
+    if (-not $PawnIO -and -not (Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services\PawnIO')) {
         Write-Host '  O driver PawnIO não está neste PC. Sem ele o Lastro funciona, mas não lê a temperatura do processador'
-        Write-Host '  nem fala com as ventoinhas da placa-mãe. O Lastro não instala drivers: se quiser, pegue o oficial em'
-        Write-Host '  https://pawnio.eu e depois rode esta instalação de novo.'
+        Write-Host '  nem fala com as ventoinhas da placa-mãe. Para instalar o oficial junto, use -PawnIO.'
         Write-Host ''
     }
+    }
+    if ($Tela -and -not $Ventoinhas) { $SoLeitura = $true }
     if (-not ($Ventoinhas -or $SoLeitura)) {
         Write-Host '  1  Instalar, podendo comandar as ventoinhas. Nada muda até você ativar um perfil, e enquanto'
         Write-Host '     outro programa de ventoinhas estiver aberto o Lastro não toca nelas.'
@@ -64,14 +72,14 @@ try {
     }
 
     # Tudo o que pode falhar por cópia ou por arquivo trocado acontece antes de parar o que está rodando
-    Write-Host '  Copiando e conferindo'
+    Passo 1 'Copiando e conferindo os arquivos'
     New-Protegida $preparo
     foreach ($parte in 'app', 'sensores') { Copy-Item -LiteralPath (Join-Path $PSScriptRoot $parte) -Destination $preparo -Recurse }
     Assert-Pacote $preparo $manifesto
     New-Protegida $guardado
     Save-Estado $guardado
 
-    Write-Host '  Parando o Lastro. As ventoinhas voltam para a placa'
+    if (-not $primeira) { Passo 2 'Parando o Lastro. As ventoinhas voltam para a placa' }
     $parado = $true
     Stop-Tudo
     if ($antes -and (Test-Path -LiteralPath (Join-Path $dados 'lastro.db'))) {
@@ -83,9 +91,10 @@ try {
             Copy-Item -LiteralPath $de -Destination $copia
             if ((Get-FileHash -LiteralPath $de).Hash -ne (Get-FileHash -LiteralPath (Join-Path $copia $nome)).Hash) { throw "A cópia de $nome saiu diferente." }
         }
-        Write-Host "  Histórico copiado e conferido em $copia"
+        Passo 2 "Histórico copiado e conferido em $copia"
     }
 
+    Passo 3 'Colocando os programas no lugar'
     $novo = $true
     if (Test-Path -LiteralPath $Programa) { Move-Pasta $Programa (Join-Path $guardado 'programa') }
     if (Test-Path -LiteralPath $Sensores) { Move-Pasta $Sensores (Join-Path $guardado 'sensores') }
@@ -96,6 +105,7 @@ try {
     New-Protegida $Sensores
     New-Protegida $DadosSensores
 
+    Passo 4 'Criando o serviço que grava o histórico'
     if (-not $servico) { New-Service -Name Lastro -BinaryPathName "`"$Programa\Lastro.Service.exe`"" -DisplayName 'Lastro' -Description 'Grava energia, uso, rede, temperaturas e eventos deste PC. Só local.' -StartupType Automatic | Out-Null }
     Invoke-Sc config Lastro obj= 'NT AUTHORITY\LocalService' start= delayed-auto
     Invoke-Sc sidtype Lastro unrestricted
@@ -105,6 +115,7 @@ try {
     Invoke-Sc sdset Lastro "D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWRPLOCRRC;;;$Dono)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)"
     if (-not $servico) {
         $sidServico = [Security.Principal.NTAccount]::new('NT SERVICE\Lastro').Translate([Security.Principal.SecurityIdentifier]).Value
+        $criou = -not (Test-Path -LiteralPath $dados)
         New-Protegida $dados "$SoAdministrador(A;OICI;0x1301bf;;;$sidServico)"
         Set-Config 'Backup' "$dados\backup"
         Set-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' Lastro "`"$Programa\Lastro.Agent.exe`""
@@ -115,27 +126,27 @@ try {
     Set-Config 'ControleVentoinhas' $(if ($Ventoinhas) { 1 } else { $null })
     Set-Config 'ControleAutorizado' $null # nome usado até a 1.5
 
-    # Abre ao ligar o PC, antes de alguém entrar. O gatilho de minuto em minuto só age se o componente não estiver aberto:
-    # é o que devolve as ventoinhas à placa se alguém finalizar a tarefa e levar o vigia junto
-    $sempre = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes 1)
-    Register-ScheduledTask $Tarefa -Force -Description 'Lê temperaturas e comanda as ventoinhas para o Lastro.' `
-        -Action (New-ScheduledTaskAction -Execute "$Sensores\Lastro.Sensores.exe" -WorkingDirectory $Sensores) `
-        -Trigger @((New-ScheduledTaskTrigger -AtStartup), $sempre) `
-        -Principal (New-ScheduledTaskPrincipal -UserId $conta -LogonType S4U -RunLevel Highest) `
-        -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -Priority 4 -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)) | Out-Null
+    if ($PawnIO -and -not (Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services\PawnIO')) { Passo 5 'Instalando o driver PawnIO, do endereço oficial dele'; Install-PawnIO }
+    $quem = try { Register-Sensores $Dono } catch { Register-Sensores $Dono -Sistema }
     if (-not (Test-Path -LiteralPath $Atalho)) { $a = (New-Object -ComObject WScript.Shell).CreateShortcut($Atalho); $a.TargetPath = "$Programa\Lastro.exe"; $a.Save() }
 
-    Write-Host '  Abrindo e conferindo'
-    Start-Tudo
+    Passo 6 'Abrindo o Lastro e conferindo'
+    try { Start-Tudo } catch {
+        # Há contas que o agendador não consegue usar sem a senha. Como Sistema, o componente não depende delas
+        if ($quem -eq 'S-1-5-18' -or "$_" -notlike '*componente de sensores*') { throw }
+        Stop-Tudo; Register-Sensores $Dono -Sistema | Out-Null; Start-Tudo -SemSensores:$primeira
+    }
+    Set-Registrado $agora
+    if ($primeira -and -not (Get-ChildItem -LiteralPath $guardado -Directory)) { Remove-Item -LiteralPath $guardado -Recurse -Force } # não havia versão anterior
     $codigo = 0
-    Write-Host ''
-    Write-Host "  Pronto. O Lastro $agora está gravando." -ForegroundColor Green
-    if ($antes) { Write-Host "  Para voltar à ${antes}: voltar.ps1, nesta mesma pasta." }
+    Passo 7 "Pronto. O Lastro $agora está gravando"
+    if ($antes -and -not $Tela) { Write-Host "  Para voltar à ${antes}: voltar.ps1, nesta mesma pasta." }
 
     # Cópias que instaladores antigos deixaram. A mais nova dessas e a de agora ficam
-    $velhas = @(Get-ChildItem -LiteralPath $Pai -Directory | Where-Object { $_.Name -match '^Lastro\.(retorno|preparo)-\d{8}-\d{6}' -and $_.FullName -ne $guardado } | Sort-Object Name)
+    $velhas = @(Get-ChildItem -LiteralPath $Pai -Directory | Where-Object { $_.Name -match '^Lastro\.(retorno|preparo)-\d{8}-\d{6}(?!.*-pacote$)' -and $_.FullName -ne $guardado } | Sort-Object Name)
     $velhas = @($velhas | Where-Object Name -like 'Lastro.preparo-*') + @($velhas | Where-Object Name -like 'Lastro.retorno-*' | Select-Object -SkipLast 1)
-    if ($velhas.Count -and [Environment]::UserInteractive) {
+    if ($velhas.Count -and $Tela) { foreach ($v in $velhas) { try { Assert-Pasta $v.FullName; Remove-Item -LiteralPath $v.FullName -Recurse -Force } catch { } } }
+    elseif ($velhas.Count -and [Environment]::UserInteractive) {
         $mb = [math]::Round(($velhas | ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Force } | Measure-Object Length -Sum).Sum / 1MB)
         Write-Host ''
         Write-Host "  Há $($velhas.Count) cópias de programas de versões anteriores, $mb MB. São só programas, sem histórico:"
@@ -144,20 +155,29 @@ try {
     }
 }
 catch {
-    Write-Host "  Falhou: $_" -ForegroundColor Red
-    if ($parado) {
-        Write-Host '  Repondo o que havia antes'
+    Erro "Falhou: $_"
+    if ($parado -and $primeira) {
+        # Não havia nada antes: o PC volta a ficar como estava
+        Aviso 'Desfazendo a instalação'
+        try {
+            Remove-Tudo
+            if ($criou -and (Test-Path -LiteralPath $dados)) { Assert-Pasta $dados; Remove-Item -LiteralPath $dados -Recurse -Force }
+            if (Test-Path -LiteralPath $guardado) { Assert-Pasta $guardado; Remove-Item -LiteralPath $guardado -Recurse -Force }
+            Aviso 'Tudo foi desfeito. Este PC ficou como estava.'
+        } catch { Erro "Não deu para desfazer tudo: $_" }
+    } elseif ($parado) {
+        Aviso 'Repondo o que havia antes'
         try {
             Stop-Tudo
             if ($novo) { Restore-Pastas $guardado (Join-Path $Pai "Lastro.interrompido-$id") }
             Restore-Estado $guardado
             if (Get-Service Lastro -ErrorAction SilentlyContinue) { Start-Tudo }
-            Write-Host '  O que havia antes voltou a rodar.'
-        } catch { Write-Host "  A volta também falhou: $_" -ForegroundColor Red; Write-Host "  A versão anterior está inteira em $guardado" }
+            Aviso 'O que havia antes voltou a rodar.'
+        } catch { Erro "A volta também falhou: $_"; Aviso "A versão anterior está inteira em $guardado" }
     }
 }
 finally {
     if (Test-Path -LiteralPath $preparo) { Remove-Item -LiteralPath $preparo -Recurse -Force -ErrorAction SilentlyContinue }
-    if (-not ($Ventoinhas -or $SoLeitura) -or $codigo) { Read-Host '  Enter para fechar' | Out-Null }
+    if (-not $Tela -and (-not ($Ventoinhas -or $SoLeitura) -or $codigo)) { Read-Host '  Enter para fechar' | Out-Null }
 }
 exit $codigo

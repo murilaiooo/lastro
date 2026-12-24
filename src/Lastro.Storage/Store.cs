@@ -182,10 +182,23 @@ public sealed partial class Store : IDisposable
     // Partidas e relógio ----------------------------------------------------------
     public bool IsEmpty => Long("SELECT count(*) FROM boot") == 0;
 
-    public long EnsureBoot(long bootNumber, ClockStamp now)
+    /// <param name="bootNumber">Número que o Windows dá à partida. Nulo, ou parado no mesmo valor, em PC que não conta: aí vale a hora em que o PC ligou.</param>
+    public long EnsureBoot(long? bootNumber, ClockStamp now)
     {
-        var guid = SHA256.HashData(Encoding.UTF8.GetBytes($"partida {bootNumber}"))[..16];
-        if (Long("SELECT boot_id FROM boot WHERE guid=$0", guid) is { } id) return id;
+        // A mesma partida nunca tem leitura de um instante que ainda não chegou
+        bool Past(long b) => (Long("SELECT max(t) FROM raw WHERE t BETWEEN $0 AND $1", PcTime.Key(b, 0), PcTime.Key(b, PcTime.MsMask)) ?? 0) <= PcTime.Key(b, now.InterruptMs);
+        var guid = SHA256.HashData(Encoding.UTF8.GetBytes($"partida {bootNumber}"))[..16]; long id;
+        if (bootNumber is not null && Long("SELECT boot_id FROM boot WHERE guid=$0", guid) is { } same)
+        {
+            if (Past(same)) return same;
+            bootNumber = null;
+        }
+        if (bootNumber is null)
+        {
+            var start = now.UtcMs - now.InterruptMs;
+            if (Long("SELECT max(boot_id) FROM boot WHERE imported=0") is { } last && Long("SELECT start_utc_ms FROM boot WHERE boot_id=$0", last) is { } began && Math.Abs(began - start) < 120_000 && Past(last)) return last;
+            guid = SHA256.HashData(Encoding.UTF8.GetBytes($"partida ligada em {start}"))[..16];
+        }
         id = (Long("SELECT max(boot_id) FROM boot") ?? 0) + 1;
         Run("INSERT INTO boot(boot_id,guid,start_utc_ms) VALUES($0,$1,$2)", id, guid, now.UtcMs - now.InterruptMs);
         Run("INSERT INTO clock_map VALUES($0,0,$1,'boot')", id, now.UtcMs - now.InterruptMs);

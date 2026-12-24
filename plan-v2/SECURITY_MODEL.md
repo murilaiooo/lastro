@@ -34,7 +34,7 @@ Malware que roda como o próprio usuário vê o que o usuário vê. O produto di
 - Com esse token o serviço **não abre** processos do usuário nem lê a pasta de programas dele [V]. Caminho, pacote e assinante vêm do agente, como rótulo não confiável. Sem rótulo do agente, o programa do dono é gravado como "Não identificado", sem nome, até o rótulo chegar. `SeDebugPrivilege` nunca é adicionado.
 - ACL do serviço: o dono consulta e inicia. Não para, não reconfigura.
 - O SID de LocalService é compartilhado por outros serviços. Por isso as ACLs citam o **SID do serviço**.
-- LocalSystem está fora. Se a Fase 0 mostrar que uma fonte não funciona com LocalService, tenta-se o SID do serviço no grupo Performance Log Users. Se nem assim, a fonte fica de fora e a decisão volta ao dono.
+- LocalSystem está fora do serviço. O componente de sensores só o usa quando a conta do dono não pode abrir nada elevado (DECISION_LOG, 24/12/2026). Se a Fase 0 mostrar que uma fonte não funciona com LocalService, tenta-se o SID do serviço no grupo Performance Log Users. Se nem assim, a fonte fica de fora e a decisão volta ao dono.
 - `LiveKernelReports` e `sru` ficam de fora.
 
 Estado da prova: permissões lidas em documentação. A operação de ponta a ponta na sessão 0 é o portão 0B do [roteiro](IMPLEMENTATION_ROADMAP.md).

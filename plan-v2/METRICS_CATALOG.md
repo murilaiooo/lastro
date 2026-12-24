@@ -191,3 +191,16 @@ Fonte de verdade sobre o significado de cada número. Nenhum número aparece na 
 | C11 | Ficha das peças | Texto do fabricante, sem número de série. A tensão da memória é a que a BIOS declara, não uma medida | texto | I | SMBIOS, NVML, registro do Windows | ao abrir a tela |
 | C13 | Tensão da placa-mãe | Valor do chip vezes o divisor da linha. Não é gravada. Fora da faixa possível, não há valor | V | I | NCT6687D pelo PawnIO | 10 s |
 | C12 | Versão mais nova | A que a fonte consultada informou, com a data dela. Sem resposta, diz que não procurou ou não achou | versão | I | winget, Windows Update, NVIDIA | no clique |
+
+## Acréscimos para notebook (24/12/2026)
+
+| ID | Nome | Definição | Unidade | Tipo | Fonte | Cadência |
+| --- | --- | --- | --- | --- | --- | --- |
+| B1 | Carga da bateria | Capacidade restante ÷ capacidade cheia de hoje, somando as baterias do PC. Não é gravada | % | I | driver de bateria do Windows | 5 s |
+| B2 | Saúde da bateria | Capacidade cheia de hoje ÷ a de fábrica, até 100. Sem uma das duas, não há valor | % | I | a mesma | 5 s |
+| B3 | Potência da bateria | O que entra ou sai agora. Sem informação do firmware, não há valor | W | I | a mesma | 5 s |
+| B4 | Tempo restante | Previsão do próprio Windows, só fora da tomada | min | E | `GetSystemPowerStatus` | 5 s |
+| B5 | Cargas completas | Contagem do firmware. Zero é tratado como não informado | contagem | I | a mesma de B1 | 5 s |
+| C1 zona | Interior do notebook | Zona térmica que o firmware declara. Não se sabe de que peça é | °C | I | contador "Thermal Zone Information" | 10 s |
+| L14 | Uso de vídeo pelo Windows | Motor mais ocupado da placa, somando os programas. Para placa que não é NVIDIA | % | C | contador "GPU Engine" | 2 s |
+| L15 | Temperatura de vídeo pelo Windows | O que o driver informa ao Windows. Zero é tratado como não informado | °C | I | `D3DKMTQueryAdapterInfo` | 2 s |

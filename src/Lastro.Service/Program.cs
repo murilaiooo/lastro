@@ -62,6 +62,7 @@ namespace Lastro.Service
             List<(string, Func<IThermalProvider>)> sources = simulated ? [("Placa simulada", () => new FakeBoard())] :
             [
                 ("Placa de vídeo, ventoinhas", () => new NvmlThermal()), ("Temperatura dos discos", () => new NvmeThermal()),
+                .. Laptop.Portable ? new (string, Func<IThermalProvider>)[] { ("Interior do notebook", () => new ZoneThermal()) } : [],
                 ("Placa-mãe e processador", () => new BrokerClient(installed ? BrokerClient.Installed : BrokerClient.Development, installed ? [new(WellKnownSidType.BuiltinAdministratorsSid, null)] : [self])),
             ];
             _thermal = new(sources, sensors, () => Clock.Now().InterruptMs, simulated) { Bench = !installed };

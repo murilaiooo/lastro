@@ -285,7 +285,7 @@ internal sealed class SettingsPage : Page
         _copyNote.Text = s.BackupNote ?? (s.LastBackupUtcMs is { } b ? Time.Local(b).ToString("d 'de' MMMM, HH:mm", Time.Pt) : "Nenhuma cópia ainda");
         _size.Text = Time.Bytes(s.DbBytes);
         _sources.Children.Clear(); _self.Children.Clear();
-        foreach (var x in s.Sources) _sources.Children.Add(Ui.Fact(x.Name, x.Ok ? "Lendo" : x.Detail, x.Ok ? "Acc" : x.Detail.StartsWith("Desligada", StringComparison.Ordinal) ? "Ink2" : "Warn"));
+        foreach (var x in s.Sources) _sources.Children.Add(Ui.Fact(x.Name, x.Detail, x.Ok ? x.Detail == "Lendo" ? "Acc" : "Ink2" : x.Detail.StartsWith("Desligada", StringComparison.Ordinal) ? "Ink2" : "Warn"));
         _self.Children.Add(Ui.Fact("Processador, último minuto", Time.N(s.CpuPercent, 2) + " % de um núcleo"));
         _self.Children.Add(Ui.Fact("Memória do gravador", Time.N(s.PrivateMib) + " MB"));
         _self.Children.Add(Ui.Fact("E/S de escrita do serviço por dia (inclui IPC)", s.WrittenMbDay is { } m ? Time.N(m) + " MiB" : "medindo"));

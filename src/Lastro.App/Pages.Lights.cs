@@ -40,7 +40,7 @@ internal sealed class LightsHome : SimplePage
         if (!_found)
         {
             _s.Children.Add(Ui.Text("O Lastro ainda não sabe controlar as luzes deste PC", 26));
-            _s.Children.Add(Soft("Cada placa-mãe tem o seu jeito de falar com as luzes. Por enquanto uma foi conferida, a MSI MAG B650 TOMAHAWK WIFI. Em outra, escrever sem saber poderia estragar algo, então o Lastro não mexe.", 3));
+            _s.Children.Add(Soft("Cada placa-mãe tem o seu jeito de falar com as luzes. Até agora só um modelo foi conferido, a MSI MAG B650 TOMAHAWK WIFI. Em outro, escrever sem saber poderia estragar algo, então o Lastro não mexe.", 3));
             var again = Ui.Button("Procurar de novo", Find); (again.HorizontalAlignment, again.Margin) = (HorizontalAlignment.Left, new(0, 14, 0, 0)); _s.Children.Add(again); return;
         }
         if (LedBoard.Effect(_pick.Effect) is { Basic: false }) _more = true;

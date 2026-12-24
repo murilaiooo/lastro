@@ -17,9 +17,11 @@ internal static class Machine
 {
     /// <summary>Com o gravador de mentira, as peças também são de exemplo: nada na tela é deste PC.</summary>
     public static bool Sample { get; } = Environment.GetCommandLineArgs().Contains("--dev") && Environment.GetEnvironmentVariable("LASTRO_PECAS") != "reais";
+    /// <summary>Peças de exemplo de um notebook: vídeo integrado, um disco, sem ventoinha e sem luzes que o Lastro comande.</summary>
+    public static bool Laptop { get; } = Sample && Environment.GetEnvironmentVariable("LASTRO_PECAS") == "notebook";
     private static MachineSheet? _sheet;
 
-    public static MachineSheet Read() => _sheet ??= Sample ? Samples.Sheet : new(Cpu(), Firmware(), Gpus(), Features());
+    public static MachineSheet Read() => _sheet ??= Laptop ? Samples.Notebook : Sample ? Samples.Sheet : new(Cpu(), Firmware(), Gpus(), Features());
 
     private static string Cpu() => (Registry.GetValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString", null)?.ToString() ?? "").Trim();
     private static Board? Firmware()
@@ -101,7 +103,7 @@ internal static class Machine
         catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException) { return null; }
     }
 
-    public static DiskState[] Disks() => Sample ? Samples.Disks : DiskProbe.Read();
+    public static DiskState[] Disks() => Laptop ? [] : Sample ? Samples.Disks : DiskProbe.Read();
 
     /// <summary>Discos SATA que pedem cuidado, para a tela inicial. Olha de novo a cada 6 horas.</summary>
     public static async void WatchDisks()
@@ -181,6 +183,9 @@ internal static class Samples
     public static readonly MachineSheet Sheet = new("Processador de Exemplo 8 núcleos", new("Marca Exemplo", "Placa B-100", "Marca Exemplo", "1.20", "03/10/2026", "AM5", 8, 16, 640, 8192, 98304, 4, 131072,
         [new("Encaixe A2", 16384, "DDR5", "Memória Exemplo", "KIT-6000", 6000, 6000, 1.35), new("Encaixe B2", 16384, "DDR5", "Memória Exemplo", "KIT-6000", 6000, 6000, 1.35)]),
         [new("Placa de Vídeo Exemplo", "600.10", 12, "95.05.0A", "PCIe 4.0, 16 vias", "200 W (de fábrica 200 W, aceita de 100 W a 220 W)", "até 2.600 MHz, memória 10.500 MHz", 5888, 192)], ["AES", "AVX", "AVX2", "FMA"]);
+    public static readonly MachineSheet Notebook = new("Processador de Exemplo 10 núcleos", new("Marca Exemplo", "Notebook N-14", "Marca Exemplo", "1.08", "12/05/2026", null, 10, 12, 928, 6656, 12288, 2, 32768,
+        [new("Encaixe 1", 8192, "DDR5", "Memória Exemplo", "KIT-5200", 5200, 5200, 1.1), new("Encaixe 2", 8192, "DDR5", "Memória Exemplo", "KIT-5200", 5200, 5200, 1.1)]),
+        [new("Vídeo Integrado Exemplo", "32.0.101.10", 0.1, null, null, null, null, null, null)], ["AES", "AVX", "AVX2", "FMA"]);
     public static readonly (string Title, double? Value)[] Volts = [("Linha de 12 V", 12.1), ("Linha de 5 V", 5.03), ("Linha de 3,3 V", 3.32), ("Núcleos do processador", 1.12), ("Controlador de memória (SoC)", 1.2), ("Memória", null)];
     public static readonly (string Letter, string Label, long Free, long Size)[] Volumes = [("C:", "Sistema", 374_000_000_000, 999_000_000_000), ("D:", "Jogos", 821_000_000_000, 1_999_000_000_000), ("E:", "Arquivos", 1_989_000_000_000, 3_999_000_000_000)];
     public static readonly DiskState[] Disks =

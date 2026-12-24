@@ -95,7 +95,7 @@ public sealed class PipeServer(string name, SecurityIdentifier owner, SecurityId
             case Op.Hello: return Frame.Encode(new HelloReply(Frame.Version, now, db.FirstUtc(), db.CollectingSince(), recorder.Paused, db.RawSince()));
             case Op.Live:
                 // O ícone da bandeja pede sem corpo. A tela pede os núcleos
-                var live = db.Live(now);
+                var live = recorder.Extra(db.Live(now));
                 if (f.Body.Length > 0 && recorder.CoresNow() is var (cores, ghz)) live = live with { Cores = cores, CpuGhz = ghz };
                 return Frame.Encode(live);
             case Op.Series: return db.Series(f.Read<SeriesRequest>(), now).ToBytes();

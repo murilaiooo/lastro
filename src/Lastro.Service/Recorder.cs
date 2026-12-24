@@ -24,7 +24,7 @@ public sealed partial class Recorder : IDisposable
     private Thread? _thread;
 
     private readonly Isolated<CpuEnergy, CpuEnergyReading> _cpu = new("CPU", CpuEnergy.Open, d => d.Read());
-    private readonly Isolated<NvidiaGpu, GpuReading> _gpu = new("GPU", () => new NvidiaGpu(), d => d.Read());
+    private readonly Isolated<GpuMeter, GpuReading> _gpu = new("GPU", GpuMeter.Open, d => d.Read());
     private readonly Isolated<PhysicalDisk[], DiskBatch> _disk;
     private readonly Isolated<GpuEngines, EngineTimes> _engines = new("GPU por programa", () => new GpuEngines(), d => new(d.Read()));
     private readonly PhysicalNetwork _net = new();
@@ -89,7 +89,17 @@ public sealed partial class Recorder : IDisposable
 
     private readonly string? _session;
     private readonly FrameMonitor _frames;
-    private double? _gpuUtil;
+    private double? _gpuUtil; private volatile bool _gpuAsleep;
+    private (long At, Core.Machine.BatteryState? Battery) _battery = (long.MinValue / 2, null); private readonly Lock _batteryLock = new(); private bool _portable = Laptop.Portable;
+    /// <summary>O que a tela mostra e o banco não guarda: bateria, placa de vídeo dormindo e se o PC é portátil.</summary>
+    public LiveReply Extra(LiveReply live)
+    {
+        lock (_batteryLock)
+        {
+            if (Environment.TickCount64 - _battery.At > 5000) _battery = (Environment.TickCount64, Laptop.Battery());
+            return live with { Battery = _battery.Battery, GpuAsleep = _gpuAsleep, Portable = _portable };
+        }
+    }
     public FramesLive FramesLive(bool graph) => _frames.Live(graph);
     public DestReply Destinations(Store db, RangeRequest q)
     {
@@ -420,7 +430,7 @@ public sealed partial class Recorder : IDisposable
         var away = _awaySince > 0 && ms - _awaySince > 600_000;
 
         var gpuDue = ms >= _nextGpu;
-        if (gpuDue) _nextGpu = ms + (game ? 5000 : away ? 10_000 : 2000) - 500;
+        if (gpuDue) _nextGpu = ms + (game ? 5000 : away ? 10_000 : _gpu.Device?.CadenceMs ?? 2000) - 500;
         _wantHealth = ms >= _nextTemp;
         var temp = _wantHealth;
         if (temp) _nextTemp = ms + (away ? 60_000 : 30_000) - 500;
@@ -431,7 +441,7 @@ public sealed partial class Recorder : IDisposable
         int Remaining() => (int)Math.Max(0, deadline - Environment.TickCount64);
         var cpu = cpuPending ? _cpu.EndRead(Remaining()) : null;
         var gpu = gpuPending ? _gpu.EndRead(Remaining()) : null;
-        if (gpu is not null) _gpuUtil = gpu.Util;
+        if (gpu is not null) (_gpuUtil, _gpuAsleep) = (gpu.Util, gpu.Asleep);
         var disk = diskPending ? _disk.EndRead(Remaining()) : null;
         var net = _net.Read(ms);
         _netOk = net is not null;
@@ -714,11 +724,12 @@ public sealed partial class Recorder : IDisposable
         _selfWritten = written;
         double up = Environment.TickCount64 - _startedAt;
         double? perDay = up > 10 * 60_000 ? (written - _writtenFrom) / 1048576.0 * 86_400_000 / up : null;
-        SourceState S(string n, string? e) => new(n, e is null, e ?? "Lendo");
+        // Peça que este PC não tem não é falha
+        SourceState S(string n, string? e) => new(n, e is null or ThermalHost.Resting || e.StartsWith(ThermalHost.Absent, StringComparison.Ordinal), e ?? "Lendo");
         var db = new FileInfo(_store.Path).Length + (File.Exists(_store.Path + "-wal") ? new FileInfo(_store.Path + "-wal").Length : 0);
         _status = new(
         [
-            S("Energia da CPU", _cpu.Error), S("Placa de vídeo", _gpu.Error), S("Discos", _disk.Error), S("Rede", _netOk ? null : "Nenhuma placa física respondeu"),
+            S("Energia da CPU", _cpu.Error), S("Placa de vídeo", _gpu.Error ?? (_gpuAsleep ? ThermalHost.Resting : null)), S("Discos", _disk.Error), S("Rede", _netOk ? null : "Nenhuma placa física respondeu"),
             S("Programas", _processesOk ? null : "Formato desconhecido nesta versão do Windows"), S("GPU por programa", _settings.GpuByApp ? _engines.Error : "Desligada nas configurações"),
         ], db, LastBackup(), null, percent, me.PrivateMemorySize64 / 1048576.0, _lateMax, _commitMax / 1000.0, false, null, null, perDay);
         (_lateMax, _commitMax) = (0, 0);

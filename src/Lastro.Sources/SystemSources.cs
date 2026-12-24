@@ -14,8 +14,8 @@ public static class Clock
     }
 
     /// <summary>Número da partida, que o próprio Windows conta.</summary>
-    public static long BootNumber() => Convert.ToInt64(Registry.GetValue(@"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters", "BootId", null)
-        ?? throw new InvalidOperationException("O Windows não informou o número da partida"));
+    /// <returns>Nulo quando o Windows não conta, como em máquina virtual sem pré-busca.</returns>
+    public static long? BootNumber() => Registry.GetValue(@"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters", "BootId", null) is int n ? n : null;
 
     [DllImport("kernelbase")] private static extern void QueryInterruptTimePrecise(out ulong t);
     [DllImport("kernelbase")] private static extern void QueryUnbiasedInterruptTimePrecise(out ulong t);
@@ -242,9 +242,10 @@ public sealed unsafe class GpuEngines : IDisposable
     private byte[] _buf = new byte[256 * 1024];
     private readonly string _luid;
 
-    public GpuEngines()
+    public GpuEngines() : this(GpuAdapter.Pick() ?? throw new InvalidOperationException(GpuMeter.None)) { }
+    internal GpuEngines(GpuAdapter adapter)
     {
-        _luid = Luid() ?? throw new InvalidOperationException("O Windows não informou a placa NVIDIA");
+        _luid = adapter.Instance;
         Check(PdhOpenQueryW(null, 0, out _query));
         Check(PdhAddEnglishCounterW(_query, @"\GPU Engine(*)\Running Time", 0, out _counter));
     }
@@ -274,19 +275,6 @@ public sealed unsafe class GpuEngines : IDisposable
         return r;
     }
 
-    private static string? Luid()
-    {
-        using var k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\DirectX");
-        (long Seen, long Luid)? best = null;
-        foreach (var s in k?.GetSubKeyNames() ?? [])
-        {
-            using var a = k!.OpenSubKey(s);
-            if (Convert.ToInt64(a?.GetValue("VendorId") ?? 0) != 0x10DE || a!.GetValue("AdapterLuid") is not long luid) continue;
-            var seen = Convert.ToInt64(a.GetValue("LastSeen") ?? 0L);
-            if (best is null || seen > best.Value.Seen) best = (seen, luid);
-        }
-        return best is { } b ? $"luid_0x{b.Luid >> 32:X8}_0x{(uint)b.Luid:X8}" : null;
-    }
     private static void Check(int rc) { if (rc != 0) throw new InvalidOperationException($"Contador de GPU recusado, código {rc:X8}"); }
     public void Dispose() { if (_query != 0) _ = PdhCloseQuery(_query); _query = 0; }
     [DllImport("pdh", CharSet = CharSet.Unicode)] private static extern int PdhOpenQueryW(string? src, nint user, out nint q);
@@ -299,7 +287,7 @@ public sealed unsafe class GpuEngines : IDisposable
 public static class Inventory
 {
     /// <summary>Fatos que definem a época. Ver DATABASE_DESIGN.md, "Época".</summary>
-    public static SortedDictionary<string, string> Read(NvidiaGpu? gpu, PhysicalDisk[] disks)
+    public static SortedDictionary<string, string> Read(GpuMeter? gpu, PhysicalDisk[] disks)
     {
         static string R(string key, string v) => (Registry.GetValue(@"HKEY_LOCAL_MACHINE\" + key, v, null)?.ToString() ?? "").Trim();
         var f = new SortedDictionary<string, string>(StringComparer.Ordinal)

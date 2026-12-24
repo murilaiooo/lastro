@@ -38,7 +38,7 @@ public sealed unsafe class CpuEnergy : IDisposable
             if (!h.IsInvalid && Find(h) is { } found) return new(h, found.Channel, found.Count);
             h.Dispose();
         }
-        throw new InvalidOperationException("O Windows não oferece o contador de energia deste processador");
+        throw new InvalidOperationException("Este PC não tem contador de energia do processador");
     }
 
     private static (int Channel, int Count)? Find(SafeFileHandle h)
@@ -79,10 +79,14 @@ public sealed unsafe class CpuEnergy : IDisposable
     [DllImport("cfgmgr32", CharSet = CharSet.Unicode)] private static extern int CM_Get_Device_Interface_ListW(ref Guid g, string? id, [Out] char[] buf, int len, int flags);
 }
 
-public sealed record GpuReading(long? Mj, long? Mw, long? C, long? Util, long? Pstate, long? Mhz, long? VramMib, long? Fan, long? Throttle);
+public sealed record GpuReading(long? Mj, long? Mw, long? C, long? Util, long? Pstate, long? Mhz, long? VramMib, long? Fan, long? Throttle, bool Asleep = false)
+{
+    /// <summary>Dormindo para poupar bateria. Não é falha, e não há número nenhum.</summary>
+    public static readonly GpuReading Sleeping = new(null, null, null, null, null, null, null, null, null, true);
+}
 
 /// <summary>Placa NVIDIA pela NVML, carregada só da pasta do sistema. Cada campo falha sozinho.</summary>
-public sealed class NvidiaGpu : IDisposable
+public sealed class NvidiaGpu : GpuMeter
 {
     private readonly nint _dev;
     static NvidiaGpu() => NativeLibrary.SetDllImportResolver(typeof(NvidiaGpu).Assembly, (name, _, _) =>
@@ -102,13 +106,14 @@ public sealed class NvidiaGpu : IDisposable
         LimitMw = nvmlDeviceGetPowerManagementLimit(_dev, out var mw) == 0 ? mw : null;
         VramMib = nvmlDeviceGetMemoryInfo(_dev, out var m) == 0 ? (long)(m.Total >> 20) : null;
     }
-    public string Name { get; }
-    public string Driver { get; }
-    public long MaxLimitMw { get; }
-    public long? LimitMw { get; }
-    public long? VramMib { get; }
 
-    public GpuReading Read()
+    public override GpuReading Read()
+    {
+        if (Hybrid.Skip()) return GpuReading.Sleeping;
+        var r = Ask(); Hybrid.Saw(r.Util);
+        return r;
+    }
+    private GpuReading Ask()
     {
         // Placa que não conta energia (3) ou nega o contador (4) continua útil. Outro erro quer dizer que o driver caiu
         var rc = nvmlDeviceGetTotalEnergyConsumption(_dev, out var e);
@@ -123,7 +128,7 @@ public sealed class NvidiaGpu : IDisposable
             nvmlDeviceGetFanSpeed(_dev, out var fan) == 0 ? fan : null,
             nvmlDeviceGetCurrentClocksThrottleReasons(_dev, out var r) == 0 ? (long)r : null);
     }
-    public void Dispose() => _ = nvmlShutdown();
+    public override void Dispose() => _ = nvmlShutdown();
 
     private static string Text(byte[] b) => Encoding.ASCII.GetString(b, 0, Math.Max(0, Array.IndexOf(b, (byte)0)));
     private static void Check(int rc) { if (rc != 0) throw new InvalidOperationException($"A NVML devolveu o código {rc}"); }

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Histórico inventado para as telas publicadas e para ver o app em PCs que ninguém tem à mão. Não vai no pacote. -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\..\src\Lastro.Service\Lastro.Service.csproj" /></ItemGroup>
+</Project>

@@ -50,7 +50,9 @@ internal sealed class HardwareBoard : IThermalProvider, IControlWriter
         _bus = _boardListed ? Try("Placa-mãe", () => new LpcBus()) : null;
         if (!_boardListed) log($"Placa-mãe {_maker} {_board} fora da lista conferida. As ventoinhas dela não são lidas nem comandadas.");
         _chip = _bus is null ? null : new(_bus);
-        _gpu = Try("Ventoinhas da placa de vídeo", () => new GpuFans());
+        // Em notebook quem cuida das ventoinhas é o controlador do fabricante, e perguntar à placa de vídeo a tiraria do descanso
+        if (Portable) log("Notebook: as ventoinhas ficam com o fabricante.");
+        _gpu = Portable ? null : Try("Ventoinhas da placa de vídeo", () => new GpuFans());
         _disks = Try("Discos SATA", () => new AtaDisks("Discos", clock));
         _dimms = _cpu is null ? null : Try("Memória", () => new Dimms(SourceName, clock));
         if (failed && _cpu is null && _intel is null && _chip is null && _gpu is null) throw new InvalidOperationException("Nenhuma peça respondeu");
@@ -58,6 +60,9 @@ internal sealed class HardwareBoard : IThermalProvider, IControlWriter
 
     /// <summary>A placa-mãe está na lista das conferidas, e o driver está aqui para falar com ela.</summary>
     public static bool Listed { get { using var k = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS"); return Pawn && Nct6687.Supported(k?.GetValue("BaseBoardManufacturer") as string, k?.GetValue("BaseBoardProduct") as string); } }
+    /// <summary>Notebook ou tablet, segundo o próprio Windows.</summary>
+    public static bool Portable { get; } = PowerDeterminePlatformRoleEx(2) is 2 or 8;
+    [System.Runtime.InteropServices.DllImport("powrprof.dll")] private static extern int PowerDeterminePlatformRoleEx(uint version);
     /// <summary>O driver está instalado? Sem ele sobram as peças que o Windows e a NVIDIA abrem sozinhos.</summary>
     public static bool Pawn { get { using var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\PawnIO"); return k is not null; } }
 

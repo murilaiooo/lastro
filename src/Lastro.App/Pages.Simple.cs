@@ -178,6 +178,9 @@ internal abstract class SimplePage : Page
         var ram = t.Where(s => s.Key.Contains("dimm", StringComparison.OrdinalIgnoreCase) || s.Key.Contains("spd", StringComparison.OrdinalIgnoreCase)).ToArray();
         if (ram.Where(s => s.Value is not null).MaxBy(s => s.Value) is { } hot) l.Add(("Memória RAM", ram.Length > 1 ? "O pente mais quente" : hot.Hardware, Part.Memory, hot));
         if (t.FirstOrDefault(s => s.Name == "Placa-mãe") is { } board) l.Add(("Placa-mãe", board.Hardware, Part.Board, board));
+        // O fabricante não diz de que peça é: o nome também não diz
+        var inside = t.Where(s => s.Key.StartsWith("zona:", StringComparison.Ordinal)).ToArray();
+        if ((inside.Where(s => s.Value is not null).MaxBy(s => s.Value) ?? inside.FirstOrDefault()) is { } zone) l.Add(("Interior do notebook", inside.Length > 1 ? "O ponto mais quente que o fabricante informa" : "Ponto informado pelo fabricante", Part.Board, zone));
         foreach (var d in t.Where(s => SensorGroup.Of(s.Key) == "nvme").GroupBy(s => s.Hardware).Select(g => g.First())) l.Add((d.Key.StartsWith("nvme", StringComparison.Ordinal) || d.Hardware.Contains("SSD", StringComparison.OrdinalIgnoreCase) ? "SSD" : "Disco", d.Hardware, Part.Disk, d));
         return l;
     }
@@ -206,7 +209,7 @@ internal sealed class StartPage : SimplePage
         // Em cima, a resposta, os três números que importam e o que dá para mudar, sobre um fundo que se move com o PC
         static TextBlock Label(string s) => Ui.Text(s, 13, ink: "Ink2", margin: new(0, 0, 0, 6));
         Button other = null!; other = Ui.Button(Ui.Across(_effect, Pad(Ui.Icon("\uE70D", 10), 10, 1, 0, 0)), () => Ui.Menu(other, [.. Shown.Select(e => e.Name)], _effect.Text, n => Light(Shown.First(e => e.Name == n).Id)), "Trocar o desenho das luzes"); (other.HorizontalAlignment, other.Height, other.Padding) = (HorizontalAlignment.Left, 36, new(16, 0, 16, 0));
-        _lights.Children.Add(Label("Luzes")); _lights.Children.Add(other); var fans = Ui.Stack(Label("Ventoinhas"), _modes); fans.Margin = new(0, 0, 28, 0);
+        _lights.Children.Add(Label("Luzes")); _lights.Children.Add(other); var fans = Ui.Stack(Label("Ventoinhas"), _modes); fans.Margin = new(0, 0, 28, 0); _pick = fans;
         var act = new WrapPanel { Children = { fans, _lights } }; AutomationProperties.SetName(_modes, "Modo das ventoinhas");
         var tell = Ui.Stack(_title, _sub, _todo); var big = new StackPanel { Orientation = Orientation.Horizontal };
         void Dial(string name, string ink, Action go)
@@ -215,7 +218,7 @@ internal sealed class StartPage : SimplePage
             var b = Ui.Button(Ui.Stack(Area(name, ink), value, sub), go, style: "Bare"); (b.Height, b.Padding, b.HorizontalContentAlignment, b.MinWidth) = (double.NaN, new(16, 8, 16, 8), HorizontalAlignment.Left, 184); AutomationProperties.SetName(b, name);
             _cards[name] = (value, sub, b, null); big.Children.Add(b);
         }
-        Dial("Processador", "ACpu", () => W.Go("Temperaturas")); Dial("Placa de vídeo", "AGpu", () => W.Go("Temperaturas")); Dial("Ventoinhas", "AFan", () => W.Go("Ventoinhas"));
+        Dial("Processador", "ACpu", () => W.Go("Temperaturas")); Dial("Placa de vídeo", "AGpu", () => W.Go("Temperaturas")); Dial("Ventoinhas", "AFan", () => W.Go("Ventoinhas")); Dial("Bateria", "ATime", () => W.Go("Peças")); _cards["Bateria"].Box.Visibility = Visibility.Collapsed;
         var over = new Grid { Margin = new(28, 24, 14, 22) }; over.ColumnDefinitions.Add(new()); over.ColumnDefinitions.Add(new() { Width = GridLength.Auto }); foreach (var x in new GridLength[] { GridLength.Auto, GridLength.Auto, new(1, GridUnitType.Star), GridLength.Auto }) over.RowDefinitions.Add(new() { Height = x });
         SetRow(_said, 2); _said.VerticalAlignment = VerticalAlignment.Bottom; _said.Margin = new(0, 10, 0, 8); SetRow(act, 3); SetColumnSpan(act, 2); SetColumnSpan(_said, 2); foreach (var x in new UIElement[] { tell, big, _said, act }) over.Children.Add(x);
         // O texto fica sempre sobre o escuro, seja qual for a cor do fundo
@@ -253,7 +256,7 @@ internal sealed class StartPage : SimplePage
         Loaded += (_, _) => { Lamps(); Calm(_h); };
         Say_();
     }
-    private readonly Action _fit; private bool _few;
+    private readonly Action _fit; private bool _few; private readonly StackPanel _pick;
     private readonly Spark _hot = new("Temperatura do processador e da placa de vídeo nos últimos 10 minutos", "ACpu", v => Say.C(v), 170) { Min = 20, Max = ComfortScale.Of(Part.Gpu).VeryHot + 5, Mark = (ComfortScale.Of(Part.Gpu).Hot, "quente"), Ink2 = "AGpu", NameA = "Processador ", NameB = "placa de vídeo " };
     private static LightEffect[] Shown => [.. LedBoard.Effects.Where(e => e.Basic)];
 
@@ -315,13 +318,15 @@ internal sealed class StartPage : SimplePage
     {
         _v = v;
         Put("Tempo de uso", Time.Ms(v.Sum.InputMs + v.Sum.PresentMs), v.Sum.AgentLostMs >= 600_000 ? $"{v.Name}. Faltam {Time.Ms(v.Sum.AgentLostMs)} sem medida" : $"{v.Name}. Ligado {Time.Ms(v.Sum.OnMs)}", v.Sum.AgentLostMs >= 600_000 ? "Warn" : "Ink2");
-        Put("Energia", View.Cost(v.Kwh), $"{v.Name}. {Time.Kwh(v.Kwh)}");
+        // Nenhum contador de energia neste PC é ausência, não zero
+        if (v.Kwh <= 0) Put("Energia", "–", v.Sum.OnMs > 600_000 ? "Este PC não informa" : "Sem medida ainda"); else Put("Energia", View.Cost(v.Kwh), $"{v.Name}. {Time.Kwh(v.Kwh)}");
         _cards["Tempo de uso"].Chart!.Use(v.S); _cards["Energia"].Chart!.Curve(v.S.FromUtcMs, v.S.StepS, v.S.SumW);
         Say_();
     }
     public override void Calm(ThermalLive? h)
     {
-        _h = h; if (IsLoaded) { _fans.Heat(h); if (!_busy) Chips(); Lamps(); Heavy(); } Warm();
+        // Sem ventoinha que aceite ordem, a escolha não aparece
+        _h = h; _pick.Visibility = h is { Controls.Length: 0 } ? Visibility.Collapsed : Visibility.Visible; if (IsLoaded) { _fans.Heat(h); if (!_busy) Chips(); Lamps(); Heavy(); } Warm();
         if (_l is not null) Live(_l); else Say_(); }
     public override void Live(LiveReply? l)
     {
@@ -340,11 +345,16 @@ internal sealed class StartPage : SimplePage
         foreach (var (card, part, use) in new[] { ("Processador", Part.Cpu, _l?.CpuPct), ("Placa de vídeo", Part.Gpu, _l?.GpuPct) })
         {
             var c = parts.FirstOrDefault(x => x.Part == part).S?.Value ?? (part == Part.Gpu ? _l?.GpuC : null);
-            var (word, ink) = Word(part, c); Put(card, Say.C(c), $"{word}{(use is { } u ? $", {u:0} % em uso" : "")}", ink == "Acc" ? "Ink2" : ink);
+            var (word, ink) = Word(part, c);
+            if (c is not null) Put(card, Say.C(c), $"{word}{(use is { } u ? $", {u:0} % em uso" : "")}", ink == "Acc" ? "Ink2" : ink);
+            else if (part == Part.Gpu && _l?.GpuAsleep == true) Put(card, "Dormindo", "Para poupar bateria");
+            // Sem temperatura, o uso ainda diz alguma coisa
+            else if (use is { } only) Put(card, $"{only:0} %", "Em uso. Sem leitura de temperatura"); else Put(card, "–", word);
         }
         (_sky.Cpu, _sky.Gpu) = ((_l?.CpuPct ?? 8) / 100, (_l?.GpuPct ?? 8) / 100);
         if (parts.FirstOrDefault(x => x.Part == Part.Cpu).S is { } hotC && parts.FirstOrDefault(x => x.Part == Part.Gpu).S is { } hotG) _hot.Now(Trails.Key(hotC), Trails.Key(hotG));
         else if ((parts.FirstOrDefault(x => x.Part == Part.Cpu).S ?? parts.FirstOrDefault(x => x.Part == Part.Gpu).S) is { } one) _hot.Now(Trails.Key(one));
+        else if (parts.Count > 0) _hot.Now(Trails.Key(parts[0].S));
         foreach (var x in parts.Where(x => ComfortScale.Of(x.Part, x.S.Value) == Comfort.VeryHot)) todo.Add(($"{x.Name} muito quente: {Say.C(x.S.Value)}", "Ver temperaturas", () => W.Go("Temperaturas")));
         if (_h is { } h)
         {
@@ -355,6 +365,12 @@ internal sealed class StartPage : SimplePage
             foreach (var a in h.Alerts.Where(a => !a.Silenced)) todo.Add((a.Text, "Ver alertas", () => W.Go("Temperaturas", "Alertas")));
         }
         else Put("Ventoinhas", "–", "Sem leitura");
+        if (_l?.Battery is { } cell)
+        {
+            Put("Bateria", Cell.Pct(cell), Cell.Now(cell), Cell.Ink(cell)); _cards["Bateria"].Box.Visibility = Visibility.Visible;
+            if (!cell.Plugged && cell.Pct is < 10) todo.Add(($"Bateria em {Cell.Pct(cell)}. Ligue o notebook na tomada", "Ver bateria", () => W.Go("Peças")));
+        }
+        _cards["Ventoinhas"].Box.Visibility = _l?.Battery is not null && _h is { Controls.Length: 0 } q && !q.Sensors.Any(s => s is { Kind: SensorKind.Rpm, Present: true }) ? Visibility.Collapsed : Visibility.Visible;
         long free = 0, all = 0;
         // Com a placa simulada, disco e memória também são de exemplo: nada na tela é deste PC
         foreach (var d in _h?.Simulated == true ? Sample : Drives())
@@ -412,7 +428,7 @@ internal sealed class FansHome : SimplePage
     private const string Auto = "auto";
     private readonly TextBlock _title = Ui.Text("", 26), _sub = Soft("", 3), _plan = Ui.Text("", 14.5, wrap: true), _why = Soft("", 3), _done = Ui.Text("", 13.5, ink: "Acc", margin: new(0, 8, 0, 0), wrap: true);
     private readonly Button _back, _use;
-    private readonly Cards _modes = new(212, true), _fans = new(264, true);
+    private readonly Cards _modes = new(212, true), _fans = new(264, true); private readonly FrameworkElement _ask = Title("Como você quer as ventoinhas?");
     private readonly Border _confirm;
     private readonly List<Action> _live = []; private readonly List<Spark> _sparks = [];
     private readonly Dictionary<int, ThermalProfile> _known = [];
@@ -431,7 +447,7 @@ internal sealed class FansHome : SimplePage
         _confirm.SetResourceReference(Border.BackgroundProperty, "Back");
         foreach (var x in new UIElement[]
         {
-            Band(3, ["AFan", "AMem"], new DockPanel { Children = { _back, Ui.Stack(_title, _sub) } }), _done, Title("Como você quer as ventoinhas?"), _modes, _confirm, Title("Suas ventoinhas agora"), _fans, Soft("Gráficos dos últimos 10 minutos.", 2),
+            Band(3, ["AFan", "AMem"], new DockPanel { Children = { _back, Ui.Stack(_title, _sub) } }), _done, _ask, _modes, _confirm, Title("Suas ventoinhas agora"), _fans, Soft("Gráficos dos últimos 10 minutos.", 2),
             More("Curvas, velocidade fixa, sensores, limites e calibração de cada ventoinha.", "Ventoinhas"),
         }) Body.Children.Add(x);
         _done.Visibility = _confirm.Visibility = _back.Visibility = Visibility.Collapsed;
@@ -490,6 +506,8 @@ internal sealed class FansHome : SimplePage
     private void Draw()
     {
         Status();
+        // Sem ventoinha que aceite ordem não há o que escolher
+        _ask.Visibility = _modes.Visibility = _h is { Controls.Length: 0 } ? Visibility.Collapsed : Visibility.Visible;
         var choices = Choices();
         if (_pick is not null && (choices.All(c => c.Id != _pick) || On(choices.First(c => c.Id == _pick)))) _pick = null;
         var key = string.Join('|', choices.Select(c => $"{c.Id}:{c.Name}:{On(c)}")) + "/" + _pick + "/" + (_h is null);
@@ -700,12 +718,13 @@ internal sealed class HeatHome : SimplePage
         var parts = Pieces(_h);
         var state = parts.Select(x => (x.Name, C: ComfortScale.Of(x.Part, x.S.Value))).ToArray();
         string Names(Comfort c) => string.Join(", ", state.Where(x => x.C == c).Select(x => x.Name).Distinct());
-        var worst = state.Max(x => x.C);
+        var worst = state.Select(x => x.C).DefaultIfEmpty().Max();
         (_title.Text, _sub.Text) = worst switch
         {
             Comfort.VeryHot => ($"Muito quente: {Names(Comfort.VeryHot)}", "Vale fechar o que estiver pesado e conferir se as ventoinhas estão girando."),
             Comfort.Hot => ($"Quente: {Names(Comfort.Hot)}", "Comum com jogo ou trabalho pesado. Com o PC parado, vale conferir as ventoinhas."),
             Comfort.Normal => ("Temperaturas normais", "Todas as peças lidas agora estão em uma faixa tranquila."),
+            _ when _h is not null && parts.Count == 0 => ("Este PC não informa temperaturas ao Lastro", "O uso de cada peça continua na tela Início. Ler o processador depende do driver PawnIO, que o instalador do Lastro oferece."),
             _ => ("Sem leitura das temperaturas agora", "Esta tela volta sozinha quando o gravador responder."),
         };
         _title.SetResourceReference(TextBlock.ForegroundProperty, worst == Comfort.VeryHot ? "Crit" : "Ink");

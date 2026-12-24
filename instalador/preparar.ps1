@@ -1,7 +1,8 @@
 ﻿# Compila em Release e monta a pasta de entrega, com o instalador dentro. Não instala nem abre nada.
-#   .\preparar.ps1 [-Entrega <pasta dentro do projeto>]
+#   .\preparar.ps1 [-Entrega <pasta dentro do projeto>] [-Instalador]
+# O pacote leva o .NET junto: o PC de quem instala não precisa ter nada. -Instalador faz também o arquivo único com janela.
 [CmdletBinding()]
-param([string]$Entrega)
+param([string]$Entrega, [switch]$Instalador)
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path $PSScriptRoot
 $versao = ([xml](Get-Content -LiteralPath (Join-Path $raiz 'Directory.Build.props'))).Project.PropertyGroup.Version
@@ -16,7 +17,10 @@ function Publish([string]$Projeto, [string]$Parte, [string[]]$Mais) {
 # O componente nativo procura o ligador do Visual C++ pelo vswhere
 $env:Path += ";${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer"
 Publish 'Lastro.Thermal' 'sensores' @('-r', 'win-x64')
-foreach ($p in 'Lastro.Service', 'Lastro.App', 'Lastro.Agent', 'Lastro.Overlay') { Publish $p 'app' @('--self-contained', 'false') }
+foreach ($p in 'Lastro.Service', 'Lastro.App', 'Lastro.Agent', 'Lastro.Overlay') { Publish $p 'app' @('-r', 'win-x64', '--self-contained', 'true', '-p:SatelliteResourceLanguages=pt-BR') }
+# O desinstalador é a mesma janela, sem o pacote dentro
+Publish 'Lastro.Instalador' 'app\instalador' @()
+foreach ($f in 'comum.ps1', 'remover.ps1') { Copy-Item -LiteralPath (Join-Path $PSScriptRoot $f) -Destination (Join-Path $destino 'app\instalador') }
 Get-ChildItem -LiteralPath $destino -Recurse -Filter *.pdb | Remove-Item
 # Só este PC: x64
 Get-ChildItem -LiteralPath (Join-Path $destino 'app\runtimes') -Directory -ErrorAction SilentlyContinue | Where-Object Name -notin 'win', 'win-x64' | Remove-Item -Recurse
@@ -32,3 +36,22 @@ foreach ($par in @('Instalar', 'instalar.ps1'), @('Voltar para a anterior', 'vol
     "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0$($par[1])`"`r`nif errorlevel 1 pause" | Set-Content -LiteralPath (Join-Path $destino "$($par[0]).cmd") -Encoding ascii
 }
 "Pronto: $destino, {0:N1} MB" -f ((Get-ChildItem -LiteralPath $destino -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
+
+if ($Instalador) {
+    $pacote = "$destino.zip"; $saida = "$destino-instalador"
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    $z = [IO.Compression.ZipFile]::Open($pacote, 'Create')
+    try {
+        foreach ($f in Get-ChildItem -LiteralPath $destino -Recurse -File | Sort-Object FullName) {
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $f.FullName, $f.FullName.Substring($destino.Length + 1).Replace('\', '/'), 'Optimal') | Out-Null
+        }
+    } finally { $z.Dispose() }
+    & dotnet build (Join-Path $raiz 'src\Lastro.Instalador\Lastro.Instalador.csproj') -c Release -v q --nologo "-p:Pacote=$pacote" -p:DebugType=none -o "$saida-obra" --no-incremental
+    if ($LASTEXITCODE) { throw 'Falha ao montar o instalador.' }
+    New-Item -ItemType Directory -Path $saida | Out-Null
+    $exe = Join-Path $saida "Instalar-Lastro-$versao.exe"
+    Move-Item -LiteralPath "$saida-obra\Lastro.Instalador.exe" -Destination $exe
+    '{0}  {1}' -f (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant(), (Split-Path $exe -Leaf) | Set-Content -LiteralPath "$exe.sha256" -Encoding ascii
+    Remove-Item -LiteralPath "$saida-obra" -Recurse; Remove-Item -LiteralPath $pacote
+    "Instalador: $exe, {0:N1} MB" -f ((Get-Item -LiteralPath $exe).Length / 1MB)
+}

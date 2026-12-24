@@ -82,6 +82,16 @@ internal sealed class PartsHome : SimplePage
         }
         _volts.Children.Add(Soft("São leituras do sensor da placa-mãe, atualizadas a cada 10 segundos. Servem para acompanhar mudanças, não para medir com precisão. O Lastro só lê, nunca altera tensão.", 10));
     }
+    private Border? _cell; private string _cellSaid = "";
+    /// <summary>A bateria muda enquanto a tela está aberta: a ficha dela acompanha.</summary>
+    public override void Live(LiveReply? l)
+    {
+        if (l?.Battery is not { } b || _cards.Children.Count == 0) return;
+        var facts = Cell.Facts(b); var said = string.Join('|', facts); if (_cell is not null && said == _cellSaid) return;
+        _cellSaid = said; var fresh = Piece("Bateria", "ATime", "Bateria do notebook", facts);
+        if (_cell is null) _cards.Children.Add(fresh); else { var at = _cards.Children.IndexOf(_cell); _cards.Children.RemoveAt(at); _cards.Children.Insert(at, fresh); }
+        _cell = fresh;
+    }
     private async void Load()
     {
         if (!_read)
@@ -90,6 +100,7 @@ internal sealed class PartsHome : SimplePage
             var m = await Task.Run(Machine.Read);
             _cards.Children.Clear();
             foreach (var (area, ink, name, facts) in Sheet(m)) _cards.Children.Add(Piece(area, ink, name, facts));
+            _cell = null; Live(W.Fresh);
         }
         var disks = await Task.Run(Machine.Disks); DisksReply? r = null;
         if (!Machine.Sample) await W.Ask(async p => r = await p.AskAsync<DisksReply>(Op.Disks, new RangeRequest(DateTimeOffset.UtcNow.AddDays(-1).ToUnixTimeMilliseconds(), DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())));

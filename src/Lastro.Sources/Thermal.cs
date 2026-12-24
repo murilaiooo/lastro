@@ -32,6 +32,7 @@ public sealed class NvmlThermal : IThermalProvider
 
     public NvmlThermal()
     {
+        if (!GpuMeter.Nvml) throw new InvalidOperationException("Este PC não tem placa NVIDIA");
         NvidiaGpu.Load();
         Check(nvmlInit_v2());
     }
@@ -92,6 +93,8 @@ public sealed class NvmlThermal : IThermalProvider
 
     public (IReadOnlyList<SensorReading> Sensors, IReadOnlyList<ControlReading> Controls) Read(long now)
     {
+        // Em notebook com duas placas, perguntar acordaria a que está dormindo
+        if (Hybrid.Skip()) return Sleeping(now);
         int fans = 0;
         foreach (var card in _cards) fans += card.Fans;
         var s = new List<SensorReading>(_cards.Count + 2 * fans);
@@ -114,6 +117,15 @@ public sealed class NvmlThermal : IThermalProvider
         }
         if (_memorySensor is { } memory) Add(memory, _memory!.Read());
         return ok || _cards.Count == 0 ? (s, c) : throw new InvalidOperationException("A placa de vídeo parou de responder");
+    }
+
+    private (IReadOnlyList<SensorReading>, IReadOnlyList<ControlReading>) Sleeping(long now)
+    {
+        var s = new List<SensorReading>();
+        void Add(SensorDescriptor d) => s.Add(new(d.Key, null, Quality.Asleep, now));
+        foreach (var g in _cards) { Add(g.Temperature); foreach (var f in g.Channels) { Add(f.Rpm); Add(f.Duty); } }
+        if (_memorySensor is { } m) Add(m);
+        return (s, [.. _cards.SelectMany(g => g.Channels).Select(f => new ControlReading(f.Control, null, ControlOwner.Unknown, Quality.Asleep, now))]);
     }
 
     private static double? Rpm(nint dev, uint fan)
@@ -160,7 +172,7 @@ public sealed class NvmeThermal : IThermalProvider
             disks.Add((disk, new(key, SensorKind.Temperature, Name, disk.Model, "Temperatura", CadenceMs)));
         }
         _disks = [.. disks];
-        if (_disks.Length == 0) throw new InvalidOperationException("Nenhum SSD NVMe identificado");
+        if (_disks.Length == 0) throw new InvalidOperationException("Este PC não tem SSD NVMe");
     }
     public Core.Thermal.Inventory Discover() => new(0, [.. _disks.Select(d => d.Sensor)], []);
     public (IReadOnlyList<SensorReading> Sensors, IReadOnlyList<ControlReading> Controls) Read(long now)

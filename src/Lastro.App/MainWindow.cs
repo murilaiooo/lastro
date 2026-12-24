@@ -98,6 +98,7 @@ internal sealed class MainWindow : Window
         {
             if (WindowState != WindowState.Minimized) _tick.Start();
             Tick();
+            _ = Lamps();
             if (Array.IndexOf(args, "--captura") is >= 0 and var k) await Capture(args[k + 1]);
         };
         Closing += async (_, e) =>
@@ -170,7 +171,26 @@ internal sealed class MainWindow : Window
         var all = Ui.Rows((0, bar), (1, Main())); all.SetResourceReference(LayoutTransformProperty, "Zoom");
         _root.Children.Add(all);
         _gauges.Show(_live, Cool);
+        Shape();
         Go(_at, null, _deep);
+    }
+    /// <summary>A leitura mais nova, para telas que acabaram de abrir.</summary>
+    public LiveReply? Fresh => _live;
+    private bool _dark;
+    /// <summary>O menu só mostra o que este PC tem. A busca continua achando tudo, e a tela explica o que falta.</summary>
+    private void Shape()
+    {
+        void Hide(string name, bool gone) { if (_nav.TryGetValue(name, out var r)) r.Visibility = gone && r.IsChecked != true ? Visibility.Collapsed : Visibility.Visible; }
+        Hide("Luzes", _dark);
+        Hide("Ventoinhas", _live?.Portable == true && Cool is { Controls.Length: 0 } h && !h.Sensors.Any(s => s is { Kind: Core.Thermal.SensorKind.Rpm, Present: true }));
+    }
+    /// <summary>Procura as luzes algumas vezes: logo que o PC liga, a placa pode demorar a responder. Quem já usou esta tela não a perde por uma leitura que falhou.</summary>
+    private async Task Lamps()
+    {
+        if (Machine.Sample) { _dark = Machine.Laptop; Shape(); return; }
+        if (LightBook.Load() is { Now: not null } or { Before: not null }) return;
+        for (var i = 0; i < 3; i++) { if (await Task.Run(BoardLights.Read) is not null) return; if (i < 2) await Task.Delay(4000); }
+        _dark = true; Shape();
     }
     private static string SectionOf(string page) => Menu.FirstOrDefault(s => s.Pages.Contains(page)).Name ?? "";
     /// <summary>Troca entre o modo simples e o completo. A janela é montada de novo.</summary>
@@ -461,7 +481,7 @@ internal sealed class MainWindow : Window
                 _coolAt = Environment.TickCount64;
                 ThermalLive? cool = null;
                 await Ask(async _ => cool = await _livePipe.AskAsync<ThermalLive>(Op.ThermalLive, false));
-                Cool = cool; _page?.Calm(cool);
+                Cool = cool; Shape(); _page?.Calm(cool);
             }
             _gauges.Show(_live, Cool);
             if (!Mode.Full && _live is { } fresh)
@@ -477,7 +497,7 @@ internal sealed class MainWindow : Window
             {
                 ThermalLive? heat = null;
                 await Ask(async _ => heat = await _livePipe.AskAsync<ThermalLive>(Op.ThermalLive));
-                Cool = heat; _coolAt = Environment.TickCount64; _gauges.Show(_live, heat);
+                Cool = heat; Shape(); _coolAt = Environment.TickCount64; _gauges.Show(_live, heat);
                 if (!Mode.Full && heat is not null) Trails.Add(heat);
                 if (hot == _page) hot.Heat(heat);
             }

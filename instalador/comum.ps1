@@ -12,6 +12,14 @@ $Tarefa = 'Lastro Sensores'
 $SoAdministrador = 'O:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)'
 $Donos = 'S-1-5-32-544', 'S-1-5-18', 'S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464' # administradores, sistema, TrustedInstaller
 
+$Registrado = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Lastro' # o que aparece em Aplicativos instalados
+
+# Com a janela do instalador na frente (-Tela), cada mensagem vai para ela numa linha: @passo|n|texto, @aviso|texto ou @erro|texto. Nada é perguntado aqui
+if ($Tela) { [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false) }
+function Passo([int]$N, [string]$Texto) { if ($Tela) { [Console]::Out.WriteLine("@passo|$N|$Texto") } else { Write-Host "  $Texto" } }
+function Aviso([string]$Texto) { if ($Tela) { [Console]::Out.WriteLine("@aviso|$Texto") } else { Write-Host "  $Texto" -ForegroundColor Yellow } }
+function Erro([string]$Texto) { if ($Tela) { [Console]::Out.WriteLine("@erro|$Texto") } else { Write-Host "  $Texto" -ForegroundColor Red } }
+
 function Get-Config([string]$Nome) { (Get-ItemProperty -LiteralPath $Chave -ErrorAction SilentlyContinue).$Nome }
 function Set-Config([string]$Nome, $Valor) {
     if ($null -eq $Valor) { Remove-ItemProperty -LiteralPath $Chave -Name $Nome -ErrorAction SilentlyContinue; return }
@@ -74,13 +82,77 @@ function Stop-Tudo {
         if ($onde -and ($minhas | Where-Object { $onde.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) })) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
     }
 }
-function Start-Tudo {
+# -SemSensores: na primeira instalação, um PC em que o componente não abre ainda ganha o resto do Lastro
+function Start-Tudo([switch]$SemSensores) {
     if (Get-ScheduledTask $Tarefa -ErrorAction SilentlyContinue) { Enable-ScheduledTask $Tarefa | Out-Null; Start-ScheduledTask $Tarefa }
     Start-Service Lastro
     (Get-Service Lastro).WaitForStatus('Running', '00:00:30')
     Start-Sleep -Seconds 8
     if ((Get-Service Lastro).Status -ne 'Running') { throw 'O gravador saiu logo depois de abrir.' }
-    if ((Get-ScheduledTask $Tarefa -ErrorAction SilentlyContinue) -and (Get-ScheduledTask $Tarefa).State -ne 'Running') { throw 'O componente de sensores saiu logo depois de abrir.' }
+    if ((Get-ScheduledTask $Tarefa -ErrorAction SilentlyContinue) -and (Get-ScheduledTask $Tarefa).State -ne 'Running') {
+        if (-not $SemSensores) { throw 'O componente de sensores saiu logo depois de abrir.' }
+        Aviso 'O componente de sensores não abriu neste PC. O Lastro funciona, com menos temperaturas.'
+    }
+}
+
+# A tarefa roda na conta do dono quando ela é de administrador. Conta comum não consegue abrir nada elevado: aí a tarefa roda como Sistema.
+# O programa é o mesmo, sai da mesma pasta protegida e só conversa com o serviço do Lastro
+function Test-DonoAdministrador([string]$Sid) {
+    try {
+        $grupo = [Security.Principal.SecurityIdentifier]::new('S-1-5-32-544').Translate([Security.Principal.NTAccount]).Value.Split('\')[-1]
+        foreach ($m in @(([ADSI]"WinNT://./$grupo,group").Invoke('Members'))) {
+            $b = $m.GetType().InvokeMember('objectSid', 'GetProperty', $null, $m, $null)
+            if ([Security.Principal.SecurityIdentifier]::new([byte[]]$b, 0).Value -eq $Sid) { return $true }
+        }
+    } catch { }
+    $false
+}
+function Register-Sensores([string]$Sid, [switch]$Sistema) {
+    # Abre ao ligar o PC, antes de alguém entrar. O gatilho de minuto em minuto só age se o componente não estiver aberto:
+    # é o que devolve as ventoinhas à placa se alguém finalizar a tarefa e levar o vigia junto
+    $sempre = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes 1)
+    $quem = if (-not $Sistema -and (Test-DonoAdministrador $Sid)) { New-ScheduledTaskPrincipal -UserId $Sid -LogonType S4U -RunLevel Highest } else { New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest }
+    Register-ScheduledTask $Tarefa -Force -Description 'Lê temperaturas e comanda as ventoinhas para o Lastro.' `
+        -Action (New-ScheduledTaskAction -Execute "$Sensores\Lastro.Sensores.exe" -WorkingDirectory $Sensores) `
+        -Trigger @((New-ScheduledTaskTrigger -AtStartup), $sempre) -Principal $quem `
+        -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -Priority 4 -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)) | Out-Null
+    $quem.UserId
+}
+
+# Aplicativos instalados, do Windows: nome, versão e o botão de desinstalar
+function Set-Registrado([string]$Versao) {
+    $exe = "$Programa\instalador\Lastro.Instalador.exe"
+    if (-not (Test-Path -LiteralPath $exe)) { return }
+    if (-not (Test-Path -LiteralPath $Registrado)) { New-Item -Path $Registrado | Out-Null }
+    $kb = [int]((Get-ChildItem -LiteralPath $Programa, $Sensores -Recurse -File | Measure-Object Length -Sum).Sum / 1KB)
+    foreach ($par in @('DisplayName', 'Lastro'), @('DisplayVersion', $Versao), @('Publisher', 'Lastro (código aberto)'), @('DisplayIcon', "$Programa\Lastro.exe"), @('InstallLocation', $Programa), @('UninstallString', "`"$exe`" --remover"), @('URLInfoAbout', 'https://github.com/murilaiooo/lastro')) {
+        Set-ItemProperty -LiteralPath $Registrado -Name $par[0] -Value $par[1]
+    }
+    foreach ($par in @('NoModify', 1), @('NoRepair', 1), @('EstimatedSize', $kb)) { New-ItemProperty -LiteralPath $Registrado -Name $par[0] -Value $par[1] -PropertyType DWord -Force | Out-Null }
+}
+# Tira tudo o que instalar.ps1 põe, menos o histórico
+function Remove-Tudo {
+    Stop-Tudo
+    if (Get-ScheduledTask $Tarefa -ErrorAction SilentlyContinue) { Unregister-ScheduledTask $Tarefa -Confirm:$false }
+    if (Get-Service Lastro -ErrorAction SilentlyContinue) { Invoke-Sc delete Lastro }
+    Remove-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' Lastro -ErrorAction SilentlyContinue
+    foreach ($p in $Programa, $Sensores, $DadosSensores) {
+        if (-not (Test-Path -LiteralPath $p)) { continue }
+        Assert-Pasta $p
+        for ($i = 0; ; $i++) { try { Remove-Item -LiteralPath $p -Recurse -Force; break } catch { if ($i -ge 5) { throw }; Start-Sleep 1 } }
+    }
+    Remove-Item -LiteralPath $Atalho -ErrorAction SilentlyContinue
+    foreach ($k in $Chave, $Registrado) { Remove-Item -LiteralPath $k -Recurse -ErrorAction SilentlyContinue }
+}
+
+# Driver de leitura, só quando a pessoa pede. Vem do endereço oficial dele, pelo winget do Windows, que confere a soma do arquivo.
+# Procurado na pasta protegida do Windows, e não no atalho da conta, que qualquer programa da pessoa consegue trocar
+function Install-PawnIO {
+    $w = Get-ChildItem "$env:ProgramFiles\WindowsApps\Microsoft.DesktopAppInstaller_*_x64__8wekyb3d8bbwe\winget.exe" -ErrorAction SilentlyContinue | Sort-Object { [version]($_.Directory.Name -split '_')[1] } | Select-Object -Last 1
+    if (-not $w) { Aviso 'O winget do Windows não está neste PC, e o driver PawnIO ficou de fora. O Lastro funciona sem a temperatura do processador.'; return }
+    & $w.FullName install --id namazso.PawnIO --exact --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity | Out-Null
+    if (Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services\PawnIO') { return }
+    Aviso "O driver PawnIO não entrou (código $LASTEXITCODE). O Lastro funciona sem a temperatura do processador, e dá para tentar de novo abrindo o instalador."
 }
 function Move-Pasta([string]$De, [string]$Para) {
     foreach ($x in $De, $Para) { if (-not [IO.Path]::GetFullPath($x).StartsWith("$Pai\Lastro", [StringComparison]::OrdinalIgnoreCase)) { throw "Caminho inesperado: $x" } }

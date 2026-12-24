@@ -16,6 +16,8 @@ function Get-Config([string]$Nome) { (Estado).Config.$Nome }
 function Set-Config([string]$Nome, $Valor) { $e = Estado; if ($null -eq $Valor) { $e.Config.PSObject.Properties.Remove($Nome) } else { $e.Config | Add-Member $Nome $Valor -Force }; Grava $e }
 function Test-Administrador { $true }
 function Assert-Protegida { }
+function Set-Registrado { }
+function Test-DonoAdministrador { $true }
 function New-Protegida([string]$Pasta) { if (-not (Test-Path -LiteralPath $Pasta)) { New-Item -ItemType Directory -Path $Pasta | Out-Null } }
 function Invoke-Sc { Add-Content "$env:ENSAIO\sc.txt" "$args" }
 function Get-CimInstance { [pscustomobject]@{ PathName = "`"$Programa\Lastro.Service.exe`"" } }

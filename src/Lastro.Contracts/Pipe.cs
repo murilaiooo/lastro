@@ -27,7 +27,7 @@ public sealed record RangeRequest(long FromUtcMs, long ToUtcMs);
 public sealed record SeriesRequest(long FromUtcMs, int StepS, int Count);
 public sealed record LiveReply(long UtcMs, double? CpuW, double? GpuW, double? GpuC, double? RxMbit, double? TxMbit, double? CpuPct, double? GpuPct, long? RamMib, int State, string? App,
     long? GpuFan = null, long? GpuMhz = null, long? VramMib = null, long? CommitMib = null, double? DiskReadMb = null, double? DiskWriteMb = null, double? DiskBusyPct = null, long? LinkMbps = null,
-    float[]? Cores = null, double? CpuGhz = null);
+    float[]? Cores = null, double? CpuGhz = null, Core.Machine.BatteryState? Battery = null, bool GpuAsleep = false, bool Portable = false);
 /// <param name="GapNetB">Parte de RxB e TxB que passou sem o Lastro gravar: só o contador do Windows sabe, e o gráfico não mostra.</param>
 public sealed record SummaryReply(long OnMs, long InputMs, long PresentMs, long AwayMs, long AgentLostMs, long AsleepMs, double CpuKwh, double GpuKwh, double BulkKwh,
     bool LowerBound, double AwayKwh, double Coverage, long NoReadingMs, long RxB, long TxB, double? GpuCMax, double? NvmeCMax, double? AvgW,
