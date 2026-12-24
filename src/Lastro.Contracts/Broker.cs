@@ -43,6 +43,8 @@ public sealed class BrokerClient(string pipe, SecurityIdentifier[] owners) : ITh
     public bool Simulated { get; private set; }
     public string Engine { get; private set; } = "";
     public volatile bool Fast;
+    /// <summary>A lista de peças que veio na última leitura em que ela mudou.</summary>
+    public Inventory Known => _inv;
 
     private T Ask<T>(Op op, object? q, int ms)
     {

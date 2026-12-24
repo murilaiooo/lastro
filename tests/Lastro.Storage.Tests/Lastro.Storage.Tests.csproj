@@ -21,6 +21,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Lastro.Storage\Lastro.Storage.csproj" />
     <ProjectReference Include="..\..\src\Lastro.Contracts\Lastro.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Lastro.Sources\Lastro.Sources.csproj" />
+    <Compile Include="..\..\src\Lastro.Service\ThermalHost.cs" Link="ThermalHost.cs" />
   </ItemGroup>
 
 </Project>

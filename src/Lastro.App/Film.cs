@@ -80,7 +80,8 @@ internal static class Film
     /// <summary>O ponteiro por cima do retrato, com um anel quando clica.</summary>
     public static void Draw(DrawingContext d, FrameworkElement root)
     {
-        if (Popup is { ActualWidth: > 0, PlacementTarget: FrameworkElement by } m) d.DrawRectangle(new VisualBrush(m), null, new(by.TranslatePoint(new(0, by.ActualHeight + 4), root), new Size(m.ActualWidth, m.ActualHeight)));
+        if (Popup is { ActualWidth: > 0, PlacementTarget: FrameworkElement by } m && by.IsDescendantOf(root)) // trocar o tema refaz a janela com o menu ainda aberto
+            d.DrawRectangle(new VisualBrush(m), null, new(by.TranslatePoint(new(0, by.ActualHeight + 4), root), new Size(m.ActualWidth, m.ActualHeight)));
         if (_at is not { } p) return;
         if (_press > 0) d.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromArgb((byte)(230 * _press), 255, 255, 255)), 3), p, 8 + 22 * (1 - _press), 8 + 22 * (1 - _press));
         d.PushTransform(new TranslateTransform(p.X, p.Y)); d.DrawGeometry(Brushes.White, new Pen(Brushes.Black, 1.2), Geometry.Parse("M0,0 L0,19 L4.6,14.8 L7.8,22 L11,20.6 L7.9,13.6 L14,13.4 Z")); d.Pop();
@@ -92,7 +93,7 @@ internal static class Film
         EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler((m, _) => Popup = m as ContextMenu));
         EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.ClosedEvent, new RoutedEventHandler((_, _) => Popup = null));
         void Paint(string theme) { UserPrefs.Save(UserPrefs.Now with { Theme = theme }); w.Retheme(); }
-        // --parte n: de oito em oito cenas. O gravador para sozinho depois de uns 2.400 retratos no mesmo processo
+        // --parte n: de oito em oito cenas. Uma parada no meio não leva o resto junto
         var args = Environment.GetCommandLineArgs(); var part = Array.IndexOf(args, "--parte") is > 0 and var k ? int.Parse(args[k + 1]) : 0;
         var scenes = All.Where(s => s.Full == Mode.Full && (only is null || only.Contains(s.File))).ToArray();
         foreach (var s in part > 0 ? scenes.Chunk(8).ElementAtOrDefault(part - 1) ?? [] : scenes)

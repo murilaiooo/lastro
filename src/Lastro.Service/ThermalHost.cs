@@ -32,9 +32,12 @@ public sealed class ThermalHost : IControlWriter, IDisposable
                 {
                     Interlocked.Exchange(ref _look, now + 60_000);
                     _inv = d.Discover();
+                    // O componente respondeu antes de achar as peças: pergunta de novo já, e não daqui a um minuto
+                    if (_inv.Sensors.Count == 0) Interlocked.Exchange(ref _look, now + 500);
                     _generation = Device.Opened;
                 }
                 var (s, c) = d.Read(now);
+                if (d is BrokerClient { Known: { Sensors.Count: > 0 } known }) _inv = known;
                 return new(_inv, _generation, s, c);
             });
             return this;

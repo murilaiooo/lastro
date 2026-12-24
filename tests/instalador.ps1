@@ -18,6 +18,7 @@ function Test-Administrador { $true }
 function Assert-Protegida { }
 function Set-Registrado { }
 function Test-DonoAdministrador { $true }
+function Get-Ventoinhas { if ($env:ENSAIO_SEMVENTO -and (Get-Versao "$Programa\Lastro.Service.exe") -eq $env:ENSAIO_SEMVENTO) { 2 } else { 6 } }
 function New-Protegida([string]$Pasta) { if (-not (Test-Path -LiteralPath $Pasta)) { New-Item -ItemType Directory -Path $Pasta | Out-Null } }
 function Invoke-Sc { Add-Content "$env:ENSAIO\sc.txt" "$args" }
 function Get-CimInstance { [pscustomobject]@{ PathName = "`"$Programa\Lastro.Service.exe`"" } }
@@ -98,6 +99,13 @@ try {
     Confere ((Roda $p 'instalar.ps1' '-Ventoinhas' -Falha $nova) -ne 0) 'avisou que falhou'
     $e = Le $p
     Confere ((Versao $p) -eq $antiga -and $e.Servico -eq 'Running' -and $e.Tarefa -eq '<antiga/>' -and $null -eq $e.Config.ControleVentoinhas) 'repôs a antiga sozinho, rodando'
+
+    Write-Host 'Versão nova que perde ventoinhas'
+    $p = Monta 'vento'
+    $env:ENSAIO_SEMVENTO = $nova
+    Confere ((Roda $p 'instalar.ps1' '-Ventoinhas') -ne 0) 'avisou que falhou'
+    $env:ENSAIO_SEMVENTO = $null
+    Confere ((Versao $p) -eq $antiga -and (Le $p).Servico -eq 'Running' -and (Get-Content "$p\saida.txt" -Raw) -match 'comandava 6 ventoinhas') 'repôs a antiga e disse por quê'
 
     Write-Host 'Pacote adulterado'
     $p = Monta 'trocado'

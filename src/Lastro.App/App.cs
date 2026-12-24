@@ -52,6 +52,8 @@ internal static class Program
         var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
         app.DispatcherUnhandledException += (_, e) =>
         {
+            // Gravando as telas não há ninguém para fechar o aviso: vai para um arquivo
+            if (Array.IndexOf(args, "--captura") is >= 0 and var at && at + 1 < args.Length) { System.IO.File.AppendAllText(System.IO.Path.Combine(args[at + 1], "erros.txt"), e.Exception + "\n\n"); e.Handled = true; return; }
             MessageBox.Show("Algo falhou nesta tela, e a gravação continua no serviço.\n\n" + e.Exception.Message, "Lastro", MessageBoxButton.OK, MessageBoxImage.Warning);
             e.Handled = true;
         };

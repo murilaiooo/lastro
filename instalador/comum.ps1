@@ -83,6 +83,20 @@ function Stop-Tudo {
         if ($onde -and ($minhas | Where-Object { $onde.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) })) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
     }
 }
+# Quantas ventoinhas o Lastro consegue comandar agora. Nulo quando não dá para perguntar: só o dono do histórico tem resposta
+function Get-Ventoinhas {
+    $exe = "$Programa\Lastro.exe"
+    if (-not (Test-Path -LiteralPath $exe)) { return $null }
+    $linhas = @(& $exe --listar 2>$null | ForEach-Object { "$_" })
+    if ($LASTEXITCODE) { return $null }
+    @($linhas | Where-Object { $_ -match '^ventoinha\t' -and $_ -notmatch 'leitura$|Indispon' }).Count
+}
+# Numa atualização, as ventoinhas que respondiam antes têm de responder depois. Senão a versão anterior volta
+function Assert-Ventoinhas($Antes) {
+    if (-not $Antes) { return }
+    for ($i = 0; $i -lt 45; $i++) { $agora = Get-Ventoinhas; if ($null -ne $agora -and $agora -ge $Antes) { return }; Start-Sleep 1 }
+    throw "O Lastro comandava $Antes ventoinhas e agora achou $([int]$agora)."
+}
 # -SemSensores: na primeira instalação, um PC em que o componente não abre ainda ganha o resto do Lastro
 function Start-Tudo([switch]$SemSensores) {
     if (Get-ScheduledTask $Tarefa -ErrorAction SilentlyContinue) { Enable-ScheduledTask $Tarefa | Out-Null; Start-ScheduledTask $Tarefa }

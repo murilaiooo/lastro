@@ -81,6 +81,7 @@ try {
     Save-Estado $guardado
 
     if (-not $primeira) { Passo 2 'Parando o Lastro. As ventoinhas voltam para a placa' }
+    $comandava = if (-not $primeira -and $Ventoinhas) { Get-Ventoinhas }
     $parado = $true
     Stop-Tudo
     if ($antes -and (Test-Path -LiteralPath (Join-Path $dados 'lastro.db'))) {
@@ -138,6 +139,7 @@ try {
         if ($quem -eq 'S-1-5-18' -or "$_" -notlike '*componente de sensores*') { throw }
         Stop-Tudo; Register-Sensores $Dono -Sistema | Out-Null; Start-Tudo -SemSensores:$primeira
     }
+    Assert-Ventoinhas $comandava
     Set-Registrado $agora
     if ($primeira -and -not (Get-ChildItem -LiteralPath $guardado -Directory)) { Remove-Item -LiteralPath $guardado -Recurse -Force } # não havia versão anterior
     $codigo = 0
