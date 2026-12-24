@@ -223,3 +223,5 @@ Resultados e correções em [AUDIT_REPORT.md](AUDIT_REPORT.md), seção "Segunda
 **24/12/2026, bancada no próprio Windows.** `tools/bancada/abrir.ps1` prova instalação, atualização, falha com volta e desinstalação na Área Restrita do Windows, sem internet e sem programa novo. Achou duas coisas: a janela do instalador passava da tela num notebook pequeno com letra ampliada (agora diminui inteira) e uma instalação cortada deixava 140 MB em Arquivos de Programas (a seguinte apaga). Não prova ventoinhas, luzes nem sensores.
 
 **24/12/2026, a versão fica à vista.** A pedido do dono, a barra de cima mostra o número da versão e "Procurar atualização" em todas as telas, e o mesmo botão atualiza quando há versão nova. A barra passou a medir o que cabe e a apertar um passo de cada vez, no lugar de larguras fixas.
+
+**24/12/2026, provas no PC, não na nuvem.** A pedido do dono, testes, bancada e gravação das telas rodam no PC dele, dentro da Área Restrita. O GitHub guarda código, página e versões. As provas de lá ficam só para contribuições de fora e para um clique manual.

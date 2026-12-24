@@ -1,8 +1,7 @@
 # Grava as telas da página do projeto, em uso, sempre com dados inventados. O resultado sai como anexo, para alguém olhar antes de publicar.
 name: Telas
 on:
-  push:
-    branches: ['obra/telas']
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

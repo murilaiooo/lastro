@@ -69,6 +69,7 @@ pwsh .\instalador\publicar.ps1 -Exe <instalador> -Notas <arquivo> -Novidades '..
 .\instalador\telas.ps1 -Versao 2.1.1                    # atualiza só a janela, sem administrador; vale ao reabrir
 .\tests\instalador.ps1 -Entrega <pasta> -Anterior <pasta com os programas antigos>
 pwsh .\tools\bancada\abrir.ps1 -Atual <instalador> -Saida <pasta nova>   # Windows 11 limpo na Área Restrita; abre janela, avise antes
+pwsh .\tools\bancada\telas.ps1 -Saida <pasta nova>       # grava as telas da página no mesmo Windows descartável; depois, tools/telas/animar.sh
 tools/Lastro.Bancada <pasta> [--so-leitura]              # hardware real, elevada: só com o dono
 ```
 

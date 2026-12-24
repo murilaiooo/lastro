@@ -67,14 +67,14 @@ internal static class Film
         new("config-gravacao", "Configurações", "espera:700;clica:GPU por;espera:900;clica:GPU por;espera:900", "Gravação", true),
         new("config-avisos", "Configurações", "espera:700;menu:Espaço para avisar|15 % livres;espera:900;clica:Avisar quando um disco;espera:900;clica:Avisar quando um disco;espera:700", "Avisos", true),
         new("sobreposicao", "Configurações", "espera:700;menu:Canto do overlay|Superior direito;espera:700;menu:Cor de destaque|Azul;espera:700;menu:Layout do overlay|Detalhado;espera:1100", "Overlay", true),
-        new("config-dados", "Configurações", "espera:700;menu:Guardar os minutos|1 ano;espera:1200;menu:Guardar os minutos|90 dias;espera:900", "Dados e cópias", true),
+        new("config-dados", "Configurações", "espera:700;menu:Guardar os minutos|1 ano;espera:1400;menu:Cópia automática|Todo dia;espera:1300", "Dados e cópias", true),
         new("config-sobre", "Configurações", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Sobre", true),
-        new("config-geral", "Configurações", "espera:700;menu:Tema|Claro;espera:1400;menu:Tema|Escuro;espera:900", Full: true), // por último: troca o tema duas vezes, e uma parada aqui não leva as outras
+        new("config-geral", "Configurações", "espera:700;menu:Tema|Claro;espera:1400;menu:Tema|Escuro;espera:900", "Geral", true), // por último: troca o tema duas vezes, e uma parada aqui não leva as outras
     ];
 
     /// <summary>O menu aberto agora. Ele é outra janela, então o retrato o desenha por conta própria.</summary>
     public static ContextMenu? Popup;
-    public static readonly bool Cloud = Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true";
+    public static readonly bool Cloud = Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" || Environment.UserName == "WDAGUtilityAccount"; // Windows descartável: o ponteiro não é de ninguém
     private const int Every = 100;
     private static Point? _at; private static double _press;
     /// <summary>O ponteiro por cima do retrato, com um anel quando clica.</summary>

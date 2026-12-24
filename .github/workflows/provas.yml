@@ -1,11 +1,10 @@
 # Compila e prova o Lastro em máquinas Windows do GitHub. São virtuais: sem ventoinha, bateria nem luzes.
 # Servem de prova para "PC sem isso", nunca de prova em hardware de verdade.
 name: Provas
+# O dia a dia roda no PC do dono (tools/bancada). Aqui, só o que chega de fora ou um clique em Run workflow.
 on:
-  push:
-    branches: [lastro-2.0, 'obra/**', '!obra/telas']
-    paths-ignore: ['**.md', 'docs/imagens/**']
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

@@ -53,7 +53,7 @@ Get-FileHash .\Instalar-Lastro-2.6.2.exe
 - Ventoinhas e luzes somem do menu quando o Lastro não as alcança. Na maioria dos notebooks o fabricante não deixa outro programa mexer nas ventoinhas
 - Temperatura que o notebook não informa aparece como falta, com o motivo
 
-**Nenhum notebook de verdade foi testado ainda.** As contas foram provadas com dados simulados, e o instalador, em Windows limpos numa nuvem. Se o seu for o primeiro, [conte como foi](https://github.com/murilaiooo/lastro/issues/new/choose).
+**Nenhum notebook de verdade foi testado ainda.** As contas foram provadas com dados simulados, e o instalador, em Windows limpos e descartáveis. Se o seu for o primeiro, [conte como foi](https://github.com/murilaiooo/lastro/issues/new/choose).
 
 <details>
 <summary>Mais telas em notebook</summary>
@@ -279,7 +279,7 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 | | |
 | --- | --- |
-| **Partidas**<br>![Partidas](docs/imagens/jogos.gif) | **Ajustes dos números por cima do jogo**<br>![Ajustes dos números por cima do jogo](docs/imagens/sobreposicao.png) |
+| **Partidas**<br>![Partidas](docs/imagens/jogos.gif) | **Ajustes dos números por cima do jogo**<br>![Ajustes dos números por cima do jogo](docs/imagens/sobreposicao.gif) |
 
 </details>
 
@@ -306,7 +306,7 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 ### Avisos e ícone ao lado do relógio
 
-![Escolha dos avisos e do ícone](docs/imagens/config-avisos.png)
+![Escolha dos avisos e do ícone](docs/imagens/config-avisos.gif)
 
 - Peça quente, ventoinha parada, disco enchendo, disco com a saúde pior, PC que desligou sozinho e gravação parada
 - Temperaturas em ícones ao lado do relógio
@@ -339,7 +339,7 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 ### Seus dados
 
-![Prazos e cópias de segurança](docs/imagens/config-dados.png)
+![Prazos e cópias de segurança](docs/imagens/config-dados.gif)
 
 - Tudo fica no PC: sem conta, sem nuvem e sem envio
 - Limite de espaço e prazo, com previsão de quanto vai ocupar
@@ -350,13 +350,13 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 | | |
 | --- | --- |
-| **O que o Lastro grava**<br>![O que o Lastro grava](docs/imagens/config-gravacao.png) | **Preço da energia**<br>![Preço da energia](docs/imagens/config-energia.png) |
+| **O que o Lastro grava**<br>![O que o Lastro grava](docs/imagens/config-gravacao.gif) | **Preço da energia**<br>![Preço da energia](docs/imagens/config-energia.gif) |
 
 </details>
 
 ### Automação
 
-![Sobre, com o relatório de compatibilidade para copiar](docs/imagens/config-sobre.png)
+![Sobre, com o relatório de compatibilidade para copiar](docs/imagens/config-sobre.gif)
 
 - Comandos no terminal para ver leituras, trocar de perfil e controlar a janela
 - Consultas em JSON ou CSV, só leitura

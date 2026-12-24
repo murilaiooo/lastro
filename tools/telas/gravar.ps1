@@ -1,7 +1,8 @@
-# Abre o app com dados inventados e grava cada tela em uso. Mexe no ponteiro: só nas máquinas do GitHub.
-param([Parameter(Mandatory)][ValidateSet('simples', 'completo-1', 'completo-2', 'completo-3', 'completo-4', 'completo-5', 'completo-6', 'notebook')][string]$Modo, [Parameter(Mandatory)][string]$Saida)
+# Abre o app com dados inventados e grava cada tela em uso. Mexe no ponteiro: só num Windows descartável, na bancada ou no GitHub.
+param([Parameter(Mandatory)][ValidateSet('simples', 'completo-1', 'completo-2', 'completo-3', 'completo-4', 'completo-5', 'completo-6', 'notebook')][string]$Modo, [Parameter(Mandatory)][string]$Saida, [string]$So)
 $ErrorActionPreference = 'Stop'
-if ($env:GITHUB_ACTIONS -ne 'true') { throw 'Só nas máquinas do GitHub: este roteiro mexe no ponteiro do mouse.' }
+if ($env:GITHUB_ACTIONS -ne 'true' -and $env:USERNAME -ne 'WDAGUtilityAccount') { throw 'Só num Windows descartável: este roteiro mexe no ponteiro do mouse. No PC, use tools\bancada\telas.ps1.' }
+if (-not $env:RUNNER_TEMP) { $env:RUNNER_TEMP = Join-Path ([IO.Path]::GetTempPath()) "telas-$Modo"; New-Item -ItemType Directory $env:RUNNER_TEMP | Out-Null }
 $raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath((Join-Path $raiz $Saida)); New-Item -ItemType Directory -Force $Saida | Out-Null
 try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Host "Resolução mantida: $_" }
 # Máquina de servidor vem com as animações do Windows desligadas, e o app obedece
@@ -17,7 +18,7 @@ $g = Start-Process $vitrine -ArgumentList (@($dados, '35') + $(if ($Modo -eq 'no
 for ($i = 0; $i -lt 300 -and -not (Select-String -Path $diario -Pattern '^PRONTO' -Quiet -ErrorAction SilentlyContinue); $i++) { if ($g.HasExited) { Get-Content $diario; throw 'Os dados inventados não ficaram prontos.' }; Start-Sleep 2 }
 Start-Sleep 20 # os gráficos ao vivo precisam de algumas leituras
 $jeito = if ($Modo -like 'completo-*') { @('--completo', '--parte', $Modo.Split('-')[1]) } else { @('--simples') }
-$a = Start-Process $app -ArgumentList (@('--dev', '--captura', "`"$Saida`"", '--escuro', '--roteiro') + $jeito) -PassThru
+$a = Start-Process $app -ArgumentList (@('--dev', '--captura', "`"$Saida`"", '--escuro', '--roteiro') + $jeito + $(if ($So) { '--so', $So })) -PassThru
 if (-not $a.WaitForExit(600000)) { $a.Kill(); Write-Host 'Demorou demais: parou no meio.' }
 New-Item -ItemType File (Join-Path $dados 'parar') | Out-Null
 Get-ChildItem $Saida -Directory | ForEach-Object { '{0}: {1} quadros, {2} ms' -f $_.Name, @(Get-ChildItem $_ -Filter *.png).Count, (Get-Content "$_\ms.txt" -ErrorAction SilentlyContinue) }
