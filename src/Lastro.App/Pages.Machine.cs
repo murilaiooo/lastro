@@ -10,7 +10,7 @@ namespace Lastro.App;
 /// <summary>Peças do PC: o que é cada uma e como estão os discos.</summary>
 internal sealed class PartsHome : SimplePage
 {
-    private readonly Cards _cards = new(400, true); private readonly StackPanel _disks = new(), _power = new(), _tune = new(); private readonly TextBlock _title = Ui.Text("As peças do seu PC", 26), _sub = Soft("Lendo as peças e a saúde dos discos.", 3); private FrameworkElement? _voltBox, _powerBox;
+    private readonly TextBlock _tuneName = Title("Ajustes e medidas"); private readonly Cards _cards = new(400, true); private readonly StackPanel _disks = new(), _power = new(), _tune = new(); private readonly TextBlock _title = Ui.Text("As peças do seu PC", 26), _sub = Soft("Lendo as peças e a saúde dos discos.", 3); private FrameworkElement? _voltBox, _powerBox;
     private bool _read;
     public PartsHome(MainWindow w) : base(w)
     {
@@ -22,9 +22,11 @@ internal sealed class PartsHome : SimplePage
             body.Visibility = Visibility.Collapsed; var arrow = Ui.Icon("\uE70D", 11); arrow.VerticalAlignment = VerticalAlignment.Center; DockPanel.SetDock(arrow, Dock.Right);
             var b = Ui.Button(new DockPanel { Children = { arrow, Ui.Stack(Ui.Text(name, 14.5), Soft(what, 2)) } }, () => { var open = body.Visibility != Visibility.Visible; body.Visibility = open ? Visibility.Visible : Visibility.Collapsed; arrow.Text = open ? "\uE70E" : "\uE70D"; }, style: "Bare");
             (b.Height, b.Padding, b.HorizontalContentAlignment) = (64, new(8, 0, 8, 0), HorizontalAlignment.Stretch); AutomationProperties.SetName(b, $"{name}. {what}"); body.Margin = new(8, 0, 0, 14);
-            var all = Ui.Stack(b, body, Ui.Rule()); _tune.Children.Add(all); if (body == _volts) _voltBox = all; else _powerBox = all; all.Visibility = Visibility.Collapsed;
+            var all = Ui.Stack(b, body, Ui.Rule()); _tune.Children.Add(all); if (body == _volts) _voltBox = all; else _powerBox = all; all.Visibility = Visibility.Collapsed; all.IsVisibleChanged += (_, _) => Folds();
         }
-        _tune.Children.Add(Title("Ajustes e medidas")); Fold("Potência e velocidade da placa de vídeo", "Para deixar mais fria e silenciosa", _power); Fold("Tensões da placa-mãe", "O que a fonte entrega agora", _volts);
+        _tune.Children.Add(_tuneName); _tuneName.Visibility = Visibility.Collapsed;
+        void Folds() => _tuneName.Visibility = _voltBox?.Visibility == Visibility.Visible || _powerBox?.Visibility == Visibility.Visible ? Visibility.Visible : Visibility.Collapsed;
+        Fold("Potência e velocidade da placa de vídeo", "Para deixar mais fria e silenciosa", _power); Fold("Tensões da placa-mãe", "O que a fonte entrega agora", _volts);
         _disks.Children.Add(Soft("Lendo os discos"));
         Loaded += (_, _) => { Load(); Power(); };
     }
@@ -209,7 +211,7 @@ internal sealed class DriversHome : SimplePage
         if (board is { BiosVersion: { } bios })
         {
             var site = Drivers.Site(board.Maker ?? "");
-            l.Add(new("BIOS", $"BIOS da {board.Model ?? "placa-mãe"}", Maker(board.Maker ?? ""), "Instalada", "Ink2", $"{bios}\n{BiosDay(board.BiosDate) ?? "sem data"}", "Conferir no fabricante", 3, site is null ? null : "Abrir site da " + Maker(board.Maker!), site is null ? null : () => Open(site)));
+            l.Add(new("BIOS", board.Model is { } model ? $"BIOS, {model}" : "BIOS da placa-mãe", Maker(board.Maker ?? ""), "Instalada", "Ink2", $"{bios}\n{BiosDay(board.BiosDate) ?? "sem data"}", "Conferir no fabricante", 3, site is null ? null : "Abrir site da " + Maker(board.Maker!), site is null ? null : () => Open(site)));
         }
         return l;
     }

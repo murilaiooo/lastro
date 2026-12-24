@@ -319,7 +319,7 @@ internal sealed class StartPage : SimplePage
         _v = v;
         Put("Tempo de uso", Time.Ms(v.Sum.InputMs + v.Sum.PresentMs), v.Sum.AgentLostMs >= 600_000 ? $"{v.Name}. Faltam {Time.Ms(v.Sum.AgentLostMs)} sem medida" : $"{v.Name}. Ligado {Time.Ms(v.Sum.OnMs)}", v.Sum.AgentLostMs >= 600_000 ? "Warn" : "Ink2");
         // Nenhum contador de energia neste PC é ausência, não zero
-        if (v.Kwh <= 0) Put("Energia", "–", v.Sum.OnMs > 600_000 ? "Este PC não informa" : "Sem medida ainda"); else Put("Energia", View.Cost(v.Kwh), $"{v.Name}. {Time.Kwh(v.Kwh)}{(v.Sum.GpuKwh <= 0 ? ", só do processador" : "")}");
+        if (v.Kwh <= 0) Put("Energia", "–", v.Sum.OnMs > 600_000 ? "Este PC não informa" : "Sem medida ainda"); else Put("Energia", View.Cost(v.Kwh), v.Sum.GpuKwh <= 0 ? $"{Time.Kwh(v.Kwh)}, só do processador" : $"{v.Name}. {Time.Kwh(v.Kwh)}");
         _cards["Tempo de uso"].Chart!.Use(v.S); _cards["Energia"].Chart!.Curve(v.S.FromUtcMs, v.S.StepS, Array.Exists(v.S.SumW, float.IsFinite) ? v.S.SumW : v.S.CpuW);
         Say_();
     }
