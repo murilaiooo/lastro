@@ -367,8 +367,8 @@ internal sealed class StartPage : SimplePage
         else Put("Ventoinhas", "–", "Sem leitura");
         if (_l?.Battery is { } cell)
         {
-            Put("Bateria", Cell.Pct(cell), Cell.Now(cell), Cell.Ink(cell)); _cards["Bateria"].Box.Visibility = Visibility.Visible;
-            if (!cell.Plugged && cell.Pct is < 10) todo.Add(($"Bateria em {Cell.Pct(cell)}. Ligue o notebook na tomada", "Ver bateria", () => W.Go("Peças")));
+            Put("Bateria", BatteryText.Pct(cell), BatteryText.Now(cell), BatteryText.Ink(cell)); _cards["Bateria"].Box.Visibility = Visibility.Visible;
+            if (!cell.Plugged && cell.Pct is < 10) todo.Add(($"Bateria em {BatteryText.Pct(cell)}. Ligue o notebook na tomada", "Ver bateria", () => W.Go("Peças")));
         }
         _cards["Ventoinhas"].Box.Visibility = _l?.Battery is not null && _h is { Controls.Length: 0 } q && !q.Sensors.Any(s => s is { Kind: SensorKind.Rpm, Present: true }) ? Visibility.Collapsed : Visibility.Visible;
         long free = 0, all = 0;

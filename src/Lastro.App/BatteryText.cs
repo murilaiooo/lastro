@@ -3,7 +3,7 @@ using Lastro.Core.Machine;
 namespace Lastro.App;
 
 /// <summary>A bateria do notebook em palavras. Quem lê é o gravador, e nada disto fica guardado.</summary>
-internal static class Cell
+internal static class BatteryText
 {
     public static string Pct(BatteryState b) => b.Pct is { } p ? $"{p:0} %" : "–";
     /// <summary>O que está acontecendo com ela agora.</summary>

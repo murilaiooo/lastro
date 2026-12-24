@@ -17,10 +17,11 @@ public sealed class ThermalTests : IDisposable
     private const long Start = 60_000, Offset0 = 60_000;
     private static readonly Inventory Inv = new(1, [new("t", SensorKind.Temperature, "f", "Peça", "Núcleo", 5000), new("r", SensorKind.Rpm, "f", "Peça", "Ventoinha", 5000)], []);
 
-    private static long Open(Store s, long bootNumber = 10, long t0 = 0)
+    /// <param name="up">Há quanto tempo o PC está ligado. Reabrir na mesma partida nunca acontece antes do que já foi lido.</param>
+    private static long Open(Store s, long bootNumber = 10, long t0 = 0, long up = 0)
     {
         t0 = t0 == 0 ? T0 : t0;
-        var boot = s.EnsureBoot(bootNumber, new(0, 0, t0 - Offset0));
+        var boot = s.EnsureBoot(bootNumber, new(up, up, t0 - Offset0 + up));
         s.EnsureEpoch(PcTime.Key(boot, 0), t0 - Offset0, []);
         return boot;
     }
@@ -108,7 +109,7 @@ public sealed class ThermalTests : IDisposable
         using var d = new Store(Db);
         d.Transaction(() =>
         {
-            if (sameBoot) { var b = Open(d); d.Resume(b, 900); return; }
+            if (sameBoot) { var b = Open(d, up: Offset0 + cut + 5000); d.Resume(b, 900); return; }
             var boot = d.EnsureBoot(11, new(0, 0, T0 + cut + 120_000)); d.EnsureEpoch(PcTime.Key(boot, 0), T0 + cut + 120_000, []); d.RepairDeadBoots(boot, 900); d.Resume(boot, 900);
         });
         var id = d.Sensors().Single(x => x.Name == "Núcleo").Id; var m = d.ThermalSeries(new([id], T0, 60, 150), Now).Lines[0];
@@ -243,7 +244,7 @@ public sealed class ThermalTests : IDisposable
             q.ExecuteNonQuery();
         }
         using var d = new Store(Db);
-        d.Transaction(() => d.Resume(Open(d), 900));
+        d.Transaction(() => d.Resume(Open(d, up: Offset0 + 71 * 60_000), 900));
         Assert.Equal(1L, Sql("SELECT count(*) FROM thermal_block WHERE tier=1 AND body=x'00'"));
         Assert.Equal(2L, Sql("SELECT count(*) FROM thermal_block WHERE tier=0"));
     }

@@ -87,7 +87,7 @@ internal sealed class PartsHome : SimplePage
     public override void Live(LiveReply? l)
     {
         if (l?.Battery is not { } b || _cards.Children.Count == 0) return;
-        var facts = Cell.Facts(b); var said = string.Join('|', facts); if (_cell is not null && said == _cellSaid) return;
+        var facts = BatteryText.Facts(b); var said = string.Join('|', facts); if (_cell is not null && said == _cellSaid) return;
         _cellSaid = said; var fresh = Piece("Bateria", "ATime", "Bateria do notebook", facts);
         if (_cell is null) _cards.Children.Add(fresh); else { var at = _cards.Children.IndexOf(_cell); _cards.Children.RemoveAt(at); _cards.Children.Insert(at, fresh); }
         _cell = fresh;

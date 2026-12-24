@@ -59,7 +59,7 @@ internal sealed class Wizard : Window
         _sea.Level = .34; _sea.Rush = 1;
         var arm = RuntimeInformation.OSArchitecture == Architecture.Arm64; var old = Environment.OSVersion.Version.Build < 17763;
         var no = arm ? "Este PC tem processador ARM, e o Lastro ainda não funciona nele." : old ? "O Lastro precisa do Windows 10 versão 1809 ou mais novo." : !Work.HasPackage ? "Este arquivo só desinstala. Baixe o instalador completo na página do Lastro." : null;
-        var go = Main(_old is null ? "Começar" : _old == _new ? "Reparar" : "Atualizar", Permissions); go.IsEnabled = no is null || _shots;
+        var go = Primary(_old is null ? "Começar" : _old == _new ? "Reparar" : "Atualizar", Permissions); go.IsEnabled = no is null || _shots;
         var foot = Row(go); if (_old is not null && !_shots) foot.Children.Add(Quiet("Desinstalar", () => { _order.Remove = true; Goodbye(); }));
         Show(Stack(Mark(), Text("Lastro", 58, Ink, 18, bold: true), Text("Temperaturas, ventoinhas, luzes, internet e atualizações do seu PC, num lugar só.", 19, Soft, 4),
             Text(no ?? (_old is null || _shots ? "Ele descobre sozinho as peças que você tem. Tudo fica guardado só neste PC, sem conta e sem anúncio." : _old == _new ? $"A versão {_new} já está aqui. Reparar repõe os programas e mantém o histórico." : $"Da {_old} para a {_new}. Histórico e ajustes continuam."), 14.5, no is null || _shots ? Ink : Warn, 22)), foot, go);
@@ -77,7 +77,7 @@ internal sealed class Wizard : Window
         if (!Pawn || _shots) Add("\uE9CA", "Ler a temperatura do processador", "Baixa e instala o PawnIO, um driver gratuito de outro autor, do endereço oficial dele. Instalar é aceitar a licença dele.", Switch("Instalar o driver PawnIO", _order.Driver, v => _order.Driver = v));
         else _order.Driver = false;
         Add("\uE9F5", "Poder cuidar das ventoinhas", "Só em peças já conferidas, e nada muda até você escolher um modo. Em notebook, quase sempre o fabricante não deixa.", Switch("Permitir o controle das ventoinhas", _order.Fans, v => _order.Fans = v));
-        var go = Main("Instalar", Run); var shield = new TextBlock { Text = "\uEA18", FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), Margin = new Thickness(0, 1, 9, 0), VerticalAlignment = VerticalAlignment.Center };
+        var go = Primary("Instalar", Run); var shield = new TextBlock { Text = "\uEA18", FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), Margin = new Thickness(0, 1, 9, 0), VerticalAlignment = VerticalAlignment.Center };
         go.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { shield, new TextBlock { Text = "Instalar" } } }; AutomationProperties.SetName(go, "Instalar");
         var note = Text("O Windows vai perguntar uma vez se você permite. Responda Sim.", 13, Soft); note.VerticalAlignment = VerticalAlignment.Center; note.Margin = new Thickness(16, 0, 0, 0);
         Show(Stack(Text("O que o Lastro precisa", 30, Ink, 0, bold: true), Text("Nada é enviado para a internet. Você pode desinstalar quando quiser.", 14.5, Soft, 2), rows), Row(go, Quiet("Voltar", Welcome), note), go);
@@ -87,7 +87,7 @@ internal sealed class Wizard : Window
     {
         _sea.Level = .3;
         var keep = Item("\uE81C", "Apagar também o histórico", "Desligado, as medidas continuam guardadas para quando você instalar de novo.", Switch("Apagar também o histórico", false, v => _order.Erase = v));
-        var go = Main("Desinstalar", Run);
+        var go = Primary("Desinstalar", Run);
         Show(Stack(Mark(), Text("Desinstalar o Lastro", 36, Ink, 18, bold: true), Text("As ventoinhas voltam para o controle do próprio PC. O driver PawnIO, se houver, continua: outros programas podem usar. Ele tem a linha dele em Aplicativos instalados.", 14.5, Soft, 6), new Border { Child = keep, Margin = new Thickness(0, 20, 0, 0) }), Row(go, Quiet("Cancelar", Close)), go);
     }
 
@@ -126,14 +126,14 @@ internal sealed class Wizard : Window
     {
         _sea.Level = _order.Remove ? .12 : .4; _sea.Rush = 1;
         var notes = new StackPanel { Margin = new Thickness(0, 14, 0, 0) }; foreach (var x in _notes.Take(3)) notes.Children.Add(Text(x, 14, _order.Remove ? Soft : Warn, 6));
-        if (_order.Remove) { var bye = Main("Fechar", Close); Show(Stack(Mark(), Text("O Lastro saiu deste PC", 36, Ink, 18, bold: true), Text("Obrigado por testar. Se algo não funcionou, conte na página do projeto para ser arrumado.", 15, Soft, 6), notes), Row(bye), bye); return; }
-        var go = Main("Abrir o Lastro", () => { Open(); Close(); });
+        if (_order.Remove) { var bye = Primary("Fechar", Close); Show(Stack(Mark(), Text("O Lastro saiu deste PC", 36, Ink, 18, bold: true), Text("Obrigado por testar. Se algo não funcionou, conte na página do projeto para ser arrumado.", 15, Soft, 6), notes), Row(bye), bye); return; }
+        var go = Primary("Abrir o Lastro", () => { Open(); Close(); });
         Show(Stack(Mark(), Text("Tudo pronto", 44, Ink, 18, bold: true), Text("O Lastro já está medindo este PC. Os gráficos começam vazios e vão se enchendo com o tempo.", 17, Soft, 4), notes), Row(go, Quiet("Fechar", Close)), go);
     }
     private void Failed(string title, string why)
     {
         _sea.Level = .12; _sea.Rush = .6;
-        var go = Main("Tentar de novo", () => { if (_order.Remove) Goodbye(); else Permissions(); });
+        var go = Primary("Tentar de novo", () => { if (_order.Remove) Goodbye(); else Permissions(); });
         var all = Stack(Text(title, 34, Ink, 0, bold: true), Text(why, 16, Warn, 8)); foreach (var n in _notes.Skip(Math.Max(0, _notes.Count - 3))) all.Children.Add(Text(n, 14, Soft, 8));
         Button copy = null!; copy = Quiet("Copiar detalhes", () => { try { Clipboard.SetText(string.Join(Environment.NewLine, _log.Prepend($"Lastro {_new}, Windows {Environment.OSVersion.Version}"))); copy.Content = "Copiado"; } catch (COMException) { copy.Content = "Não deu, tente de novo"; } });
         Show(all, Row(go, copy, Quiet("Fechar", Close)), go);
@@ -175,7 +175,7 @@ internal sealed class Wizard : Window
         g.Children.Add(i); g.Children.Add(right); g.Children.Add(Stack(Text(title, 14.5, Ink, bold: true), Text(note, 12.5, Soft, 1)));
         return new Border { Background = Panel, BorderBrush = Line, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), Padding = new Thickness(16, 9, 16, 10), Margin = new Thickness(0, 0, 0, 7), Child = g };
     }
-    private static Button Main(string s, Action go) => Make<Button>(s, Accent, Dark, B(0xA6DD9C), new Thickness(26, 11, 26, 12), go);
+    private static Button Primary(string s, Action go) => Make<Button>(s, Accent, Dark, B(0xA6DD9C), new Thickness(26, 11, 26, 12), go);
     private static Button Quiet(string s, Action go) { var b = Make<Button>(s, B(0xFFFFFF, 0x14), Ink, B(0xFFFFFF, 0x28), new Thickness(20, 11, 20, 12), go); b.Margin = new Thickness(10, 0, 0, 0); return b; }
     private static Button Glyph(string s, string name, Action go) { var b = Make<Button>(s, Brushes.Transparent, Soft, B(0xFFFFFF, 0x22), new Thickness(18, 13, 18, 13), go); (b.FontFamily, b.FontSize) = (new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), 11); b.IsTabStop = false; AutomationProperties.SetName(b, name); return b; }
     private static T Make<T>(string s, Brush back, Brush ink, Brush over, Thickness pad, Action go) where T : ButtonBase, new()
