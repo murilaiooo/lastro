@@ -63,13 +63,13 @@ internal static class Film
         new("jogos-comparar", "Jogos", "espera:900;linha:0;espera:1200;linha:1;espera:1200", "Medições", true, Period: "Últimos 30 dias"),
         new("saude", "Saúde do sistema", "espera:900;linha:0;espera:1200;linha:2;espera:1200", "Todos os eventos", true, Period: "Últimos 30 dias"),
         new("relatorios", "Relatórios", "espera:900;clica:Dia a dia;espera:1500;clica:Resumo;espera:900", Full: true, Period: "Últimos 30 dias"),
-        new("config-geral", "Configurações", "espera:700;menu:Tema|Claro;espera:1400;menu:Tema|Escuro;espera:900", Full: true),
         new("config-energia", "Configurações", "espera:700;escreve:0,95;espera:1300", "Energia e custo", true),
         new("config-gravacao", "Configurações", "espera:700;clica:GPU por;espera:900;clica:GPU por;espera:900", "Gravação", true),
         new("config-avisos", "Configurações", "espera:700;menu:Espaço para avisar|15 % livres;espera:900;clica:Avisar quando um disco;espera:900;clica:Avisar quando um disco;espera:700", "Avisos", true),
         new("sobreposicao", "Configurações", "espera:700;menu:Canto do overlay|Superior direito;espera:700;menu:Cor de destaque|Azul;espera:700;menu:Layout do overlay|Detalhado;espera:1100", "Overlay", true),
         new("config-dados", "Configurações", "espera:700;menu:Guardar os minutos|1 ano;espera:1200;menu:Guardar os minutos|90 dias;espera:900", "Dados e cópias", true),
         new("config-sobre", "Configurações", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Sobre", true),
+        new("config-geral", "Configurações", "espera:700;menu:Tema|Claro;espera:1400;menu:Tema|Escuro;espera:900", Full: true), // por último: troca o tema duas vezes, e uma parada aqui não leva as outras
     ];
 
     /// <summary>O menu aberto agora. Ele é outra janela, então o retrato o desenha por conta própria.</summary>
@@ -93,10 +93,10 @@ internal static class Film
         EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler((m, _) => Popup = m as ContextMenu));
         EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.ClosedEvent, new RoutedEventHandler((_, _) => Popup = null));
         void Paint(string theme) { UserPrefs.Save(UserPrefs.Now with { Theme = theme }); w.Retheme(); }
-        // --parte n: de oito em oito cenas. Uma parada no meio não leva o resto junto
+        // --parte n: de seis em seis cenas. Uma parada no meio não leva o resto junto
         var args = Environment.GetCommandLineArgs(); var part = Array.IndexOf(args, "--parte") is > 0 and var k ? int.Parse(args[k + 1]) : 0;
         var scenes = All.Where(s => s.Full == Mode.Full && (only is null || only.Contains(s.File))).ToArray();
-        foreach (var s in part > 0 ? scenes.Chunk(8).ElementAtOrDefault(part - 1) ?? [] : scenes)
+        foreach (var s in part > 0 ? scenes.Chunk(6).ElementAtOrDefault(part - 1) ?? [] : scenes)
         {
             if (s.Light) Paint("claro");
             w.Set(Period.Of(s.Period ?? "Últimas 24 horas")); w.Go(s.Page, null, s.Deep); await Task.Delay(2500); if (s.Tab is { } tab) { w.Shown!.Tab(tab); await Task.Delay(2500); }

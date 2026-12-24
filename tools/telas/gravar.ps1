@@ -1,5 +1,5 @@
 # Abre o app com dados inventados e grava cada tela em uso. Mexe no ponteiro: só nas máquinas do GitHub.
-param([Parameter(Mandatory)][ValidateSet('simples', 'completo-1', 'completo-2', 'completo-3', 'completo-4', 'notebook')][string]$Modo, [Parameter(Mandatory)][string]$Saida)
+param([Parameter(Mandatory)][ValidateSet('simples', 'completo-1', 'completo-2', 'completo-3', 'completo-4', 'completo-5', 'completo-6', 'notebook')][string]$Modo, [Parameter(Mandatory)][string]$Saida)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true') { throw 'Só nas máquinas do GitHub: este roteiro mexe no ponteiro do mouse.' }
 $raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath((Join-Path $raiz $Saida)); New-Item -ItemType Directory -Force $Saida | Out-Null
