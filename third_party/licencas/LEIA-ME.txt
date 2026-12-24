@@ -1,0 +1,21 @@
+O que vem junto com o Lastro, de quem é e sob qual licença
+
+Lastro, de murilaiooo: https://github.com/murilaiooo/lastro
+    Apache 2.0, em Apache-2.0.txt. Copyright 2026 murilaiooo.
+
+Módulos LpcIO, AMDFamily17, IntelMSR e SmbusPIIX4 do PawnIO, de namazso
+    LGPL 2.1 ou posterior, em LGPL-2.1.txt. Sem alteração, dentro de Lastro.Sensores.exe.
+    Código-fonte: https://github.com/namazso/PawnIO.Modules
+PresentMon 2.6.1, da Intel
+    MIT, em presentmon\LICENSE.txt. Código-fonte: https://github.com/GameTechDev/PresentMon
+SQLite
+    Domínio público. https://sqlite.org/copyright.html
+SQLitePCLRaw, da SourceGear
+    Copyright 2014-2025 SourceGear, LLC. Apache 2.0, em Apache-2.0.txt.
+Microsoft.Data.Sqlite e bibliotecas do .NET, da .NET Foundation
+    MIT, em MIT.txt.
+
+Referências, sem código dentro do Lastro
+
+LibreHardwareMonitor (MPL 2.0): https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+    Nomes de sensores e funcionamento do chip da placa-mãe.

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Bancada de validação física. Usa o mesmo código do componente de sensores, em outro nome de canal. Não vai no pacote do Lastro. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <RootNamespace>Lastro.Thermal</RootNamespace><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot><InvariantGlobalization>true</InvariantGlobalization><NoWarn>$(NoWarn);IL2026;IL3050</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Lastro.Contracts\Lastro.Contracts.csproj" />
+    <Compile Include="..\..\src\Lastro.Thermal\*.cs" Exclude="..\..\src\Lastro.Thermal\Program.cs" LinkBase="Componente" />
+    <EmbeddedResource Include="..\..\third_party\pawnio-modules\*.bin" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

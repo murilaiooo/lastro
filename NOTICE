@@ -1,0 +1,12 @@
+Lastro
+Copyright 2026 murilaiooo (https://github.com/murilaiooo)
+
+Projeto original: https://github.com/murilaiooo/lastro
+Quem redistribuir o Lastro, com ou sem mudanças, deve manter este aviso, como pede a seção 4 da licença Apache 2.0.
+
+Este repositório inclui trabalhos de terceiros, cada um com a sua própria licença:
+
+- Módulos LpcIO, AMDFamily17, IntelMSR e SmbusPIIX4 do PawnIO, de namazso: LGPL 2.1 ou posterior.
+- PresentMon 2.6.1, da Intel: MIT.
+
+A lista completa, com as bibliotecas que entram no programa pronto, está em third_party/licencas/LEIA-ME.txt.

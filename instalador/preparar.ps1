@@ -1,0 +1,34 @@
+﻿# Compila em Release e monta a pasta de entrega, com o instalador dentro. Não instala nem abre nada.
+#   .\preparar.ps1 [-Entrega <pasta dentro do projeto>]
+[CmdletBinding()]
+param([string]$Entrega)
+$ErrorActionPreference = 'Stop'
+$raiz = Split-Path $PSScriptRoot
+$versao = ([xml](Get-Content -LiteralPath (Join-Path $raiz 'Directory.Build.props'))).Project.PropertyGroup.Version
+$destino = [IO.Path]::GetFullPath($(if ($Entrega) { $Entrega } else { Join-Path $raiz ".local\entrega-$versao" }))
+if (-not $destino.StartsWith("$raiz\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Escolha uma pasta de entrega dentro do projeto.' }
+if (Test-Path -LiteralPath $destino) { throw "Já existe: $destino" }
+
+function Publish([string]$Projeto, [string]$Parte, [string[]]$Mais) {
+    & dotnet publish (Join-Path $raiz "src\$Projeto\$Projeto.csproj") -c Release -v q --nologo -p:DebugSymbols=false -p:DebugType=none -p:CopyOutputSymbolsToPublishDirectory=false -o (Join-Path $destino $Parte) @Mais
+    if ($LASTEXITCODE) { throw "Falha ao publicar $Projeto." }
+}
+# O componente nativo procura o ligador do Visual C++ pelo vswhere
+$env:Path += ";${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer"
+Publish 'Lastro.Thermal' 'sensores' @('-r', 'win-x64')
+foreach ($p in 'Lastro.Service', 'Lastro.App', 'Lastro.Agent', 'Lastro.Overlay') { Publish $p 'app' @('--self-contained', 'false') }
+Get-ChildItem -LiteralPath $destino -Recurse -Filter *.pdb | Remove-Item
+# Só este PC: x64
+Get-ChildItem -LiteralPath (Join-Path $destino 'app\runtimes') -Directory -ErrorAction SilentlyContinue | Where-Object Name -notin 'win', 'win-x64' | Remove-Item -Recurse
+$sobra = @(Get-ChildItem -LiteralPath (Join-Path $destino 'sensores') -File | Where-Object Name -ne 'Lastro.Sensores.exe')
+if ($sobra) { throw "O componente deveria ser um arquivo só. Sobrou: $($sobra.Name -join ', ')" }
+
+$linhas = foreach ($f in Get-ChildItem -LiteralPath $destino -Recurse -File | Sort-Object FullName) {
+    '{0}  {1}' -f (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $f.FullName.Substring($destino.Length + 1).Replace('\', '/')
+}
+$linhas | Set-Content -LiteralPath (Join-Path $destino 'MANIFESTO.sha256') -Encoding UTF8
+foreach ($f in 'comum.ps1', 'instalar.ps1', 'voltar.ps1', 'remover.ps1') { Copy-Item -LiteralPath (Join-Path $PSScriptRoot $f) -Destination $destino }
+foreach ($par in @('Instalar', 'instalar.ps1'), @('Voltar para a anterior', 'voltar.ps1')) {
+    "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0$($par[1])`"`r`nif errorlevel 1 pause" | Set-Content -LiteralPath (Join-Path $destino "$($par[0]).cmd") -Encoding ascii
+}
+"Pronto: $destino, {0:N1} MB" -f ((Get-ChildItem -LiteralPath $destino -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)

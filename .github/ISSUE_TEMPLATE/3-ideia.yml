@@ -1,0 +1,14 @@
+name: Tenho uma ideia
+description: Algo que falta ou que poderia ser mais fácil
+labels: [enhancement]
+body:
+  - type: textarea
+    id: querer
+    attributes:
+      label: O que você queria fazer?
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: Como você imagina que seria?

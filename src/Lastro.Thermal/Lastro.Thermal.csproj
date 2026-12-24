@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationIcon>..\assets\lastro.ico</ApplicationIcon><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Lastro.Sensores</AssemblyName><RootNamespace>Lastro.Thermal</RootNamespace><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Um executável nativo e só: o processo elevado não carrega biblioteca de lugar nenhum e ocupa pouca memória. -->
+    <PublishAot>true</PublishAot><InvariantGlobalization>true</InvariantGlobalization><OptimizationPreference>Size</OptimizationPreference><StackTraceSupport>false</StackTraceSupport>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection><JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <!-- Contratos e núcleo usam JSON por reflexão em outros pedidos, que este processo não atende. -->
+    <NoWarn>$(NoWarn);IL2026;IL3050</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Lastro.Contracts\Lastro.Contracts.csproj" />
+    <!-- Módulos assinados do PawnIO, LGPL 2.1. Origem e soma em third_party/pawnio-modules/ORIGEM.md -->
+    <EmbeddedResource Include="..\..\third_party\pawnio-modules\LpcIO.bin" LogicalName="LpcIO.bin" />
+    <EmbeddedResource Include="..\..\third_party\pawnio-modules\AMDFamily17.bin" LogicalName="AMDFamily17.bin" />
+    <EmbeddedResource Include="..\..\third_party\pawnio-modules\IntelMSR.bin" LogicalName="IntelMSR.bin" />
+    <EmbeddedResource Include="..\..\third_party\pawnio-modules\SmbusPIIX4.bin" LogicalName="SmbusPIIX4.bin" />
+  </ItemGroup>
+</Project>

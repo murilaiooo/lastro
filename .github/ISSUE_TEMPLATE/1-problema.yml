@@ -1,0 +1,39 @@
+name: Algo deu errado
+description: O Lastro travou, mostrou um número estranho ou não fez o que devia
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ventoinha parada ou temperatura subindo?** Feche o Lastro e reinicie o PC antes de escrever. A placa volta a cuidar das ventoinhas.
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu?
+      description: Conte com as suas palavras. O que você fez, o que esperava e o que viu.
+    validations:
+      required: true
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Em que parte?
+      options: [Ventoinhas, Temperaturas, Luzes, Peças e discos, Drivers e atualizações, Energia, Internet, Programas e uso, Jogos, Histórico, Instalação, Outra]
+    validations:
+      required: true
+  - type: dropdown
+    id: vezes
+    attributes:
+      label: Acontece sempre?
+      options: [Sempre, Às vezes, Aconteceu uma vez, Não sei]
+  - type: textarea
+    id: relatorio
+    attributes:
+      label: Relatório de compatibilidade
+      description: No Lastro, Configurações, Sobre, botão Copiar. Leia antes de colar. Se o app não abre, escreva o modelo do processador, da placa-mãe e da placa de vídeo.
+  - type: checkboxes
+    id: privado
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Conferi que o texto e as imagens não mostram nomes, redes, programas ou pastas que eu não queira publicar.
+          required: true

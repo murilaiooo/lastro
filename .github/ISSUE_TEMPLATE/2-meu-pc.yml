@@ -1,0 +1,26 @@
+name: Testei no meu PC
+description: Conte o que funcionou e o que faltou nas suas peças
+labels: [compatibilidade]
+body:
+  - type: textarea
+    id: relatorio
+    attributes:
+      label: Relatório de compatibilidade
+      description: No Lastro, Configurações, Sobre, botão Copiar. Leia antes de colar.
+    validations:
+      required: true
+  - type: textarea
+    id: certo
+    attributes:
+      label: O que funcionou?
+  - type: textarea
+    id: faltou
+    attributes:
+      label: O que faltou ou apareceu errado?
+      description: Se souber, compare com o que a BIOS mostra.
+  - type: dropdown
+    id: ajuda
+    attributes:
+      label: Você aceitaria testar versões novas para esta peça?
+      description: Só com você ao lado do PC, e começando por leitura.
+      options: ["Sim", "Talvez", "Não"]

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationIcon>..\assets\lastro.ico</ApplicationIcon><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF><ConcurrentGarbageCollection>false</ConcurrentGarbageCollection><TieredPGO>false</TieredPGO><ApplicationManifest>app.manifest</ApplicationManifest><AssemblyName>Lastro</AssemblyName><RootNamespace>Lastro.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup><RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="6" /><ProjectReference Include="..\Lastro.Contracts\Lastro.Contracts.csproj" /></ItemGroup>
+</Project>

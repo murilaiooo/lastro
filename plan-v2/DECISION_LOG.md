@@ -1,0 +1,189 @@
+# Registro de decisões
+
+Cada linha diz o que o Codex propôs, o problema, o que ficou no lugar e o preço. Original intacto em [../original-codex/](../original-codex/). Para mudar uma decisão, acrescente uma linha com data. Não apague a antiga.
+
+**[V]** verificado em documentação ou neste PC · **[H]** hipótese com prova marcada no [roteiro](IMPLEMENTATION_ROADMAP.md).
+
+## Mantido do Codex
+
+.NET 10, WPF, SQLite WAL com um escritor, três processos, interface que lê só pelo pipe, nenhum driver novo, nulo diferente de zero, cobertura visível, domínios de energia separados, tempo monotônico, sem títulos de janela, correlação sem diagnóstico, LocalService como hipótese, FPS opt-in sem injeção, restauração testada. A aritmética de armazenamento dele foi refeita e está certa.
+
+## Substituído
+
+| # | Codex propôs | Problema | Decisão | Por que é melhor | Preço |
+| --- | --- | --- | --- | --- | --- |
+| D01 | Potência da CPU "sem leitura confirmada" | O Windows já a informa sem admin e sem driver [V] | Energia do pacote por EMI | A parte da CPU deixa de ser desconhecida | Exatidão em Zen 5 não publicada |
+| D02 | Integrar watts da GPU | Existe contador acumulado em mJ [V] | Delta do contador NVML | Não perde energia entre leituras | Zera com o driver. Repouso a provar [H] |
+| D03 | Gravar a cada 15 a 30 s | Uma queda perderia os segundos que importam | Linha a cada 2 s, uma transação `FULL` cada | Perda normal de até 4 s | Cerca de 275 MB por dia, com tudo |
+| D04 | Sem mecanismo de gravador | | Sem arquivo circular na v1. Plano B escrito | SQLite já recupera o WAL | Depende da latência do disco [H] |
+| D05 | Modo com e sem serviço | Dobra ACL, dono do banco, testes | Só com serviço | Um caminho para testar | Instalação pede admin uma vez |
+| D06 | Minuto do PC apagado em 30 dias | A noite do ano passado vira uma média por hora | Minuto do PC para sempre | História recalculável | 3,3 GB em 10 anos com o PC sempre ligado, 4,1 GB no limite aceito |
+| D07 | Esquema em aberto | Índice (app, ts) por minuto gera 147 MB por dia | Linhas largas em inteiros, chaves por tabela | Cerca de 3 vezes menor que a mesma linha em números reais, no teste sintético | Métrica nova pede migração |
+| D08 | Duas cópias completas por dia | Dominariam a escrita | Uma por semana, verificada, no HDD já acordado | Cópia que se sabe que abre | Até 7 dias entre cópias |
+| D09 | ScottPlot ou LiveCharts2 | Nenhum traz lacuna com motivo, proveniência e automação | Controle próprio com 4 tipos de marca | A gramática é o produto | O maior pedaço de interface |
+| D10 | MSI e assinatura | Peso para um PC só | Inno Setup, sem assinatura | Simples | Smart App Control pode barrar se ligado |
+| D11 | "ETW TCP/UDP" | Provedor, privilégio e buffers indefinidos | `Kernel-Network`, PID do payload, perda marcada | Testável | LocalService a provar [H] |
+| D12 | Tolerância "após ajuste de camada" | Não dá para testar | Equação de resíduo com contagem de pacotes | Aprova ou reprova | |
+| D13 | VPN em "visão separada" | Uma VPN contaria duas vezes | Endereço local define a placa | Soma única | Alcance atrás de VPN é aproximado |
+| D14 | Um handle por processo | Caro, e PID é reusado | `NtQuerySystemInformation` com plano B documentado | 8 ms para tudo [V] | API pode mudar |
+| D15 | Incidentes na fase 3 | É o problema central | Primeiro | Valor na primeira versão | Rede por app espera |
+| D16 | 11 rotas com barra lateral | Excesso, ícones repetidos | 4 destinos em texto | Tudo a um clique | Trilhas menos usadas ficam dentro do Registro |
+| D17 | Quatro indicadores iguais, uma cor em seis papéis | Clichê, e dados das pranchas se contradizem | "A Régua" | Mostra causa e efeito na vertical | Precisa vencer o teste P6 |
+| D18 | Custo total só com medidor | Rigor demais deixa a pergunta sem resposta | Faixa estimada, recalculável e calibrável | Resposta honesta já no primeiro dia | Faixa larga |
+| D19 | E3 e PowerSnap por app | Precisam de bateria e erram GPU dedicada [V] | Parcela de E1 e E3, na Fase 5 | Sempre fecha com o total | Confiança baixa, escrita |
+| D20 | Trapézio sobre potência já média, corte em toda amostra atrasada | Conta errada e energia válida descartada | Delta vale no segmento inteiro | Total certo, distribuição marcada | |
+| D21 | Mediana de 5 pares prova "sem impacto" | Mediana abaixo do limite não é prova | Equivalência com intervalo inteiro na margem | Pode dizer "inconclusivo" | Horas por jogo |
+| D22 | SDK do Ryzen Master como opção | Driver com histórico de falhas, e a energia já existe [V] | Fora | Menos superfície | Sem temperatura da CPU por padrão |
+| D23 | ACL "do serviço" | Usuário comum pode criar a pasta antes [V]. `GENERIC_WRITE` deixa fingir ser o servidor [V] | SDDL exata e conferência de dono | Fecha dois caminhos conhecidos | Uma conta dona |
+| D24 | Cobertura única de 80% | 98% pode esconder a lacuna que importa | Cobertura por regime, sobre tempo ligado | | |
+
+## Acrescentado pela segunda revisão, 13/12/2026
+
+| # | Plano v2 dizia | Problema achado | Decisão | Preço |
+| --- | --- | --- | --- | --- |
+| D25 | Chave do minuto em hora civil | Duas partidas no mesmo minuto falham, e acerto de relógio colide | Chave no tempo do PC, hora civil derivada | Consulta por hora usa índice |
+| D26 | Energia de lacuna "entra no período maior" | Some quando o bruto expira, ou dobra a potência média | Tabela `bulk_delta`, fora das médias | Uma regra a mais na soma |
+| D27 | Apps só por minuto | Os últimos 60 s antes da queda não tinham apps | `app_tick` a cada 10 s, 7 dias | Cerca de 57 MB fixos, com `disk_tick` |
+| D28 | `app_hour` para tudo | Ranking de 10 anos passaria do prazo | `app_day` | 38 B por app por dia |
+| D29 | Junção automática do banco corrompido | Trocaria o dono dos dados em silêncio | Restaurar e seguir. Resgate manual | Até 7 dias ligados perdidos |
+| D30 | Serviço identifica apps sozinho | Com permissão mínima ele não abre processos do usuário [V] | O agente manda a identidade | Sem agente, o programa fica "Não identificado" |
+| D31 | Assinatura com chave offline | Contradiz "sem assinatura" e não protege em um PC só | Pasta de preparo só de administradores, e o risco escrito | Risco residual declarado |
+| D32 | Instalador elevado copia e migra o banco | Vira caminho de escalada | Manutenção é um trabalho do próprio serviço | |
+| D33 | Ventoinha como controle na deriva | Esconde o desgaste que se quer ver | Fora da regressão, mostrada ao lado | Mais ruído |
+| D34 | "5 vezes detectado em 80% com 10 eventos" | Matematicamente impossível | Curva de poder publicada, "poucos casos" até lá | Pode nunca haver conclusão |
+| D35 | Destaque fora dos percentis 5 e 95 | Acenderia em quase toda queda | Mínimo e máximo alargados, no máximo 2 | Menos destaques verdadeiros |
+| D38 | Mudança de driver comparada por temperatura bruta | 10% a mais de potência vale cerca de 3 °C | Temperatura corrigida por potência, sem conclusão até haver ambiente confiável | Conclusão térmica só na Fase 4 |
+| D39 | Minuto sem leitura não gerava linha | Suspensão caía em um minuto só e a cobertura fingia 100% | Uma linha por minuto civil que faltou, cobertura 0 | Mais linhas em suspensão |
+| D40 | Restauração imediata e retenção ajustável na hora | Qualquer programa do dono apagaria história | Espera de 24 h cancelável, cópia atual guardada 30 dias | Um dia de espera |
+| D36 | Fase 1 única | O gravador seria instalado por último | 1A grava, 1B mostra | Algumas semanas sem gráfico |
+| D37 | p99 como portão do jogo | Não vê até 86 quadros ruins por minuto | p99,9, quadros acima de 2× e coincidência com ações | Captura pede elevação |
+| D41 | Redesenhar as trilhas a cada passo do arrasto | 38,7% dos quadros no ritmo ideal, medido em P5 | Desenhar com margem, deslocar e guardar como imagem | Mais memória de vídeo |
+
+## Conflitos entre revisores, resolvidos
+
+| Tema | Lados | Decisão |
+| --- | --- | --- |
+| Energia do PC inteiro | Produto: cortar. Medições: defensável | Fica como faixa rotulada. Nunca número único sem calibração |
+| Energia por app | Produto: cortar. Medições: só parcela | Fase 5, desligável, com "não atribuído" |
+| Tarifa por horário | Produto: cortar. Medições: existe em algumas cidades | Preço único por padrão. Faixas editáveis, sem preço embutido |
+| Rede por app | Produto: outros programas já fazem. Pedido: central | Fase 3, depois do gravador |
+| Detalhe por app | Segurança: 30 dias. Arquitetura: 90 | 90 por padrão, 30 em Configurações |
+| Cadência em jogo | Segurança: 5 a 10 s. Produto: quedas podem ocorrer em jogo [H] | CPU a 2 s sempre. GPU a 5 s, com recuo |
+| Destinos | Design: 6. Produto: 4 | 4. Energia, Rede e Uso são trilhas |
+| Acento do "agora" | Regra dizia só seleção | O agora é o cursor do tempo e usa acento |
+
+## Ideia própria da consolidação
+
+**Épocas.** Hardware, driver e versão de método formam um contexto numerado. Cada minuto aponta para o seu. Trocar a GPU ou a fórmula não mistura histórias, e a comparação sabe quando cruzou uma fronteira.
+
+## Rejeitado nesta auditoria
+
+EAV e blobs compactados, DuckDB como banco, histogramas por hora (percentis vêm do bruto e ficam no resumo da sessão), dois bancos separados, gRPC, AOT na v1, atualizador automático, chatbot de perguntas, nota única.
+
+## Revisão adversarial
+
+Resultados e correções em [AUDIT_REPORT.md](AUDIT_REPORT.md), seção "Segunda revisão".
+
+## Depois da auditoria
+
+**13/12/2026, aparência.** O dono viu a tela única "Registro" funcionando, não gostou e escolheu o layout original do Codex: menu lateral, Visão geral, uma tela por assunto. `DESIGN.md` e `wireframes/` da raiz substituem `DESIGN_SYSTEM.md`, `UX_SPECIFICATION.md` (telas) e `plan-v2/wireframes/`. As regras de dados não mudaram. Custo estimado voltou, com tarifa editável e sempre dito como só CPU + GPU.
+
+**13/12/2026, mais dados e mais ajustes.** Esquema v2 só acrescenta: `app_mem`, `ram_mib_max` por aplicativo. O serviço copia o banco antes de migrar (`lastro-antes-da-v2.db`). Horas e dias passam a ser refeitos a cada 10 min, e não a cada minuto: quem lê usa os minutos no trecho recente, então a tela não muda e o disco recebe menos.
+
+**13/12/2026, S3 versão 2.** Parada (16 W, uso 0), a RTX 5060 também acusa "limite de potência". Agora esse motivo só conta com uso da GPU de 50 % ou mais. O que a versão 1 mediu fica ausente depois da migração, não vira zero. Térmica e tensão não mudam.
+
+**13/12/2026, PC inteiro estimado.** Forma simples do E6, desligada até a pessoa informar o consumo do resto do PC: (E5 + resto em W × tempo ligado) ÷ eficiência da fonte. Sem faixa nem calibração. Aparece sempre com a palavra "estimado".
+
+**13/12/2026, ajustes do gravador.** Espera sem mouse, GPU por programa, prazos e cópias ficam no banco, validados pelo serviço. Mudar a espera grava uma linha em "Mudanças no sistema", porque muda o sentido de T2 dali em diante.
+
+**13/12/2026, rede por aplicativo (P0).** O dono pediu a P0 de `docs/superpowers` e antecipou a Fase 3 sem esperar os portões de tempo. A fonte nasce desligada, e quem liga é a pessoa. Uma sessão ETW em vez de duas: o mesmo relógio para processo e bytes. N3 passa a ser o que foi visto sem dono, e não o resíduo contra a placa, porque a diferença para a placa inclui cabeçalhos e retransmissões e não aponta para ninguém.
+
+**13/12/2026, esquema v3.** Só acrescenta `net_tick`, `net_min`, `net_hour`, `net_day`. Os bytes por programa usam `rx_b` e `tx_b`, que já existiam vazias. O que é anterior fica `NULL`. O serviço guarda `lastro-antes-da-v3.db` antes. A v1.1 não abre um banco v3: para voltar, use a cópia.
+
+**13/12/2026, gravação da rede.** Com a tela Rede fechada, os trechos vão ao banco de 30 em 30 s. Uma queda de energia pode levar até cerca de 50 s da rede por aplicativo. O resto continua com a promessa de 4 s.
+
+**14/12/2026, escrita em disco.** O detalhe de 10 s vai na mesma linha `raw`, na coluna `detail`, e não em cinco tabelas. Minutos fechados vão de 10 em 10, e a partida seguinte os refaz se o PC cair. `temp_store=MEMORY`. Banco falso com 8 dias: de 658,6 para 256,8 MB por dia. `FULL` e o commit a cada 2 s não mudaram.
+
+**14/12/2026, histórico térmico em blocos.** "Blobs compactados" tinha sido rejeitado nesta auditoria. Vale só para sensores: uma linha por leitura custaria dezenas de vezes mais. Um bloco por hora e por grupo, com versão e soma de conferência, dentro do mesmo SQLite. Cada quadro continua na linha bruta até o bloco fechar, então a durabilidade é a mesma. Cota própria de 250 MB, e diminuir espera 24 h.
+
+**14/12/2026, ventoinhas.** O degrau L2 da escada virou código: `Lastro.Sensores`, processo elevado e separado, sobre o PawnIO da pessoa. Nasce só leitura. O comando pede autorização para a placa, a BIOS e o chip exatos. Na dúvida, devolve ao firmware; se a devolução não for confirmada, 100 %. **Escrito e testado só com placa simulada. Instalar e comandar dependem de aprovação própria do dono.**
+
+**14/12/2026, sem plugins e sem parada em 0 % nas peças reais.** Outros programas têm os dois. DLL de terceiros num processo de administrador fere o modelo de segurança. Parar uma ventoinha real só depois de prova em cada canal.
+
+**14/12/2026, candidata 1.4.0-rc.1.** A auditoria encontrou caminhos em que a devolução depende do processo ou do driver que falhou. A candidata bloqueia comandos físicos no serviço e no broker, inclusive diante da autorização anterior. A política da GPU permanece em vigor. A economia de I/O preserva o commit durável e a revisão de retenção exige resumo válido do mesmo grupo e intervalo. O schema continua v4. As calibrações novas ficam no formato 2 e registram o tacômetro e as faixas de RPM instável. [Segurança](../docs/resultados/seguranca-termica-candidata.md) · [Paridade](../docs/resultados/paridade-1.4-rc1.md)
+
+**16/12/2026, visão de produto e roteiro.** O dono quer que o Lastro substitua os programas separados de placa de vídeo, sobreposição, ventoinhas, sensores, rede, quadros e saúde dos discos, o Monitor de Confiabilidade e o Gerenciador de Tarefas. Roteiro em nove fases (0 base, 1 quadros, 2 overlay, 3 benchmark, 4 incidentes, 5 insights, 6 sensores e rede, 7 telas, 8 acesso por IA), aprovado em 17/12/2026 (UTC). "Fácil e intuitivo" é critério de aceite de toda fase.
+
+**17/12/2026, overlay sem injeção.** Medir quadros pelo ETW (biblioteca do PresentMon, versão fixada) no serviço, só com jogo na frente. Desenhar numa janela própria do Lastro, por cima, sem clique e sem foco, em processo separado. Para tela cheia exclusiva, ponte opcional e desligada por padrão com um programa de sobreposição, pela memória compartilhada de texto. Ele é camada de compatibilidade, nunca requisito; a meta é dispensar outros programas. Prioridades: tipografia, personalização, leitura, posição, ritmo de quadros e custo mínimo.
+
+**17/12/2026, domínio de destino.** Exceção à regra 8 autorizada pelo dono: guardar o domínio de destino por aplicativo, opcional e desligado por padrão, configurável na tela, só local. Com prazo de guarda, limite de espaço, exclusão por aplicativo e botão de apagar o histórico. Nunca URL completa, conteúdo, credencial ou pacote. A tela separa domínio confirmado de inferido e de não identificado. Endereço remoto cru continua proibido. Implementação na Fase 6.
+
+**17/12/2026, Fase 0 antes do overlay.** Só o essencial: versão única, partidas gravadas, eventos com contexto, consulta pelo terminal, sugestão de jogo, medição real. Sem refatoração ampla. Pronta a base, a prioridade passa ao overlay e aos quadros.
+
+**23/12/2026, revisão 2.0.** O dono deu liberdade técnica e de desenho para uma versão nova. O aspecto deixa de seguir `DESIGN.md` da raiz e passa a `docs/DESENHO-2.0.md`. A proposta original não foi editada.
+
+**23/12/2026, modelo de curvas.** O modelo de curvas, sensores combinados, histerese, passo por segundo e calibração foi feito a partir de documentação pública e de comportamento observado, sem código de terceiros. Faltava o tempo de resposta do gatilho, agora incluído.
+
+**23/12/2026, sem LibreHardwareMonitorLib.** A versão 0.9.6 não devolve direito o NCT6687D ao firmware. O componente fala com o chip pelos módulos assinados do PawnIO. Sai a biblioteca inteira do pacote, entram três módulos (62 KB, LGPL 2.1).
+
+**23/12/2026, memória e discos SATA.** O índice térmico do dono usa os dois, e sem eles a importação perderia proteção. Memória: só leitura no SMBus, com trava compartilhada, e desiste depois de cinco voltas sem resposta. Discos: dois comandos ATA de leitura, e disco parado não é acordado. A temperatura do SSD SATA sai do serviço, que não tem permissão para lê-la.
+
+**23/12/2026, versões equilibrada e silenciosa.** Saem da curva da pessoa: baixa só o meio (75 % e 50 % da subida). O começo, o mínimo de cada ventoinha e os 8 °C antes do topo não mudam. Abrem para conferir, nunca se ativam sozinhas.
+
+**23/12/2026, gatilho de 1 minuto.** Resposta ao risco de "Finalizar tarefa" encerrar componente e vigia juntos. Ainda não provado no PC.
+
+**23/12/2026, instalador único.** Substitui quatro scripts. Copia antes, volta sozinho se falhar e guarda uma versão anterior.
+
+**23/12/2026, ventoinhas em cartões.** O dono achou difícil configurar e pediu uma organização em cartões, mais simples. Saem a lista, o assistente como porta de entrada e a separação entre "Agora" e "Curvas". Entra uma tela só: um cartão por ventoinha, em que se escolhe automático, velocidade fixa ou curva, e um cartão por curva com o ponto de agora. De novo: três modelos prontos, a prévia do que cada curva pede antes de ativar e um botão que traz a configuração de lá. Visual e código são próprios.
+
+**23/12/2026, modelos prontos.** Processador segue o processador; gabinete segue o mais quente entre processador e placa de vídeo. A placa de vídeo continua cuidando das próprias ventoinhas. Conector sem medidor fica no automático. Todos chegam a 100 % até 88 °C.
+
+**23/12/2026, atualizar sem administrador, só as telas.** O dono pediu para receber atualização sem dar permissão. Um serviço ou tarefa que instalasse programas elevados sozinho daria administrador a qualquer programa que rodasse na conta dele: assinatura não resolve, porque a chave estaria ao alcance da mesma conta. Por isso a janela, que já roda sem privilégio, passa a aceitar uma versão mais nova em `%USERPROFILE%\.lastro\telas`, conferida por SHA-256, da mesma família da instalada, nunca com o Lastro elevado, e volta sozinha para a instalada se a nova não ficar de pé. Gravador e componente de sensores continuam pedindo a permissão do Windows.
+
+**23/12/2026, modo simples.** O dono achou o aplicativo complicado, a refrigeração mais ainda, e pediu que qualquer pessoa consiga usar, com o principal separado do avançado. O Lastro passa a abrir com sete telas sem abas. As telas de antes continuam inteiras em Opções avançadas, e uma chave traz o menu completo de volta. A escolha mora no arquivo `modo-completo`, ao lado das preferências, porque o ícone da bandeja 2.1.0 regrava as preferências e perderia um campo novo.
+
+**23/12/2026, modos prontos na tela simples.** Silencioso, Equilibrado e Refrigerado são perfis de identificador fixo (`modelo-…`). Usar de novo não cria versão se nada mudou. Quem ajusta um deles no avançado salva um perfil próprio, com "(ajustado)" no nome. O botão "Usar este modo" substitui a caixa de confirmação: a mesma informação está escrita ao lado dele. Com outro programa no comando, ele fica desligado e diz qual fechar.
+
+**23/12/2026, palavra da temperatura (C6, versão 1).** Quente e muito quente a partir de: processador 80 e 90 °C, placa de vídeo 80 e 87 °C, SSD e disco 65 e 75 °C, memória e placa-mãe 65 e 80 °C. São faixas de referência escolhidas para orientar, não o limite do fabricante de cada peça. Não mudam alerta nem controle de ventoinha.
+
+**23/12/2026, gráficos ao vivo e cor por área.** O dono pediu um gráfico para cada coisa, com uma cor por setor, no espaço que sobrava. Cada cartão do modo simples ganhou um. O começo, de 10 minutos, vem do histórico, em um pedido só ao abrir. Depois o gráfico usa a leitura que a tela já fazia, sem pedido a mais ao gravador, e os pontos ficam na memória da janela. Medido por 45 s, com a janela fora da tela e as quatro versões ao mesmo tempo: Início passou de 0,025 % para 0,031 % do processador, e de 86 para 109 MB. Ventoinhas foi de 0,023 % para 0,011 %, diferença que está dentro do ruído, e de 105 para 122 MB. O limite é 0,5 % e 300 MB. O custo com a janela visível não foi medido.
+
+**23/12/2026, atualizações e uso da rede.** O dono pediu programas e drivers atualizados pelo próprio Lastro, com o winget. Isto abre a primeira exceção de rede: só no clique, nunca sozinho. Vão para fora apenas o pedido do winget, a busca do Windows Update e, para placa GeForce, o modelo da placa e a versão do Windows, perguntados à NVIDIA. Fontes: só o catálogo oficial do winget. O catálogo oficial não tem driver GeForce nem de chipset AMD, por isso a NVIDIA abre a página dela. BIOS e firmware nunca são instalados. PawnIO e .NET ficam fora de "Atualizar todos". O driver é instalado pelo PowerShell do Windows, com roteiro fixo passado na chamada, e não por um arquivo em pasta que outro programa possa trocar. A MSI recusa consulta automática: a BIOS mostra a versão instalada e "Conferir no fabricante", sem dizer que está em dia. Provado com um programa pequeno, de 0.8.0 para 0.9.0, pelo botão da tela. Instalação de driver: não provada.
+
+**23/12/2026, nota de saúde do disco (C10, método 1).** Ruim: o próprio disco prevê falha. Atenção: setor trocado, esperando conferência ou ilegível; no NVMe, erro de dados ou 90 % da vida prevista. Bom: nada disso. Sem página de saúde não há nota. Falha de comunicação aparece, sem mudar a nota, porque costuma ser do cabo e não zera. Disco parado não é acordado.
+
+**23/12/2026, limite de potência da placa de vídeo.** Quem muda é o `nvidia-smi`, que vem com o driver em System32, com o Sim de administrador a cada vez. Assim o componente que cuida das ventoinhas não ganha um comando novo. O Lastro confere a faixa antes e lê a placa depois; só diz "pronto" se ela confirmou. Com outro programa de ajuste aberto, recusa. Nada é reaplicado sozinho. Não provado numa placa real.
+
+**23/12/2026, plano de energia por programa.** O ícone troca, porque é quem vive na sessão da pessoa, e não precisa de administrador. Antes de trocar, ele grava em arquivo o plano a devolver. Provado com um programa de teste: mudou em 5 s, voltou em 6 s, e voltou também depois de o ícone ser morto e reaberto. Se a pessoa trocar o plano no meio, o Lastro não insiste. Só funciona com o ícone da 2.1.6 instalado.
+
+**23/12/2026, bloqueio de internet por programa.** Regras do Firewall do Windows, de entrada e saída, no grupo "Lastro", criadas pelo PowerShell do Windows com o Sim a cada vez. Só regras desse grupo são lidas ou removidas. Programas da pasta do Windows, o antivírus e o Lastro não podem ser bloqueados. O aviso de primeiro uso compara nomes no próprio PC e vem desligado. Criar a regra de verdade ainda não foi provado.
+
+**23/12/2026, luzes por um programa intermediário.** O Lastro fala com o servidor de um projeto livre de luzes, só em 127.0.0.1, com um cliente próprio escrito a partir da documentação pública do protocolo. Nenhum código GPL foi copiado e nada fala direto com a placa-mãe. Provado contra um servidor de mentira, não com luzes reais.
+
+**23/12/2026, plano por programa pode apagar a tela.** No teste real, passar para um plano que apaga a tela após 5 minutos, com o PC já parado, coincidiu com a tela desligando um segundo depois, e a volta ao plano original não a religou. O Lastro não muda os tempos do plano. A tela da função agora diz, antes de criar a regra, quando o plano escolhido apaga a tela e suspende o PC. Testes futuros de plano só com alguém no PC ou entre planos que não apagam a tela.
+
+**23/12/2026, luzes pelo próprio Lastro. Substitui a decisão anterior.** O dono pediu tudo dentro do aplicativo. O controlador da placa-mãe é um aparelho USB comum: não pede administrador nem driver. O formato do registro vem do que a placa devolve e das tabelas publicadas pela comunidade, usadas como documentação; nenhum código foi copiado. Só a placa conferida é aberta, o registro é conferido antes de escrever e relido depois, e o que não é conhecido volta igual. Gravar na memória da placa só com confirmação. Provado na placa: cor fixa, arco-íris, meteoro, temperatura (com leitura simulada), volume e mistura, e a volta ao estado original, byte a byte. O aspecto a olho não foi conferido. Memória RAM, teclado e mouse ficam de fora: escrever no barramento dos pentes sem conhecer o aparelho pode estragá-los.
+
+**23/12/2026, efeitos ao vivo.** O ícone faz os que a placa não sabe, com cor fixa e onze níveis de brilho. O volume vem do medidor do Windows; nenhum som é ouvido nem gravado. Custo medido: 1 a 2 % de um núcleo com um deles ligado, e só a data de um arquivo quando desligado.
+
+**23/12/2026, driver da NVIDIA.** O endereço vem da resposta da própria NVIDIA e só vale se for https no servidor de arquivos dela. O Windows confere a assinatura e o certificado, e o arquivo fica preso contra troca até o fim. O resultado é a versão lida depois, não a palavra do instalador. A conferência foi provada com arquivo bom, adulterado e de outra empresa. A instalação não foi provada: não havia versão mais nova.
+
+**23/12/2026, velocidade da placa de vídeo.** Só teto, pelo `nvidia-smi`, com o Sim a cada vez. Ele não deixa reler o teto, então a tela diz que a placa aceitou, e não que confirmou. Sem overclock. Não provado numa placa real.
+
+**23/12/2026, prioridade e núcleos.** Aplicados uma vez por programa aberto; se a pessoa mudar depois, fica o dela. Sem "tempo real", que pode travar o PC. Apagar a regra devolve o que era, enquanto o ícone estiver aberto desde então. Provado com um programa de teste.
+
+**23/12/2026, tensões só ao vivo (C13).** O banco só aceita três tipos de sensor. Mudar o esquema por elas impediria voltar para a versão anterior, então elas não são gravadas. Leitura a cada 10 s, separada da das ventoinhas. Só as linhas em que as fontes públicas concordam sobre registro e divisor. Valor fora do possível vira "sem leitura". Falta comparar com a BIOS.
+
+**23/12/2026, aviso de disco.** Um aviso quando a nota piora, inclusive na primeira vez que um disco aparece com problema. Olha a cada 30 minutos e não acorda disco parado. Vem ligado.
+
+**23/12/2026, tela de luzes.** A tela ganha lugar próprio no menu e uma exceção às regras de desenho: nela a luz é o conteúdo, então há palco escuro nos dois temas, degradê e movimento contínuo, com botão para parar e parada automática quando a tela não aparece. Custo medido: 3 a 6 % de um núcleo com a tela aberta. Meteoro e arco-íris seguem tempos lidos em vídeo do PC de referência, só na velocidade devagar: 0,57 s por ventoinha de 8 luzes, volta em 7,1 s com a placa ajustada para 100 luzes, arco-íris de 6 s com 1,4 s entre ventoinhas. As contas fecham entre si (100 / 8 x 0,57 = 7,1). O Lastro passa a poder reduzir esse número de luzes, só a pedido e nunca acima de 100. Falta conferir a olho o resultado da redução.
+
+**23/12/2026, efeitos de luz medidos em vídeo.** Os 18 efeitos que se mexem foram filmados na placa de referência, com 100 e com 16 luzes, e o desenho passou a usar os tempos lidos nos quadros. O que mudou na lista: o Meteoro duplo perdeu a escolha de cor, porque a placa a ignora; a Energia ganhou, porque respira na cor escolhida; o Piscar duplo perdeu o arco-íris, porque a placa fica apagada; a Chama saiu, porque nesta placa é só uma cor parada. Meteoro com 16 luzes: volta em 1,27 s, 0,90 s e 0,56 s nas três velocidades. Reduzir a quantidade de luzes tira a pausa e muda o ritmo do efeito, então a tela oferece a volta ao número de antes. Não medidos: Piscar duplo com cor, pausa do Anel de cores e as velocidades média e rápida fora do Meteoro e do Arco-íris. Em cinco trechos do vídeo outro efeito entrou por cima, e só o começo deles serviu.
+
+**23/12/2026, a pausa original é o padrão.** Reduzir a quantidade de luzes tirava a pausa e isso ficava valendo para os efeitos seguintes sem ninguém pedir. Agora todo efeito escolhido começa com a quantidade que a placa tinha antes do Lastro, e "Sem pausa" é uma escolha à vista, feita em cada efeito.
+
+**23/12/2026, desenhos entre as ventoinhas.** A placa aceita a cor de cada luz, uma por uma, como mostram tabelas públicas da comunidade. O Lastro passa a usá-lo, sempre sem gravar na memória da placa. Achado no PC de referência, acendendo cada grupo de uma cor: as duas da frente são separadas e as duas de trás dividem a mesma luz. Todo efeito principal vira um desenho entre elas, feito pelo ícone, e os originais da placa ficam numa parte própria, porque só eles funcionam com o Lastro fechado. Cada quadro é a média de 0,42 s, e um teste limita o salto de cada luz a um quinto da escala a cada 1/30 s. Medido na placa: 31 quadros por segundo, com o ícone inteiro em 4,8 % de um núcleo e 31 MB. O Meteoro guarda o passo e a pausa da placa. O mapa das ventoinhas ainda é fixo: em outro PC, a posição pode não bater.
+
+**23/12/2026, revisão dos desenhos de luz.** Na 2.2.0, alguns desenhos ficavam numa cor parada. Causa: ao aplicar, a janela acertava o tamanho da fila regravando o efeito fixo por cima do desenho, e o ícone só tentava de novo depois de 30 s. Agora só o ícone escreve quando há um desenho, e as primeiras tentativas são de segundo em segundo. Cada desenho ganhou paleta própria, para uma cor que sobrou de outro efeito não tingir tudo, e um papel para cada ventoinha. A cor da pessoa virou opção e gera uma família de quatro tons. O que vai para a placa passa por uma curva de 1,8, porque a luz da ventoinha não tem a correção que a tela tem; o valor foi escolhido por conta, sem medidor de cor.
+
+**24/12/2026, projeto público.** O repositório é público e o app precisa servir a outros PCs. Textos e documentos não citam programas de terceiros, salvo os que vêm dentro do Lastro ou de que ele depende. A detecção de conflito continua, com texto neutro. O arranjo das ventoinhas nas luzes passa a ser dito pela pessoa. Entra a leitura da temperatura de processadores Intel (módulo IntelMSR do PawnIO, 4 KB, LGPL 2.1, só leitura), **sem prova em hardware Intel**. O driver PawnIO deixa de ser obrigatório para instalar. Placa-mãe que não foi conferida continua sem leitura e sem comando: o mesmo chip tem variantes com outros registros.
