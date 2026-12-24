@@ -1,3 +1,4 @@
+using Lastro.Contracts;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -16,8 +17,8 @@ namespace Lastro.App;
 /// </summary>
 internal static class Film
 {
-    /// <param name="Steps">clica:texto, aba:texto, linha:n, passa (o maior gráfico), rola:pontos, espera:ms.</param>
-    private sealed record Scene(string File, string Page, string Steps, string? Tab = null, bool Full = false, bool Deep = false);
+    /// <param name="Steps">clica:texto, menu:rótulo|opção, escreve:texto, linha:n, passa (o maior gráfico), rola:pontos, espera:ms.</param>
+    private sealed record Scene(string File, string Page, string Steps, string? Tab = null, bool Full = false, bool Deep = false, string? Period = null, bool Light = false);
     private static readonly Scene[] All =
     [
         new("inicio", "Visão geral", "espera:1200;passa;clica:Silencioso;espera:1800"),
@@ -28,49 +29,58 @@ internal static class Film
         new("internet-simples", "Rede", "espera:900;passa;rola:240;espera:900"),
         new("simples-programas", "Aplicativos", "espera:900;rola:260;espera:1000;rola:-260;espera:500"),
         new("simples-atualizar", "Atualizar programas", "espera:700;clica:Procurar;espera:1800;rola:160;espera:700"),
-        new("simples-regras", "Energia por programa", "espera:900;rola:220;espera:900;rola:-220;espera:500"),
-        new("simples-bloquear", "Bloquear internet", "espera:900;rola:220;espera:900;rola:-220;espera:500"),
+        new("simples-regras", "Energia por programa", "espera:700;menu:Prioridade|Maior;espera:900;menu:Núcleos|Só a primeira metade;espera:1300"),
+        new("simples-bloquear", "Bloquear internet", "espera:900;clica:Avisar quando;espera:1200;clica:Avisar quando;espera:900"),
         new("simples-historico", "Relatórios", "espera:900;passa;rola:260;espera:900"),
         new("simples-configuracoes", "Configurações", "espera:900;rola:260;espera:900;rola:260;espera:900"),
         new("luzes", "Luzes", "espera:2600;clica:Aurora;espera:2600;clica:Eclipse;espera:2600"),
         new("luzes-avancado", "Luzes", "espera:900;rola:240;espera:1400;rola:240;espera:1200", "Avançado"),
         new("simples-luzes-lugares", "Luzes", "espera:1600;rola:160;espera:1200;rola:-160;espera:900", "Minhas ventoinhas"),
+        new("simples-inicio-claro", "Visão geral", "espera:1200;passa;clica:Equilibrado;espera:1800", Light: true),
+        new("painel-claro", "Visão geral", "espera:900;passa;rola:300;espera:900", Full: true, Light: true),
         new("painel", "Visão geral", "espera:900;passa;rola:300;espera:900", Full: true),
         new("ventoinhas-comando", "Ventoinhas", "espera:900;passa;rola:260;espera:900", Full: true),
-        new("ventoinhas-perfis", "Ventoinhas", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Perfis", true),
-        new("ventoinhas-calibracao", "Ventoinhas", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Configurar", true),
+        new("ventoinhas-perfis", "Ventoinhas", "espera:900;clica:Novo perfil;espera:1800", "Perfis", true),
+        new("ventoinhas-calibracao", "Ventoinhas", "espera:900;clica:Atualizar;espera:900;clica:Continuar;espera:1800", "Configurar", true),
+        new("ventoinhas-inicio", "Ventoinhas", "espera:900;clica:Equilibrado;espera:1200;rola:360;espera:1200", Full: true),
+        new("ventoinhas-curvas", "Ventoinhas", "espera:600;clica:Editar ;espera:1000;ponto:24;espera:900;ponto:-24;espera:700", Full: true),
+        new("ventoinhas-detalhe", "Ventoinhas", "espera:600;clica:Voltar para todas;espera:700;menu:Opções de|Limites e proteção;espera:1100;rola:200;espera:900", Full: true),
         new("temperaturas", "Temperaturas", "espera:900;passa;rola:240;espera:900", Full: true),
-        new("temperaturas-alertas", "Temperaturas", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Alertas", true),
+        new("temperaturas-alertas", "Temperaturas", "espera:900;linha:0;espera:1200;linha:2;espera:1000", "Alertas", true),
         new("hardware", "Hardware", "espera:900;passa;rola:240;espera:900", Full: true),
         new("hardware-processador", "Hardware", "espera:900;passa;rola:240;espera:900", "Processador", true),
         new("hardware-video", "Hardware", "espera:900;passa;rola:240;espera:900", "Placa de vídeo", true),
         new("hardware-memoria", "Hardware", "espera:900;passa;rola:240;espera:900", "Memória", true),
         new("hardware-discos", "Hardware", "espera:900;passa;rola:240;espera:900", "Discos", true),
         new("energia", "Energia", "espera:900;passa;rola:240;espera:900", Full: true),
-        new("armazenamento", "Armazenamento", "espera:900;passa;rola:240;espera:900", Full: true),
+        new("armazenamento", "Armazenamento", "espera:900;linha:0;espera:900;linha:1;rola:240;espera:900", Full: true),
         new("rede", "Rede", "espera:900;passa;linha:1;espera:1400", Full: true),
         new("rede-destinos", "Rede", "espera:900;linha:0;espera:1200;linha:2;espera:1200", "Destinos", true),
         new("aplicativos", "Aplicativos", "espera:900;linha:0;espera:1200;linha:2;espera:1200", Full: true),
         new("atividade", "Atividade", "espera:900;passa;rola:240;espera:900", Full: true),
-        new("sessoes", "Sessões", "espera:900;linha:0;espera:1200;linha:2;espera:1200", Full: true),
+        new("sessoes", "Sessões", "espera:900;linha:0;espera:1200;linha:2;espera:1200", Full: true, Period: "Últimos 30 dias"),
         new("jogos", "Jogos", "espera:900;linha:0;espera:1200;linha:1;espera:1200", Full: true),
-        new("jogos-comparar", "Jogos", "espera:900;linha:0;espera:1200;linha:1;espera:1200", "Medições", true),
-        new("saude", "Saúde do sistema", "espera:900;linha:0;espera:1200;linha:2;espera:1200", "Todos os eventos", true),
-        new("relatorios", "Relatórios", "espera:900;passa;rola:240;espera:900", Full: true),
-        new("config-geral", "Configurações", "espera:900;rola:200;espera:900;rola:-200;espera:500", Full: true),
-        new("config-energia", "Configurações", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Energia e custo", true),
-        new("config-gravacao", "Configurações", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Gravação", true),
-        new("config-avisos", "Configurações", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Avisos", true),
-        new("config-dados", "Configurações", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Dados e cópias", true),
+        new("jogos-comparar", "Jogos", "espera:900;linha:0;espera:1200;linha:1;espera:1200", "Medições", true, Period: "Últimos 30 dias"),
+        new("saude", "Saúde do sistema", "espera:900;linha:0;espera:1200;linha:2;espera:1200", "Todos os eventos", true, Period: "Últimos 30 dias"),
+        new("relatorios", "Relatórios", "espera:900;clica:Dia a dia;espera:1500;clica:Resumo;espera:900", Full: true, Period: "Últimos 30 dias"),
+        new("config-geral", "Configurações", "espera:700;menu:Tema|Claro;espera:1400;menu:Tema|Escuro;espera:900", Full: true),
+        new("config-energia", "Configurações", "espera:700;escreve:0,95;espera:1300", "Energia e custo", true),
+        new("config-gravacao", "Configurações", "espera:700;clica:GPU por;espera:900;clica:GPU por;espera:900", "Gravação", true),
+        new("config-avisos", "Configurações", "espera:700;menu:Espaço para avisar|15 % livres;espera:900;clica:Avisar quando um disco;espera:900;clica:Avisar quando um disco;espera:700", "Avisos", true),
+        new("sobreposicao", "Configurações", "espera:700;menu:Canto do overlay|Superior direito;espera:700;menu:Cor de destaque|Azul;espera:700;menu:Layout do overlay|Detalhado;espera:1100", "Overlay", true),
+        new("config-dados", "Configurações", "espera:700;menu:Guardar os minutos|1 ano;espera:1200;menu:Guardar os minutos|90 dias;espera:900", "Dados e cópias", true),
         new("config-sobre", "Configurações", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Sobre", true),
     ];
 
+    /// <summary>O menu aberto agora. Ele é outra janela, então o retrato o desenha por conta própria.</summary>
+    public static ContextMenu? Popup;
     public static readonly bool Cloud = Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true";
     private const int Every = 100;
     private static Point? _at; private static double _press;
     /// <summary>O ponteiro por cima do retrato, com um anel quando clica.</summary>
-    public static void Draw(DrawingContext d)
+    public static void Draw(DrawingContext d, FrameworkElement root)
     {
+        if (Popup is { ActualWidth: > 0, PlacementTarget: FrameworkElement by } m) d.DrawRectangle(new VisualBrush(m), null, new(by.TranslatePoint(new(0, by.ActualHeight + 4), root), new Size(m.ActualWidth, m.ActualHeight)));
         if (_at is not { } p) return;
         if (_press > 0) d.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromArgb((byte)(230 * _press), 255, 255, 255)), 3), p, 8 + 22 * (1 - _press), 8 + 22 * (1 - _press));
         d.PushTransform(new TranslateTransform(p.X, p.Y)); d.DrawGeometry(Brushes.White, new Pen(Brushes.Black, 1.2), Geometry.Parse("M0,0 L0,19 L4.6,14.8 L7.8,22 L11,20.6 L7.9,13.6 L14,13.4 Z")); d.Pop();
@@ -79,9 +89,13 @@ internal static class Film
     public static async Task Run(MainWindow w, FrameworkElement root, Func<string, Task> picture, string dir, string[]? only)
     {
         var missing = new List<string>();
+        EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler((m, _) => Popup = m as ContextMenu));
+        EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.ClosedEvent, new RoutedEventHandler((_, _) => Popup = null));
+        void Paint(string theme) { UserPrefs.Save(UserPrefs.Now with { Theme = theme }); w.Retheme(); }
         foreach (var s in All.Where(s => s.Full == Mode.Full && (only is null || only.Contains(s.File))))
         {
-            w.Go(s.Page, null, s.Deep); await Task.Delay(2500); if (s.Tab is { } tab) { w.Shown!.Tab(tab); await Task.Delay(2500); }
+            if (s.Light) Paint("claro");
+            w.Set(Period.Of(s.Period ?? "Últimas 24 horas")); w.Go(s.Page, null, s.Deep); await Task.Delay(2500); if (s.Tab is { } tab) { w.Shown!.Tab(tab); await Task.Delay(2500); }
             var to = Path.Combine(dir, s.File); Directory.CreateDirectory(to);
             var on = true; _at = new(root.ActualWidth * .62, root.ActualHeight * .7);
             async Task Roll()
@@ -92,9 +106,10 @@ internal static class Film
             }
             var roll = Roll();
             foreach (var step in s.Steps.Split(';'))
-                try { if (!await Do(w, root, step)) missing.Add($"{s.File}: {step}"); }
+                try { if (!await Do(w, (FrameworkElement)w.Content, step)) // trocar o tema refaz a janela inteira
+                    missing.Add($"{s.File}: {step}"); }
                 catch (Exception e) when (e is InvalidOperationException or ElementNotEnabledException) { missing.Add($"{s.File}: {step}, {e.Message}"); }
-            on = false; await roll; _at = null;
+            on = false; await roll; _at = null; if (s.Light) Paint("escuro");
         }
         File.WriteAllLines(Path.Combine(dir, "faltou.txt"), missing);
     }
@@ -119,6 +134,23 @@ internal static class Film
                 if (Seen<FrameworkElement>(root).Where(e => e is Spark or TimeChart or Heat or Lanes && e.ActualHeight > 40).MaxBy(e => e.ActualWidth * e.ActualHeight) is not { } chart) return false;
                 await Walk(chart, root, .2); for (var i = 0; i <= 22; i++) { Put(chart, root, .2 + .6 * i / 22); await Task.Delay(70); }
                 return true;
+            case "escreve":
+                if (Seen<TextBox>(root).FirstOrDefault(x => x is { IsEnabled: true, IsReadOnly: false }) is not { } box) return false;
+                await Walk(box, root, .5); _press = 1; box.Focus(); box.Text = "";
+                foreach (var letter in arg) { box.Text += letter; await Task.Delay(170); }
+                return true;
+            case "ponto":
+                if (Seen<CurveBoard>(root).FirstOrDefault(b => b is { Bare: false, Fixed: false }) is not { } curve) return false;
+                var up = double.Parse(arg); await Glide(curve.TranslatePoint(curve.Spot(1), root)); _press = 1; await Task.Delay(300);
+                for (var i = 1; i <= 24; i++) { curve.Demo(1, up / 24, i == 24); _at = curve.TranslatePoint(curve.Spot(1), root); await Task.Delay(60); }
+                return true;
+            case "menu":
+                var (label, option) = arg.Split('|') is [var one, var two] ? (one, two) : (arg, "");
+                if (!await Do(w, root, "clica:" + label)) return false;
+                await Task.Delay(700); if (Popup is not { } open) return false;
+                if (open.Items.OfType<MenuItem>().FirstOrDefault(x => Equals(x.Header, option)) is not { } item) { open.IsOpen = false; return false; }
+                var spot = ((FrameworkElement)open.PlacementTarget).TranslatePoint(new(0, ((FrameworkElement)open.PlacementTarget).ActualHeight + 4), root); var inside = item.TranslatePoint(new(item.ActualWidth / 2, item.ActualHeight / 2), open);
+                await Glide(new(spot.X + inside.X, spot.Y + inside.Y)); _press = 1; await Task.Delay(300); item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); open.IsOpen = false; return true;
             case "clica":
                 if (Seen<ButtonBase>(root).FirstOrDefault(x => x.IsEnabled && Name(x).StartsWith(arg, StringComparison.CurrentCultureIgnoreCase)) is not { } go) return false;
                 go.BringIntoView(); await Task.Delay(250); await Walk(go, root, .5); _press = 1; await Task.Delay(120);
@@ -128,10 +160,14 @@ internal static class Film
             default: return false;
         }
     }
-    private static string Name(ButtonBase b) => AutomationProperties.GetName(b) is { Length: > 0 } n ? n : b.Content as string ?? Seen<TextBlock>(b).FirstOrDefault()?.Text ?? "";
+    private static string Name(ButtonBase b) => AutomationProperties.GetName(b) is { Length: > 0 } n ? n : b.Content as string ?? Seen<TextBlock>(b).FirstOrDefault(t => t.Text.Length > 1)?.Text ?? "";
     private static async Task Walk(FrameworkElement to, FrameworkElement root, double part)
     {
-        var from = _at ?? new(); var end = to.TranslatePoint(new(to.ActualWidth * part, to.ActualHeight / 2), root);
+        await Glide(to.TranslatePoint(new(to.ActualWidth * part, to.ActualHeight / 2), root));
+    }
+    private static async Task Glide(Point end)
+    {
+        var from = _at ?? new();
         for (var i = 1; i <= 12; i++) { var t = i / 12.0; t = t * t * (3 - 2 * t); _at = new(from.X + (end.X - from.X) * t, from.Y + (end.Y - from.Y) * t); await Task.Delay(45); }
     }
     private static void Put(FrameworkElement chart, FrameworkElement root, double part)

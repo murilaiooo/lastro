@@ -67,7 +67,7 @@ internal sealed class Wizard : Window
 
     private void Permissions()
     {
-        _sea.Level = .1;
+        _sea.Level = -.04;
         var rows = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
         void Add(string glyph, string title, string note, UIElement right) => rows.Children.Add(Item(glyph, title, note, right));
         TextBlock Need(string word = "Necessário") { var t = Text(word, 12.5, Soft); t.VerticalAlignment = VerticalAlignment.Center; return t; }
@@ -132,9 +132,10 @@ internal sealed class Wizard : Window
     }
     private void Failed(string title, string why)
     {
-        _sea.Level = .12; _sea.Rush = .6;
+        _sea.Level = -.02; _sea.Rush = .6;
         var go = Primary("Tentar de novo", () => { if (_order.Remove) Goodbye(); else Permissions(); });
-        var all = Stack(Text(title, 34, Ink, 0, bold: true), Text(why, 16, Warn, 8)); foreach (var n in _notes.Skip(Math.Max(0, _notes.Count - 3))) all.Children.Add(Text(n, 14, Soft, 8));
+        var all = Stack(Mark(), Text(title, 34, Ink, 18, bold: true), Text(why, 16, Warn, 8)); foreach (var n in _notes.Skip(Math.Max(0, _notes.Count - 3))) all.Children.Add(Text(n, 14, Soft, 8));
+        all.Children.Add(Text("Se acontecer de novo, copie os detalhes e conte na página do Lastro no GitHub. Nada é enviado sozinho.", 14, Soft, 14));
         Button copy = null!; copy = Quiet("Copiar detalhes", () => { try { Clipboard.SetText(string.Join(Environment.NewLine, _log.Prepend($"Lastro {_new}, Windows {Environment.OSVersion.Version}"))); copy.Content = "Copiado"; } catch (COMException) { copy.Content = "Não deu, tente de novo"; } });
         Show(all, Row(go, copy, Quiet("Fechar", Close)), go);
     }

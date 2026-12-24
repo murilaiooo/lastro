@@ -149,7 +149,9 @@ sealed class Sim(Store s)
             var stop = last ? _end : crash ? U(day.AddHours(16.37)) : U(day.AddHours(23.2 + _r.NextDouble() * .5));
             Start(start, crashed); crashed = crash;
             var ms = 2000L;
-            while (Offset + ms < stop) s.Transaction(() => { for (var i = 0; i < 1800 && Offset + ms < stop; i++, ms += 2000) Tick(ms, true); });
+            // Gerar leva minutos num PC lento: o último dia vai até agora, para os gráficos ao vivo não começarem com um buraco
+            long Stop() => last ? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() : stop;
+            while (Offset + ms < Stop()) s.Transaction(() => { for (var i = 0; i < 1800 && Offset + ms < Stop(); i++, ms += 2000) Tick(ms, true); });
             s.Transaction(() =>
             {
                 if (!last) s.Add(Boot, Engine.Flush());

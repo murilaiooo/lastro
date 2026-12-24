@@ -53,5 +53,8 @@ internal sealed class Sea : FrameworkElement
             d.DrawGeometry(fill, null, body);
             d.DrawGeometry(null, new Pen(new SolidColorBrush(Color.FromArgb((byte)(230 - 140 * back), Up(c.R), Up(c.G), Up(c.B))), 2.2 - back), crest);
         }
+        // O fundo escurece, como água de verdade, e o texto em cima dela continua legível
+        var deep = Math.Min(h, Math.Max(0, h * (1.02 - _level))); var dark = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(0, deep), EndPoint = new Point(0, h) };
+        dark.GradientStops.Add(new GradientStop(Color.FromArgb(0, 4, 12, 20), 0)); dark.GradientStops.Add(new GradientStop(Color.FromArgb(215, 4, 12, 20), 1)); d.DrawRectangle(dark, null, new Rect(0, deep, w, h - deep));
     }
 }

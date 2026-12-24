@@ -284,6 +284,9 @@ internal sealed class CurveBoard : Drawn
 
     private int Hit(Point m) { var i = -1; var best = 18.0; for (var k = 0; k < _p.Length; k++) { var d = (new Point(X(_p[k].C), Y(_p[k].Y)) - m).Length; if (d < best) (best, i) = (d, k); } return i; }
 
+    /// <summary>Onde está um ponto, e um arraste dele só na altura. Para a gravação das telas.</summary>
+    internal Point Spot(int i) => new(X(_p[i].C), Y(_p[i].Y));
+    internal void Demo(int i, double up, bool done) => Put(i, _p[i].C, _p[i].Y + up, done, moveX: false);
     private void Put(int i, double c, double y, bool done, bool moveX = true, bool moveY = true)
     {
         double lo = i > 0 ? _p[i - 1].C + .5 : _x0, hi = i + 1 < _p.Length ? _p[i + 1].C - .5 : _x1;

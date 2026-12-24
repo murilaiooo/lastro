@@ -743,7 +743,7 @@ internal sealed class MainWindow : Window
         {
             FrameworkElement _root = part ?? this._root; var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)_root.ActualWidth, (int)_root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
             var v = new DrawingVisual();
-            using (var dc = v.RenderOpen()) { dc.DrawRectangle((Brush)Application.Current.Resources["Back"], null, new(0, 0, bmp.Width, bmp.Height)); dc.DrawRectangle(new VisualBrush(_root) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new(0, 0, bmp.Width, bmp.Height), Stretch = Stretch.None }, null, new(0, 0, bmp.Width, bmp.Height)); if (part is null) Film.Draw(dc); }
+            using (var dc = v.RenderOpen()) { dc.DrawRectangle((Brush)Application.Current.Resources["Back"], null, new(0, 0, bmp.Width, bmp.Height)); dc.DrawRectangle(new VisualBrush(_root) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new(0, 0, bmp.Width, bmp.Height), Stretch = Stretch.None }, null, new(0, 0, bmp.Width, bmp.Height)); if (part is null) Film.Draw(dc, _root); }
             bmp.Render(v);
             var png = new System.Windows.Media.Imaging.PngBitmapEncoder();
             png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));

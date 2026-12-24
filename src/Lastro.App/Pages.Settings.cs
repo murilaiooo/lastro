@@ -119,7 +119,7 @@ internal sealed class SettingsPage : Page
             case "Energia e custo":
                 body = Two(Group("Tarifa",
                         Line("Moeda", "Só muda o símbolo. Os valores não são convertidos", Ui.Picker("Moeda", ["US$", "R$", "€", "£"], () => UserPrefs.Now.Currency, c => { Save(UserPrefs.Now with { Currency = c }); Build(); })),
-                        Line("Preço do kWh", $"Em {p.Currency}, como aparece na conta de luz", Number("Preço do kWh", p.Tariff, 0, 99, "0.00##", (x, v) => x with { Tariff = v }))),
+                        Line("Preço do kWh", $"Em {p.Currency}. Troque pelo valor da sua conta de luz", Number("Preço do kWh", p.Tariff, 0, 99, "0.00##", (x, v) => x with { Tariff = v }))),
                     Group("PC inteiro, estimado",
                         Line("Consumo do resto do PC", "Watts de placa-mãe, memória, discos e ventoinhas. Use 0 para não estimar. O valor certo só um medidor de tomada diz", Number("Consumo do resto do PC, em watts", p.RestW, 0, 500, "0", (x, v) => x with { RestW = v }), Unit("W")),
                         Line("Eficiência da fonte", "Uma fonte 80 Plus Gold fica perto de 90", Number("Eficiência da fonte, por cento", p.Efficiency * 100, 50, 100, "0", (x, v) => x with { Efficiency = v / 100 }), Unit("%")),

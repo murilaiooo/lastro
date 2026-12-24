@@ -891,7 +891,7 @@ internal sealed class SettingsHome : SimplePage
                 SettingsPage.Line("Números por cima do jogo", $"Mostra quadros por segundo e temperaturas. Liga e desliga com {OverlayPrefs.Hotkey}", Ui.Switch("Números por cima do jogo", p.OverlayNow.On, x => Save(UserPrefs.Now with { Overlay = UserPrefs.Now.OverlayNow with { On = x } })))),
                 Pad(SettingsPage.Group("Conta de luz",
                     SettingsPage.Line("Moeda", "", Ui.Picker("Moeda", ["US$", "R$", "€", "£"], () => UserPrefs.Now.Currency, c => { Save(UserPrefs.Now with { Currency = c }); Build(); })),
-                    SettingsPage.Line("Preço do kWh", $"Em {p.Currency}, como aparece na conta", Parts.Number("Preço do kWh", p.Tariff, 0, 99, "", v => Save(UserPrefs.Now with { Tariff = v }), 4, 90))), 0, 26, 0, 0)),
+                    SettingsPage.Line("Preço do kWh", $"Em {p.Currency}. Troque pelo valor da sua conta", Parts.Number("Preço do kWh", p.Tariff, 0, 99, "", v => Save(UserPrefs.Now with { Tariff = v }), 4, 90))), 0, 26, 0, 0)),
             Ui.Stack(SettingsPage.Group("Avisar quando",
                 SettingsPage.Line("A placa de vídeo esquentar", "Depois de 1 minuto nesta temperatura", SettingsPage.Choice("Temperatura para avisar", heat, () => UserPrefs.Now.GpuAlertC, x => Say.C(x), x => Save(UserPrefs.Now with { GpuAlertC = x }))),
                 SettingsPage.Line("Um disco piorar", "Quando a saúde dele passa a atenção ou ruim", Ui.Switch("Avisar quando um disco piorar", p.DiskHealthNotice, x => Save(UserPrefs.Now with { DiskHealthNotice = x }))),

@@ -4,6 +4,9 @@ $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true') { throw 'Só nas máquinas do GitHub: este roteiro mexe no ponteiro do mouse.' }
 $raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath((Join-Path $raiz $Saida)); New-Item -ItemType Directory -Force $Saida | Out-Null
 try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Host "Resolução mantida: $_" }
+# Máquina de servidor vem com as animações do Windows desligadas, e o app obedece
+Add-Type -Namespace Ligar -Name Animacoes -MemberDefinition '[DllImport("user32")] public static extern bool SystemParametersInfo(uint what, uint n, IntPtr on, uint flags);'
+[Ligar.Animacoes]::SystemParametersInfo(0x1043, 0, [IntPtr]1, 3) | Out-Null
 $dados = Join-Path $env:RUNNER_TEMP 'vitrine'; $diario = Join-Path $env:RUNNER_TEMP 'vitrine.txt'
 $env:LASTRO_TELA = Join-Path $env:RUNNER_TEMP 'tela.json'
 '{"Theme":"escuro","Tariff":0.9,"Currency":"R$","StartPeriod":"Últimas 24 horas"}' | Set-Content $env:LASTRO_TELA -Encoding utf8

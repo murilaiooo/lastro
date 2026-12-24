@@ -70,7 +70,9 @@ public sealed record UserPrefs(string Theme = "sistema", double Tariff = 0.16, s
 
     /// <summary>LASTRO_TELA troca o arquivo em teste, para não mexer nas preferências de verdade.</summary>
     public static string File { get; } = Environment.GetEnvironmentVariable("LASTRO_TELA") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Lastro", "tela.json");
-    public static UserPrefs Now { get; private set; } = new();
+    public static UserPrefs Now { get; private set; } = First(System.Globalization.RegionInfo.CurrentRegion.ISOCurrencySymbol);
+    /// <summary>Primeira vez neste PC: a moeda é a da região do Windows, com um preço de partida que a pessoa troca pelo da conta.</summary>
+    public static UserPrefs First(string iso) => iso switch { "BRL" => new(Tariff: .9, Currency: "R$"), "EUR" => new(Tariff: .28, Currency: "€"), "GBP" => new(Tariff: .27, Currency: "£"), _ => new() };
     private static DateTime _stamp;
 
     /// <summary>Lê de novo só se o arquivo mudou.</summary>
