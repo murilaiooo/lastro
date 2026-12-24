@@ -4,6 +4,9 @@ using System.Net.Http;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using Lastro.Contracts;
 
@@ -73,6 +76,44 @@ internal static class SelfUpdate
         await Task.Run(() => { try { p.WaitForInputIdle(15_000); } catch (InvalidOperationException) { } });
         await Task.Delay(500);
         return !p.HasExited;
+    }
+
+    /// <summary>Na barra de cima, em todas as telas: a versão e a procura no mesmo botão. Com versão nova, ele acende e atualiza.</summary>
+    /// <returns>O botão e o ajuste à largura da janela: 0 aperta até o número da versão, 1 deixa uma palavra, 2 mostra a frase.</returns>
+    public static (Button Chip, Action<int> Fit) Chip(Action resized)
+    {
+        var turn = new RotateTransform(); var icon = Ui.Icon("\uE72C", 13); (icon.RenderTransform, icon.RenderTransformOrigin) = (turn, new(.5, .5));
+        TextBlock number = Ui.Text(Installed, margin: new(8, 0, 0, 0)), word = Ui.Text("", ink: "Ink2", margin: new(8, 0, 0, 0)); var room = 2;
+        var said = Ui.Text("", 13); said.Margin = new(14, 10, 14, 10); AutomationProperties.SetLiveSetting(said, AutomationLiveSetting.Polite);
+        var card = new Border { BorderThickness = new(1), CornerRadius = new(8), Child = said }; card.SetResourceReference(Border.BackgroundProperty, "Plot"); card.SetResourceReference(Border.BorderBrushProperty, "Edge");
+        Button b = null!; var pop = new Popup { Placement = PlacementMode.Bottom, VerticalOffset = 6, StaysOpen = false, AllowsTransparency = true, Child = card };
+        var hide = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) }; hide.Tick += (_, _) => { hide.Stop(); pop.IsOpen = false; };
+        async void Press()
+        {
+            if (_working || _looking) return;
+            if (_new is not null) { _later = false; await Install(); return; }
+            pop.IsOpen = false; await Look();
+            // A resposta aparece embaixo do botão, sem empurrar o resto da barra
+            if (_new is null && _text is { } t && b.IsVisible) { said.Text = t; pop.IsOpen = true; hide.Stop(); hide.Start(); }
+        }
+        b = Ui.Button(Ui.Across(icon, number, word), Press, "Procurar atualização", "Bare"); pop.PlacementTarget = b;
+        var spinning = false;
+        void Show()
+        {
+            var fresh = _new is not null; b.SetResourceReference(FrameworkElement.StyleProperty, fresh ? "Main" : "Bare");
+            foreach (var t in new[] { icon, number, word }) if (fresh) t.SetResourceReference(TextBlock.ForegroundProperty, "OnPri"); else t.SetResourceReference(TextBlock.ForegroundProperty, t == number ? "Ink" : "Ink2");
+            icon.Text = fresh ? "\uE896" : "\uE72C"; number.Text = !fresh ? Installed : room == 0 ? _new!.Version.ToString() : "Atualizar";
+            word.Text = fresh ? "para " + _new!.Version : _looking ? "Procurando" : room == 2 ? "Procurar atualização" : "Procurar";
+            word.MinWidth = fresh ? 0 : room == 2 ? 122 : 70; // "Procurando" ocupa o mesmo lugar, e a barra não se mexe
+            word.Visibility = room == 0 ? Visibility.Collapsed : Visibility.Visible;
+            var tip = fresh ? $"Atualizar o Lastro para {_new!.Version}. A sua versão é a {Installed}" : $"Versão {Installed}. Procurar atualização"; b.ToolTip = tip; AutomationProperties.SetName(b, tip);
+            b.IsEnabled = !_working; resized();
+            if (_looking == spinning) return;
+            spinning = _looking;
+            turn.BeginAnimation(RotateTransform.AngleProperty, spinning && SystemParameters.ClientAreaAnimation ? new DoubleAnimation(0, 360, TimeSpan.FromSeconds(1)) { RepeatBehavior = RepeatBehavior.Forever } : null);
+        }
+        Follow(b, Show);
+        return (b, r => { if (r != room) { room = r; Show(); } });
     }
 
     /// <summary>Faixa no topo, em todas as telas, só quando há versão nova.</summary>

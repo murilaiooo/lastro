@@ -221,3 +221,5 @@ Resultados e correções em [AUDIT_REPORT.md](AUDIT_REPORT.md), seção "Segunda
 **24/12/2026, uma marca só.** O ícone dos programas ainda era o desenho antigo, e a janela do instalador já mostrava a marca de quatro barras. Os dois arquivos de ícone passam a sair de `tools/icone/icone.py`, com cada tamanho pequeno desenhado nos pixels dele.
 
 **24/12/2026, bancada no próprio Windows.** `tools/bancada/abrir.ps1` prova instalação, atualização, falha com volta e desinstalação na Área Restrita do Windows, sem internet e sem programa novo. Achou duas coisas: a janela do instalador passava da tela num notebook pequeno com letra ampliada (agora diminui inteira) e uma instalação cortada deixava 140 MB em Arquivos de Programas (a seguinte apaga). Não prova ventoinhas, luzes nem sensores.
+
+**24/12/2026, a versão fica à vista.** A pedido do dono, a barra de cima mostra o número da versão e "Procurar atualização" em todas as telas, e o mesmo botão atualiza quando há versão nova. A barra passou a medir o que cabe e a apertar um passo de cada vez, no lugar de larguras fixas.

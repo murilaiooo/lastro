@@ -143,6 +143,7 @@ internal sealed class MainWindow : Window
         bar.Children.Add(Caption("\uE8BB", "Fechar", Close));
         bar.Children.Add(Caption("\uE922", "Maximizar ou restaurar", () => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized));
         bar.Children.Add(Caption("\uE921", "Minimizar", () => WindowState = WindowState.Minimized));
+        var captions = bar.Children.OfType<Button>().ToArray();
         bar.Children.Add(mark); bar.Children.Add(name);
         foreach (var (section, _) in Menu)
         {
@@ -158,14 +159,35 @@ internal sealed class MainWindow : Window
         // Quem não sabe em que aba está o que procura escreve com as próprias palavras
         var hint = Ui.Text("Buscar", ink: "Ink2", margin: new(8, 0, 0, 0)); _search = Ui.Button(Ui.Across(Ui.Icon("\uE721", 13), hint), () => Finder.Open(this, _search!), "Buscar uma tela ou ajuste (Ctrl+K)", "Bare");
         (_search.Height, _search.Padding, _search.VerticalAlignment, _search.Margin) = (32, new(12, 0, 12, 0), VerticalAlignment.Center, new(0, 0, 10, 0)); WindowChrome.SetIsHitTestVisibleInChrome(_search, true); DockPanel.SetDock(_search, Dock.Right); bar.Children.Insert(3, _search);
-        // Janela estreita: as abas apertam antes de sumir
+        Action resized = () => { }; var (update, fitUpdate) = SelfUpdate.Chip(() => resized());
+        (update.Height, update.Padding, update.VerticalAlignment, update.Margin) = (28, new(10, 0, 10, 0), VerticalAlignment.Center, new(0, 0, 8, 0)); WindowChrome.SetIsHitTestVisibleInChrome(update, true); DockPanel.SetDock(update, Dock.Right); bar.Children.Insert(3, update);
+        // Janela estreita: a barra mede o que cabe e aperta um passo de cada vez, até nada sair da tela
+        var steps = new (int Update, bool Hint, bool Name, double Pad, double Font, double Side, double Caption)[]
+        {
+            (2, true, true, 13, 13, 12, 46), (2, false, true, 13, 13, 12, 46), (2, false, true, 9, 12.5, 10, 46), (1, false, true, 9, 12.5, 10, 46), (1, false, true, 7, 12, 8, 46), (1, false, false, 7, 12, 8, 46), (1, false, false, 5, 11.5, 7, 46),
+            (0, false, false, 7, 12, 8, 46), (0, false, false, 5, 11.5, 7, 42), (0, false, false, 3, 11, 6, 40), (0, false, false, 2, 11, 5, 34)
+        };
+        // A letra muda no filho, e o pai só percebe na próxima volta da tela: aqui a medida é agora
+        static void Stale(DependencyObject o) { (o as UIElement)?.InvalidateMeasure(); for (var i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) Stale(VisualTreeHelper.GetChild(o, i)); }
+        var fitting = false;
         _compact = () =>
         {
-            var w = ActualWidth / Grow.Now;
-            hint.Visibility = w is > 0 and < 1120 ? Visibility.Collapsed : Visibility.Visible;
-            name.Visibility = w is > 0 and < 960 ? Visibility.Collapsed : Visibility.Visible;
-            foreach (var r in _nav.Values) (r.Padding, r.FontSize) = w is > 0 and < 960 ? (new Thickness(w < 800 ? 3 : 7, 0, w < 800 ? 3 : 7, 0), w < 800 ? 11 : 12) : (new Thickness(13, 0, 13, 0), 13);
+            var room = (ActualWidth - _root.Margin.Left - _root.Margin.Right) / Grow.Now;
+            if (room <= 0 || fitting) return;
+            fitting = true;
+            foreach (var k in steps)
+            {
+                fitUpdate(k.Update);
+                (hint.Visibility, name.Visibility) = (k.Hint ? Visibility.Visible : Visibility.Collapsed, k.Name ? Visibility.Visible : Visibility.Collapsed);
+                foreach (var r in _nav.Values) (r.Padding, r.FontSize) = (new(k.Pad, 0, k.Pad, 0), k.Font);
+                foreach (var c in captions) c.Width = k.Caption;
+                (_search.Padding, update.Padding, _search.Margin) = (new(k.Side, 0, k.Side, 0), new(k.Side, 0, k.Side, 0), new(0, 0, k.Side / 2, 0));
+                var sum = 0.0; foreach (UIElement e in bar.Children) { Stale(e); e.Measure(new(double.PositiveInfinity, 40)); sum += e.DesiredSize.Width; }
+                if (sum <= room - 8) break;
+            }
+            fitting = false;
         };
+        resized = () => _compact();
         _compact();
 
         _gauges = new(this);
@@ -181,9 +203,11 @@ internal sealed class MainWindow : Window
     /// <summary>O menu só mostra o que este PC tem. A busca continua achando tudo, e a tela explica o que falta.</summary>
     private void Shape()
     {
-        void Hide(string name, bool gone) { if (_nav.TryGetValue(name, out var r)) r.Visibility = gone && r.IsChecked != true ? Visibility.Collapsed : Visibility.Visible; }
+        var moved = false;
+        void Hide(string name, bool gone) { if (_nav.TryGetValue(name, out var r) && (gone && r.IsChecked != true ? Visibility.Collapsed : Visibility.Visible) is var v && r.Visibility != v) (r.Visibility, moved) = (v, true); }
         Hide("Luzes", _dark);
         Hide("Ventoinhas", _live?.Portable == true && Cool is { Controls.Length: 0 } h && !h.Sensors.Any(s => s is { Kind: Core.Thermal.SensorKind.Rpm, Present: true }));
+        if (moved) _compact();
     }
     /// <summary>Procura as luzes algumas vezes: logo que o PC liga, a placa pode demorar a responder. Quem já usou esta tela não a perde por uma leitura que falhou.</summary>
     private async Task Lamps()

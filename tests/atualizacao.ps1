@@ -65,10 +65,22 @@ $t = Espera { (Get-Service Lastro).Status -eq 'Running' -and (Aberto 'Lastro.Sen
 Confere ($null -ne $t -and $t -lt 20) "abrir o Lastro traz tudo de volta em $t s"
 Start-Sleep 8
 
+# O botão da barra de cima, clicado como o leitor de tela clica
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+function Acha([string]$Parte) {
+    $id = @(Get-Process Lastro -ErrorAction SilentlyContinue)[0].Id; if (-not $id) { return }
+    $dono = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ProcessIdProperty, $id)
+    foreach ($w in [Windows.Automation.AutomationElement]::RootElement.FindAll('Children', $dono)) { foreach ($e in $w.FindAll('Descendants', $dono)) { try { if ($e.Current.Name -like $Parte) { return $e } } catch { } } }
+}
+function Clica([string]$Parte) { $e = Acha $Parte; if ($e) { $e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke() }; [bool]$e }
+
 Write-Host 'Avisos falsos'
+Confere (Clica "Versão $de. Procurar atualização") 'a barra de cima mostra a versão e procura'
+Confere ($null -ne (Espera { Acha 'Você já tem a versão mais nova.' } 5)) 'e responde que está em dia'
 Confere ((Pede '--versao-nova').Texto -like '*é a mais nova*') 'sem aviso na página, nada muda'
 Publica $bom.Replace("versao: $para", 'versao: 99.0.0'); Confere ((Pede '--versao-nova').Codigo -eq 3) 'aviso mudado depois de assinado é recusado'
 Publica $bom; Confere ((Pede '--versao-nova').Texto -like "*$para dispon*") "a $para aparece"
+Clica "Versão $de. Procurar atualização" | Out-Null; Confere ($null -ne (Espera { Acha "Atualizar o Lastro para $para*" } 15)) 'o botão da barra vira Atualizar'
 $b = [IO.File]::ReadAllBytes($Nova); $b[$b.Length / 2] = $b[$b.Length / 2] -bxor 1; [IO.File]::WriteAllBytes($destino, $b)
 Confere ((Pede '--instalar-versao' 180).Codigo -eq 1 -and (Versao) -eq $de) 'instalador com um byte trocado é recusado'
 Confere (-not (Test-Path "$env:LOCALAPPDATA\Lastro\versao-nova")) 'e apagado'
@@ -90,9 +102,10 @@ Confere ((Versao) -eq $de -and $null -ne $t) "a $de voltou sozinha e está grava
 
 Write-Host 'Atualização que dá certo'
 Get-Process Lastro -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Process $exe; Start-Sleep 5
-$r = Pede '--instalar-versao' 200
-$t = Espera { -not (Instalando) } 180; Conta
-Confere ($r.Codigo -eq 0 -and $null -ne $t) "a janela da instalação abriu e fechou sozinha, em $t s"
+# Desta vez pelo botão da barra
+Confere ($null -ne (Espera { Acha "Atualizar o Lastro para $para*" } 30) -and (Clica "Atualizar o Lastro para $para*")) 'clicou em Atualizar na barra'
+$abriu = Espera { Instalando } 60; $t = Espera { -not (Instalando) } 180; Conta
+Confere ($null -ne $abriu -and $null -ne $t) "a janela da instalação abriu e fechou sozinha, em $t s"
 Confere ((Versao) -eq $para) "a $para está no lugar"
 Confere ($null -ne (Espera { (Get-Service Lastro).Status -eq 'Running' -and (Aberto 'Lastro.Sensores') } 30)) 'gravando'
 Confere ($null -ne (Espera { Aberto 'Lastro' } 30)) 'e o Lastro abriu de novo sozinho'

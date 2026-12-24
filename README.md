@@ -30,7 +30,7 @@ Get-FileHash .\Instalar-Lastro-2.6.1.exe
 
 </details>
 
-**Depois disso, as versões novas chegam por dentro do Lastro**: uma faixa no topo avisa, você clica em **Atualizar**, aceita o aviso do Windows, e ele abre de novo já atualizado. Se a versão nova não funcionar, a anterior volta sozinha. O Lastro só aceita arquivo com a assinatura do projeto. Quem tem a 2.5.1 ou anterior precisa baixar por aqui mais esta vez.
+**Depois disso, as versões novas chegam por dentro do Lastro**: o botão da versão, na barra de cima, vira **Atualizar**, você clica, aceita o aviso do Windows, e ele abre de novo já atualizado. Se a versão nova não funcionar, a anterior volta sozinha. O Lastro só aceita arquivo com a assinatura do projeto. Quem tem a 2.5.1 ou anterior precisa baixar por aqui mais esta vez.
 
 **Se algo falhar no meio**, o instalador desfaz o que fez e deixa o PC como estava. **Para tirar**, use Configurações do Windows, Aplicativos instalados, Lastro. As ventoinhas voltam para o controle do próprio PC, e você escolhe se apaga o histórico.
 
