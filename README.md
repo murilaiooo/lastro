@@ -64,7 +64,7 @@ Get-FileHash .\Instalar-Lastro-2.5.1.exe
 
 ## Estado da 2.5.1
 
-As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
+As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. A abertura mais rápida junto com o Windows também ainda não foi medida num reinício. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
 ## Funciona no meu PC?
 
@@ -277,7 +277,7 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 | | |
 | --- | --- |
-| **Partidas**<br>![Partidas](docs/imagens/jogos.gif) | **Ajustes dos números por cima do jogo**<br>![Ajustes dos números por cima do jogo](docs/imagens/sobreposicao.gif) |
+| **Partidas**<br>![Partidas](docs/imagens/jogos.gif) | **Ajustes dos números por cima do jogo**<br>![Ajustes dos números por cima do jogo](docs/imagens/sobreposicao.png) |
 
 </details>
 
@@ -304,7 +304,7 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 ### Avisos e ícone ao lado do relógio
 
-![Escolha dos avisos e do ícone](docs/imagens/config-avisos.gif)
+![Escolha dos avisos e do ícone](docs/imagens/config-avisos.png)
 
 - Peça quente, ventoinha parada, disco enchendo, disco com a saúde pior, PC que desligou sozinho e gravação parada
 - Temperaturas em ícones ao lado do relógio
@@ -335,7 +335,7 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 ### Seus dados
 
-![Prazos e cópias de segurança](docs/imagens/config-dados.gif)
+![Prazos e cópias de segurança](docs/imagens/config-dados.png)
 
 - Tudo fica no PC: sem conta, sem nuvem e sem envio
 - Limite de espaço e prazo, com previsão de quanto vai ocupar
@@ -346,13 +346,13 @@ Nada se atualiza sozinho. Quando não dá para saber a versão mais nova, a tela
 
 | | |
 | --- | --- |
-| **O que o Lastro grava**<br>![O que o Lastro grava](docs/imagens/config-gravacao.gif) | **Preço da energia**<br>![Preço da energia](docs/imagens/config-energia.gif) |
+| **O que o Lastro grava**<br>![O que o Lastro grava](docs/imagens/config-gravacao.png) | **Preço da energia**<br>![Preço da energia](docs/imagens/config-energia.png) |
 
 </details>
 
 ### Automação
 
-![Sobre, com o relatório de compatibilidade para copiar](docs/imagens/config-sobre.gif)
+![Sobre, com o relatório de compatibilidade para copiar](docs/imagens/config-sobre.png)
 
 - Comandos no terminal para ver leituras, trocar de perfil e controlar a janela
 - Consultas em JSON ou CSV, só leitura
