@@ -54,9 +54,7 @@ internal static class SelfUpdate
             Tell("Abrindo a instalação");
             // O instalador prende o próprio arquivo assim que abre. Até lá, quem prende é esta janela
             using var p = Open(held);
-            await Task.Run(() => { try { p.WaitForInputIdle(15_000); } catch (InvalidOperationException) { } });
-            await Task.Delay(1500);
-            if (p.HasExited && p.ExitCode != 0) { Tell("A instalação não abriu. Nada mudou."); return; }
+            if (!await Opened(p)) { Tell("A instalação não abriu. Nada mudou."); return; }
             Application.Current.Shutdown();
         }
         catch (InvalidDataException e) { Tell(e.Message + " Nada mudou."); }
@@ -68,6 +66,14 @@ internal static class SelfUpdate
     /// <summary>Sem elevação: é o instalador que mostra o pedido do Windows, uma vez.</summary>
     public static Process Open(FileStream held) =>
         Process.Start(new ProcessStartInfo(held.Name, "--atualizar") { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(held.Name)! })!;
+
+    /// <summary>A janela da instalação está de pé, e ela mesma já prende o arquivo.</summary>
+    public static async Task<bool> Opened(Process p)
+    {
+        await Task.Run(() => { try { p.WaitForInputIdle(15_000); } catch (InvalidOperationException) { } });
+        await Task.Delay(500);
+        return !p.HasExited;
+    }
 
     /// <summary>Faixa no topo, em todas as telas, só quando há versão nova.</summary>
     public static FrameworkElement Strip()

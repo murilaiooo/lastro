@@ -97,7 +97,9 @@ internal static class Command
                 {
                     using var held = await AppUpdate.Download(fresh, _ => { });
                     using var i = SelfUpdate.Open(held);
-                    o.WriteLine($"Conferida. Instalando a {fresh.Version}."); await i.WaitForExitAsync(); return i.ExitCode;
+                    // A instalação fecha tudo o que é do Lastro, inclusive este comando: ele sai antes, com a janela já aberta
+                    if (await SelfUpdate.Opened(i)) { o.WriteLine($"Conferida. A janela aberta instala a {fresh.Version}."); return 0; }
+                    o.WriteLine("A instalação não abriu. Nada mudou."); return 1;
                 }
                 catch (Exception e) when (e is InvalidDataException or IOException or System.Net.Http.HttpRequestException or OperationCanceledException or System.ComponentModel.Win32Exception) { o.WriteLine(e.Message); return 1; }
             case "--fechar" when rest.Length == 0:
