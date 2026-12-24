@@ -78,3 +78,21 @@ jobs:
       - name: Instalar, falhar, desfazer e desinstalar
         shell: powershell
         run: ./tests/instalacao-limpa.ps1 -Exe (Get-ChildItem .local/instalador -Filter *.exe).FullName -Descartavel ${{ matrix.maquina == 'windows-2025' && '-Driver' || '' }}
+  atualizacao:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Montar duas versões de ensaio
+        shell: pwsh
+        run: |
+          ./instalador/preparar.ps1 -Entrega .local/velha -Instalador -Prova -Numero 9.0.0
+          ./instalador/preparar.ps1 -Entrega .local/nova -Instalador -Prova -Numero 9.0.1
+      - name: Fechar por completo, recusar, falhar, voltar e atualizar
+        shell: pwsh
+        run: ./tests/atualizacao.ps1 -Velha .local/velha-instalador/Instalar-Lastro-9.0.0.exe -Nova .local/nova-instalador/Instalar-Lastro-9.0.1.exe -Descartavel

@@ -8,7 +8,7 @@ using Lastro.Core.Thermal;
 namespace Lastro.Service;
 
 /// <summary>Servidor local. Quem conecta é o dono, mas nada que chega é tratado como confiável.</summary>
-public sealed class PipeServer(string name, SecurityIdentifier owner, SecurityIdentifier self, Recorder recorder, Action<string> log) : IDisposable
+public sealed class PipeServer(string name, SecurityIdentifier owner, SecurityIdentifier self, Recorder recorder, Action<string> log, Action? quit = null) : IDisposable
 {
     private const int MaxClients = 8, MaxPerProcess = 3;
     private readonly CancellationTokenSource _stop = new();
@@ -168,6 +168,7 @@ public sealed class PipeServer(string name, SecurityIdentifier owner, SecurityId
             case Op.AlertRules: return Frame.Encode(recorder.Rules);
             case Op.SaveAlertRules: return Frame.Encode(await recorder.SaveRules(f.Read<AlertRule[]>()));
             case Op.SilenceAlert: var sa = f.Read<SilenceRequest>(); return Frame.Encode(await recorder.Thermal.Silence(sa.Rule, sa.Minutes));
+            case Op.Quit: if (quit is null) return Frame.Encode(false); quit(); return Frame.Encode(true);
             default: throw new ArgumentException("Comando desconhecido.");
         }
     }

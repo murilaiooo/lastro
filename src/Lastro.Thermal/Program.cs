@@ -26,6 +26,13 @@ if (watcher)
     catch (Exception e) { diary.Say("[vigia] " + e.Message); return 8; }
 using var one = new Mutex(false, fake ? "Lastro.Sensores.dev" : @"Global\Lastro.Sensores", out var mine);
 if (!mine) return 7;
+if (!fake)
+{
+    // Fechado pela pessoa: a tarefa tenta abrir de minuto em minuto, e ele continua fechado até o serviço voltar ou o PC ligar de novo
+    var mark = Path.Combine(folder, Awake.Marker);
+    if (Awake.Rests(File.Exists(mark) ? File.GetLastWriteTimeUtc(mark) : null, DateTime.UtcNow.AddMilliseconds(-Environment.TickCount64), Awake.Stopped())) return 0;
+    try { File.Delete(mark); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+}
 var client = fake ? me.User! : (SecurityIdentifier)new NTAccount(@"NT SERVICE\Lastro").Translate(typeof(SecurityIdentifier));
 using var server = new Server(fake, fake ? me.User! : admins, client, fake ? BrokerClient.Development : BrokerClient.Installed, folder, authorized, diary);
 return server.Run(args);

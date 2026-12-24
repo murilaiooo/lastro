@@ -383,6 +383,14 @@ internal sealed class Server(bool fake, SecurityIdentifier owner, SecurityIdenti
             case Op.BrokerRelease:
                 var control = BrokerJson.Read<BrokerReleaseRequest>(frame).Control;
                 return BrokerJson.Encode(await Do(() => Release(control), 3000, token));
+            case Op.BrokerQuit:
+                Log("O Lastro foi fechado por completo. Devolvendo e saindo");
+                var free = false;
+                // Se algo ficar preso aqui, sair tenta de novo e o vigia confere
+                try { free = await Do(() => { ReleaseAll(); return _leases.Held.Length == 0; }, 3000, token); } catch (Exception e) when (e is TimeoutException or OperationCanceledException) { }
+                if (!_fake) try { File.WriteAllText(Path.Combine(folder, Awake.Marker), ""); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Log("Anotação: " + e.Message); }
+                _ = Task.Delay(300, CancellationToken.None).ContinueWith(_ => Stop(), TaskScheduler.Default);
+                return BrokerJson.Encode(free);
             default: throw new ArgumentException("Pedido desconhecido");
         }
     }

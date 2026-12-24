@@ -63,6 +63,8 @@ public sealed class ThermalHost : IControlWriter, IDisposable
     private int? _profile;
     /// <summary>Outro controlador de ventoinhas aberto. Com ele, o Lastro não assume.</summary>
     public volatile string? Rival;
+    /// <summary>Fechar por completo: o componente de sensores fecha junto.</summary>
+    public volatile bool Closing;
 
     public sealed record State(Inventory Inv, ThermalSnapshot Snap, IReadOnlyList<ControlEngine.View> Channels, Dictionary<string, Value> Nodes, IReadOnlyList<AlertSpan> Alerts, int? Profile);
     public sealed record RecordingFrame(Inventory Inventory, ThermalSnapshot Snapshot);
@@ -279,6 +281,7 @@ public sealed class ThermalHost : IControlWriter, IDisposable
         _engine.Release(null, _clock(), "O serviço está parando");
         for (var i = 0; i < 3 && _engine.Holding; i++) { Thread.Sleep(300); _engine.Tick(_now.Snap, _clock() + 2000 * (i + 1), _ => Value.None("")); }
         if (_engine.Holding) Event(new(_clock(), null, "devolucao", 2, "Uma devolução não foi confirmada."));
+        else if (Closing) Event(new(_clock(), null, "devolucao", 0, "O Lastro foi fechado por completo. As ventoinhas ficaram com a placa."));
         foreach (var e in _engine.TakeEvents()) Event(e);
     }
 
@@ -403,6 +406,7 @@ public sealed class ThermalHost : IControlWriter, IDisposable
     {
         _stop.Set(); _wake.Set();
         _thread?.Join(8000);
+        if (Closing) foreach (var s in _sources) if (s.Device.Device is BrokerClient b) b.Quit();
         foreach (var s in _sources) s.Dispose();
     }
 }

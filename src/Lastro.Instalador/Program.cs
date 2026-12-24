@@ -11,6 +11,7 @@ internal static class Program
 {
     // Sem argumento: a janela. --remover: a janela de desinstalar. --silencioso: sem janela, com as mesmas etapas.
     // Com --silencioso, --dono <SID> instala para outra conta e --pelo-aviso passa pelo mesmo pedido de administrador da janela.
+    // --atualizar é a janela aberta pelo próprio Lastro: a pessoa já decidiu lá, então começa direto e abre o Lastro no fim.
     // --servir é o lado elevado, chamado só pela própria janela. --capturar tira retratos das páginas, sem instalar nada.
     [STAThread]
     private static int Main(string[] args)
@@ -31,7 +32,7 @@ internal static class Program
             return !args.Contains("--pelo-aviso") && new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator) ? Work.Run(o, Say) : Ask.Go(o, Say);
         }
         var shots = Array.IndexOf(args, "--capturar");
-        var w = new Wizard(args.Contains("--remover"), shots >= 0 && shots + 1 < args.Length ? args[shots + 1] : null);
+        var w = new Wizard(args.Contains("--remover"), args.Contains("--atualizar"), shots >= 0 && shots + 1 < args.Length ? args[shots + 1] : null);
         return new Application { ShutdownMode = ShutdownMode.OnMainWindowClose }.Run(w);
     }
     [DllImport("kernel32")] private static extern bool SetDefaultDllDirectories(uint flags);

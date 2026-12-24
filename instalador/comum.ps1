@@ -131,6 +131,11 @@ function Register-Sensores([string]$Sid, [switch]$Sistema) {
         -Action (New-ScheduledTaskAction -Execute "$Sensores\Lastro.Sensores.exe" -WorkingDirectory $Sensores) `
         -Trigger @((New-ScheduledTaskTrigger -AtStartup), $sempre) -Principal $quem `
         -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -Priority 4 -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)) | Out-Null
+    # O dono pode abrir a tarefa, e só isso: é assim que o componente volta na hora depois de "Fechar o Lastro por completo"
+    try {
+        $agenda = New-Object -ComObject Schedule.Service; $agenda.Connect()
+        $agenda.GetFolder('\').GetTask($Tarefa).SetSecurityDescriptor("D:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;$Sid)", 0)
+    } catch { Aviso "Depois de fechado por completo, o componente de sensores pode levar um minuto para voltar: $_" }
     $quem.UserId
 }
 

@@ -37,7 +37,7 @@ namespace Lastro.Service
         private readonly ThermalHost _thermal;
         private readonly Action<string> _log;
 
-        public Host(string data, string backup, string pipe, SecurityIdentifier owner, SecurityIdentifier self, Action<string>? also = null, bool simulated = false)
+        public Host(string data, string backup, string pipe, SecurityIdentifier owner, SecurityIdentifier self, Action<string>? also = null, bool simulated = false, Action? quit = null)
         {
             Directory.CreateDirectory(data);
             var file = Path.Combine(data, "lastro.log");
@@ -68,7 +68,7 @@ namespace Lastro.Service
             _thermal = new(sources, sensors, () => Clock.Now().InterruptMs, simulated) { Bench = !installed };
             _recorder = new(_store, backup, _log, installed ? "Lastro-Rede" : "Lastro-Rede-dev", null, _thermal) { Owner = owner };
             _recorder.Failed += e => { Failed?.Invoke(e); };
-            _pipe = new(pipe, owner, self, _recorder, _log);
+            _pipe = new(pipe, owner, self, _recorder, _log, quit is null ? null : () => { _log("A pessoa fechou o Lastro por completo"); _thermal.Closing = true; quit(); });
             _recorder.Start();
             _pipe.Start();
         }
@@ -93,10 +93,12 @@ namespace Lastro.Service
             RequestAdditionalTime(120_000);
             var data = V("Dados");
             for (var i = 0; i < 240 && !Directory.Exists(data); i++) Thread.Sleep(250);
-            _host = new(data, V("Backup"), PipeClient.Installed, new(V("Dono")), self);
+            _host = new(data, V("Backup"), PipeClient.Installed, new(V("Dono")), self, quit: Leave);
             // Sem gravador não há por que ficar de pé: o SCM reinicia
             _host.Failed += _ => Environment.Exit(1);
         }
+        /// <summary>A resposta sai antes de o serviço parar. Parar por vontade própria não conta como falha: o Windows não o reabre.</summary>
+        private void Leave() => _ = Task.Run(async () => { await Task.Delay(300); Stop(); });
         private static void Priority(System.Diagnostics.ProcessPriorityClass p)
         {
             try { using var me = System.Diagnostics.Process.GetCurrentProcess(); me.PriorityClass = p; }

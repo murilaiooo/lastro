@@ -1,17 +1,20 @@
 ﻿# Compila em Release e monta a pasta de entrega, com o instalador dentro. Não instala nem abre nada.
 #   .\preparar.ps1 [-Entrega <pasta dentro do projeto>] [-Instalador]
+# -Numero e -Prova são do ensaio da atualização: outro número, e um pacote que aceita a chave e o endereço do ensaio. Nunca para publicar.
 # O pacote leva o .NET junto: o PC de quem instala não precisa ter nada. -Instalador faz também o arquivo único com janela.
 [CmdletBinding()]
-param([string]$Entrega, [switch]$Instalador)
+param([string]$Entrega, [switch]$Instalador, [string]$Numero, [switch]$Prova)
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path $PSScriptRoot
 $versao = ([xml](Get-Content -LiteralPath (Join-Path $raiz 'Directory.Build.props'))).Project.PropertyGroup.Version
+if ($Numero) { $versao = $Numero }
+$comuns = @("-p:Version=$versao") + $(if ($Prova) { '-p:Prova=sim' })
 $destino = [IO.Path]::GetFullPath($(if ($Entrega) { $Entrega } else { Join-Path $raiz ".local\entrega-$versao" }))
 if (-not $destino.StartsWith("$raiz\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Escolha uma pasta de entrega dentro do projeto.' }
 if (Test-Path -LiteralPath $destino) { throw "Já existe: $destino" }
 
 function Publish([string]$Projeto, [string]$Parte, [string[]]$Mais) {
-    & dotnet publish (Join-Path $raiz "src\$Projeto\$Projeto.csproj") -c Release -v q --nologo -p:DebugSymbols=false -p:DebugType=none -p:CopyOutputSymbolsToPublishDirectory=false -o (Join-Path $destino $Parte) @Mais
+    & dotnet publish (Join-Path $raiz "src\$Projeto\$Projeto.csproj") -c Release -v q --nologo -p:DebugSymbols=false -p:DebugType=none -p:CopyOutputSymbolsToPublishDirectory=false -o (Join-Path $destino $Parte) @comuns @Mais
     if ($LASTEXITCODE) { throw "Falha ao publicar $Projeto." }
 }
 # O componente nativo procura o ligador do Visual C++ pelo vswhere
@@ -46,7 +49,7 @@ if ($Instalador) {
             [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $f.FullName, $f.FullName.Substring($destino.Length + 1).Replace('\', '/'), 'Optimal') | Out-Null
         }
     } finally { $z.Dispose() }
-    & dotnet build (Join-Path $raiz 'src\Lastro.Instalador\Lastro.Instalador.csproj') -c Release -v q --nologo "-p:Pacote=$pacote" -p:DebugType=none -o "$saida-obra" --no-incremental
+    & dotnet build (Join-Path $raiz 'src\Lastro.Instalador\Lastro.Instalador.csproj') -c Release -v q --nologo "-p:Pacote=$pacote" -p:DebugType=none @comuns -o "$saida-obra" --no-incremental
     if ($LASTEXITCODE) { throw 'Falha ao montar o instalador.' }
     New-Item -ItemType Directory -Path $saida | Out-Null
     $exe = Join-Path $saida "Instalar-Lastro-$versao.exe"

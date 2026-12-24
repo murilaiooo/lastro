@@ -35,6 +35,7 @@ internal static partial class Program
         using var one = new Mutex(true, dev ? @"Local\Lastro.Agente.dev" : @"Local\Lastro.Agente", out var first);
         if (!first) return;
         _pipe = PipeClient.FromArgs(args);
+        if (!dev) _ = Task.Run(Awake.Up); // fechado por completo antes: o serviço volta junto
         SetProcessDpiAwarenessContext(-4);
 
         var module = GetModuleHandleW(null);
@@ -84,6 +85,7 @@ internal static partial class Program
                 if (((int)l & 0xffff) is 0x202 or 0x400 or 0x401 or 0x7b && Environment.TickCount64 - _opened > 1000)
                 { _opened = Environment.TickCount64; Open(null, "Temperaturas"); }
                 return 0;
+            case WmLeave: DestroyWindow(_hwnd); return 0;
             case WmSession:
                 if (w == 7) _locked = true;
                 if (w == 8) _locked = false;
@@ -147,7 +149,7 @@ internal static partial class Program
 
     private static void Beat()
     {
-        if (_busy) return;
+        if (_busy || _leaving) return;
         _busy = true;
         var state = State();
         _ = Task.Run(async () =>
@@ -220,12 +222,26 @@ internal static partial class Program
         _pending = s.PendingIncident;
         if (prefs.DiskHealthNotice && !state.FullScreen && !state.Locked) await DiskNotice(now);
         if (prefs.NetNotice && !state.FullScreen && !state.Locked) await Newcomers(now);
+        if (!state.FullScreen && !state.Locked) await NewVersion(prefs, now);
         if (_paused) _tip = "Lastro: coleta pausada";
         if (prefs.CrashNotice && _pending is { } id && id != _notified && !state.FullScreen && !state.Locked && !AlreadyTold(id))
         {
             _notified = id; _go = null;
             Tray(1, "O PC parou sozinho", "Houve um desligamento inesperado. O que você viu?");
         }
+    }
+
+    private static long _lastVersion; private static string _versionTold = "";
+    /// <summary>Versão nova do Lastro, com a janela fechada ou não. Um aviso por versão a cada partida do ícone.</summary>
+    private static async Task NewVersion(UserPrefs prefs, long now)
+    {
+        if (_lastVersion != 0 && now - _lastVersion < 60 * 60_000 || _args.Contains("--dev")) return;
+        _lastVersion = now;
+        if (!prefs.LookForUpdate) return;
+        if (AppUpdate.Due(true, AppUpdate.LookedUtc, DateTime.UtcNow)) await AppUpdate.Look();
+        if (AppUpdate.Pending() is not { } r || r.File == _versionTold) return;
+        (_versionTold, _go) = (r.File, "Configurações");
+        Tray(1, $"Lastro {r.Version} disponível", "Clique para abrir e atualizar.");
     }
 
     private static long _lastNet;
@@ -340,7 +356,7 @@ internal static partial class Program
         if (_heat?.Controls.Any(x => x.Mode is Lastro.Core.Thermal.ChannelState.Manual or Lastro.Core.Thermal.ChannelState.Curve or Lastro.Core.Thermal.ChannelState.Armed or Lastro.Core.Thermal.ChannelState.Fault) == true) AppendMenuW(m, 0, 5, "Devolver as ventoinhas ao firmware");
         AppendMenuW(m, _problem ? 3 : 0, 2, _paused ? "Voltar a gravar" : "Pausar por 1 h");
         AppendMenuW(m, 0x800, 0, null);
-        AppendMenuW(m, 0, 3, "Fechar o ícone e parar de medir o uso");
+        AppendMenuW(m, 0, 3, "Fechar o Lastro por completo");
         SetMenuDefaultItem(m, 1, 0);
         GetCursorPos(out var p);
         SetForegroundWindow(_hwnd);
@@ -353,13 +369,35 @@ internal static partial class Program
                 var minutes = _paused ? 0 : 60;
                 _ = Task.Run(async () => { try { await _pipe.AskAsync<bool>(Op.Pause, new PauseRequest(minutes)); _paused = minutes > 0; Tray(1); } catch (Exception) { _problem = true; } });
                 break;
-            case 3: DestroyWindow(_hwnd); break;
+            case 3: Quit(); break;
             case 4: Open(_pending); break;
             case 5: Ask(p => p.AskAsync<bool>(Op.ControlRelease, new ReleaseRequest(null)), "Pedido de devolução concluído"); break;
             case 6: Open(null, "Temperaturas"); break;
             case >= 100 when cmd - 100 < ready.Length:
                 Ask(p => p.AskAsync<bool>(Op.ProfileSelect, new RevisionRequest(ready[cmd - 100].Revision)), "Perfil ativado"); break;
         }
+    }
+
+    private const int WmLeave = 0x8000 + 41;
+    private static volatile bool _leaving;
+    /// <summary>Janela, overlay, serviço, componente de sensores e ícone, nesta ordem. O serviço devolve as ventoinhas à placa antes de parar.</summary>
+    private static void Quit()
+    {
+        if (_leaving) return;
+        if (MessageBoxW(_hwnd, "As ventoinhas voltam para o controle automático da placa, e o Lastro para de gravar.\n\nEle volta quando você abrir o Lastro ou entrar no Windows de novo.\n\nFechar agora?", "Fechar o Lastro por completo", 0x4 | 0x20 | 0x10000) != 6) return;
+        _leaving = true;
+        _ = Task.Run(async () =>
+        {
+            var window = Path.Combine(AppContext.BaseDirectory, "Lastro.exe");
+            try
+            {
+                if (File.Exists(window)) { var i = new ProcessStartInfo(window) { UseShellExecute = false }; foreach (var a in _args) i.ArgumentList.Add(a); i.ArgumentList.Add("--fechar-ui"); using var p = Process.Start(i); p?.WaitForExit(6000); }
+            }
+            catch (System.ComponentModel.Win32Exception) { }
+            if (_args.Contains("--dev") || await Leave.Service(_pipe)) { PostMessageW(_hwnd, WmLeave, 0, 0); return; }
+            _leaving = false; _go = null;
+            Tray(1, "O Lastro continua aberto", "O gravador não confirmou que parou. Tente de novo em um minuto.");
+        });
     }
 
     private static void Ask(Func<PipeClient, Task> f, string done) => _ = Task.Run(async () =>
@@ -417,6 +455,7 @@ internal static partial class Program
     [DllImport("user32", CharSet = CharSet.Unicode)] private static extern nint CreateWindowExW(int ex, string cls, string name, int style, int x, int y, int w, int h, nint parent, nint menu, nint inst, nint p);
     [DllImport("user32")] private static extern nint DefWindowProcW(nint h, int m, nint w, nint l);
     [DllImport("user32")] private static extern bool DestroyWindow(nint h);
+    [DllImport("user32", CharSet = CharSet.Unicode)] private static extern int MessageBoxW(nint h, string text, string title, int kind);
     [DllImport("user32")] private static extern void PostQuitMessage(int c);
     [DllImport("user32")] private static extern int GetMessageW(out Msg m, nint h, int a, int b);
     [DllImport("user32")] private static extern nint DispatchMessageW(ref Msg m);

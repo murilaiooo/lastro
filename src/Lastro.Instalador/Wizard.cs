@@ -28,7 +28,9 @@ internal sealed class Wizard : Window
     private readonly Sea _sea = new(); private readonly Grid _page = new() { Margin = new Thickness(56, 60, 56, 40) };
     private readonly string _new = Version(Work.Me); private readonly string? _old = File.Exists(IOPath("Lastro.Service.exe")) ? Version(IOPath("Lastro.Service.exe")) : null;
     private readonly Order _order = new() { Owner = WindowsIdentity.GetCurrent().User!.Value, Fans = true, Driver = true };
-    private readonly List<string> _log = [], _notes = []; private readonly bool _shots; private bool _busy;
+    private readonly List<string> _log = [], _notes = []; private readonly bool _shots; private bool _busy; private readonly bool _update;
+    // Preso enquanto a janela existir: o arquivo que vai pedir administrador é este mesmo, sem troca
+    private readonly FileStream? _held;
     private TextBlock _step = null!, _part = null!; private Rectangle _bar = null!; private Button _close = null!;
 
     private static string IOPath(string f) => System.IO.Path.Combine(Work.Installed, f);
@@ -36,8 +38,11 @@ internal sealed class Wizard : Window
     private static SolidColorBrush B(int rgb, byte a = 255) { var b = new SolidColorBrush(Color.FromArgb(a, (byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb)); b.Freeze(); return b; }
     private static bool Pawn { get { using var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\PawnIO"); return k is not null; } }
 
-    public Wizard(bool remove, string? shots)
+    public Wizard(bool remove, bool update, string? shots)
     {
+        // Ao desinstalar, este arquivo precisa mudar de pasta
+        if (!remove) _held = new(Work.Me, FileMode.Open, FileAccess.Read, FileShare.Read);
+        _update = update && !remove && _old is not null && Work.HasPackage;
         _shots = shots is not null; _order.Remove = remove;
         (Title, Width, Height, WindowStyle, ResizeMode, Background) = (remove ? "Desinstalar o Lastro" : "Instalar o Lastro", 880, 600, WindowStyle.None, ResizeMode.CanMinimize, B(0x0A0D12));
         (FontFamily, FontSize, Foreground, UseLayoutRounding, WindowStartupLocation) = (new FontFamily("Segoe UI Variable Text, Segoe UI"), 14, Ink, true, WindowStartupLocation.CenterScreen);
@@ -46,11 +51,11 @@ internal sealed class Wizard : Window
         _close = Glyph("\uE8BB", "Fechar", Close); _close.HorizontalAlignment = HorizontalAlignment.Right; _close.VerticalAlignment = VerticalAlignment.Top;
         Content = new Grid { Children = { _sea, _page, _close } };
         MouseLeftButtonDown += (_, e) => { if (e.ButtonState == MouseButtonState.Pressed) DragMove(); };
-        Closing += (_, e) => { if (_busy) e.Cancel = true; };
+        Closed += (_, _) => _held?.Dispose(); Closing += (_, e) => { if (_busy) e.Cancel = true; };
         SourceInitialized += (_, _) => { var round = 2; _ = DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 33, ref round, 4); };
         using (var k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Lastro")) if (k is not null && _old is not null) _order.Fans = k.GetValue("ControleVentoinhas") is 1;
         if (_shots) { (WindowStartupLocation, Left, Top, ShowInTaskbar) = (WindowStartupLocation.Manual, -9000, 0, false); Loaded += async (_, _) => await Shoot(shots!); }
-        if (remove) Goodbye(); else Welcome();
+        if (_update) { _order.Driver = false; Loaded += (_, _) => Run(); Working(); } else if (remove) Goodbye(); else Welcome();
     }
 
     // Páginas -----------------------------------------------------------------------------------------
@@ -94,7 +99,7 @@ internal sealed class Wizard : Window
     private void Working()
     {
         _sea.Level = .12; _sea.Rush = 2.2;
-        _step = Text(_order.Remove ? "Desinstalando" : "Instalando", 34, Ink, 0, bold: true); _part = Text("Aceite o aviso do Windows para continuar", 16, Ink, 8);
+        _step = Text(_order.Remove ? "Desinstalando" : _update ? $"Atualizando para a {_new}" : "Instalando", 34, Ink, 0, bold: true); _part = Text("Aceite o aviso do Windows para continuar", 16, Ink, 8);
         AutomationProperties.SetLiveSetting(_part, AutomationLiveSetting.Polite);
         _bar = new Rectangle { Fill = Accent, Height = 6, RadiusX = 3, RadiusY = 3, HorizontalAlignment = HorizontalAlignment.Left, Width = 0 };
         var track = new Grid { Height = 6, Margin = new Thickness(0, 26, 0, 0), Children = { new Rectangle { Fill = Line, RadiusX = 3, RadiusY = 3 }, _bar } };
@@ -127,17 +132,18 @@ internal sealed class Wizard : Window
         _sea.Level = _order.Remove ? .12 : .4; _sea.Rush = 1;
         var notes = new StackPanel { Margin = new Thickness(0, 14, 0, 0) }; foreach (var x in _notes.Take(3)) notes.Children.Add(Text(x, 14, _order.Remove ? Soft : Warn, 6));
         if (_order.Remove) { var bye = Primary("Fechar", Close); Show(Stack(Mark(), Text("O Lastro saiu deste PC", 36, Ink, 18, bold: true), Text("Obrigado por testar. Se algo não funcionou, conte na página do projeto para ser arrumado.", 15, Soft, 6), notes), Row(bye), bye); return; }
+        if (_update && _notes.Count == 0) { Open(); Close(); return; }
         var go = Primary("Abrir o Lastro", () => { Open(); Close(); });
         Show(Stack(Mark(), Text("Tudo pronto", 44, Ink, 18, bold: true), Text("O Lastro já está medindo este PC. Os gráficos começam vazios e vão se enchendo com o tempo.", 17, Soft, 4), notes), Row(go, Quiet("Fechar", Close)), go);
     }
     private void Failed(string title, string why)
     {
         _sea.Level = -.02; _sea.Rush = .6;
-        var go = Primary("Tentar de novo", () => { if (_order.Remove) Goodbye(); else Permissions(); });
+        var go = Primary("Tentar de novo", () => { if (_update) Run(); else if (_order.Remove) Goodbye(); else Permissions(); });
         var all = Stack(Mark(), Text(title, 34, Ink, 18, bold: true), Text(why, 16, Warn, 8)); foreach (var n in _notes.Skip(Math.Max(0, _notes.Count - 3))) all.Children.Add(Text(n, 14, Soft, 8));
         all.Children.Add(Text("Se acontecer de novo, copie os detalhes e conte na página do Lastro no GitHub. Nada é enviado sozinho.", 14, Soft, 14));
         Button copy = null!; copy = Quiet("Copiar detalhes", () => { try { Clipboard.SetText(string.Join(Environment.NewLine, _log.Prepend($"Lastro {_new}, Windows {Environment.OSVersion.Version}"))); copy.Content = "Copiado"; } catch (COMException) { copy.Content = "Não deu, tente de novo"; } });
-        Show(all, Row(go, copy, Quiet("Fechar", Close)), go);
+        Show(all, Row(go, copy, Quiet(_update ? "Voltar ao Lastro" : "Fechar", () => { if (_update) Open(); Close(); })), go);
     }
     private static void Open()
     {

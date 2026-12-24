@@ -133,6 +133,9 @@ try {
     Register-Entrada
     if (-not (Test-Path -LiteralPath $Atalho)) { $a = (New-Object -ComObject WScript.Shell).CreateShortcut($Atalho); $a.TargetPath = "$Programa\Lastro.exe"; $a.Save() }
 
+    # O Windows guarda os ícones antigos: pede para ler de novo
+    try { Start-Process "$env:SystemRoot\System32\ie4uinit.exe" -ArgumentList '-show' -WindowStyle Hidden } catch { }
+
     Passo 6 'Abrindo o Lastro e conferindo'
     try { Start-Tudo } catch {
         # Há contas que o agendador não consegue usar sem a senha. Como Sistema, o componente não depende delas

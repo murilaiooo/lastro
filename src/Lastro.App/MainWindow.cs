@@ -99,6 +99,7 @@ internal sealed class MainWindow : Window
             if (WindowState != WindowState.Minimized) _tick.Start();
             Tick();
             _ = Lamps();
+            SelfUpdate.Watch(this);
             if (Array.IndexOf(args, "--captura") is >= 0 and var k) await Capture(args[k + 1]);
         };
         Closing += async (_, e) =>
@@ -255,7 +256,7 @@ internal sealed class MainWindow : Window
         var line = Ui.Rule();
         _gauges.Visibility = line.Visibility = Mode.Full ? Visibility.Visible : Visibility.Collapsed; // no simples, os números moram no Início
         var under = Ui.Rule(); _foot = [under, foot]; Foot();
-        var g = Ui.Rows((0, _gauges), (0, line), (0, head), (0, _banner), (1, _scroll), (0, under), (0, foot));
+        var g = Ui.Rows((0, _gauges), (0, line), (0, head), (0, SelfUpdate.Strip()), (0, _banner), (1, _scroll), (0, under), (0, foot));
         g.Margin = new(16, 0, 16, 0);
         var outer = new Grid();
         outer.SetResourceReference(Panel.BackgroundProperty, "Plot");

@@ -220,8 +220,8 @@ internal sealed class SettingsPage : Page
                 _space.Load();
                 break;
             case "Sobre":
-                body = Two(Ui.Stack(Group("Custo do próprio Lastro", _self), Pad(Group("Funcionou no seu PC?", Compat.Part(W)), 0, 24, 0, 0)), Group("Como ele funciona",
-                    Para("Seus dados ficam neste PC. O Lastro não tem conta e não envia o que mede. Ele só usa a internet quando você clica para procurar ou instalar atualizações: pergunta à Microsoft pelos programas e drivers, e à NVIDIA pelo modelo da placa."),
+                body = Two(Ui.Stack(SelfUpdate.Part(Save), Pad(Group("Custo do próprio Lastro", _self), 0, 24, 0, 0), Pad(Group("Funcionou no seu PC?", Compat.Part(W)), 0, 24, 0, 0)), Group("Como ele funciona",
+                    Para("Seus dados ficam neste PC. O Lastro não tem conta e não envia o que mede. Uma vez por dia ele pergunta à página dele no GitHub se saiu versão nova, e você pode desligar isso ao lado. Fora isso, só usa a internet quando você clica para procurar ou instalar atualizações: pergunta à Microsoft pelos programas e drivers, e à NVIDIA pelo modelo da placa."),
                     Para("Ele não lê o título das janelas, o que você digita, endereços da internet nem nomes de arquivos. De cada programa, guarda o nome e quanto ele usou. O domínio de destino (exemplo.com.br, nunca a página) só é guardado se você ligar o histórico de destinos em Gravação."),
                     Para("Energia vem dos contadores do processador e da placa NVIDIA. A tomada não é medida: pediria um medidor externo. A temperatura do processador e as ventoinhas da placa-mãe vêm do componente de sensores, o único que roda como administrador. A rede de cada programa só é lida se você ligar em Gravação."),
                     Para("Ferramentas de IA no próprio PC podem ler os dados, nunca mudar: configure o programa (qualquer um com MCP) para abrir \"C:\\Program Files\\Lastro\\Lastro.exe\" --mcp. Ficam expostos só estes assuntos, os mesmos de Lastro.exe --consulta: " + string.Join(", ", Consulta.Topics.Select(t => t.Name)) + ". Nada sai do PC por aí; quem lê é o programa que você configurar."),

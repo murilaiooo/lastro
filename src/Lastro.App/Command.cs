@@ -9,7 +9,7 @@ namespace Lastro.App;
 /// <summary>Ventoinhas pelo terminal e por atalho. Um perfil só entra por aqui depois de ter sido ativado uma vez na tela, onde a pessoa viu o que ele faz.</summary>
 internal static class Command
 {
-    private static readonly string[] Words = ["--perfil", "--perfil-revisao", "--firmware", "--ventoinha", "--listar", "--sensores", "--estado", "--atualizar", "--compatibilidade", "--ajuda", "--consulta", "--mcp"];
+    private static readonly string[] Words = ["--perfil", "--perfil-revisao", "--firmware", "--ventoinha", "--listar", "--sensores", "--estado", "--atualizar", "--compatibilidade", "--versao-nova", "--instalar-versao", "--fechar", "--ajuda", "--consulta", "--mcp"];
     // As de baixo são para as provas das telas
     private static readonly string[] Window = ["--abrir", "--minimizar", "--fechar-ui", "--tela", "--ocorrencia", "--sem-bandeja", "--dev",
         "--captura", "--claro", "--escuro", "--largo", "--grande", "--estreito", "--minimo", "--principais", "--rede", "--novas", "--termica", "--auditar", "--so", "--parte", "--fim", "--filme", "--roteiro", "--parado", "--procurar", "--importar", "--simples", "--completo"];
@@ -87,6 +87,22 @@ internal static class Command
             case "--compatibilidade" when rest.Length == 0:
                 ThermalLive? heat = null; try { heat = await p.AskAsync<ThermalLive>(Op.ThermalLive); } catch (Exception e) when (e is IOException or TimeoutException or OperationCanceledException or UnauthorizedAccessException) { }
                 o.Write(Compat.Text(heat)); return 0;
+            case "--versao-nova" when rest.Length == 0:
+                if (!await AppUpdate.Look()) { o.WriteLine("Não deu para perguntar pela versão nova."); return 3; }
+                o.WriteLine(AppUpdate.Pending() is { } v ? $"Versão {v.Version} disponível. A instalada é a {AppUpdate.Installed}." : $"A {AppUpdate.Installed} é a mais nova.");
+                return 0;
+            case "--instalar-versao" when rest.Length == 0:
+                if (AppUpdate.Pending() is not { } fresh) return Wrong("Não há versão nova. Use --versao-nova.");
+                try
+                {
+                    using var held = await AppUpdate.Download(fresh, _ => { });
+                    using var i = SelfUpdate.Open(held);
+                    o.WriteLine($"Conferida. Instalando a {fresh.Version}."); await i.WaitForExitAsync(); return i.ExitCode;
+                }
+                catch (Exception e) when (e is InvalidDataException or IOException or System.Net.Http.HttpRequestException or OperationCanceledException or System.ComponentModel.Win32Exception) { o.WriteLine(e.Message); return 1; }
+            case "--fechar" when rest.Length == 0:
+                if (!await Leave.Service(p)) { o.WriteLine("O gravador não confirmou que parou."); return 3; }
+                o.WriteLine("O Lastro parou de gravar, e as ventoinhas ficaram com a placa. O ícone fecha pelo menu dele."); return 0;
             case "--ajuda" when rest.Length == 0:
                 o.WriteLine("""
                     Lastro.exe --listar                          ventoinhas e perfis
@@ -99,6 +115,9 @@ internal static class Command
                     Lastro.exe --ventoinha "Nome" 60             velocidade fixa, em %
                     Lastro.exe --ventoinha "Nome" firmware       devolve uma
                     Lastro.exe --firmware                        devolve todas
+                    Lastro.exe --versao-nova                     procura versão nova do Lastro
+                    Lastro.exe --instalar-versao                 baixa, confere e instala a versão nova
+                    Lastro.exe --fechar                          para tudo e devolve as ventoinhas
                     Lastro.exe --abrir | --minimizar | --fechar-ui  controla a janela
 
                     """ + Consulta.Help);

@@ -63,6 +63,7 @@ internal static class Program
         var w = new MainWindow(PipeClient.FromArgs(args), args);
         if (instance is not null)
         {
+            if (!dev) { _ = System.Threading.Tasks.Task.Run(Awake.Up); AppUpdate.Clean(); } // fechado por completo antes: volta tudo junto
             instance.Listen(w);
             if (!dev && !args.Contains("--sem-bandeja")) Icon();
         }

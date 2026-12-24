@@ -15,11 +15,11 @@ public enum Op : ushort
     Answer = 40, AppPrivate, Pause, BackupNow, SaveSettings, AppEdit, GameHintDismiss,
     ThermalLive = 50, ThermalInventory, ThermalSeries, ThermalStats, ThermalEvents, ThermalStorage, ThermalPreview, ProfileList, ProfileGet, ProfileCheck, CalibrationNow, Calibrations, AlertRules,
     SensorEdit = 80, ThermalPolicy, ThermalPolicyCancel, ProfileSave, ProfileActivate, ProfileDelete, ControlManual, ControlRelease, Calibrate, CalibrateCancel, SaveAlertRules, SilenceAlert, ThermalKeep,
-    PairDetect = 93, ThermalRefresh, ProfileSelect,
+    PairDetect = 93, ThermalRefresh, ProfileSelect, Quit,
     // Quadros, benchmark e o resto do roteiro de 17/12/2026. Grupo próprio: os de cima já estão perto do limite do grupo seguinte
     FramesLive = 110, Benches, BenchToggle, BenchEdit, EventContext, Insights, InsightVote, Destinations, DestSkip, DestErase,
     // Só entre o serviço e o componente de sensores. O serviço recusa estes
-    BrokerHello = 100, BrokerRead, BrokerSet, BrokerRelease,
+    BrokerHello = 100, BrokerRead, BrokerSet, BrokerRelease, BrokerQuit,
 }
 
 public sealed record HelloReply(int Protocol, long NowUtcMs, long FirstUtcMs, long CollectingSinceUtcMs, bool Paused, long RawSinceUtcMs = 0);

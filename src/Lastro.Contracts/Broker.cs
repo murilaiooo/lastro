@@ -6,7 +6,7 @@ using Lastro.Core.Thermal;
 namespace Lastro.Contracts;
 
 // Conversa entre o serviço e o componente de sensores, que é o único com acesso à placa-mãe.
-// Ele não abre o banco, não recebe caminho nem comando livre, e só conhece estes quatro pedidos.
+// Ele não abre o banco, não recebe caminho nem comando livre, e só conhece estes cinco pedidos.
 
 /// <param name="WhyNoWrite">Por que não aceita comando de ventoinha. Nulo quando aceita.</param>
 public sealed record BrokerHello(string Engine, bool Simulated, string? WhyNoWrite);
@@ -102,6 +102,11 @@ public sealed class BrokerClient(string pipe, SecurityIdentifier[] owners) : ITh
     public bool Release(string control)
     {
         try { return Ask<bool>(Op.BrokerRelease, new BrokerReleaseRequest(control), 3500); } catch (Exception e) when (e is IOException or InvalidDataException or ServiceError) { return false; }
+    }
+    /// <summary>A pessoa fechou o Lastro por completo: o componente devolve o que faltar e fecha também.</summary>
+    public bool Quit()
+    {
+        try { return Ask<bool>(Op.BrokerQuit, null, 4500); } catch (Exception e) when (e is IOException or InvalidDataException or ServiceError) { return false; }
     }
     public void Dispose() { lock (_lock) { _s?.Dispose(); _s = null; } }
 }
