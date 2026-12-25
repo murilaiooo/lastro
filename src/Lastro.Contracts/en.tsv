@@ -1001,6 +1001,7 @@ Falha ao começar: {0}	Failed to start: {0}
 Falha ao fechar o último minuto: {0}	Failed to close the last minute: {0}
 Falha de hardware ou driver registrada pelo Windows	Hardware or driver failure recorded by Windows
 Falhou: {0}	Failed: {0}
+Falhou: {0} O gravador fechou com: {1}	Failed: {0} The recorder closed with: {1}
 Falta a primeira fonte	The first source is missing
 Falta a temperatura do processador ou um medidor de rotação para montar este modelo	The processor temperature or a tachometer is missing, so this preset cannot be built
 Falta a temperatura do processador ou um medidor de rotação.	The processor temperature or a tachometer is missing.

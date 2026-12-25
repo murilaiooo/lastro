@@ -96,9 +96,12 @@ try {
 
     Write-Host 'Versão nova que não fica de pé'
     $p = Monta 'falha'
+    'O gravador anotou isto antes de cair' | Set-Content "$p\Dados\lastro.log" -Encoding UTF8
     Confere ((Roda $p 'instalar.ps1' '-Ventoinhas' -Falha $nova) -ne 0) 'avisou que falhou'
     $e = Le $p
     Confere ((Versao $p) -eq $antiga -and $e.Servico -eq 'Running' -and $e.Tarefa -eq '<antiga/>' -and $null -eq $e.Config.ControleVentoinhas) 'repôs a antiga sozinho, rodando'
+
+    Confere ((Get-Content "$p\saida.txt" -Raw) -match 'O gravador anotou isto antes de cair') 'os detalhes trazem o que o gravador anotou'
 
     Write-Host 'Versão nova que perde ventoinhas'
     $p = Monta 'vento'

@@ -33,6 +33,7 @@ if (-not $Elevado) {
 $id = '{0:yyyyMMdd-HHmmss}' -f (Get-Date)
 $preparo = Join-Path $Pai "Lastro.preparo-$id"
 $guardado = Join-Path $Pai "Lastro.retorno-$id"
+$comeco = (Get-Date).AddSeconds(-2)
 $parado = $false; $novo = $false; $primeira = $false; $criou = $false; $codigo = 1
 try {
     if (-not (Test-Administrador)) { throw 'Sem permissão de administrador.' }
@@ -162,7 +163,10 @@ try {
     }
 }
 catch {
-    Erro "Falhou: $_"
+    $falha = "$_"
+    # Lido antes de desfazer, que apaga o diário. Só depois de mexer no serviço há o que ler
+    $motivo = if ($novo) { try { Get-Motivo $comeco $dados } catch { } }
+    if ($motivo) { Erro "Falhou: $falha O gravador fechou com: $motivo" } else { Erro "Falhou: $falha" }
     if ($parado -and $primeira) {
         # Não havia nada antes: o PC volta a ficar como estava
         Aviso 'Desfazendo a instalação'

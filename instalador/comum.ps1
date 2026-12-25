@@ -83,6 +83,23 @@ function Stop-Tudo {
         if ($onde -and ($minhas | Where-Object { $onde.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) })) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
     }
 }
+# O que o Windows e o próprio Lastro anotaram desde que a instalação começou. Vai para "Copiar detalhes", porque a mensagem do
+# Windows ("Falha ao iniciar o serviço") não diz a causa, e desfazer a instalação apaga o diário. Devolve a linha que mais explica
+function Get-Motivo([datetime]$Desde, [string]$Dados) {
+    $tudo = @()
+    foreach ($canal in 'Application', 'System', 'Microsoft-Windows-CodeIntegrity/Operational') {
+        try {
+            $tudo += @(Get-WinEvent -FilterHashtable @{ LogName = $canal; StartTime = $Desde; Level = 1, 2, 3 } -ErrorAction Stop | Where-Object { $_.Message -match 'Lastro' } | Select-Object -First 4 |
+                ForEach-Object { "$($_.ProviderName) $($_.Id)"; $_.Message -split '\r?\n' | Where-Object { $_.Trim() } | Select-Object -First 14 })
+        } catch { } # sem eventos, ou canal que não existe neste Windows
+    }
+    try { $tudo += @(Get-Content -LiteralPath (Join-Path $Dados 'lastro.log') -Tail 15 -Encoding UTF8 -ErrorAction Stop) } catch { }
+    # Só o que ajuda a consertar: sem o nome da pessoa e sem o do PC
+    $tudo = @($tudo | ForEach-Object { $l = "$_".Trim() -replace '(?i)([a-z]:\\Users\\)[^\\]+', '$1...'; if ($env:COMPUTERNAME) { $l = $l.Replace($env:COMPUTERNAME, 'PC') }; if ($l.Length -gt 400) { $l.Substring(0, 400) } else { $l } })
+    foreach ($l in $tudo) { if ($Tela) { [Console]::Out.WriteLine("@nota|$l") } else { Write-Host "    $l" } }
+    foreach ($l in $tudo) { if ($l -match '^Exception Info: (?:[\w.]+\.)?(\w+: .+|\w+)$') { return $Matches[1] } }
+}
+
 # Quantas ventoinhas o Lastro consegue comandar agora. Nulo quando não dá para perguntar: só o dono do histórico tem resposta
 function Get-Ventoinhas {
     $exe = "$Programa\Lastro.exe"
