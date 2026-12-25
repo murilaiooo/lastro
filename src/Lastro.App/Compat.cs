@@ -17,11 +17,11 @@ internal static class Compat
 
     public const string Issues = "https://github.com/murilaiooo/lastro/issues/new/choose";
 
-    public static string Text(ThermalLive? h)
+    public static string Text(ThermalLive? h, double? gpuC = null)
     {
         var m = Machine.Read(); var d = Machine.Disks(); bool Driver() { using var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\PawnIO"); return k is not null; }
         return CompatReport.Write(new(typeof(Compat).Assembly.GetName().Version?.ToString(3) ?? "", Machine.Sample ? "Windows 11" : Windows(), m.Cpu, m.Board?.Maker, m.Board?.Model, m.Board is { } b ? $"{b.BiosVersion} de {DriversHome.BiosDay(b.BiosDate)}" : null,
-            [.. m.Gpus.Select(g => (g.Name, g.Driver))], d.Count(x => !x.Sata), d.Count(x => x.Sata), Machine.Sample || Driver(), Machine.Sample || BoardLights.Read() is not null), h);
+            [.. m.Gpus.Select(g => (g.Name, g.Driver))], d.Count(x => !x.Sata), d.Count(x => x.Sata), Machine.Sample || Driver(), Machine.Sample || BoardLights.Read() is not null, gpuC), h);
     }
     private static string Windows()
     {
@@ -38,7 +38,7 @@ internal static class Compat
         var open = Ui.Button("Contar no GitHub", () => { try { Process.Start(new ProcessStartInfo(Issues) { UseShellExecute = true })?.Dispose(); } catch (System.ComponentModel.Win32Exception) { said.Text = "O navegador não abriu"; } }, "Abrir a página do projeto no navegador"); open.Margin = new(8, 0, 0, 0);
         async void Fill()
         {
-            var heat = w.Cool; try { box.Text = await Task.Run(() => string.Join("\n", Text(heat).Split('\n').Select(One))); copy.IsEnabled = true; } catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { box.Text = "Não deu para ler as peças deste PC."; }
+            var heat = w.Cool; var gpu = w.Fresh?.GpuC; try { box.Text = await Task.Run(() => string.Join("\n", Text(heat, gpu).Split('\n').Select(One))); copy.IsEnabled = true; } catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { box.Text = "Não deu para ler as peças deste PC."; }
         }
         Fill();
         var row = Ui.Across(copy, open, said); row.Margin = new(0, 12, 0, 0);

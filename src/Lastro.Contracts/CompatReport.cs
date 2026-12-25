@@ -5,7 +5,8 @@ namespace Lastro.Contracts;
 
 /// <summary>O que o PC tem, sem nada que identifique a pessoa ou a máquina.</summary>
 /// <param name="Gpus">Nome e versão do driver.</param>
-public sealed record CompatFacts(string App, string Windows, string Cpu, string? Maker, string? Model, string? Bios, (string Name, string? Driver)[] Gpus, int Nvme, int Sata, bool Driver, bool Lights);
+/// <param name="GpuC">Temperatura que o Windows informa da placa de vídeo. É por ela que se lê uma placa integrada, que não tem sensor próprio na lista.</param>
+public sealed record CompatFacts(string App, string Windows, string Cpu, string? Maker, string? Model, string? Bios, (string Name, string? Driver)[] Gpus, int Nvme, int Sata, bool Driver, bool Lights, double? GpuC = null);
 
 /// <summary>
 /// Relatório para quem quer contar no GitHub como o Lastro se saiu no próprio PC. A pessoa lê antes de copiar, e nada é enviado daqui.
@@ -29,14 +30,14 @@ public static class CompatReport
         foreach (var (group, name) in Groups)
         {
             var all = h.Sensors.Where(s => s.Kind == SensorKind.Temperature && s.Present && SensorGroup.Of(s.Key) == group).ToArray();
-            Line(name, all.Length == 0 ? "nenhuma" : $"{all.Count(s => s.Value is not null)} de {all.Length} com leitura");
+            Line(name, all.Length == 0 ? (group == "gpu" && f.GpuC is not null ? "lida pelo Windows" : "nenhuma") : $"{all.Count(s => s.Value is not null)} de {all.Length} com leitura");
         }
         b.Append("\n**Ventoinhas**\n\n");
         if (h.Controls.Length == 0) b.Append("- nenhuma que aceite comando\n");
         foreach (var c in h.Controls) Line(c.Name, $"{(c.RpmNow is { } r ? $"{r:0} RPM" : "sem medidor de rotação")}, {(c.Blocked is { } why ? "só leitura (" + why + ")" : "aceita comando")}");
         if (h.Control is { } no) Line("Comando", no);
         b.Append("\n**Fontes**\n\n");
-        foreach (var s in h.Sources) Line(s.Name, s.Ok ? "lendo" : "não abriu (" + s.Detail + ")");
+        foreach (var s in h.Sources) Line(s.Name, s.Ok ? (s.Detail == "Lendo" ? "lendo" : s.Detail) : "não abriu (" + s.Detail + ")");
         return b.ToString();
     }
 

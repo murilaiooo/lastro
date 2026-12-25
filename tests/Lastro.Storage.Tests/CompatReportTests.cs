@@ -18,6 +18,14 @@ public sealed class CompatReportTests
         Assert.Contains("processador: 1 de 1 com leitura", s); Assert.Contains("Ventoinha 1: 900 RPM, aceita comando", s); Assert.Contains("Falhou em [removido]", s); Assert.Contains("Driver PawnIO: não instalado", s);
     }
     [Fact]
+    public void Fonte_que_o_PC_nao_tem_nao_aparece_como_lendo_e_placa_integrada_conta_o_que_o_Windows_le()
+    {
+        var h = new ThermalLive(1, 1, 0, [], [], null, false, null, [new("Discos", true, "Lendo"), new("Interior", true, "Este PC não tem temperatura interna")], [], []);
+        var s = CompatReport.Write(Pc with { GpuC = 51 }, h);
+        Assert.Contains("Discos: lendo", s); Assert.Contains("Interior: Este PC não tem temperatura interna", s); Assert.DoesNotContain("Interior: lendo", s);
+        Assert.Contains("placa de vídeo: lida pelo Windows", s); Assert.Contains("placa de vídeo: nenhuma", CompatReport.Write(Pc, h));
+    }
+    [Fact]
     public void Pc_sem_peca_conhecida_diz_isso_em_vez_de_inventar()
     {
         var s = CompatReport.Write(Pc with { Gpus = [], Maker = null, Model = null, Bios = null }, new(1, 1, 0, [], [], "motivo", false, null, [], [], []));
