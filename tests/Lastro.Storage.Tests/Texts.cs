@@ -60,6 +60,6 @@ internal static class Texts
     {
         var t = Regex.Replace(s, @"\{\d+\}", "");
         return Regex.IsMatch(t, @"\p{L}{2,}") && (Regex.IsMatch(t, @"[À-ú]|^\p{Lu}\p{Ll}+|\p{L}[.,:]? +\p{L}") || Regex.IsMatch(s, @"\{\d+\} \p{Ll}{1,}|\p{Ll}{2,} \{\d+\}|^\d[\d.,]*(?: %)? \p{Ll}{3,}"))
-            && !Regex.IsMatch(t, @"^\$ErrorAction|\b(SELECT|INSERT|UPDATE|DELETE|CREATE|PRAGMA|WHERE|FROM|ORDER BY|JOIN|COALESCE)\b|\\\\|://|^[A-Z]:\\|SYSTEM\\|SOFTWARE\\|^--|=""|<\w+>");
+            && !Regex.IsMatch(t, @"^\$ErrorAction|\b(SELECT|INSERT|UPDATE|DELETE|CREATE|PRAGMA|WHERE|FROM|ORDER BY|JOIN|COALESCE)\b|\\\\|://|^[A-Z]:\\|SYSTEM\\|Global\\|SOFTWARE\\|^--|=""|<\w+>");
     }
 }

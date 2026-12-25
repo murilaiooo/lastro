@@ -55,7 +55,7 @@ internal static class Work
         try
         {
             try { mine = one.WaitOne(0); } catch (AbandonedMutexException) { mine = true; }
-            if (!mine) { say("@erro|Já há uma instalação em andamento."); return 1; }
+            if (!mine) { var why = "Já há uma instalação em andamento."; say("@erro|" + why); return 1; }
             return Alone(o, say);
         }
         finally { if (mine) one.ReleaseMutex(); }

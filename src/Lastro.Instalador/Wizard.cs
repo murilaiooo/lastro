@@ -161,7 +161,7 @@ internal sealed class Wizard : Window
     /// <summary>Pede ao Windows para reler os ícones do Lastro: ele guarda a imagem antiga pelo caminho do arquivo.</summary>
     private static void Redraw()
     {
-        foreach (var f in new[] { System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Lastro", "Lastro.exe"), System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Lastro", "Lastro.Agent.exe"), System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "Lastro.lnk") }) SHChangeNotify(0x2000, 0x1005, f, IntPtr.Zero);
+        foreach (var f in new[] { System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Lastro", "Lastro.exe"), System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Lastro", "Lastro.Agent.exe"), System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "lastro.lnk") }) SHChangeNotify(0x2000, 0x1005, f, IntPtr.Zero);
         SHChangeNotify(0x08000000, 0x1000, null, IntPtr.Zero);
     }
     [System.Runtime.InteropServices.DllImport("shell32", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] private static extern void SHChangeNotify(int what, uint how, string? item, IntPtr other);
