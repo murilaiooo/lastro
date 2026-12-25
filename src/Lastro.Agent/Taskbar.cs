@@ -20,7 +20,7 @@ internal static unsafe partial class Program
     private static volatile (int L, int R)[] _taken = []; private static volatile bool _known;
     private static BarItem[]? _barDrawn; private static (int X, int Y, int W, int H, uint Dpi, bool Light, bool Hover) _barStyle;
     private static readonly WndProc BarProc = BarWindow;
-    private static readonly WinEvent BarEvent = (_, _, _, _, _, _, _) => BarTick(false);
+    private static readonly WinEvent BarEvent = (_, _, _, _, _, _, _) => { if (Environment.TickCount64 - _looked > 1000) _looked = 0; BarTick(false); };
     private static nint _hook;
 
     private static void BarStart(nint module)
@@ -87,7 +87,7 @@ internal static unsafe partial class Program
         if (items.Length == 0 || bar == 0 || !IsWindowVisible(bar) || !GetWindowRect(bar, out var r) || r.R - r.L <= r.B - r.T) { BarHide(); return; }
         var info = new MonitorInfo { Size = 40 }; var screen = MonitorFromWindow(bar, 2); GetMonitorInfoW(screen, ref info);
         if (r.B > info.M.B + 4 || r.T < info.M.T - 4 || Covered(screen, info.M)) { BarHide(); return; } // recolhida, ou com tela cheia na frente
-        if (fresh || now - _looked > 4000)
+        if (fresh || now - _looked > 10_000)
         {
             _looked = now; _lightBar = LightBar();
             // Fora desta linha: com o Explorer travado, a pergunta demora, e o ícone não pode travar junto
@@ -102,7 +102,7 @@ internal static unsafe partial class Program
         while (items.Length > 0 && (x = TaskbarText.Spot(_taken, r.L, right, width = BarWidth(ink, items, k), (int)(4 * k))) is null) items = items[..^1];
         if (x is not { } left) { BarHide(); return; }
         var h = r.B - r.T; var style = (left, r.T, width, h, dpi, _lightBar, _barHover);
-        items = Glide(items);
+        _target = items; items = Glide(items);
         if (!_barShown || style != _barStyle || _barDrawn is null || !items.SequenceEqual(_barDrawn))
         {
             BarDraw(ink, items, width, h, k, _lightBar, _barHover);
@@ -117,7 +117,7 @@ internal static unsafe partial class Program
     /// <summary>O anel e a cor deslizam até o valor novo. Quem acabou de chegar enche a partir do zero. Com as animações do Windows desligadas nada anima.</summary>
     private static BarItem[] Glide(BarItem[] items)
     {
-        var on = true; var still = !SystemParametersInfoW(0x1042, 0, ref on, 0) || !on; var moving = false; var seen = new HashSet<string>();
+        var on = true; var still = !SystemParametersInfoW(0x1042, 0, ref on, 0) || !on; var moving = false; items = [.. items]; var seen = new HashSet<string>();
         for (var i = 0; i < items.Length; i++)
         {
             var key = items[i].Kind; while (!seen.Add(key)) key += "+";
@@ -131,6 +131,16 @@ internal static unsafe partial class Program
     }
     private const int GlideTimer = 3;
 
+    private static BarItem[]? _target;
+    /// <summary>Só o quadro seguinte do deslize: nada na barra é consultado de novo.</summary>
+    private static void GlideStep()
+    {
+        if (!_barShown || _target is null || _ink is not { } ink) { KillTimer(_hwnd, GlideTimer); return; }
+        var (x, y, w, h, dpi, light, hover) = _barStyle; var items = Glide([.. _target]);
+        BarDraw(ink, items, w, h, Math.Max(96, dpi) / 96.0, light, hover);
+        var pos = new Point { X = x, Y = y }; var size = new Point { X = w, Y = h }; var src = new Point(); var blend = 0x01FF0000u;
+        _barDrawn = UpdateLayeredWindow(_bar, 0, ref pos, ref size, ink.Dc, ref src, 0, ref blend, 2) ? items : null;
+    }
     private static void BarHide() { if (_barShown) { ShowWindow(_bar, 0); KillTimer(_hwnd, GlideTimer); (_barShown, _barHover, _barDrawn) = (false, false, null); } }
 
     /// <summary>Clicar na barra a traz para cima. Só então o Lastro volta ao lugar.</summary>
@@ -152,12 +162,12 @@ internal static unsafe partial class Program
     }
 
     /// <summary>
-    /// A cada 2 s vê quem está ligado, que é rápido. Pergunta de verdade a cada 2 min, ou na hora em que alguém chega ou sai.
+    /// A cada 3 s vê quem está ligado, que é rápido. Pergunta de verdade a cada 2 min, ou na hora em que alguém chega ou sai.
     /// Aparelho dormindo não responde, e perguntar gastaria a bateria dele: a pergunta de rotina só sai com alguém usando o PC.
     /// </summary>
     private static void AskBatteries(long now)
     {
-        if (now - _seen >= 2000 && !_seeing)
+        if (now - _seen >= 3000 && !_seeing)
         {
             (_seeing, _seen) = (true, now);
             _ = Task.Run(() => { try { _batteries = Wireless.Now(out var who); if (who != _near) { _near = who; _asked = -86_400_000; _changed = true; } } finally { _seeing = false; } });

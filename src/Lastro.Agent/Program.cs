@@ -80,7 +80,8 @@ internal static partial class Program
         if (msg == _taskbar && msg != 0) { Tray(0); RestoreTemperatures(); return 0; }
         switch (msg)
         {
-            case WmTimer when w is BarTimer or GlideTimer: BarTick(false); return 0;
+            case WmTimer when w == GlideTimer: GlideStep(); return 0;
+            case WmTimer when w == BarTimer: BarTick(false); return 0;
             case WmTimer: Beat(); return 0;
             case WmHotkey when w == 7: ToggleOverlay(); return 0;
             case WmHotkey when w == 8: ToggleBench(); return 0;

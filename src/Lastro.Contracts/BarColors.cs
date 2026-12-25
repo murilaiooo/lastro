@@ -11,9 +11,16 @@ public static class BarColors
 
     public static bool Hot(string kind) => kind is "cpu" or "gpu";
 
+    // 1024 passos prontos por escala: a conta da mistura é cara para refazer a cada ponto do anel
+    private static readonly uint[]?[] Ready = new uint[]?[4];
     public static uint Of(string kind, double level, bool light)
     {
         var s = Hot(kind) ? Heat : Charge;
+        var t = Ready[(Hot(kind) ? 2 : 0) + (light ? 1 : 0)] ??= [.. Enumerable.Range(0, 1025).Select(i => Exact(s, i / 1024.0, light))];
+        return t[(int)Math.Round(Math.Clamp(level, 0, 1) * 1024)];
+    }
+    private static uint Exact((double At, uint Dark, uint Light)[] s, double level, bool light)
+    {
         if (level <= s[0].At) return light ? s[0].Light : s[0].Dark;
         for (var i = 1; i < s.Length; i++)
             if (level <= s[i].At) return Mix(light ? s[i - 1].Light : s[i - 1].Dark, light ? s[i].Light : s[i].Dark, (level - s[i - 1].At) / (s[i].At - s[i - 1].At));

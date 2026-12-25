@@ -54,12 +54,15 @@ internal sealed unsafe class Surface : IDisposable
     {
         if (part <= 0) return;
         var end = Math.Min(1, part) * 2 * Math.PI; var half = thick / 2;
+        float inner = Math.Max(0, r - half - 1), outer = r + half + 1; (inner, outer) = (inner * inner, outer * outer);
         (float X, float Y) tip = (cx + r * (float)Math.Sin(end), cy - r * (float)Math.Cos(end));
         for (var y = Math.Max(0, (int)(cy - r - thick)); y < Math.Min(Height, (int)(cy + r + thick) + 1); y++)
             for (var x = Math.Max(0, (int)(cx - r - thick)); x < Math.Min(Width, (int)(cx + r + thick) + 1); x++)
             {
-                float px = x + .5f - cx, py = y + .5f - cy; var angle = Math.Atan2(px, -py); if (angle < 0) angle += 2 * Math.PI;
-                var d = Math.Abs(MathF.Sqrt(px * px + py * py) - r);
+                float px = x + .5f - cx, py = y + .5f - cy; var near = px * px + py * py;
+                if (near < inner || near > outer) continue; // o miolo e os cantos não custam nada
+                var angle = Math.Atan2(px, -py); if (angle < 0) angle += 2 * Math.PI;
+                var d = Math.Abs(MathF.Sqrt(near) - r);
                 if (part < 1 && angle > end) d = Math.Min(Dist(px, py + r), Dist(px - (tip.X - cx), py - (tip.Y - cy)));
                 var cover = Math.Clamp(half + .5f - d, 0, 1);
                 if (cover > 0) Blend(x, y, color(angle <= end ? angle / end : angle > end + (2 * Math.PI - end) / 2 ? 0 : 1), (byte)(alpha * cover));
