@@ -30,6 +30,8 @@ internal static partial class Program
     {
         // --entrada: aberto pela tarefa de entrada, antes da fila de inicialização. Quem desligou o Lastro na lista do Windows continua mandando
         if (args.Contains("--entrada") && !AtLogon()) return;
+        if (Array.IndexOf(args, "--barra-amostra") is var at and >= 0 && at + 1 < args.Length) { BarSample(args[at + 1]); return; }
+        if (args.Contains("--so-barra")) { BarOnly(args); return; }
         _args = args = [.. args.Where(a => a != "--entrada")];
         var dev = args.Contains("--dev");
         using var one = new Mutex(true, dev ? @"Local\Lastro.Agente.dev" : @"Local\Lastro.Agente", out var first);
@@ -48,6 +50,7 @@ internal static partial class Program
         WTSRegisterSessionNotification(_hwnd, 0);
         Tray(0);
         SetTimer(_hwnd, 1, 2000, 0);
+        BarStart(module);
         RegisterHotKey(_hwnd, 7, 0x2 | 0x4 | 0x4000, 0x79); // Ctrl+Shift+F10, sem repetir enquanto segura
         RegisterHotKey(_hwnd, 8, 0x2 | 0x4 | 0x4000, 0x7A); // Ctrl+Shift+F11: medição de benchmark
         while (GetMessageW(out var m, 0, 0, 0) > 0) DispatchMessageW(ref m);
@@ -77,6 +80,7 @@ internal static partial class Program
         if (msg == _taskbar && msg != 0) { Tray(0); RestoreTemperatures(); return 0; }
         switch (msg)
         {
+            case WmTimer when w is BarTimer or GlideTimer: BarTick(false); return 0;
             case WmTimer: Beat(); return 0;
             case WmHotkey when w == 7: ToggleOverlay(); return 0;
             case WmHotkey when w == 8: ToggleBench(); return 0;
@@ -96,7 +100,7 @@ internal static partial class Program
                 if ((int)l == 0x202 && Environment.TickCount64 - _opened > 1000) { _opened = Environment.TickCount64; Open(null); }
                 if ((int)l == 0x405) { if (_go is { } place) Open(null, place); else Open(_pending); } // clique na notificação
                 return 0;
-            case 2: Plans(true); DeleteTemperatures(); Tray(2); PostQuitMessage(0); return 0;
+            case 2: BarStop(); Plans(true); DeleteTemperatures(); Tray(2); PostQuitMessage(0); return 0;
         }
         return DefWindowProcW(h, msg, w, l);
     }
@@ -212,7 +216,7 @@ internal static partial class Program
             _ => _live is { CpuW: { } c, GpuW: { } g } ? $"Lastro: {c + g:0} W · GPU {TemperatureDisplay.Format(_live.GpuC, prefs.Fahrenheit)}" : "Lastro",
         };
         if (!state.FullScreen && !state.Locked) Alerts(prefs, _live, now);
-        if (_lastHeat == 0 || now - _lastHeat >= 10_000) { _lastHeat = now; _heat = await _pipe.AskAsync<ThermalLive>(Op.ThermalLive, false); if (prefs.HeatNotice) Heat(_heat, state); }
+        if (_lastHeat == 0 || now - _lastHeat >= (prefs.Bar && prefs.BarCpu ? 4_000 : 10_000)) { _lastHeat = now; _heat = await _pipe.AskAsync<ThermalLive>(Op.ThermalLive, false); if (prefs.HeatNotice) Heat(_heat, state); }
         PublishTemperatures(prefs, _heat);
         if (_lastStatus != 0 && now - _lastStatus < 30_000) return;
         _lastStatus = now;

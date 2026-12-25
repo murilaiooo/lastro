@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Content Include="..\assets\pausado.ico" Link="pausado.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="..\Lastro.Overlay\Surface.cs" Link="Surface.cs" />
     <ProjectReference Include="..\Lastro.Contracts\Lastro.Contracts.csproj" />
     <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="6" />
   </ItemGroup>

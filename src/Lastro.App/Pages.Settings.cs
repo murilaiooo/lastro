@@ -107,6 +107,20 @@ internal sealed class SettingsPage : Page
     private async void Pause(int minutes) { if (await W.Ask(p => p.AskAsync<bool>(Op.Pause, new PauseRequest(minutes)))) { Tell(minutes == 0 ? "Gravando de novo" : "Pausado"); W.Load(); } }
 
     // Partes ------------------------------------------------------------------------------
+    /// <summary>Quem respondeu agora. Os demorados entram alguns segundos depois. A procura só acontece com esta parte aberta.</summary>
+    private TextBlock Devices()
+    {
+        const string which = "Aparelhos Bluetooth, controles do Xbox, fones da Apple e aparelhos sem fio da Logitech";
+        var t = Note(which);
+        _ = Task.Run(() =>
+        {
+            void Tell(WirelessBattery[] l, string none) => Dispatcher.BeginInvoke(() => t.Text = l.Length == 0 ? none : string.Join(". ", l.Select(b => $"{b.Name}: {b.Full}")));
+            Tell(Wireless.Now(out _), which + ". Procurando…"); Tell(Wireless.Read(), which + ". Nenhum respondeu agora. Mexa no aparelho e abra esta tela de novo");
+        });
+        return t;
+    }
+    private static FrameworkElement Pads(FrameworkElement e) { e.Margin = new(e.Margin.Left, e.Margin.Top, e.Margin.Right, e.Margin.Bottom + 20); return e; }
+
     private void Build()
     {
         // As peças que sobrevivem à troca saem da parte antiga antes de entrar na nova
@@ -195,13 +209,18 @@ internal sealed class SettingsPage : Page
                         Line("Temperaturas e ventoinhas", "Os alertas de Temperaturas, na aba Alertas. Um aviso por acontecimento", Ui.Switch("Avisar dos alertas de temperatura e ventoinha", p.HeatNotice, x => Save(UserPrefs.Now with { HeatNotice = x }))),
                         Line("Um disco piorar", "Quando a saúde dele passa a atenção ou ruim", Ui.Switch("Avisar quando um disco piorar", p.DiskHealthNotice, x => Save(UserPrefs.Now with { DiskHealthNotice = x }))),
                         Line("Pouco espaço em disco", "Um aviso por dia para cada disco", Choice("Espaço para avisar", room, () => UserPrefs.Now.DiskAlertPct, x => $"{x} % livres", x => Save(UserPrefs.Now with { DiskAlertPct = x })))),
+                    Ui.Stack(Pads(Group("Barra de tarefas",
+                        Line("Mostrar na barra de tarefas", "Ao lado do relógio, sempre à vista. Some com tela cheia e quando não há espaço", Ui.Switch("Mostrar na barra de tarefas", p.Bar, x => { Save(UserPrefs.Now with { Bar = x }); Build(); })),
+                        Line("Temperatura do processador", "", Ui.Switch("Processador na barra de tarefas", p.BarCpu, x => Save(UserPrefs.Now with { BarCpu = x }))),
+                        Line("Temperatura da placa de vídeo", "", Ui.Switch("Placa de vídeo na barra de tarefas", p.BarGpu, x => Save(UserPrefs.Now with { BarGpu = x }))),
+                        Line("Bateria dos aparelhos sem fio", Devices(), Ui.Switch("Baterias na barra de tarefas", p.BarBatteries, x => Save(UserPrefs.Now with { BarBatteries = x }))))),
                     Group("Ícone da bandeja",
                         Line("Texto ao passar o mouse", "O que o ícone mostra ao lado do relógio", Ui.Picker("Texto do ícone", ["Energia e GPU", "Uso do PC", "Rede"], () => UserPrefs.Now.Tray, x => Save(UserPrefs.Now with { Tray = x }))),
                         Line("Ícones de temperatura", $"{p.TrayTemperatures?.Length ?? 0} sensores fixados. O Windows escolhe quais ficam visíveis ao lado do relógio.", Ui.Button("Escolher sensores", () => W.Go("Temperaturas", "Sensores"))),
                         (p.TrayTemperatures?.Length ?? 0) > 0
                             ? Line("Limpar ícones de temperatura", "Inclui sensores que estão fora do PC", Ui.Button("Remover todos os ícones", () => { Save(UserPrefs.Now with { TrayTemperatures = [] }); Build(); }))
                             : Ui.Rule(),
-                        Note("O ícone é quem mede se há alguém usando e manda os avisos. Com ele fechado, nenhum aviso aparece.")));
+                        Note("O ícone é quem mede se há alguém usando e manda os avisos. Com ele fechado, nenhum aviso aparece."))));
                 break;
             case "Dados e cópias":
                 body = Two(Group("Quanto guardar", _service is null ? Note("O gravador ainda não respondeu.") : Ui.Stack(

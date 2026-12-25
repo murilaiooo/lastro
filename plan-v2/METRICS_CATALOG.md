@@ -201,6 +201,7 @@ Fonte de verdade sobre o significado de cada número. Nenhum número aparece na 
 | B3 | Potência da bateria | O que entra ou sai agora. Sem informação do firmware, não há valor | W | I | a mesma | 5 s |
 | B4 | Tempo restante | Previsão do próprio Windows, só fora da tomada | min | E | `GetSystemPowerStatus` | 5 s |
 | B5 | Cargas completas | Contagem do firmware. Zero é tratado como não informado | contagem | I | a mesma de B1 | 5 s |
+| B6 | Bateria do aparelho sem fio | Carga que o próprio aparelho informa. Fones da Apple só informam de 10 em 10 %, e vale o lado mais baixo fora do estojo. Dormindo, o aparelho não responde: o número fica até 30 min, apagado e com a idade. Não é gravada | % | I | propriedade de bateria do Windows (Bluetooth), HID++ 2.0 (Logitech), XInput (faixas) e anúncio Bluetooth (Apple) | 2 min, só com alguém usando o PC |
 | C1 zona | Interior do notebook | Zona térmica que o firmware declara. Não se sabe de que peça é | °C | I | contador "Thermal Zone Information" | 5 s |
 | L14 | Uso de vídeo pelo Windows | Motor mais ocupado da placa, somando os programas. Para placa que não é NVIDIA | % | C | contador "GPU Engine" | 5 s |
 | L15 | Temperatura de vídeo pelo Windows | O que o driver informa ao Windows. Zero é tratado como não informado | °C | I | `D3DKMTQueryAdapterInfo` | 5 s |

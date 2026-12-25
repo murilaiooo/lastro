@@ -225,3 +225,7 @@ Resultados e correções em [AUDIT_REPORT.md](AUDIT_REPORT.md), seção "Segunda
 **24/12/2026, a versão fica à vista.** A pedido do dono, a barra de cima mostra o número da versão e "Procurar atualização" em todas as telas, e o mesmo botão atualiza quando há versão nova. A barra passou a medir o que cabe e a apertar um passo de cada vez, no lugar de larguras fixas.
 
 **24/12/2026, provas no PC, não na nuvem.** A pedido do dono, testes, bancada e gravação das telas rodam no PC dele, dentro da Área Restrita. O GitHub guarda código, página e versões. As provas de lá ficam só para contribuições de fora e para um clique manual.
+
+**25/12/2026, números na barra de tarefas.** A pedido do dono, as temperaturas e a bateria dos aparelhos sem fio ficam à vista ao lado do relógio. O Windows 11 não aceita mais extensões na barra, então é uma janela do próprio Lastro pousada no vão livre: não entra no Explorer, não vira filha da barra e some com tela cheia ou sem espaço. A posição dos botões vem da acessibilidade do Windows, só os retângulos, sem pedir nomes.
+
+**25/12/2026, bateria de aparelho dormindo.** Exceção pequena à regra 1: mouse e fone não respondem dormindo, e o número sumiria a toda hora. A última leitura fica por até 30 min, apagada na barra e com a idade no menu e em Configurações. Nada disso vai para o banco. Os programas de referência do gênero têm licença GPL: nenhum código deles foi usado, só a descrição pública dos protocolos.

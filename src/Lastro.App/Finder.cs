@@ -38,6 +38,7 @@ internal static class Finder
         new("Curvas das ventoinhas", "Velocidade por temperatura, em detalhe", "curva ventoinha avancado manual velocidade fixa calibrar", "Ventoinhas", null, true),
         new("Tema claro ou escuro", "E o tamanho das letras", "tema claro escuro letra tamanho aparencia fonte pequena grande", "Configurações"),
         new("Fundo do Início", "Maré ou Aurora, e desligar o movimento", "fundo onda mare aurora animacao movimento parar inicio", "Configurações"),
+        new("Números na barra de tarefas", "Temperaturas e bateria dos aparelhos sem fio, ao lado do relógio", "barra tarefas relogio bateria mouse teclado fone controle sem fio bluetooth temperatura", "Configurações", "Avisos", true),
         new("Avisos", "Quando o Lastro deve chamar você", "aviso alerta notificacao avisar", "Configurações"),
         new("Cópia de segurança", "Do histórico do Lastro", "copia backup seguranca dados historico", "Configurações", "Dados e cópias", true),
         new("Atualizar o Lastro", "Versão instalada e versão nova", "atualizar lastro versao sobre", "Configurações", "Sobre", true),

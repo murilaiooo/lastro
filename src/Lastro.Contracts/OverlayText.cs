@@ -26,7 +26,7 @@ public static class OverlayText
                 case "grafico": if (f.Graph.Length > 1) rows.Add(new("grafico", "", "")); break;
                 case "gputemp": rows.Add(new("linha", "Temp. GPU", live?.GpuC is { } c ? N(c, 0) + " °C" : "-", live?.GpuC >= 83)); break;
                 case "gpuuse": rows.Add(new("linha", "Uso GPU", live?.GpuPct is { } g ? N(g, 0) + " %" : "-")); break;
-                case "cputemp": rows.Add(new("linha", "Temp. CPU", (Temp(heat, s => SensorGroup.Of(s.Key) == "cpu" && s.Name.Contains("Tctl", StringComparison.OrdinalIgnoreCase)) ?? Temp(heat, s => SensorGroup.Of(s.Key) == "cpu")) is { } ct ? N(ct, 0) + " °C" : "-")); break;
+                case "cputemp": rows.Add(new("linha", "Temp. CPU", CpuC(heat) is { } ct ? N(ct, 0) + " °C" : "-")); break;
                 case "cpuuse": rows.Add(new("linha", "Uso CPU", live?.CpuPct is { } cpu ? N(cpu, 0) + " %" : "-")); break;
                 case "ram": rows.Add(new("linha", "RAM", live?.RamMib is { } ram ? N(ram / 1024.0, 1) + " GiB" : "-")); break;
                 case "vram": rows.Add(new("linha", "VRAM", live?.VramMib is { } vram ? N(vram / 1024.0, 1) + " GiB" : "-")); break;
@@ -63,6 +63,10 @@ public static class OverlayText
     /// <summary>Texto puro, uma linha por item, para o outro programa. O gráfico fica de fora.</summary>
     public static string Plain(IEnumerable<OverlayRow> rows) =>
         string.Join("\n", rows.Where(r => r.Kind != "grafico").Select(r => r.Kind == "fps" ? $"{r.Value} FPS" : r.Kind == "medindo" ? $"● {r.Label} {r.Value}" : $"{r.Label} {r.Value}"));
+
+    /// <summary>Temperatura do processador inteiro, a mesma do overlay e da barra de tarefas.</summary>
+    public static double? CpuC(ThermalLive? heat) => Temp(heat, s => SensorGroup.Of(s.Key) == "cpu" && s.Name.Contains("Tctl", StringComparison.OrdinalIgnoreCase)) ?? Temp(heat, s => SensorGroup.Of(s.Key) == "cpu");
+    public static bool HasCpu(ThermalLive? heat) => heat is { Simulated: false } && heat.Sensors.Any(s => s.Kind == SensorKind.Temperature && s.Present && SensorGroup.Of(s.Key) == "cpu");
 
     private static string Clock(long ms) => $"{ms / 60_000}:{ms / 1000 % 60:00}";
     private static string N(double v, int d) => v.ToString(d == 0 ? "0" : d == 2 ? "0.00" : "0.0", Pt);

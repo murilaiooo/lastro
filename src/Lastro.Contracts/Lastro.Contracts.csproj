@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings>
+  <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Só o ensaio da atualização, em Windows descartável -->
     <DefineConstants Condition="'$(Prova)' == 'sim'">$(DefineConstants);PROVA</DefineConstants></PropertyGroup>
   <ItemGroup><ProjectReference Include="..\Lastro.Core\Lastro.Core.csproj" /></ItemGroup>

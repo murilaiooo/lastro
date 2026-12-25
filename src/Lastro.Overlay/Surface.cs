@@ -47,6 +47,26 @@ internal sealed unsafe class Surface : IDisposable
             }
     }
 
+    /// <summary>Anel que começa no alto e gira no sentido do relógio, com pontas redondas e borda suavizada.</summary>
+    /// <param name="part">Quanto do anel, de 0 a 1.</param>
+    /// <param name="color">A cor em cada ponto do trecho aceso, de 0, o começo, a 1, a ponta.</param>
+    public void Ring(float cx, float cy, float r, float thick, double part, Func<double, uint> color, byte alpha)
+    {
+        if (part <= 0) return;
+        var end = Math.Min(1, part) * 2 * Math.PI; var half = thick / 2;
+        (float X, float Y) tip = (cx + r * (float)Math.Sin(end), cy - r * (float)Math.Cos(end));
+        for (var y = Math.Max(0, (int)(cy - r - thick)); y < Math.Min(Height, (int)(cy + r + thick) + 1); y++)
+            for (var x = Math.Max(0, (int)(cx - r - thick)); x < Math.Min(Width, (int)(cx + r + thick) + 1); x++)
+            {
+                float px = x + .5f - cx, py = y + .5f - cy; var angle = Math.Atan2(px, -py); if (angle < 0) angle += 2 * Math.PI;
+                var d = Math.Abs(MathF.Sqrt(px * px + py * py) - r);
+                if (part < 1 && angle > end) d = Math.Min(Dist(px, py + r), Dist(px - (tip.X - cx), py - (tip.Y - cy)));
+                var cover = Math.Clamp(half + .5f - d, 0, 1);
+                if (cover > 0) Blend(x, y, color(angle <= end ? angle / end : angle > end + (2 * Math.PI - end) / 2 ? 0 : 1), (byte)(alpha * cover));
+            }
+        static float Dist(float a, float b) => MathF.Sqrt(a * a + b * b);
+    }
+
     public void Fill(int x0, int y0, int w, int h, uint rgb, byte alpha)
     {
         for (var y = Math.Max(0, y0); y < Math.Min(Height, y0 + h); y++)
@@ -103,8 +123,46 @@ internal sealed unsafe class Surface : IDisposable
             }
     }
 
+    private const int Fine = 4;
+    private Surface? _fine;
+    private readonly Dictionary<(string, int, int, string), double> _widths = [];
+    private readonly Dictionary<(string, int, int, string, int, int), (byte[] Cover, int W, int H)> _soft = [];
+    public double SoftWidth(string text, double px, int weight, string face)
+    {
+        var key = (text, (int)Math.Round(px * Fine), weight, face);
+        if (_widths.TryGetValue(key, out var w)) return w;
+        if (_widths.Count > 500) _widths.Clear();
+        return _widths[key] = (_fine ??= new()).Measure(text, _fine.Font(key.Item2, weight, face)).W / (double)Fine;
+    }
+
+    /// <summary>Texto desenhado quatro vezes maior e reduzido: em tamanho pequeno, letras e ícones saem com o traço por igual. O resultado fica guardado.</summary>
+    /// <param name="cy">O meio da linha. A posição aceita fração de pixel.</param>
+    public void Soft(string text, double px, int weight, string face, double x, double cy, uint rgb)
+    {
+        var size = (int)Math.Round(px * Fine); var big = _fine ??= new(); var font = big.Font(size, weight, face); var (tw, th) = big.Measure(text, font);
+        if (tw <= 0) return;
+        int x0 = (int)Math.Floor(x), dx = (int)((x - x0) * Fine); double top = cy - th / 2.0 / Fine; int y0 = (int)Math.Floor(top), dy = (int)((top - y0) * Fine);
+        var key = (text, size, weight, face, dx, dy);
+        if (!_soft.TryGetValue(key, out var m))
+        {
+            int w = (tw + dx) / Fine + 2, h = (th + dy) / Fine + 1; var cover = new byte[w * h];
+            big.Resize(w * Fine, h * Fine); big.Clear(); big.Text(text, font, dx, dy, 0xFFFFFF);
+            for (var j = 0; j < h; j++)
+                for (var i = 0; i < w; i++)
+                {
+                    uint sum = 0; for (var b = 0; b < Fine; b++) for (var a = 0; a < Fine; a++) sum += big.Pixel(i * Fine + a, j * Fine + b) >> 24;
+                    cover[j * w + i] = (byte)(sum / (Fine * Fine));
+                }
+            if (_soft.Count > 200) _soft.Clear();
+            _soft[key] = m = (cover, w, h);
+        }
+        for (var j = Math.Max(0, -y0); j < m.H && y0 + j < Height; j++)
+            for (var i = Math.Max(0, -x0); i < m.W && x0 + i < Width; i++) Blend(x0 + i, y0 + j, rgb, m.Cover[j * m.W + i]);
+    }
+
     public void Dispose()
     {
+        _fine?.Dispose();
         foreach (var f in _fonts.Values) DeleteObject(f);
         if (_bmp != 0) { SelectObject(Dc, _old); DeleteObject(_bmp); }
         DeleteDC(Dc);
