@@ -27,6 +27,8 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 
 **Windows may show "Windows protected your PC".** The installer does not have a paid digital signature yet, so Windows does not know the author. Do not turn off any protection. If you downloaded it from this page and want to continue, click **More info** and then **Run anyway**. If in doubt, do not open it.
 
+**With Smart App Control on, Lastro does not install yet.** This Windows 11 protection comes turned on in some new PCs and refuses programs without a recognized digital signature. The installation stops and Lastro is removed from the PC. Do not turn the protection off because of it: signing is being looked into.
+
 <details>
 <summary>Check that the file is the one that was published</summary>
 

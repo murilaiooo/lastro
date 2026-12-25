@@ -599,7 +599,8 @@ public sealed partial class Store : IDisposable
         using (var r = Cmd("SELECT utc_ms FROM event WHERE kind='boot' ORDER BY utc_ms", []).ExecuteReader())
             while (r.Read()) starts.Add(r.GetInt64(0));
         long id = 0;
-        foreach (var s in starts.Where(s => s < currentStartUtc - 60_000))
+        // Dois eventos de partida no mesmo instante são a mesma partida
+        foreach (var s in starts.Where(s => s < currentStartUtc - 60_000).Distinct())
             Run("INSERT INTO boot(boot_id,guid,start_utc_ms,imported) VALUES($0,$1,$2,1)", ++id, SHA256.HashData(Encoding.UTF8.GetBytes($"importada {s}"))[..16], s);
     }
 

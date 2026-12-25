@@ -34,7 +34,7 @@ $id = '{0:yyyyMMdd-HHmmss}' -f (Get-Date)
 $preparo = Join-Path $Pai "Lastro.preparo-$id"
 $guardado = Join-Path $Pai "Lastro.retorno-$id"
 $comeco = (Get-Date).AddSeconds(-2)
-$parado = $false; $novo = $false; $primeira = $false; $criou = $false; $codigo = 1
+$parado = $false; $novo = $false; $primeira = $false; $criou = $false; $pawn = $false; $codigo = 1
 try {
     if (-not (Test-Administrador)) { throw 'Sem permissão de administrador.' }
     if (-not [Environment]::Is64BitProcess) { throw 'Use o PowerShell de 64 bits.' }
@@ -129,7 +129,7 @@ try {
     Set-Config 'ControleVentoinhas' $(if ($Ventoinhas) { 1 } else { $null })
     Set-Config 'ControleAutorizado' $null # nome usado até a 1.5
 
-    if ($PawnIO -and -not (Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services\PawnIO')) { Passo 5 'Instalando o driver PawnIO, do endereço oficial dele'; Install-PawnIO }
+    if ($PawnIO -and -not (Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services\PawnIO')) { $pawn = $true; Passo 5 'Instalando o driver PawnIO, do endereço oficial dele'; Install-PawnIO }
     $quem = try { Register-Sensores $Dono } catch { Register-Sensores $Dono -Sistema }
     Register-Entrada
     if (-not (Test-Path -LiteralPath $Atalho)) { $a = (New-Object -ComObject WScript.Shell).CreateShortcut($Atalho); $a.TargetPath = "$Programa\Lastro.exe"; $a.Save() }
@@ -174,7 +174,7 @@ catch {
             Remove-Tudo
             if ($criou -and (Test-Path -LiteralPath $dados)) { Assert-Pasta $dados; Remove-Item -LiteralPath $dados -Recurse -Force }
             if (Test-Path -LiteralPath $guardado) { Assert-Pasta $guardado; Remove-Item -LiteralPath $guardado -Recurse -Force }
-            Aviso 'Tudo foi desfeito. Este PC ficou como estava.'
+            Aviso $(if ($pawn -and (Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services\PawnIO')) { 'O Lastro saiu deste PC. O driver PawnIO, instalado agora, ficou: para tirar, use Aplicativos instalados, do Windows.' } else { 'Tudo foi desfeito. Este PC ficou como estava.' })
         } catch { Erro "Não deu para desfazer tudo: $_" }
     } elseif ($parado) {
         Aviso 'Repondo o que havia antes'

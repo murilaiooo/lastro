@@ -25,6 +25,8 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 
 **O Windows pode mostrar "O Windows protegeu o computador".** Isso acontece porque o instalador ainda não tem assinatura digital paga, então o Windows não conhece o autor. Não desligue nenhuma proteção. Se você baixou desta página e quer continuar, clique em **Mais informações** e em **Executar assim mesmo**. Na dúvida, não abra.
 
+**Com o Controle Inteligente de Aplicativos ligado, o Lastro ainda não instala.** Essa proteção do Windows 11 vem ligada em alguns PCs novos e recusa programas sem assinatura digital reconhecida. A instalação para e o Lastro sai do PC. Não desligue a proteção por causa dele: a assinatura está sendo estudada.
+
 <details>
 <summary>Conferir se o arquivo é o mesmo que foi publicado</summary>
 

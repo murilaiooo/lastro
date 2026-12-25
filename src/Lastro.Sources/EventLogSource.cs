@@ -28,15 +28,33 @@ public static class EventLogSource
             using var reader = new EventLogReader(new EventLogQuery(channel, PathType.LogName, Query(channel, defs, record)));
             while (reader.ReadEvent() is { } ev)
                 using (ev)
-                    if (ev.RecordId is { } id && id <= newest && Parse(ev, id) is { } w) list.Add(w);
+                    if (ev.RecordId is { } id && id <= newest && Try(ev, id) is { } w) list.Add(w);
         }
         list.Sort((a, b) => a.RecordId.CompareTo(b.RecordId));
         return (list, newest);
     }
 
+    // Um evento malformado, de driver ou de outro programa, é pulado: não pode impedir os outros de entrar nem o gravador de abrir
+    private static WinEvent? Try(EventRecord ev, long id)
+    {
+        try { return Parse(ev, id); }
+        catch (Exception e) when (e is System.Xml.XmlException or FormatException or EventLogException or NullReferenceException or InvalidOperationException) { return null; }
+    }
+
+    /// <summary>O Windows devolve o texto do evento como o driver escreveu, às vezes com caracteres que o XML proíbe.</summary>
+    public static XElement Xml(string raw)
+    {
+        var clean = new System.Text.StringBuilder(raw.Length);
+        for (var i = 0; i < raw.Length; i++)
+            if (System.Xml.XmlConvert.IsXmlChar(raw[i])) clean.Append(raw[i]);
+            else if (i + 1 < raw.Length && char.IsSurrogatePair(raw[i], raw[i + 1])) clean.Append(raw[i]).Append(raw[++i]);
+        using var r = System.Xml.XmlReader.Create(new StringReader(clean.ToString()), new() { CheckCharacters = false, DtdProcessing = System.Xml.DtdProcessing.Prohibit });
+        return XDocument.Load(r).Root!;
+    }
+
     private static WinEvent? Parse(EventRecord ev, long id)
     {
-        var x = XDocument.Parse(ev.ToXml()).Root!;
+        var x = Xml(ev.ToXml());
         var ns = x.Name.Namespace;
         var data = x.Descendants(ns + "Data").Select(d => ((string?)d.Attribute("Name"), d.Value)).ToList();
         foreach (var u in x.Element(ns + "UserData")?.Descendants().Where(d => !d.HasElements) ?? []) data.Add((u.Name.LocalName, u.Value));

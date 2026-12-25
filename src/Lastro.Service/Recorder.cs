@@ -347,7 +347,7 @@ public sealed partial class Recorder : IDisposable
         var gpu = _gpu.Read(5000);
         _disk.Read(5000);
         var disks = _disk.Device ?? [];
-        var (events, last) = EventLogSource.ReadAfter(_store.Bookmark(EventLogSource.Channel));
+        var (events, last) = ReadSystem(_store.Bookmark(EventLogSource.Channel));
         _lastRecord = last;
         // O log Application chegou na 1.4: na primeira vez traz o histórico que o Windows ainda guarda
         var (appEvents, appLast) = ReadApplication(_store.Bookmark(EventLogSource.AppChannel));
@@ -783,6 +783,13 @@ public sealed partial class Recorder : IDisposable
     }
 
     /// <summary>O log Application não pode derrubar o resto da leitura de eventos: falhou, fica para a próxima.</summary>
+    /// <summary>O passado enriquece o histórico, mas a falta dele não impede de gravar: as ventoinhas e as medidas dependem do gravador de pé.</summary>
+    private (List<WinEvent>, long) ReadSystem(long after)
+    {
+        try { return EventLogSource.ReadAfter(after); }
+        catch (Exception e) when (e is EventLogException or UnauthorizedAccessException or InvalidOperationException) { _log("Log System: " + e.Message); return ([], after); }
+    }
+
     private (List<WinEvent>, long) ReadApplication(long after)
     {
         try { return EventLogSource.ReadAfter(EventLogSource.AppChannel, after); }

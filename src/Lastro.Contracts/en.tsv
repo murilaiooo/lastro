@@ -1394,6 +1394,7 @@ Local\Lastro.Overlay
 Local\Lastro.Overlay.dev	
 Localizar	Locate
 Log Application: {0}	Application log: {0}
+Log System: {0}	System log: {0}
 Log do Windows: {0}	Windows log: {0}
 LongPowerButtonPressDetected	
 LookupValue	
@@ -1815,6 +1816,7 @@ O Lastro passa a comandar as ventoinhas com este perfil	Lastro takes control of 
 O Lastro passa a comandar:\n\n{0}\n\nAs outras continuam no automático. Se uma leitura falhar ou esquentar demais, a ventoinha vai a 100 % ou volta ao firmware.	Lastro will control:\n\n{0}\n\nThe others stay on automatic. If a reading fails or gets too hot, the fan goes to 100% or back to the firmware.
 O Lastro precisa do Windows 10 versão 1809 ou mais novo.	Lastro needs Windows 10 version 1809 or newer.
 O Lastro saiu deste PC	Lastro is off this PC
+O Lastro saiu deste PC. O driver PawnIO, instalado agora, ficou: para tirar, use Aplicativos instalados, do Windows.	Lastro is off this PC. The PawnIO driver, installed just now, stayed: to remove it, use Installed apps in Windows.
 O Lastro só lê esta ventoinha. Quem decide a velocidade é a BIOS ou a placa de vídeo.	Lastro only reads this fan. Its speed is decided by the BIOS or the graphics card.
 O Lastro só mostra a rotação.	Lastro only shows the rotation.
 O Lastro usa este componente. Pode ser preciso reiniciar o PC	Lastro uses this component. The PC may need to restart
@@ -1829,6 +1831,7 @@ O PresentMon não mandou as colunas de processo e tempo de quadro.	PresentMon di
 O Windows Update demorou demais. Tente de novo	Windows Update took too long. Try again
 O Windows Update não oferece mais este driver	Windows Update no longer offers this driver
 O Windows Update não respondeu. Código {0}	Windows Update did not respond. Code {0}
+O Windows deste PC só abre programas com assinatura digital reconhecida, e o Lastro ainda não tem uma. Nada foi instalado e nada mudou. Não desligue a proteção por causa do Lastro.	Windows on this PC only opens programs with a recognized digital signature, and Lastro does not have one yet. Nothing was installed and nothing changed. Do not turn off the protection because of Lastro.
 O Windows guardou um relatório de travamento de hardware ou driver sem desligar o PC. Os códigos 141 e 117 são da placa de vídeo; o 1a8 é de dispositivo que demorou a voltar da suspensão.	Windows saved a hardware or driver crash report without shutting down the PC. Codes 141 and 117 are from the graphics card; 1a8 is a device that took too long to come back from sleep.
 O Windows não abriu a instalação.	Windows did not open the installation.
 O Windows não autorizou a leitura de rede por aplicativo para esta conta	Windows did not authorize per-app network reading for this account
@@ -1848,6 +1851,7 @@ O Windows vai perguntar uma vez se você permite. Responda Sim.	Windows will ask
 O ajuste proporcional vai de −100 a 100 %.	The proportional adjustment goes from −100 to 100%.
 O ajuste vai de −50 a 50 °C.	The offset goes from −50 to 50 °C.
 O anel de cores em piscadas duplas	The color ring in double blinks
+O antivírus deste PC recusou um arquivo do Lastro. Nada foi instalado e nada mudou.	The antivirus on this PC refused a Lastro file. Nothing was installed and nothing changed.
 O arquivo baixado não confere com o catálogo. Nada foi instalado	The downloaded file does not match the catalog. Nothing was installed
 O arquivo baixado não é o que foi assinado. Ele foi apagado.	The downloaded file is not the one that was signed. It was deleted.
 O arquivo baixado é maior que o anunciado.	The downloaded file is larger than announced.

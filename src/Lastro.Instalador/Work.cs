@@ -95,6 +95,7 @@ internal static class Work
                         Directory.CreateDirectory(Path.GetDirectoryName(to)!);
                         using var a = e.Open(); using var b = new FileStream(to, FileMode.CreateNew); a.CopyTo(b);
                     }
+                Allowed(folder);
                 script = "instalar.ps1"; more.Add(o.Fans ? "-Ventoinhas" : "-SoLeitura"); if (o.Driver) more.Add("-PawnIO");
             }
             return Script(Path.Combine(folder, script), o.Owner, more, say);
@@ -102,6 +103,30 @@ internal static class Work
         catch (Exception e) { say("@erro|" + e.Message); return 1; }
         finally { if (folder is not null) Clean(folder, o.Remove); }
     }
+
+    /// <summary>
+    /// Pergunta ao Windows, antes de mexer em qualquer coisa, se ele aceita abrir os programas do Lastro. O Controle Inteligente de Aplicativos
+    /// barra arquivo por arquivo: o serviço chega a abrir e cai na primeira biblioteca recusada. Só carrega e solta, sem executar nada.
+    /// </summary>
+    private static void Allowed(string folder)
+    {
+        foreach (var part in new[] { "app", "sensores" })
+            foreach (var f in Directory.GetFiles(Path.Combine(folder, part)).Where(f => Regex.IsMatch(Path.GetFileName(f), @"^(Lastro.*|e_sqlite3)\.(dll|exe)$", RegexOptions.IgnoreCase)))
+            {
+                var h = LoadLibraryExW(f, IntPtr.Zero, 1); var code = System.Runtime.InteropServices.Marshal.GetLastWin32Error();
+                if (h != IntPtr.Zero) { FreeLibrary(h); continue; }
+                if (Refused(code) is { } why) throw new InvalidOperationException(why);
+            }
+    }
+    /// <returns>Nulo quando o motivo não é uma proteção do Windows: aí a instalação segue e quem decide é ela.</returns>
+    internal static string? Refused(int code) => code switch
+    {
+        >= 4550 and <= 4559 => "O Windows deste PC só abre programas com assinatura digital reconhecida, e o Lastro ainda não tem uma. Nada foi instalado e nada mudou. Não desligue a proteção por causa do Lastro.",
+        225 or 226 => "O antivírus deste PC recusou um arquivo do Lastro. Nada foi instalado e nada mudou.",
+        _ => null,
+    };
+    [System.Runtime.InteropServices.DllImport("kernel32", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)] private static extern IntPtr LoadLibraryExW(string file, IntPtr none, uint flags);
+    [System.Runtime.InteropServices.DllImport("kernel32")] private static extern bool FreeLibrary(IntPtr h);
 
     /// <summary>Se a luz caiu no meio de uma instalação, a pasta de passagem dela ficou. Uma hora de idade separa a sobra de uma instalação aberta agora.</summary>
     private static void Leftovers(string mine)
