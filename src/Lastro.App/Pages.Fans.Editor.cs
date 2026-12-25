@@ -94,7 +94,7 @@ internal sealed partial class Editor : Grid
         var top = new DockPanel(); var right = Ui.Across(_undo, _redo, _save, _on); DockPanel.SetDock(right, Dock.Right);
         top.Children.Add(right); top.Children.Add(Ui.Across(_back, _profile, _more, _state));
         _body.SizeChanged += (_, e) => { if (!e.WidthChanged) return; _room = e.NewSize.Width; if (_wide != _room >= 1120) Dispatcher.BeginInvoke(Body); };
-        _scroll = new ScrollViewer { Content = _body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false, Margin = new(0, 0, -16, 0), Padding = new(0, 0, 16, 0) };
+        _scroll = new ScrollViewer { Content = _body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false, Padding = new(0, 0, 8, 0) };
         var all = Ui.Rows((0, top), (0, _issues), (0, Ui.Rule(12, 0)), (1, _scroll));
         Children.Add(all);
         PreviewKeyDown += (_, e) =>

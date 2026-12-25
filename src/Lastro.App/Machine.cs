@@ -197,6 +197,6 @@ internal static class Samples
         new("Placa de Vídeo Exemplo", "Display", "NVIDIA", "32.0.16.0010", new(2026, 9, 14), 0, []), new("Rede Exemplo 2.5 GbE", "Net", "Realtek", "11.28.0320", new(2026, 3, 20), 0, [@"PCI\EXEMPLO"]),
         new("Som Exemplo", "MEDIA", "Realtek", "6.0.9800.1", new(2025, 11, 4), 0, []), new("Controlador do chipset", "System", "Advanced Micro Devices", "1.2.0.126", new(2026, 1, 8), 0, []),
     ];
-    public static readonly OfferedDriver[] Offers = [new("exemplo", "Realtek - Net - 11.30", "Realtek", "Rede Exemplo 2.5 GbE", new(2026, 10, 2), @"PCI\EXEMPLO")];
+    public static readonly OfferedDriver[] Offers = [new("exemplo", "Realtek - Net - 11.30", "Realtek", "Rede Exemplo 2.5 GbE", new(2026, 10, 2), @"PCI\EXEMPLO"), new("exemplo-2", "Realtek - MEDIA - 6.0.9900.1", "Realtek", "Som Exemplo", new(2026, 9, 18), ""), new("exemplo-3", "AMD - System - 1.2.0.130", "AMD", "Controlador do chipset", new(2026, 8, 21), "")];
     public static readonly ProgramUpdate[] Programs = [new("Editor de Exemplo", "Exemplo.Editor", "4.1.0", "4.2.1"), new("Navegador Exemplo", "Exemplo.Navegador", "140.0", "142.0"), new("Compactador Exemplo", "Exemplo.Zip", "24.8", "25.1")];
 }

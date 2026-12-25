@@ -165,17 +165,29 @@ internal sealed class DriversHome : SimplePage
     private sealed record Item(string Area, string Name, string Maker, string State, string Ink, string Have, string Latest, int Rank, string? Button, Action? Go, string? Key = null, DriverOffer? Offer = null);
     private readonly TextBlock _title = Ui.Text("", 26), _sub = Soft("", 3), _own = Soft("", 14);
     private readonly Button _look; private readonly StackPanel _list = new(), _past = new();
-    private List<InstalledDriver>? _have; private string? _asking; private bool _all;
+    private readonly Button _every; private readonly Flow _flow = new() { Margin = new(0, 12, 0, 0), Visibility = Visibility.Collapsed };
+    private readonly Dictionary<string, (TextBlock State, Flow Bar)> _live = []; private readonly System.Windows.Threading.DispatcherTimer _tick = new() { Interval = TimeSpan.FromSeconds(1) };
+    private List<InstalledDriver>? _have; private string? _asking; private bool _all; private const string Everyone = "*";
 
     public DriversHome(MainWindow w) : base(w)
     {
-        _look = Ui.Button("Procurar versões novas", () => _ = Updates.LookForDrivers(), "Procurar versões novas no Windows Update e na NVIDIA", "Main"); (_look.VerticalAlignment, _look.Height, _look.Padding, _look.Margin) = (VerticalAlignment.Center, 38, new(18, 0, 18, 0), new(16, 0, 0, 0)); DockPanel.SetDock(_look, Dock.Right);
-        AutomationProperties.SetLiveSetting(_title, AutomationLiveSetting.Polite);
-        foreach (var x in new UIElement[] { Band(51, ["AMem", "ACpu"], new DockPanel { Children = { _look, Ui.Stack(_title, _sub) } }), new FrameworkElement { Height = 18 }, _list, _own, _past }) Body.Children.Add(x);
+        _look = Ui.Button("Procurar versões novas", () => _ = Updates.LookForDrivers(), "Procurar versões novas no Windows Update e na NVIDIA", "Main"); (_look.Height, _look.Padding) = (38, new(18, 0, 18, 0));
+        _every = Ui.Button("Atualizar todos", () => { _asking = _asking == Everyone ? null : Everyone; Draw(); }, "Atualizar todos os drivers que têm versão nova", "Main"); (_every.Height, _every.Padding, _every.Margin) = (38, new(18, 0, 18, 0), new(10, 0, 0, 0));
+        var both = Ui.Across(_look, _every); (both.VerticalAlignment, both.Margin) = (VerticalAlignment.Center, new(16, 0, 0, 0)); DockPanel.SetDock(both, Dock.Right);
+        AutomationProperties.SetLiveSetting(_title, AutomationLiveSetting.Polite); AutomationProperties.SetName(_flow, "Andamento dos drivers");
+        foreach (var x in new UIElement[] { Band(51, ["AMem", "ACpu"], new DockPanel { Children = { both, Ui.Stack(_title, _sub, _flow) } }), new FrameworkElement { Height = 18 }, _list, _own, _past }) Body.Children.Add(x);
         _title.Text = "Lendo os drivers";
-        Loaded += (_, _) => { Updates.Changed -= Changed; Updates.Changed += Changed; Load(); }; Unloaded += (_, _) => Updates.Changed -= Changed;
+        _tick.Tick += (_, _) => Head();
+        Loaded += (_, _) => { Updates.Changed -= Changed; Updates.Changed += Changed; Updates.Moved -= Moved; Updates.Moved += Moved; Load(); }; Unloaded += (_, _) => { Updates.Changed -= Changed; Updates.Moved -= Moved; _tick.Stop(); };
     }
-    private void Changed() => Dispatcher.BeginInvoke(async () => { if (Updates.Installing is null && !Updates.LookingDrivers) _have = await Task.Run(PresentDrivers.List); Draw(); });
+    /// <summary>Só o andamento: troca o texto e a barra no lugar, sem piscar.</summary>
+    private void Moved() => Dispatcher.BeginInvoke(() =>
+    {
+        foreach (var (k, (text, bar)) in _live) { if (Updates.State.TryGetValue(k, out var s)) { text.Text = s.Text; text.SetResourceReference(TextBlock.ForegroundProperty, s.Ink); } Bar(k, bar); }
+        Head();
+    });
+    private static void Bar(string k, Flow bar) { var on = Updates.Percent.TryGetValue(k, out var p); bar.Visibility = on ? Visibility.Visible : Visibility.Collapsed; bar.Value = on ? p : 0; }
+    private void Changed() => Dispatcher.BeginInvoke(async () => { if (!Updates.Running && !Updates.LookingDrivers) _have = await Task.Run(PresentDrivers.List); Draw(); });
     public override void Show(View v) { }
     private async void Load() { if (_have is null) { await Task.Run(Machine.Read); _have = await Task.Run(PresentDrivers.List); } Draw(); }
 
@@ -208,6 +220,9 @@ internal sealed class DriversHome : SimplePage
                 l.Add(new(area ?? "Outros", g.Device, maker, trouble ?? (nvidia && Updates.Card is not null ? "Em dia" : "Funcionando"), trouble is null ? "Acc" : g.Problem == 22 ? "Ink2" : "Crit", have, latest, trouble is null || g.Problem == 22 ? 2 : 0, trouble is null && (nvidia && Updates.Card is not null || g.Provider == "Microsoft") ? null : "Ver no fabricante", site is null ? null : () => Open(site)));
             }
         }
+        // Depois de instalar, a peça pode mudar de nome. O resultado continua na tela até a próxima procura
+        foreach (var o in Updates.Drivers ?? []) if (!done.Contains(o.Offer.UpdateId) && Updates.State.ContainsKey(o.Offer.UpdateId))
+            l.Add(new(Drivers.Area(o.For.Class) ?? "Outros", o.For.Device, Maker(o.For.Provider), "Tem versão nova", "Warn", o.For.Version is { } v ? $"{v}\n{Day(o.For.Date)}" : "–", $"No Windows Update\n{Day(o.Offer.Date)}", 0, "Atualizar", null, o.Offer.UpdateId, o));
         if (board is { BiosVersion: { } bios })
         {
             var site = Drivers.Site(board.Maker ?? "");
@@ -217,18 +232,41 @@ internal sealed class DriversHome : SimplePage
     }
 
     private static readonly string[] Order = ["Vídeo", "Rede", "Som", "Bluetooth", "Placa-mãe", "Processador", "Discos", "USB", "Monitor", "Impressora", "Câmera", "Segurança", "Outros", "BIOS"];
+    private List<Item> _items = [];
+    private static bool Good(Item x) => x.Key is { } k && Updates.State.TryGetValue(k, out var s) && s.Ink == "Acc";
+    /// <summary>O que o Lastro sabe instalar, tem versão nova e ainda não foi pedido. Driver opcional de monitor fica de fora.</summary>
+    private static Item[] Todo(List<Item> l) => [.. l.Where(x => x is { Rank: 0, Go: null, Key: not null } && !Good(x) && !Updates.Waiting(x.Key!))];
+    /// <summary>Título, frase e barra do topo: o que está acontecendo agora.</summary>
+    private void Head()
+    {
+        var bad = _items.Count(x => x.Ink == "Crit"); var fresh = _items.Count(x => x.State == "Tem versão nova" && !Good(x)); var (total, over, good, pct) = Updates.Round;
+        var many = $"{fresh} drivers têm versão nova"; var trouble = $"{bad} peças estão com problema no driver";
+        _title.Text = Updates.LookingDrivers ? "Procurando versões novas"
+            : Updates.Running ? total == 1 ? "Atualizando o driver" : $"Atualizando {Math.Min(over + 1, total)} de {total} drivers"
+            : total > 0 ? good == total ? total == 1 ? "Driver atualizado" : $"{total} drivers atualizados" : good == 0 ? total == 1 ? "O driver não foi atualizado" : "Nenhum driver foi atualizado" : $"{good} de {total} drivers atualizados"
+            : bad > 0 ? bad == 1 ? "1 peça está com problema no driver" : trouble : fresh > 0 ? fresh == 1 ? "1 driver tem versão nova" : many : "Todos os drivers estão funcionando";
+        var spent = (int)Math.Max(0, (DateTime.Now - Updates.LookStarted).TotalSeconds);
+        _sub.Text = Updates.LookingDrivers ? (Updates.WindowsAnswered ? "O Windows Update já respondeu. Falta a NVIDIA." : Updates.CardAnswered && Updates.Card is not null ? "A NVIDIA já respondeu. Falta o Windows Update." : "Perguntando ao Windows Update.") + $" Costuma levar menos de 1 minuto. Procurando há {spent} s."
+            : Updates.Running ? $"{pct} % do total. Pode usar o PC e trocar de tela, mas não desligue agora."
+            : total > 0 ? Updates.Restart ? "Reinicie o PC para terminar." : good == total ? "Pronto. Não precisa reiniciar." : "O motivo está ao lado de cada um."
+            : Updates.DriversWhy is { } why ? why + "." : Updates.DriversWhen is { } t ? $"Procurei às {t:HH:mm} no Windows Update{(Updates.Card is not null ? " e na NVIDIA" : "")}. Os fabricantes podem ter versões que não estão lá." : "Procurar usa a internet. Nada é instalado sem você clicar.";
+        var on = Updates.LookingDrivers || Updates.Running; _flow.Visibility = on ? Visibility.Visible : Visibility.Collapsed; _flow.Value = Updates.Running ? pct : null;
+        _look.Content = Updates.LookingDrivers ? "Procurando" : "Procurar versões novas"; _look.IsEnabled = !on && Updates.Installing is null; _every.IsEnabled = !Updates.LookingDrivers;
+        if (Updates.LookingDrivers && IsLoaded) _tick.Start(); else _tick.Stop();
+    }
     private void Draw()
     {
         if (_have is null) return;
-        var l = Items(out var own); var bad = l.Count(x => x.Ink == "Crit"); var fresh = l.Count(x => x.State == "Tem versão nova");
-        _title.Text = Updates.LookingDrivers ? "Procurando versões novas" : bad > 0 ? bad == 1 ? "1 peça está com problema no driver" : $"{bad} peças estão com problema no driver" : fresh > 0 ? fresh == 1 ? "1 driver tem versão nova" : $"{fresh} drivers têm versão nova" : "Todos os drivers estão funcionando";
-        _sub.Text = Updates.LookingDrivers ? "Costuma levar menos de 1 minuto." : Updates.DriversWhy is { } why ? why + "." : Updates.DriversWhen is { } t ? $"Procurei às {t:HH:mm} no Windows Update{(Updates.Card is not null ? " e na NVIDIA" : "")}. Os fabricantes podem ter versões que não estão lá." : "Procurar usa a internet. Nada é instalado sem você clicar.";
-        _look.IsEnabled = !Updates.LookingDrivers && Updates.Installing is null;
+        var l = Items(out var own); _items = l; Head(); _live.Clear();
+        var todo = Todo(l); _every.Visibility = todo.Length > 1 && !Updates.LookingDrivers ? Visibility.Visible : Visibility.Collapsed;
+        if (_every.IsVisible || todo.Length > 1) _look.SetResourceReference(StyleProperty, typeof(System.Windows.Controls.Button)); else _look.SetResourceReference(StyleProperty, "Main");
+        if (_asking == Everyone && todo.Length < 2) _asking = null;
         _list.Children.Clear();
         // Uma tabela só. O que pede atenção vem primeiro, com título próprio
-        foreach (var g in l.GroupBy(x => x.Rank == 0).OrderByDescending(g => g.Key))
+        if (_asking == Everyone) _list.Children.Add(AskAll(todo));
+        foreach (var g in l.GroupBy(x => Good(x) ? 1 : x.Rank == 0 ? 0 : 2).OrderBy(g => g.Key))
         {
-            var head = Row(Ui.Text(g.Key ? "Precisam de você" : l.Exists(x => x.Rank == 0) ? "Os outros" : "Peça", 15.5), Ui.Text("Situação", 12.5, ink: "Ink2"), Ui.Text("Instalado", 12.5, ink: "Ink2"), Ui.Text("Versão mais nova", 12.5, ink: "Ink2"), null); head.Margin = new(0, 18, 0, 6);
+            var head = Row(Ui.Text(g.Key == 0 ? "Precisam de você" : g.Key == 1 ? "Atualizados agora" : l.Exists(x => x.Rank == 0) ? "Os outros" : "Peça", 15.5), Ui.Text("Situação", 12.5, ink: "Ink2"), Ui.Text("Instalado", 12.5, ink: "Ink2"), Ui.Text("Versão mais nova", 12.5, ink: "Ink2"), null); head.Margin = new(0, 18, 0, 6);
             foreach (FrameworkElement e in head.Children) e.VerticalAlignment = VerticalAlignment.Bottom;
             _list.Children.Add(head); _list.Children.Add(Ui.Rule());
             foreach (var x in g.OrderBy(x => Array.IndexOf(Order, x.Area)).ThenBy(x => x.Name))
@@ -238,12 +276,15 @@ internal sealed class DriversHome : SimplePage
                 var ours = x.Go is null && x.Key is not null;
                 if (x.Button is not null && (x.Go is not null || ours))
                 {
-                    b = Ui.Button(x.Button, x.Go ?? (() => { _asking = _asking == x.Key ? null : x.Key; Draw(); }), $"{x.Button}: {x.Name}", ours ? "Main" : null);
-                    b.IsEnabled = !ours || Updates.Installing is null && !(Updates.State.TryGetValue(x.Key!, out var st) && st.Ink == "Acc");
+                    var again = ours && Updates.State.TryGetValue(x.Key!, out var st) && st.Ink == "Warn" ? "Tentar de novo" : x.Button;
+                    b = Ui.Button(again, x.Go ?? (() => { _asking = _asking == x.Key ? null : x.Key; Draw(); }), $"{again}: {x.Name}", ours && todo.Length < 2 ? "Main" : null);
+                    if (ours && (Good(x) || Updates.Waiting(x.Key!))) b = null; else b.IsEnabled = !ours || !Updates.LookingDrivers && (Updates.Running || Updates.Installing is null);
                 }
-                var row = Row(Ui.Stack(Ui.Text(x.Name, 14.5, wrap: true), Soft(x.Maker.Length > 0 ? $"{x.Area}, {x.Maker}" : x.Area)), Ui.Text(state, 14, ink: ink, wrap: true), Two(x.Have), Two(x.Latest), b); row.Margin = new(0, 9, 0, 9);
+                var says = Ui.Text(state, 14, ink: ink, wrap: true); UIElement cell = says;
+                if (ours) { var bar = new Flow { Margin = new(0, 6, 0, 0) }; Bar(x.Key!, bar); _live[x.Key!] = (says, bar); AutomationProperties.SetName(bar, x.Name); AutomationProperties.SetLiveSetting(says, AutomationLiveSetting.Polite); cell = Ui.Stack(says, bar); }
+                var row = Row(Ui.Stack(Ui.Text(x.Name, 14.5, wrap: true), Soft(x.Maker.Length > 0 ? $"{x.Area}, {x.Maker}" : x.Area)), cell, Two(x.Have), Two(x.Latest), b); row.Margin = new(0, 9, 0, 9);
                 _list.Children.Add(row);
-                if (ours && _asking == x.Key && Updates.Installing is null) _list.Children.Add(Ask(x.Offer));
+                if (ours && _asking == x.Key) _list.Children.Add(Ask(x.Offer));
                 _list.Children.Add(Ui.Rule());
             }
         }
@@ -265,10 +306,21 @@ internal sealed class DriversHome : SimplePage
         return g;
     }
     private static StackPanel Two(string s) { var p = s.Split('\n'); var t = Ui.Text(p[0], 13.5, wrap: true); return p.Length > 1 ? Ui.Stack(t, Soft(p[1])) : Ui.Stack(t); }
+    private Border AskAll(Item[] all)
+    {
+        var fans = W.Cool is { } h && FansHome.Ours(h) > 0; bool Card(Item x) => x.Offer is null || x.Offer.For.Class.Equals("Display", StringComparison.OrdinalIgnoreCase);
+        var go = all.Where(x => !fans || !Card(x)).ToArray(); var left = all.Length - go.Length;
+        var yes = Ui.Button(Updates.Running ? "Pôr na fila" : "Instalar agora", () => { _asking = null; Updates.Enqueue(go.Where(x => x.Offer is not null).Select(x => x.Offer!), go.Any(x => x.Offer is null)); }, style: "Main"); yes.IsEnabled = go.Length > 0; var no = Ui.Button("Cancelar", () => { _asking = null; Draw(); }); no.Margin = new(10, 0, 0, 0);
+        var line = Ui.Across(yes, no); line.Margin = new(0, 12, 0, 0); var list = Ui.Stack(); foreach (var x in go) list.Children.Add(Soft(x.Name, 4));
+        var both = go.Any(x => x.Offer is null) && go.Any(x => x.Offer is not null);
+        return Box(Ui.Stack(Ui.Text(go.Length == 1 ? "Instalar 1 driver?" : $"Instalar {go.Length} drivers, um depois do outro?", 14.5, wrap: true), list,
+            Soft((left > 0 ? "O da placa de vídeo fica para depois: antes, volte as ventoinhas dela ao automático. " : "") + "Salve o que estiver fazendo. A tela, o som ou a internet podem piscar, e pode ser preciso reiniciar no fim."), Soft(both ? "O Windows vai pedir o seu Sim duas vezes: uma para os do Windows Update e outra para o da NVIDIA." : "O Windows vai pedir o seu Sim uma vez."),
+            Soft((Updates.RestoreOn ? "Antes, o Lastro pede ao Windows um ponto de restauração, se não houver um das últimas 24 horas." : "A Restauração do Sistema está desligada neste PC, então não haverá ponto de restauração.") + " Ao instalar, você aceita os termos de cada fabricante."), line));
+    }
     private Border Ask(DriverOffer? o)
     {
         var fans = (o is null || o.For.Class.Equals("Display", StringComparison.OrdinalIgnoreCase)) && W.Cool is { } h && FansHome.Ours(h) > 0;
-        var go = Ui.Button("Instalar agora", () => { _asking = null; _ = o is null ? Updates.InstallCard() : Updates.Install(o); }, style: "Main"); go.IsEnabled = !fans; var no = Ui.Button("Cancelar", () => { _asking = null; Draw(); }); no.Margin = new(10, 0, 0, 0);
+        var go = Ui.Button(Updates.Running ? "Pôr na fila" : "Instalar agora", () => { _asking = null; Updates.Enqueue(o is null ? [] : [o], o is null); }, style: "Main"); go.IsEnabled = !fans; var no = Ui.Button("Cancelar", () => { _asking = null; Draw(); }); no.Margin = new(10, 0, 0, 0);
         var line = Ui.Across(go, no); line.Margin = new(0, 12, 0, 0);
         return Box(Ui.Stack(Ui.Text(o is null ? $"Instalar o driver {Updates.Card?.Version} da NVIDIA?" : $"Instalar {o.Offer.Title}?", 14.5, wrap: true),
             Soft(fans ? "Antes, volte as ventoinhas ao automático: o Lastro está no comando das da placa de vídeo." : $"Salve o que estiver fazendo. A tela, o som ou a internet podem piscar, e pode ser preciso reiniciar. O Windows vai pedir o seu Sim. {(o is null ? $"O arquivo{(Updates.Card?.Size is { } z ? $", de {z}," : "")} vem do site da NVIDIA e só é aberto se tiver a assinatura dela. Para voltar atrás, use Desfazer uma atualização." : Updates.RestoreOn ? "Antes, o Lastro pede ao Windows um ponto de restauração, se não houver um das últimas 24 horas." : "A Restauração do Sistema está desligada neste PC, então não haverá ponto de restauração.")} Ao instalar, você aceita os termos do fabricante.", 4), line), new(0, 2, 0, 14));
@@ -279,13 +331,13 @@ internal sealed class DriversHome : SimplePage
 internal sealed class UpdatesHome : SimplePage
 {
     private readonly TextBlock _title = Ui.Text("", 26), _sub = Soft("", 3); private readonly Button _look, _every;
-    private readonly StackPanel _list = new(), _done = new();
+    private readonly StackPanel _list = new(), _done = new(); private readonly Flow _flow = new() { Margin = new(0, 12, 0, 0), Visibility = Visibility.Collapsed };
     public UpdatesHome(MainWindow w) : base(w)
     {
         _look = Ui.Button("Procurar", () => _ = Updates.Look(), "Procurar programas com versão nova"); _every = Ui.Button("Atualizar todos", () => _ = Every(), style: "Main"); _every.Margin = new(10, 0, 0, 0);
         var both = Ui.Across(_look, _every); (both.VerticalAlignment, both.Margin) = (VerticalAlignment.Center, new(16, 0, 0, 0)); DockPanel.SetDock(both, Dock.Right);
         AutomationProperties.SetLiveSetting(_title, AutomationLiveSetting.Polite);
-        foreach (var x in new UIElement[] { Band(59, ["ACpu", "ATime"], new DockPanel { Children = { both, Ui.Stack(_title, _sub) } }), _list, _done }) Body.Children.Add(x);
+        foreach (var x in new UIElement[] { Band(59, ["ACpu", "ATime"], new DockPanel { Children = { both, Ui.Stack(_title, _sub, _flow) } }), _list, _done }) Body.Children.Add(x);
         Loaded += (_, _) => { Updates.Changed -= Changed; Updates.Changed += Changed; Draw(); }; Unloaded += (_, _) => Updates.Changed -= Changed;
     }
     private void Changed() => Dispatcher.BeginInvoke(Draw);
@@ -297,7 +349,7 @@ internal sealed class UpdatesHome : SimplePage
     }
     private void Draw()
     {
-        var l = Waiting; var left = l.Count(p => !Done(p)); var busy = Updates.Looking || Updates.Installing is not null;
+        var l = Waiting; var left = l.Count(p => !Done(p)); var busy = Updates.Looking || Updates.Installing is not null || Updates.Running; _flow.Visibility = Updates.Looking ? Visibility.Visible : Visibility.Collapsed; _flow.Value = null; AutomationProperties.SetName(_flow, "Procurando versões novas");
         _title.Text = Updates.Looking ? "Procurando versões novas" : Updates.NeedsTerms ? "Falta você aceitar os termos do catálogo" : Updates.ProgramsWhy is not null ? "Não deu para procurar" : Updates.Programs is null ? "Veja se há programas para atualizar" : left == 0 ? "Nenhum programa para atualizar" : left == 1 ? "1 programa tem versão nova" : $"{left} programas têm versão nova";
         _sub.Text = Updates.Looking ? "Costuma levar menos de 1 minuto." : Updates.NeedsTerms ? "O catálogo é da Microsoft. Os termos estão em aka.ms/microsoft-store-terms-of-transaction." : Updates.ProgramsWhy is { } w ? w + "." :
             Updates.When is { } t ? $"Procurei às {t:HH:mm} no catálogo oficial do winget, da Microsoft. Programas de fora dele não aparecem.{(Updates.Unread > 0 ? $" {Updates.Unread} não deram para ler." : "")}" : "Procurar usa a internet. Nada é instalado sem você clicar.";
@@ -315,7 +367,7 @@ internal sealed class UpdatesHome : SimplePage
             var skip = Ui.Button("Ignorar", () => Updates.Ignore(p.Id, true), "Não mostrar mais " + p.Name, "Link"); skip.Margin = new(0, 0, 8, 0); skip.IsEnabled = Updates.Installing != p.Id;
             var right = Ui.Across(skip, go); right.VerticalAlignment = VerticalAlignment.Center; DockPanel.SetDock(right, Dock.Right);
             var text = Ui.Stack(Ui.Text(p.Name, 14.5), Soft($"{(p.Installed is { } v ? $"De {v} para {p.Available}" : $"Versão instalada desconhecida. A nova é {p.Available}")}", 2));
-            if (state.Text is not null) text.Children.Add(Ui.Text(state.Text, 13.5, ink: state.Ink, margin: new(0, 2, 0, 0), wrap: true)); else if (care is not null) text.Children.Add(Soft(care + ".", 2));
+            if (state.Text is not null) { text.Children.Add(Ui.Text(state.Text, 13.5, ink: state.Ink, margin: new(0, 2, 0, 0), wrap: true)); if (Updates.Percent.TryGetValue(p.Id, out var pct)) { var bar = new Flow { Margin = new(0, 6, 16, 0), Value = pct }; AutomationProperties.SetName(bar, p.Name); text.Children.Add(bar); } } else if (care is not null) text.Children.Add(Soft(care + ".", 2));
             _list.Children.Add(new DockPanel { Children = { right, text }, Margin = new(0, 10, 0, 10) }); _list.Children.Add(Ui.Rule());
         }
         if (l.Length > 0) _list.Children.Add(Soft("Feche o programa e salve o seu trabalho antes. Alguns pedem o seu Sim de administrador. O winget não volta sozinho para a versão anterior.", 12));

@@ -113,7 +113,9 @@ internal sealed class MainWindow : Window
             await Dispatcher.InvokeAsync(Close);
         };
         Closed += (_, _) => { _tick.Stop(); _pipe.Dispose(); _livePipe.Dispose(); };
+        var size = Array.IndexOf(args, "--tamanho") is >= 0 and var z && z + 1 < args.Length && args[z + 1].Split('x') is [var sw, var sh] ? (W: double.Parse(sw), H: double.Parse(sh)) : default; // --tamanho 1093x566: um notebook com o Windows em 125 %
         if (args.Contains("--captura")) (WindowStartupLocation, Left, Top, ShowInTaskbar, ShowActivated, Width, Height) = (WindowStartupLocation.Manual, args.Contains("--roteiro") && Film.Cloud ? 0 : -9000, 0, false, false, args.Contains("--grande") ? 2560 : args.Contains("--largo") ? 1920 : args.Contains("--minimo") ? 750 : args.Contains("--estreito") ? 980 : 1280, args.Contains("--grande") ? 1390 : args.Contains("--largo") ? 1032 : args.Contains("--minimo") ? 500 : args.Contains("--estreito") ? 640 : 820);
+        if (size.W > 0 && args.Contains("--captura")) (MinWidth, MinHeight, Width, Height) = (Math.Min(MinWidth, size.W), Math.Min(MinHeight, size.H), size.W, size.H);
     }
 
     // Montagem ------------------------------------------------------------------------------
@@ -325,7 +327,7 @@ internal sealed class MainWindow : Window
     /// <summary>Da tela completa para a simples do mesmo assunto, ou para a última visitada.</summary>
     private void Shallow() => Go(SectionOf(_at).Length > 0 ? _at : _from);
     private string _from = "Visão geral";
-    private void Fit() { if (_page is { } p && _scroll.ActualHeight > 0) p.Height = Math.Max(p.Least, _scroll.ActualHeight); }
+    private void Fit() { if (_page is { } p && _scroll.ActualHeight > 0) (_scroll.Padding, p.Height) = (new(0, 0, p.Rolls ? 0 : 16, 0), Math.Max(p.Least, _scroll.ActualHeight)); }
 
     // Navegação -------------------------------------------------------------------------------
     /// <param name="tab">Parte da tela a mostrar, quando ela tem partes.</param>
@@ -757,7 +759,20 @@ internal sealed class MainWindow : Window
                 File.WriteAllText(Path.Combine(dir, n, "ms.txt"), ((Environment.TickCount64 - begin) / int.Parse(many)).ToString());
                 return;
             }
-            await Picture(Path.Combine(dir, n + ".png"));
+            Cuts(n); await Picture(Path.Combine(dir, n + ".png"));
+        }
+        // O que não coube e ficou escondido sem rolagem. Texto com reticências na largura é de propósito
+        void Cuts(string n)
+        {
+            var l = new List<string>();
+            void Walk(DependencyObject o)
+            {
+                if (o is UIElement { IsVisible: false }) return;
+                if (o is FrameworkElement e && e is not (ScrollContentPresenter or Spark or TimeChart or System.Windows.Controls.Primitives.RepeatButton) && System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(e) is { } clip && e.RenderSize.Height - clip.Bounds.Height > 3)
+                    l.Add($"{n};{e.GetType().Name};{(e as TextBlock)?.Text.Split('\n')[0]};-{e.RenderSize.Height - clip.Bounds.Height:F0}");
+                for (var i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) Walk(VisualTreeHelper.GetChild(o, i));
+            }
+            Walk(_root); if (l.Count > 0) File.AppendAllLines(Path.Combine(dir, "cortes.txt"), l.Distinct());
         }
         async Task Picture(string file, FrameworkElement? part = null)
         {
@@ -782,6 +797,12 @@ internal sealed class MainWindow : Window
             if (Array.IndexOf(given!, "--parado") is > 0 and var still && still + 1 < given!.Length) { Go(given[still + 1]); await Task.Delay(75_000); Close(); return; } // para medir o custo da tela aberta
             if (given!.Contains("--procurar")) { await Updates.LookForDrivers(); await Updates.Look(); }
             foreach (var (s, i) in Short.Select((s, i) => (s, i))) if (only is null || only.Contains(s.Name)) { Go(s.Pages[0]); await Shot($"s{i + 1}-{s.Name.ToLowerInvariant()}", s.Pages[0] is "Ventoinhas" or "Temperaturas" ? 6000 : 2500); }
+            if (only?.Contains("Drivers") == true)
+            {
+                void Press(string t) => Find<Button>(_page!, b => b.IsVisible && b.IsEnabled && b.Content as string == Lang.Show(t))?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                Go("Drivers"); await Task.Delay(1500); Press("Procurar versões novas"); await Shot("s19-drivers-1-procurando", 900); await Task.Delay(2500); Press("Atualizar todos"); await Shot("s19-drivers-2-pergunta", 500);
+                Press("Instalar agora"); await Shot("s19-drivers-3-instalando", 3600); await Shot("s19-drivers-4-pronto", 9000);
+            }
             if (only is null || only.Contains("Atualizar programas")) { Go("Atualizar programas"); await Shot("s12-atualizar-programas"); }
             if (only is null || only.Contains("Energia por programa")) { Go("Energia por programa"); await Shot("s13-energia-por-programa"); }
             foreach (var (page, file) in new[] { ("Bloquear internet", "s14-bloquear"), ("Luzes", "s15-luzes") }) if (only is null || only.Contains(page)) { Go(page); await Shot(file); }
@@ -801,7 +822,7 @@ internal sealed class MainWindow : Window
         }
         for (var i = 0; i < Places.Length; i++) if (only is null || only.Contains(Places[i])) { Go(Places[i]); await Shot($"{i + 1:00}-{Places[i].Split(' ')[0].ToLowerInvariant()}"); }
         if (Environment.GetCommandLineArgs().Contains("--principais")) { Close(); return; }
-        foreach (var (page, tabs) in new[] { ("Hardware", new[] { "Processador", "Placa de vídeo", "Memória", "Discos", "Este PC" }), ("Relatórios", ["Dia a dia"]), ("Configurações", ["Energia e custo", "Gravação", "Avisos", "Dados e cópias", "Sobre"]) })
+        foreach (var (page, tabs) in new[] { ("Hardware", new[] { "Processador", "Placa de vídeo", "Memória", "Discos", "Este PC" }), ("Relatórios", ["Dia a dia"]), ("Configurações", ["Energia e custo", "Gravação", "Avisos", "Overlay", "Dados e cópias", "Espaço térmico", "Sobre"]) })
             foreach (var t in tabs) { Go(page, t); await Shot($"{page.Split(' ')[0].ToLowerInvariant()}-{t.Split(' ')[0].ToLowerInvariant()}"); }
         Go("Saúde do sistema", "Mudanças no sistema"); await Shot("saude-mudancas"); Go("Saúde do sistema", "Só avisos");
         Go("Rede");

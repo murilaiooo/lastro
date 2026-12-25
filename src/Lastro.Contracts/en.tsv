@@ -93,6 +93,7 @@
 @erro|O Windows não abriu a instalação.	
 @erro|O Windows não deixou o roteiro de instalação rodar (código {0}). Em PC de empresa ou escola, a política pode impedir.	
 @passo|1|Abrindo o pacote	
+A NVIDIA já respondeu. Falta o Windows Update.	NVIDIA has answered. Still waiting for Windows Update.
 A NVIDIA respondeu com um arquivo estranho. Nada mudou	NVIDIA replied with an unexpected file. Nothing changed
 A NVML devolveu o código {0}	NVML returned code {0}
 A Restauração do Sistema está desligada neste PC, então não haverá ponto de restauração.	System Restore is turned off on this PC, so there will be no restore point.
@@ -273,6 +274,7 @@ Alternar o ícone deste sensor ao lado do relógio	Toggle this sensor's icon nex
 Além delas, fica uma por mês, dos últimos 6 meses	Besides those, one per month is kept for the last 6 months
 Amarelo	Yellow
 Ampliar	Zoom in
+Andamento dos drivers	Driver progress
 Anel de cores	Color ring
 Ano anterior	Previous year
 Anotação	Note
@@ -363,8 +365,11 @@ Atividade	Activity
 Atualiza um, todos ou nenhum. Dá para ignorar os que não interessam.	Update one, all or none. You can ignore the ones you do not care about.
 Atualizado	Updated
 Atualizado. Reinicie o PC para terminar	Updated. Restart the PC to finish
+Atualizados agora	Updated just now
+Atualizando o driver	Updating the driver
 Atualizando o inventário…	Refreshing the inventory…
 Atualizando para a {0}	Updating to {0}
+Atualizando {0} de {1} drivers	Updating driver {0} of {1}
 Atualizando…	Refreshing…
 Atualizar	Update
 Atualizar drivers	Update drivers
@@ -373,6 +378,7 @@ Atualizar o Lastro	Update Lastro
 Atualizar o Lastro para {0}. A sua versão é a {1}	Update Lastro to {0}. Your version is {1}
 Atualizar programas	Update programs
 Atualizar todos	Update all
+Atualizar todos os drivers que têm versão nova	Update every driver that has a new version
 Atualizar {0}	Update {0}
 Atualização cumulativa de exemplo	Example cumulative update
 Atualização instalada	Update installed
@@ -648,6 +654,7 @@ Cortinas de luz se dobram entre as estrelas	Curtains of light fold among the sta
 Costuma levar menos de 1 minuto.	It usually takes less than 1 minute.
 Cresce até os prazos acima e depois quase para	It grows until the limits above and then almost stops
 Criando o serviço que grava o histórico	Creating the service that records the history
+Criando um ponto de restauração	Creating a restore point
 Criar regra	Create rule
 Criar uma curva…	Create a curve…
 Crit	
@@ -706,6 +713,7 @@ Deixar o PC mais frio	Make the PC cooler
 Deixar o PC mais silencioso	Make the PC quieter
 Deixe do seu jeito	Make it yours
 Dell	
+Demorou demais. A instalação pode continuar por conta própria	It took too long. The installation may continue on its own
 Densidade e largura do painel	Panel density and width
 Dentro dos 5 % que o padrão da fonte aceita	Within the 5% the power supply standard allows
 Depois	Later
@@ -805,6 +813,7 @@ DownloadURL
 DownloadURLFileSize	
 Driver	
 Driver PawnIO	PawnIO driver
+Driver atualizado	Driver updated
 Driver da placa de vídeo	Graphics card driver
 Driver de vídeo	Graphics driver
 Driver de vídeo reiniciou	Graphics driver restarted
@@ -929,6 +938,7 @@ Espera antes de trocar	Wait before switching
 Espera entre passos	Wait between steps
 Esperando as leituras	Waiting for the readings
 Esperando o seu Sim	Waiting for your Yes
+Esperando o seu Sim na janela do Windows	Waiting for your Yes in the Windows prompt
 Esperando o seu Sim. Depois, baixa e instala	Waiting for your Yes. Then it downloads and installs
 Esperando um jogo	Waiting for a game
 Espetáculo	Showcase
@@ -1219,10 +1229,12 @@ Instalando	Installing
 Instalando o driver PawnIO, do endereço oficial dele	Installing the PawnIO driver, from its official address
 Instalando. A tela pode piscar por alguns minutos	Installing. The screen may blink for a few minutes
 Instalar	Install
+Instalar 1 driver?	Install 1 driver?
 Instalar agora	Install now
 Instalar o Lastro	Install Lastro
 Instalar o driver PawnIO	Install the PawnIO driver
 Instalar o driver {0} da NVIDIA?	Install NVIDIA driver {0}?
+Instalar {0} drivers, um depois do outro?	Install {0} drivers, one after the other?
 Instalar {0}?	Install {0}?
 Instalar-Lastro-{0}.exe	
 Instruções	Instructions
@@ -1625,6 +1637,7 @@ Música	Music
 NT SERVICE\Lastro	
 NVIDIA Corporation	
 Na escala do overlay	At the overlay's scale
+Na fila	In line
 Na frente	In front
 Na placa de rede	On the network adapter
 Na tela, nas notificações de GPU e nos ícones dos sensores	On screen, in GPU notifications and in the sensor icons
@@ -1659,6 +1672,7 @@ Nenhum controle apareceu no inventário.	No controls appeared in the inventory.
 Nenhum dia gravado neste período.	No days recorded in this period.
 Nenhum disco SATA	No SATA drives
 Nenhum disco respondeu.	No drive responded.
+Nenhum driver foi atualizado	No driver was updated
 Nenhum em primeiro plano neste período	None in the foreground in this period
 Nenhum erro de dados	No data errors
 Nenhum evento neste período	No events in this period
@@ -1738,10 +1752,13 @@ Não achado	Not found
 Não acompanha a temperatura. A emergência continua valendo	Does not follow the temperature. The emergency still applies
 Não atribuído	Unassigned
 Não atribuído: {0} vistos sem saber de qual programa	Unassigned: {0} seen without knowing which program
+Não atualizou	Not updated
 Não atualizou. Código {0}	Did not update. Code {0}
 Não avisar	Do not alert
 Não deu certo	That did not work
 Não deu para baixar. Nada mudou	Could not download. Nothing changed
+Não deu para baixar. Nada mudou. Código {0}	Could not download. Nothing changed. Code {0}
+Não deu para começar. Nada mudou	Could not start. Nothing changed
 Não deu para desfazer tudo: {0}	Could not undo everything: {0}
 Não deu para entender a resposta do winget	Could not understand winget's reply
 Não deu para gravar a preferência no seu perfil	Could not save the preference in your profile
@@ -1829,24 +1846,33 @@ O PC quase não foi usado	The PC was barely used
 O PawnIO recusou o módulo {0}	PawnIO refused the {0} module
 O PresentMon não mandou as colunas de processo e tempo de quadro.	PresentMon did not send the process and frame time columns.
 O Windows Update demorou demais. Tente de novo	Windows Update took too long. Try again
+O Windows Update já respondeu. Falta a NVIDIA.	Windows Update has answered. Still waiting for NVIDIA.
+O Windows Update não identificou este driver	Windows Update did not identify this driver
 O Windows Update não oferece mais este driver	Windows Update no longer offers this driver
 O Windows Update não respondeu. Código {0}	Windows Update did not respond. Code {0}
 O Windows deste PC só abre programas com assinatura digital reconhecida, e o Lastro ainda não tem uma. Nada foi instalado e nada mudou. Não desligue a proteção por causa do Lastro.	Windows on this PC only opens programs with a recognized digital signature, and Lastro does not have one yet. Nothing was installed and nothing changed. Do not turn off the protection because of Lastro.
+O Windows está instalando outra coisa. Espere terminar e tente de novo	Windows is installing something else. Wait for it to finish and try again
 O Windows guardou um relatório de travamento de hardware ou driver sem desligar o PC. Os códigos 141 e 117 são da placa de vídeo; o 1a8 é de dispositivo que demorou a voltar da suspensão.	Windows saved a hardware or driver crash report without shutting down the PC. Codes 141 and 117 are from the graphics card; 1a8 is a device that took too long to come back from sleep.
+O Windows já tem um driver igual ou melhor e manteve o seu	Windows already has an equal or better driver and kept yours
 O Windows não abriu a instalação.	Windows did not open the installation.
 O Windows não autorizou a leitura de rede por aplicativo para esta conta	Windows did not authorize per-app network reading for this account
 O Windows não autorizou a medição de quadros para esta conta	Windows did not authorize frame measurement for this account
 O Windows não conseguiu gravar o despejo de memória	Windows could not write the memory dump
+O Windows não conseguiu instalar	Windows could not install it
 O Windows não conseguiu instalar e manteve o driver anterior	Windows could not install it and kept the previous driver
+O Windows não conseguiu instalar. Código {0}	Windows could not install it. Code {0}
 O Windows não deixou abrir a instalação. Nada mudou.	Windows did not allow the installation to open. Nothing changed.
 O Windows não deixou abrir o medidor de quadros	Windows did not allow the frame meter to open
 O Windows não deixou o roteiro de instalação rodar (código {0}). Em PC de empresa ou escola, a política pode impedir.	Windows did not let the installation script run (code {0}). On a work or school PC, policy may block it.
+O Windows não disse como terminou. Procure de novo para conferir	Windows did not say how it ended. Search again to check
 O Windows não informou o clock da CPU	Windows did not report the CPU clock
 O Windows não registrou a causa	Windows did not record the cause
 O Windows não respondeu	Windows did not respond
 O Windows recusou a leitura de rede por aplicativo: {0} ({1})	Windows refused the per-app network reading: {0} ({1})
 O Windows reiniciou o driver de vídeo porque a placa parou de responder por alguns segundos. Costuma vir do driver, de overclock ou subtensão, de temperatura ou da energia que chega à placa. Vários seguidos apontam para a placa ou o driver, não para um jogo só.	Windows restarted the graphics driver because the card stopped responding for a few seconds. It usually comes from the driver, overclocking or undervolting, temperature, or the power reaching the card. Several in a row point to the card or the driver, not to a single game.
 O Windows reiniciou o driver porque a placa parou de responder. Veja em Saúde do sistema o que estava na frente e a temperatura em cada vez.	Windows restarted the driver because the card stopped responding. In System health, see what was in front and the temperature each time.
+O Windows vai pedir o seu Sim duas vezes: uma para os do Windows Update e outra para o da NVIDIA.	Windows will ask for your Yes twice: once for the Windows Update ones and once for the NVIDIA one.
+O Windows vai pedir o seu Sim uma vez.	Windows will ask for your Yes once.
 O Windows vai perguntar uma vez se você permite. Responda Sim.	Windows will ask once for your permission. Answer Yes.
 O ajuste proporcional vai de −100 a 100 %.	The proportional adjustment goes from −100 to 100%.
 O ajuste vai de −50 a 50 °C.	The offset goes from −50 to 50 °C.
@@ -1887,6 +1913,7 @@ O controle copiado: {0}	The followed control: {0}
 O controle das ventoinhas usa este programa. Antes, volte as ventoinhas ao automático	Fan control uses this program. First, return the fans to automatic
 O controle de ventoinhas ainda não foi autorizado neste PC	Fan control has not been authorized on this PC yet
 O controle não existe neste PC.	The control does not exist in this PC.
+O da placa de vídeo fica para depois: antes, volte as ventoinhas dela ao automático. 	The graphics card driver stays for later: first, set its fans back to automatic. 
 O desenho segue o que foi filmado em um PC de verdade com esta placa, no devagar. O Piscar duplo e parte das outras velocidades são aproximados.	The drawing follows what was filmed on a real PC with this board, on slow. Double blink and some of the other speeds are approximate.
 O detalhe de 2 em 2 segundos com mais de {0} dias será apagado.	The 2-second detail older than {0} days will be deleted.
 O disco está quase cheio. O detalhe novo não é guardado até haver espaço.	The drive is almost full. New detail is not stored until there is space.
@@ -1898,6 +1925,7 @@ O driver PawnIO não abriu	The PawnIO driver did not open
 O driver PawnIO não entrou (código {0}). O Lastro funciona sem a temperatura do processador, e dá para tentar de novo abrindo o instalador.	The PawnIO driver was not installed (code {0}). Lastro works without the processor temperature, and you can try again by opening the installer.
 O driver PawnIO não está instalado: sem temperatura do processador e sem ventoinhas da placa-mãe.	The PawnIO driver is not installed: no processor temperature and no motherboard fans.
 O driver de vídeo reiniciou {0} vezes nesta semana	The graphics driver restarted {0} times this week
+O driver não foi atualizado	The driver was not updated
 O driver não respondeu	The driver did not respond
 O driver recusou {0}	The driver refused {0}
 O efeito escolhido fica gravado na placa-mãe e volta sozinho quando o PC liga, sem precisar de nenhum programa aberto.\n\nEla aguenta um número limitado de gravações: use só quando decidir.	The chosen effect is stored on the motherboard and comes back on its own when the PC turns on, with no program open.\n\nThe board can only be written a limited number of times: use this only once you have decided.
@@ -1939,6 +1967,7 @@ O modo firmware ainda não foi confirmado.	Firmware mode has not been confirmed 
 O modo não foi ligado. As ventoinhas continuam como estavam.	The mode was not turned on. The fans stay as they were.
 O monitoramento do chip da placa-mãe está desligado	Monitoring on the motherboard chip is off
 O monitoramento está desligado no chip	Monitoring is off on the chip
+O motivo está ao lado de cada um.	The reason is next to each one.
 O navegador não abriu	The browser did not open
 O notebook não informa	The laptop does not report it
 O painel está vazio. Use Organizar para escolher o que ele mostra.	The dashboard is empty. Use Arrange to choose what it shows.
@@ -2197,6 +2226,7 @@ Perfis	Profiles
 Perfis guardados	Saved profiles
 Pergunta o que você viu quando ele volta	Asks what you saw when it comes back
 Pergunta o que você viu quando o PC volta	Asks what you saw when the PC comes back
+Perguntando ao Windows Update.	Asking Windows Update.
 Permitir o controle das ventoinhas	Allow fan control
 Personalizado	Custom
 Personalizado…	Custom…
@@ -2360,6 +2390,7 @@ Procurar usa a internet. Nada é instalado sem você clicar.	Checking uses the i
 Procurar versão nova sozinho	Look for a new version automatically
 Procurar versões novas	Look for new versions
 Procurar versões novas no Windows Update e na NVIDIA	Look for new versions on Windows Update and NVIDIA
+Procure de novo antes de instalar	Search again before installing
 Procurei às {0} no Windows Update{1}. Os fabricantes podem ter versões que não estão lá.	Checked at {0} on Windows Update{1}. Manufacturers may have versions that are not there.
 Procurei às {0} no catálogo oficial do winget, da Microsoft. Programas de fora dele não aparecem.{1}	Checked at {0} in winget's official catalog, from Microsoft. Programs outside it do not appear.{1}
 Procurou em {0}	Checked on {0}
@@ -2380,6 +2411,7 @@ Pronto. A placa voltou ao padrão.	Done. The card is back to default.
 Pronto. As luzes mudam em alguns segundos.	Done. The lights change in a few seconds.
 Pronto. As luzes voltaram ao que eram antes do Lastro.	Done. The lights are back to what they were before Lastro.
 Pronto. Gravado na placa.	Done. Stored on the board.
+Pronto. Não precisa reiniciar.	Done. No restart needed.
 Pronto. O Lastro {0} está gravando	Done. Lastro {0} is recording
 Pronto. Perfil {0} aplicado.	Done. Profile {0} applied.
 Proporcional	Proportional
@@ -2394,6 +2426,7 @@ Pulsa, trocando de cor	Pulses, changing color
 Pulso de cor	Color pulse
 Pôr do sol neon	Neon sunset
 Pôr na bandeja	Add to tray
+Pôr na fila	Add to line
 Pôr no gráfico	Add to chart
 Quadro	Frame
 Quadro grande demais.	Frame too large.
@@ -2436,6 +2469,7 @@ Radar
 Rascunho recuperado	Draft recovered
 Reabrir assistente	Reopen the assistant
 Realtek	
+Realtek - MEDIA - 6.0.9900.1	Realtek - MEDIA - 6.0.9900.1
 Realtek - Net - 11.30	
 Recalibrar	Recalibrate
 Recebendo	Receiving
@@ -2458,7 +2492,9 @@ Regras para cada programa	Rules for each program
 Regras por programa	Rules per program
 Reguladores (VRM)	Regulators (VRM)
 Reinicie o PC e tente de novo	Restart the PC and try again
+Reinicie o PC e tente de novo. O Windows ainda está terminando outra instalação	Restart the PC and try again. Windows is still finishing another installation
 Reinicie o PC para terminar	Restart the PC to finish
+Reinicie o PC para terminar.	Restart the PC to finish.
 Relatório	Report
 Relatório de compatibilidade	Compatibility report
 Relatório de compatibilidade do Lastro	Lastro compatibility report
@@ -3258,8 +3294,11 @@ yyyy-MM-dd HH:mm:ss
 {0} % da velocidade	{0}% of the speed
 {0} % de um núcleo	{0}% of one core
 {0} % do tempo ligado	{0}% of the time it was on
+{0} % do total. Pode usar o PC e trocar de tela, mas não desligue agora.	{0}% of the total. You can use the PC and switch screens, but do not turn it off now.
 {0} % em uso	{0}% in use
 {0} ({1} vezes)	{0} ({1} times)
+{0} Ao instalar, você aceita os termos de cada fabricante.	{0} By installing, you accept each manufacturer's terms.
+{0} Costuma levar menos de 1 minuto. Procurando há {1} s.	{0} It usually takes less than 1 minute. Searching for {1} s.
 {0} GB e {1} GB	{0} GB and {1} GB
 {0} MB liberados para o limite de {1} MB, de {2} a {3}	{0} MB freed for the {1} MB limit, from {2} to {3}
 {0} Memória Exemplo {1}	{0} Example Memory {1}
@@ -3291,6 +3330,7 @@ yyyy-MM-dd HH:mm:ss
 {0} de {1} GB	
 {0} de {1} a {2}{3}	{0} from {1} to {2}{3}
 {0} de {1} com leitura	{0} of {1} with readings
+{0} de {1} drivers atualizados	{0} of {1} drivers updated
 {0} de {1} em uso{2}	{0} of {1} in use{2}
 {0} de {1} peças do arquivo não existem neste PC.	{0} of {1} parts in the file do not exist in this PC.
 {0} de {1} · {2}	{0} of {1} · {2}
@@ -3300,6 +3340,7 @@ yyyy-MM-dd HH:mm:ss
 {0} dia	{0} {0|day|days}
 {0} dias	{0} {0|day|days}
 {0} dos núcleos	{0} of the cores
+{0} drivers atualizados	{0} drivers updated
 {0} drivers têm versão nova	{0} drivers have a new version
 {0} em %	{0} in %
 {0} em RPM	{0} in RPM
@@ -3411,6 +3452,7 @@ yyyy-MM-dd HH:mm:ss
 {0}O Lastro comanda {1} de {2} ventoinhas{3}.	{0}Lastro controls {1} of {2} fans{3}.
 {0}O firmware não confirmou a devolução	{0}The firmware did not confirm the hand-back
 {0}O firmware não confirmou que voltou a mandar	{0}The firmware did not confirm that it is back in charge
+{0}Salve o que estiver fazendo. A tela, o som ou a internet podem piscar, e pode ser preciso reiniciar no fim.	{0}Save what you are doing. The screen, sound or internet may blink, and a restart may be needed at the end.
 {0}System	
 {0}TimeCreated	
 {0}UserData	

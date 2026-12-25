@@ -12,6 +12,8 @@ internal abstract class Page(MainWindow w) : Grid
     protected readonly MainWindow W = w;
     /// <summary>Altura mínima. Abaixo dela a página rola.</summary>
     public virtual double Least => 640;
+    /// <summary>A tela tem a própria rolagem e usa a margem direita da janela para a barra. Sem isso, a barra ficaria escondida fora do recorte.</summary>
+    public virtual bool Rolls => false;
     public abstract void Show(View v);
     public virtual void Live(LiveReply? l) { }
     public virtual Need Needs => Need.All;
@@ -383,7 +385,7 @@ internal sealed class HealthPage : Page
     private int _seq;
     private readonly Button _pick;
     private readonly DockPanel _head = new() { Margin = new(0, 14, 0, 10) };
-    public override double Least => 656;
+    public override double Least => _before.Visibility == Visibility.Visible ? 800 : 656; // a tabela de antes da queda precisa caber inteira
     public override Need Needs => Need.Events | Need.Changes;
 
     public HealthPage(MainWindow w) : base(w)
@@ -455,7 +457,7 @@ internal sealed class HealthPage : Page
     private void Before(IncidentReply? i)
     {
         _before.Children.Clear();
-        _before.Visibility = i is { HasContext: true } ? Visibility.Visible : Visibility.Collapsed;
+        _before.Visibility = i is { HasContext: true } ? Visibility.Visible : Visibility.Collapsed; W.Refit();
         if (i is not { HasContext: true }) return;
         var g = new Grid();
         g.ColumnDefinitions.Add(new());

@@ -19,7 +19,7 @@ internal sealed class SettingsPage : Page
     private StatusReply? _s;
     private ServiceSettings? _service;
     private int _told;
-    public override double Least => _part == "Gravação" ? 640 : _part == "Espaço térmico" ? _space?.Stacked == true ? 1250 : 760 : 520;
+    public override double Least => _part == "Espaço térmico" ? _space?.Stacked == true ? 1250 : 760 : 300;
     public override Need Needs => Need.None;
 
     public SettingsPage(MainWindow w) : base(w)
@@ -274,7 +274,8 @@ internal sealed class SettingsPage : Page
                     Group("Resumo do Painel", Card(0), Card(1), Card(2), Card(3)));
                 break;
         }
-        _body.Content = Pad(body, 0, 20, 0, 12);
+        // Cada parte rola pelo tamanho que tem de verdade. O Espaço térmico é um desenho: ocupa a altura toda
+        _body.Content = _part == "Espaço térmico" ? Pad(body, 0, 20, 0, 12) : new ScrollViewer { Content = Pad(body, 0, 20, 0, 24), VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false, Padding = new(0, 0, 8, 0) };
         W.Refit();
         Status();
     }

@@ -32,6 +32,7 @@ internal abstract class SimplePage : Page
 {
     protected readonly StackPanel Body = new() { MaxWidth = 1120, HorizontalAlignment = HorizontalAlignment.Stretch };
     public override double Least => 300;
+    public override bool Rolls => true;
     public override Need Needs => Need.None;
     protected readonly ScrollViewer _view;
     /// <param name="wide">Telas com gráfico usam a janela inteira. As de texto param antes, para a linha não ficar comprida.</param>
@@ -40,7 +41,7 @@ internal abstract class SimplePage : Page
         var column = new Grid { Margin = new(0, 12, 0, 16) };
         column.ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star), MaxWidth = wide ? 2400 : 1120 });
         Body.MaxWidth = double.PositiveInfinity; Body.VerticalAlignment = VerticalAlignment.Top; column.Children.Add(Body);
-        Fill(_view = new ScrollViewer { Content = column, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false, Margin = new(0, 0, -16, 0), Padding = new(0, 0, 16, 0) });
+        Fill(_view = new ScrollViewer { Content = column, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false, Padding = new(0, 0, 16, 0) });
     }
     public override void Show(View v) { }
 

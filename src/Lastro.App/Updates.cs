@@ -29,6 +29,10 @@ internal static class Updates
     public static string? CardInstalled { get; private set; }
     public static DateTime? DriversWhen { get; private set; }
     public static bool LookingDrivers { get; private set; }
+    /// <summary>O Windows Update não diz quanto falta. A tela mostra quem já respondeu e há quanto tempo procura.</summary>
+    public static DateTime LookStarted { get; private set; }
+    public static bool CardAnswered { get; private set; }
+    public static bool WindowsAnswered { get; private set; }
     public static string? ProgramsWhy { get; private set; }
     public static string? DriversWhy { get; private set; }
     public static DateTime? When { get; private set; }
@@ -40,8 +44,8 @@ internal static class Updates
 
     public static async Task Look(bool terms = false)
     {
-        if (Looking || Installing is not null) return;
-        Looking = true; State.Clear(); Changed?.Invoke();
+        if (Looking || Installing is not null || _running) return;
+        Looking = true; foreach (var p in Programs ?? []) State.Remove(p.Id); Changed?.Invoke();
         try
         {
             if (Machine.Sample) { (Programs, When) = (Samples.Programs, DateTime.Now); return; }
@@ -53,12 +57,18 @@ internal static class Updates
 
     public static async Task LookForDrivers()
     {
-        if (LookingDrivers || Installing is not null) return;
-        LookingDrivers = true; Changed?.Invoke();
+        if (LookingDrivers || Installing is not null || _running) return;
+        (LookingDrivers, LookStarted, CardAnswered, WindowsAnswered) = (true, DateTime.Now, false, false); _round.Clear(); Restart = false;
+        foreach (var k in (Drivers ?? []).Select(d => d.Offer.UpdateId).Append(CardKey)) State.Remove(k);
+        Changed?.Invoke();
         try
         {
-            if (Machine.Sample) (Drivers, Card, CardInstalled) = ([.. Samples.Offers.Select(o => new DriverOffer(o, Samples.Installed[1]))], new("600.10", new(2026, 9, 14), null), "600.10");
-            else await Task.WhenAll(LookDrivers(), LookCard());
+            if (Machine.Sample) { await Task.Delay(2500); (Drivers, Card, CardInstalled) = ([.. Samples.Offers.Select((o, i) => new DriverOffer(o, Samples.Installed[i + 1]))], new("600.10", new(2026, 9, 14), null), "600.10"); }
+            else
+            {
+                async Task Say(Task t, Action done) { await t; done(); Moved?.Invoke(); }
+                await Task.WhenAll(Say(LookDrivers(), () => WindowsAnswered = true), Say(LookCard(), () => CardAnswered = true));
+            }
             DriversWhen = DateTime.Now;
         }
         finally { LookingDrivers = false; Changed?.Invoke(); }
@@ -84,50 +94,104 @@ internal static class Updates
     /// <summary>Cópia de segurança do Windows antes de trocar um driver.</summary>
     public static bool RestoreOn => Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore", "RPSessionInterval", null) is 1;
 
-    /// <summary>
-    /// Instala um driver do Windows Update, e só aquele. Quem roda como administrador é o PowerShell do Windows, com um roteiro fixo:
-    /// assim nenhum arquivo que outro programa possa trocar ganha esse poder. A volta é o ponto de restauração e o "Reverter driver" do Windows.
-    /// </summary>
-    public static async Task<bool> Install(DriverOffer d)
+    // Fila de drivers ------------------------------------------------------------------------
+    private static readonly List<DriverOffer> _wait = []; private static bool _cardWaits, _running;
+    private static readonly List<string> _round = [];
+    /// <summary>Só o andamento mudou: a tela troca o texto e a barra, sem montar tudo de novo.</summary>
+    public static event Action? Moved;
+    /// <summary>Quanto cada instalação andou, de 0 a 100. Nulo é "trabalhando, sem porcentagem".</summary>
+    public static readonly Dictionary<string, int?> Percent = [];
+    private static double _share;
+    public static bool Restart { get; private set; }
+    public static bool Running => _running;
+    private static bool Over(string k) => k != Installing && State.TryGetValue(k, out var s) && s.Ink != "Ink2";
+    /// <summary>Desta leva: quantos são, quantos terminaram, quantos deram certo, e o todo de 0 a 100.</summary>
+    public static (int Total, int Over, int Good, int Percent) Round =>
+        (_round.Count, _round.Count(Over), _round.Count(k => State.TryGetValue(k, out var s) && s.Ink == "Acc"), _round.Count == 0 ? 0 : (int)((_round.Count(Over) + (Installing is not null ? _share : 0)) * 100 / _round.Count));
+    public static bool Waiting(string key) => _running && (_wait.Exists(o => o.Offer.UpdateId == key) || key == CardKey && _cardWaits || _round.Contains(key) && !Over(key));
+
+    /// <summary>Põe na fila e começa. Clicar em outro driver durante a instalação só o deixa para depois.</summary>
+    public static void Enqueue(IEnumerable<DriverOffer> offers, bool card)
     {
-        if (Installing is not null || !Guid.TryParse(d.Offer.UpdateId, out var id) && !Machine.Sample || Winget.Refused("", d.Offer.Title) is not null) return false;
-        var key = d.Offer.UpdateId; Installing = key; State[key] = ("Esperando o seu Sim. Depois, baixa e instala", "Ink2"); Changed?.Invoke();
-        var (ok, text) = (false, "");
+        if (!_running) { _round.Clear(); Restart = false; }
+        void Add(string k) { _round.Remove(k); _round.Add(k); State[k] = ("Na fila", "Ink2"); }
+        foreach (var o in offers)
+        {
+            var k = o.Offer.UpdateId; if (Waiting(k) || State.TryGetValue(k, out var was) && was.Ink == "Acc") continue;
+            if (Winget.Refused("", o.Offer.Title) is { } no || !Machine.Sample && !Guid.TryParse(k, out _) && (no = "O Windows Update não identificou este driver") is not null) { State[k] = (no, "Warn"); continue; }
+            Add(k); _wait.Add(o);
+        }
+        if (card && !Waiting(CardKey)) { Add(CardKey); _cardWaits = true; }
+        Changed?.Invoke(); if (!_running && (_wait.Count > 0 || _cardWaits)) _ = Work();
+    }
+    private static async Task Work()
+    {
+        _running = true;
         try
         {
-            if (Machine.Sample) { await Task.Delay(1500); (ok, text) = (true, "Atualizado"); }
-            else
+            while (true)
             {
-                var script = $$"""
-                    $ErrorActionPreference='Stop'
-                    try { Checkpoint-Computer -Description 'Lastro: antes de atualizar um driver' -RestorePointType DEVICE_DRIVER_INSTALL -WarningAction SilentlyContinue } catch { }
-                    try {
-                      $s=New-Object -ComObject Microsoft.Update.Session; $s.ClientApplicationID='Lastro'
-                      $f=$s.CreateUpdateSearcher().Search("UpdateID='{{id}}' and Type='Driver' and IsInstalled=0").Updates
-                      if ($f.Count -ne 1) { exit 11 }
-                      $u=$f.Item(0); if (-not $u.EulaAccepted) { $u.AcceptEula() }
-                      $c=New-Object -ComObject Microsoft.Update.UpdateColl; [void]$c.Add($u)
-                      $b=$s.CreateUpdateDownloader(); $b.Updates=$c; if ($b.Download().ResultCode -ne 2) { exit 12 }
-                      $i=$s.CreateUpdateInstaller(); $i.Updates=$c; $r=$i.Install()
-                      if ($r.ResultCode -ne 2) { exit 13 }; if ($r.RebootRequired) { exit 10 }; exit 0
-                    } catch { exit 14 }
-                    """;
-                using var p = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"),
-                    "-NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand " + Convert.ToBase64String(Encoding.Unicode.GetBytes(script))) { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden });
-                await p!.WaitForExitAsync().WaitAsync(TimeSpan.FromMinutes(30));
-                (ok, text) = p.ExitCode switch
-                {
-                    0 => (true, "Atualizado"), 10 => (true, "Atualizado. Reinicie o PC para terminar"), 11 => (false, "O Windows Update não oferece mais este driver"), 12 => (false, "Não deu para baixar. Nada mudou"),
-                    13 => (false, "O Windows não conseguiu instalar e manteve o driver anterior"), _ => (false, $"Não atualizou. Código {p.ExitCode}"),
-                };
+                _share = 0;
+                if (_wait.Count > 0) { DriverOffer[] lot = [.. _wait]; _wait.Clear(); if (!await Install(lot)) { foreach (var o in _wait) State[o.Offer.UpdateId] = (Gone, "Warn"); _wait.Clear(); if (_cardWaits) (_cardWaits, State[CardKey]) = (false, (Gone, "Warn")); } }
+                else if (_cardWaits) { _cardWaits = false; if (!await InstallCard() && State[CardKey].Ink == "Ink2") State[CardKey] = ("Procure de novo antes de instalar", "Warn"); }
+                else break;
             }
         }
-        catch (System.ComponentModel.Win32Exception) { text = "Cancelado. Nada mudou"; }
-        catch (TimeoutException) { text = "Passou de 30 minutos. A instalação pode continuar por conta própria"; }
-        Installing = null; State[key] = (text, ok ? "Acc" : "Warn");
-        if (!Machine.Sample) Save(Memory with { Done = [new(DateTime.Now, key, d.For.Device, d.For.Version, d.Offer.Date?.ToString(Time.F("dd/MM/yyyy"), Time.Pt) ?? "nova", ok, text), .. Memory.Done.Take(199)] });
-        Changed?.Invoke();
-        return ok;
+        finally { _running = false; Installing = null; Percent.Clear(); Changed?.Invoke(); }
+    }
+    private const string Gone = "Cancelado. Nada mudou";
+
+    /// <summary>
+    /// Instala drivers do Windows Update, e só aqueles, com um único pedido de administrador. Quem roda como administrador é o PowerShell do Windows,
+    /// com um roteiro fixo: assim nenhum arquivo que outro programa possa trocar ganha esse poder. A volta é o ponto de restauração e o "Reverter driver" do Windows.
+    /// </summary>
+    /// <returns>Falso quando a pessoa disse Não ao pedido do Windows.</returns>
+    private static async Task<bool> Install(DriverOffer[] lot)
+    {
+        string K(int i) => lot[i].Offer.UpdateId;
+        var ended = new bool[lot.Length]; Installing = K(0); State[K(0)] = ("Esperando o seu Sim na janela do Windows", "Ink2"); Percent[K(0)] = null; Changed?.Invoke();
+        void End(int i, bool ok, string text)
+        {
+            if (ended[i]) return; ended[i] = true; var d = lot[i]; State[K(i)] = (text, ok ? "Acc" : "Warn"); Percent.Remove(K(i)); _share = 0;
+            if (Installing == K(i)) Installing = i + 1 < lot.Length ? K(i + 1) : null;
+            if (Installing is { } next) (State[next], Percent[next]) = (("Preparando", "Ink2"), null);
+            if (!Machine.Sample) Save(Memory with { Done = [new(DateTime.Now, K(i), d.For.Device, d.For.Version, d.Offer.Date?.ToString(Time.F("dd/MM/yyyy"), Time.Pt) ?? "nova", ok, text), .. Memory.Done.Take(199)] });
+            Changed?.Invoke();
+        }
+        void Rest(string text) { for (var i = 0; i < lot.Length; i++) End(i, false, text); }
+        void Take(string line)
+        {
+            if (DriverInstall.Read(line, lot.Length) is not { } s || ended[s.Index]) return;
+            if (s.Final) { Restart |= s.Restart; End(s.Index, s.Ok, s.Text); return; }
+            Installing = K(s.Index); _share = s.Share; State[K(s.Index)] = (s.Text, "Ink2"); Percent[K(s.Index)] = s.Percent; Moved?.Invoke();
+        }
+        if (Machine.Sample)
+        {
+            for (var i = 0; i < lot.Length; i++)
+                foreach (var l in new[] { "P" }.Concat(Enumerable.Range(0, 11).Select(x => $"B {x * 10}")).Concat(Enumerable.Range(0, 11).Select(x => $"I {x * 10}")).Append(i == 1 ? "F 10" : "F 0")) { await Task.Delay(120); Take($"{i} {l}"); }
+            return true;
+        }
+        try
+        {
+            var id = Guid.NewGuid();
+            using var pipe = new System.IO.Pipes.NamedPipeServerStream(DriverInstall.Name(id), System.IO.Pipes.PipeDirection.In, 1, System.IO.Pipes.PipeTransmissionMode.Byte, System.IO.Pipes.PipeOptions.Asynchronous);
+            var script = DriverInstall.Script([.. lot.Select(d => Guid.Parse(d.Offer.UpdateId))], id, RestoreOn);
+            using var p = await Task.Run(() => Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"),
+                "-NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand " + Convert.ToBase64String(Encoding.Unicode.GetBytes(script))) { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden }));
+            State[K(0)] = ("Preparando", "Ink2"); Moved?.Invoke();
+            using var stop = new CancellationTokenSource();
+            async Task Listen()
+            {
+                try { await pipe.WaitForConnectionAsync(stop.Token); using var r = new StreamReader(pipe); while (await r.ReadLineAsync(stop.Token) is { } line) Take(line); }
+                catch (Exception e) when (e is IOException or OperationCanceledException) { }
+            }
+            var heard = Listen();
+            try { await p!.WaitForExitAsync().WaitAsync(TimeSpan.FromMinutes(30 * lot.Length)); stop.CancelAfter(3000); await heard; Rest("O Windows não disse como terminou. Procure de novo para conferir"); }
+            catch (TimeoutException) { stop.Cancel(); await heard; Rest("Demorou demais. A instalação pode continuar por conta própria"); }
+            return true;
+        }
+        catch (System.ComponentModel.Win32Exception) { Rest(Gone); return false; }
+        catch (IOException) { Rest("Não deu para começar. Nada mudou"); return true; }
     }
 
     public const string CardKey = "nvidia";
@@ -135,14 +199,14 @@ internal static class Updates
     /// Baixa da NVIDIA e abre o instalador dela, sem janelas. Só roda com a assinatura da NVIDIA conferida, e o arquivo fica preso contra troca
     /// da conferência até o fim. O Windows mostra o nome da NVIDIA no pedido de administrador. O que vale como certo é a versão instalada, lida depois.
     /// </summary>
-    public static async Task<bool> InstallCard()
+    private static async Task<bool> InstallCard()
     {
         if (Installing is not null || Card is not { } c || c.File is null || Nvidia.FileOf(c.File) is not { } url || CardInstalled is not { } from || !Nvidia.Newer(c.Version, from)) return false;
-        Installing = CardKey; void Tell(string s) { State[CardKey] = (s, "Ink2"); Changed?.Invoke(); }
-        Tell("Baixando da NVIDIA"); var (ok, text) = (false, ""); DirectoryInfo? own = null;
+        Installing = CardKey; void Tell(string s, int? pct = null, double share = 0) { (State[CardKey], Percent[CardKey], _share) = ((s, "Ink2"), pct, share); Moved?.Invoke(); }
+        Tell("Baixando da NVIDIA"); Changed?.Invoke(); var (ok, text) = (false, ""); DirectoryInfo? own = null;
         try
         {
-            if (Machine.Sample) { await Task.Delay(1500); (ok, text, CardInstalled) = (true, "Atualizado", c.Version); return true; }
+            if (Machine.Sample) { for (var i = 0; i <= 100; i += 5) { Tell($"Baixando da NVIDIA, {i} %", i, i / 200.0); await Task.Delay(100); } (ok, text, CardInstalled) = (true, "Atualizado", c.Version); return true; }
             // Pasta só dele, criada agora: o instalador não encontra ali arquivo de mais ninguém
             own = Directory.CreateTempSubdirectory("Lastro-"); var file = Path.Combine(own.FullName, "driver-nvidia.exe");
             using (var http = new System.Net.Http.HttpClient(new System.Net.Http.HttpClientHandler { AllowAutoRedirect = false }) { Timeout = Timeout.InfiniteTimeSpan })
@@ -153,19 +217,19 @@ internal static class Updates
                 if (new DriveInfo(Path.GetPathRoot(file)!).AvailableFreeSpace < total * 4) { text = $"Falta espaço no disco do Windows. São precisos {total * 4 / 1e9:0} GB livres"; return false; }
                 await using var i = await r.Content.ReadAsStreamAsync(limit.Token); await using var o = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1 << 20);
                 var b = new byte[1 << 20]; long got = 0; var shown = -1; int n;
-                while ((n = await i.ReadAsync(b, limit.Token)) > 0) { await o.WriteAsync(b.AsMemory(0, n), limit.Token); got += n; var pct = (int)(got * 100 / total); if (pct != shown) Tell($"Baixando da NVIDIA, {shown = pct} %"); }
+                while ((n = await i.ReadAsync(b, limit.Token)) > 0) { await o.WriteAsync(b.AsMemory(0, n), limit.Token); got += n; var pct = (int)(got * 100 / total); if (pct != shown) Tell($"Baixando da NVIDIA, {shown = pct} %", pct, pct / 200.0); }
                 if (got != total) { text = "A internet caiu no meio. Nada mudou"; return false; }
             }
             using (var hold = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
-                Tell("Conferindo a assinatura da NVIDIA");
+                Tell("Conferindo a assinatura da NVIDIA", null, .5);
                 if (!await Task.Run(() => Signature.By(hold, file, "NVIDIA Corporation"))) { text = "O arquivo não tem a assinatura da NVIDIA. Foi apagado, e nada mudou"; return false; }
-                Tell("Instalando. A tela pode piscar por alguns minutos");
+                Tell("Instalando. A tela pode piscar por alguns minutos", null, .6);
                 using var p = Process.Start(new ProcessStartInfo(file, "-s -noreboot") { UseShellExecute = true, Verb = "runas" });
                 await p!.WaitForExitAsync().WaitAsync(TimeSpan.FromMinutes(30));
                 var now = await Task.Run(() => PresentDrivers.List().Where(d => d.Class.Equals("Display", StringComparison.OrdinalIgnoreCase) && d.Provider.Contains("NVIDIA", StringComparison.OrdinalIgnoreCase)).Select(d => Nvidia.FromWindows(d.Version)).FirstOrDefault(v => v is not null));
                 if (now is not null) CardInstalled = now;
-                (ok, text) = now == c.Version ? (true, p.ExitCode == 0 ? "Atualizado" : "Atualizado. Reinicie o PC para terminar") : (false, $"O instalador terminou com o código {p.ExitCode}, e a versão continua {now ?? "sem leitura"}. Reinicie o PC e confira");
+                Restart |= now == c.Version && p.ExitCode != 0; (ok, text) = now == c.Version ? (true, p.ExitCode == 0 ? "Atualizado" : "Atualizado. Reinicie o PC para terminar") : (false, $"O instalador terminou com o código {p.ExitCode}, e a versão continua {now ?? "sem leitura"}. Reinicie o PC e confira");
             }
         }
         catch (System.ComponentModel.Win32Exception) { text = "Cancelado. Nada mudou"; }
@@ -174,7 +238,7 @@ internal static class Updates
         finally
         {
             try { own?.Delete(true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-            Installing = null; State[CardKey] = (text, ok ? "Acc" : "Warn");
+            Installing = null; Percent.Remove(CardKey); State[CardKey] = (text, ok ? "Acc" : "Warn");
             if (!Machine.Sample) Save(Memory with { Done = [new(DateTime.Now, CardKey, "Driver da placa de vídeo", from, c.Version, ok, text), .. Memory.Done.Take(199)] });
             Changed?.Invoke();
         }
@@ -228,8 +292,8 @@ internal static class Updates
     /// <param name="terms">A pessoa leu e aceitou os termos deste programa.</param>
     public static async Task<bool> Install(ProgramUpdate p, bool terms = false)
     {
-        if (Installing is not null || !Winget.ValidId(p.Id) || Winget.Refused(p.Id, p.Name) is not null) return false;
-        Installing = p.Id; State[p.Id] = ("Baixando e instalando. O Windows pode pedir o seu Sim", "Ink2"); Changed?.Invoke();
+        if (Installing is not null || _running || !Winget.ValidId(p.Id) || Winget.Refused(p.Id, p.Name) is not null) return false;
+        Installing = p.Id; Percent[p.Id] = null; State[p.Id] = ("Baixando e instalando. O Windows pode pedir o seu Sim", "Ink2"); Changed?.Invoke();
         var (ok, text) = (false, "");
         try
         {
@@ -244,7 +308,7 @@ internal static class Updates
         }
         catch (System.ComponentModel.Win32Exception) { text = "O winget não está neste PC"; }
         catch (TimeoutException) { text = "Passou de 30 minutos. A instalação pode continuar por conta própria"; }
-        Installing = null; State[p.Id] = (text, ok ? "Acc" : "Warn");
+        Installing = null; Percent.Remove(p.Id); State[p.Id] = (text, ok ? "Acc" : "Warn");
         if (!Machine.Sample) Save(Memory with { Done = [new(DateTime.Now, p.Id, p.Name, p.Installed, p.Available, ok, text), .. Memory.Done.Take(199)] });
         Changed?.Invoke();
         return ok;
