@@ -301,7 +301,7 @@ internal sealed class UpdatesHome : SimplePage
         _title.Text = Updates.Looking ? "Procurando versões novas" : Updates.NeedsTerms ? "Falta você aceitar os termos do catálogo" : Updates.ProgramsWhy is not null ? "Não deu para procurar" : Updates.Programs is null ? "Veja se há programas para atualizar" : left == 0 ? "Nenhum programa para atualizar" : left == 1 ? "1 programa tem versão nova" : $"{left} programas têm versão nova";
         _sub.Text = Updates.Looking ? "Costuma levar menos de 1 minuto." : Updates.NeedsTerms ? "O catálogo é da Microsoft. Os termos estão em aka.ms/microsoft-store-terms-of-transaction." : Updates.ProgramsWhy is { } w ? w + "." :
             Updates.When is { } t ? $"Procurei às {t:HH:mm} no catálogo oficial do winget, da Microsoft. Programas de fora dele não aparecem.{(Updates.Unread > 0 ? $" {Updates.Unread} não deram para ler." : "")}" : "Procurar usa a internet. Nada é instalado sem você clicar.";
-        (_look.IsEnabled, _every.IsEnabled) = (!busy, !busy); if (l.Length == 0) _look.SetResourceReference(StyleProperty, "Main"); else _look.ClearValue(StyleProperty); _every.Visibility = left > 1 ? Visibility.Visible : Visibility.Collapsed;
+        (_look.IsEnabled, _every.IsEnabled) = (!busy, !busy); if (l.Length == 0) _look.SetResourceReference(StyleProperty, "Main"); else _look.SetResourceReference(StyleProperty, typeof(System.Windows.Controls.Button)); _every.Visibility = left > 1 ? Visibility.Visible : Visibility.Collapsed;
         _list.Children.Clear();
         // Antes da primeira procura, a tela conta o que vai acontecer em vez de ficar vazia
         if (Updates.Programs is null && !Updates.Looking && !Updates.NeedsTerms && Updates.ProgramsWhy is null)

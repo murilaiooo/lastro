@@ -2298,7 +2298,7 @@ PowerButtonTimestamp
 Prazo do histórico de destinos	Destination history retention
 Precisa da rede por aplicativo ligada	Needs network per app turned on
 Precisa de atenção	Needs attention
-Precisam de você	Need you
+Precisam de você	Need your attention
 PrecisionX_x64	
 Preparando	Getting ready
 Preparando o pareamento	Getting the pairing ready
@@ -3438,5 +3438,7 @@ yyyy-MM-dd HH:mm:ss
 Últimos 512 quadros	Last 512 frames
 Últimos 7 dias	Last 7 days
 Útil	Useful
+– pelo Lastro	– by Lastro
+– pelo firmware	– by the firmware
 – sem leitura	– no reading
 ●  no gráfico	●  shown

@@ -28,6 +28,7 @@ internal sealed partial class NetworkPage
         (_noteTitle.Text, _note.Text) = !d.On && d.SinceUtcMs is null
             ? ("Histórico de destinos desligado", "Ligado, guarda para quais domínios cada programa falou (exemplo.com.br), com os bytes por hora. Só neste PC. Nunca o endereço, a página, o conteúdo ou senha. Prazo, exclusão por aplicativo e apagar ficam em Configurações, Gravação.")
             : !d.On ? ("Histórico de destinos desligado", "O que já foi gravado continua aqui até o prazo. Nada novo é guardado.")
+            : d.Why == "Ligando" ? d.Rows.Length > 0 ? ("", "") : ("Ligando", "Os primeiros aparecem em até um minuto de uso da rede.")
             : d.Why is { } why ? ("Destinos indisponíveis", why + ". O resto da rede continua sendo medido.")
             : d.Rows.Length == 0 ? ("Sem destinos neste intervalo", d.SinceUtcMs is { } since ? $"O histórico começa em {Day(since)}." : "Os primeiros aparecem em até um minuto de uso da rede.")
             : ("", "");

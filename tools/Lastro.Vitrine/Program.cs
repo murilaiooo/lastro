@@ -181,6 +181,11 @@ sealed class Sim(Store s)
 
     // As mesmas pessoas inventadas, para a página em inglês
     private static readonly bool English = Environment.GetEnvironmentVariable("LASTRO_IDIOMA") == "en";
+    private static string Domain(string d) => !English ? d : d switch
+    {
+        "noticias.example" => "news.example", "loja.example" => "shop.example", "musica.example" => "music.example", "conversa.example" => "chat.example",
+        "nuvem.example" => "cloud.example", "atualizacoes.example" => "updates.example", "partidas.example" => "matches.example", _ => d,
+    };
     private static string Name(string n) => !English ? n : n switch
     {
         "Navegador" => "Browser", "Editor de código" => "Code editor", "Editor de vídeo" => "Video editor", "Planilhas" => "Spreadsheets", "Bate-papo" => "Chat", "Player de música" => "Music player",
@@ -233,7 +238,7 @@ sealed class Sim(Store s)
             s.AddNet(t, new(ms, 10_000, 0, _slotRx, _slotTx, 0, 0, []), 0, 0, net.ToDictionary(x => x.Id, x => (x.Rx * 97 / 100, x.Tx * 97 / 100)));
             if (n % 150 == 0 && _end - utc < 30 * 86_400_000L)
                 foreach (var (app, dom, w) in new[] { ("Navegador", "videos.example", .55), ("Navegador", "noticias.example", .1), ("Navegador", "loja.example", .06), ("Player de música", "musica.example", 1), ("Bate-papo", "conversa.example", 1), ("Cópia na nuvem", "nuvem.example", 1), ("Serviços do Windows", "atualizacoes.example", .9), ("Jogo de corrida", "partidas.example", 1) })
-                    if (net.FirstOrDefault(x => x.Id == _a[app]) is { Id: > 0 } x) s.AddDest(utc / 3_600_000 * 3_600_000, x.Id, dom, 0, (long)(x.Rx * 30 * w), (long)(x.Tx * 30 * w));
+                    if (net.FirstOrDefault(x => x.Id == _a[app]) is { Id: > 0 } x) s.AddDest(utc / 3_600_000 * 3_600_000, x.Id, Domain(dom), 0, (long)(x.Rx * 30 * w), (long)(x.Tx * 30 * w));
         }
         s.Add(Boot, Engine.Add(smp));
         if (history && _end - utc < 9 * 86_400_000L)

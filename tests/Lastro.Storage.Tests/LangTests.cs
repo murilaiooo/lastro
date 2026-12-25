@@ -27,6 +27,7 @@ public sealed class LangTests
     [InlineData("Baixando 73.0 Mbps, enviando 0.7 Mbps · agora", "Downloading 73.0 Mbps, uploading 0.7 Mbps · now")]
     [InlineData("Placa de vídeo  59 °C", "Graphics card  59 °C")]
     [InlineData("Perfil 1: vazio", "Profile 1: empty")]
+    [InlineData("Uso  88 %", "Usage  88%")]
     [InlineData("78 %. Dura cerca de 4 h 59, segundo o Windows", "78%. Lasts about 4 h 59, according to Windows")]
     [InlineData("Upload  0.37 Mbps  pico 0.58", "Upload  0.37 Mbps  peak 0.58")]
     [InlineData("Fri, Dec 25, 07:28 a 08:27", "Fri, Dec 25, 07:28 to 08:27")]

@@ -95,7 +95,7 @@ public static class Lang
     /// <summary>Começa como um número, com sinal ou não.</summary>
     private static bool Counts(string s) => s.TrimStart(' ', '<', '−', '-', '+', '≈').FirstOrDefault() is >= '0' and <= '9';
     private static readonly Regex Named = new(@"^(\p{L}[\p{L}\d .-]*?)( +[−-]?\d[\d.,]*(?: ?(?:%|°C|°F|[A-Za-z]{1,4}(?:/s)?))?)$", RegexOptions.CultureInvariant);
-    private static string? Label(string text) => Named.Match(text) is { Success: true } n && n.Groups[1].Length > 3 && !_led.Contains(n.Groups[1].Value) && Known(n.Groups[1].Value) is { } label ? label + n.Groups[2].Value : null;
+    private static string? Label(string text) => Named.Match(text) is { Success: true } n && (n.Groups[1].Length > 3 || char.IsUpper(text[0])) && !_led.Contains(n.Groups[1].Value) && Known(n.Groups[1].Value) is { } label ? label + n.Groups[2].Value : null;
     private static string? Known(string word) => _exact.TryGetValue(word, out var e) ? e : _exact.TryGetValue(Turn(word), out var o) ? Turn(o) : null;
     private static string? Find(string text, int depth)
     {
