@@ -48,7 +48,20 @@ internal static class Work
         return code;
     }
 
+    /// <summary>Uma instalação por vez neste PC. Duas ao mesmo tempo mexeriam nas mesmas pastas e no mesmo serviço.</summary>
     public static int Run(Order o, Action<string> say)
+    {
+        using var one = new Mutex(false, @"Global\Lastro.Instalacao"); var mine = false;
+        try
+        {
+            try { mine = one.WaitOne(0); } catch (AbandonedMutexException) { mine = true; }
+            if (!mine) { say("@erro|Já há uma instalação em andamento."); return 1; }
+            return Alone(o, say);
+        }
+        finally { if (mine) one.ReleaseMutex(); }
+    }
+
+    private static int Alone(Order o, Action<string> say)
     {
         string? folder = null;
         try

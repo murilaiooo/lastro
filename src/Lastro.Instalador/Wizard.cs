@@ -151,13 +151,21 @@ internal sealed class Wizard : Window
 
     private void Done()
     {
-        _sea.Level = _order.Remove ? .12 : .4; _sea.Rush = 1;
+        _sea.Level = _order.Remove ? .12 : .4; _sea.Rush = 1; if (!_shots) Redraw();
         var notes = new StackPanel { Margin = new Thickness(0, 14, 0, 0) }; foreach (var x in _notes.Take(3)) notes.Children.Add(Text(x, 14, _order.Remove ? Soft : Warn, 6));
         if (_order.Remove) { var bye = Primary("Fechar", Close); Show(Stack(Mark(), Text("O Lastro saiu deste PC", 36, Ink, 18, bold: true), Text("Obrigado por testar. Se algo não funcionou, conte na página do projeto para ser arrumado.", 15, Soft, 6), notes), Row(bye), bye); return; }
         if (_update && _notes.Count == 0) { Open(); Close(); return; }
         var go = Primary("Abrir o Lastro", () => { Open(); Close(); });
         Show(Stack(Mark(), Text("Tudo pronto", 44, Ink, 18, bold: true), Text("O Lastro já está medindo este PC. Os gráficos começam vazios e vão se enchendo com o tempo.", 17, Soft, 4), notes), Row(go, Quiet("Fechar", Close)), go);
     }
+    /// <summary>Pede ao Windows para reler os ícones do Lastro: ele guarda a imagem antiga pelo caminho do arquivo.</summary>
+    private static void Redraw()
+    {
+        foreach (var f in new[] { System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Lastro", "Lastro.exe"), System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Lastro", "Lastro.Agent.exe"), System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "Lastro.lnk") }) SHChangeNotify(0x2000, 0x1005, f, IntPtr.Zero);
+        SHChangeNotify(0x08000000, 0x1000, null, IntPtr.Zero);
+    }
+    [System.Runtime.InteropServices.DllImport("shell32", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] private static extern void SHChangeNotify(int what, uint how, string? item, IntPtr other);
+
     private void Failed(string title, string why)
     {
         _sea.Level = -.02; _sea.Rush = .6;

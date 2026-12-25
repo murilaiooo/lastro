@@ -77,6 +77,8 @@ internal sealed class MainWindow : Window
         (_pipe, _livePipe) = (pipe, PipeClient.FromArgs(args));
         (Title, MinWidth, MinHeight, Width, Height) = ("Lastro", Math.Min(750, SystemParameters.WorkArea.Width), Math.Min(500, SystemParameters.WorkArea.Height), Math.Min(1440, SystemParameters.WorkArea.Width * .9), Math.Min(920, SystemParameters.WorkArea.Height * .92));
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        // A janela entrega o próprio ícone: o Windows guarda o do programa e continuaria mostrando o antigo depois de atualizar
+        Icon = System.Windows.Media.Imaging.BitmapFrame.Create(new Uri("pack://application:,,,/Lastro;component/lastro.ico"));
         UseLayoutRounding = true;
         SetResourceReference(BackgroundProperty, "Back");
         WindowChrome.SetWindowChrome(this, new() { CaptionHeight = 40, GlassFrameThickness = new(0, 0, 0, 1), ResizeBorderThickness = new(6), UseAeroCaptionButtons = false });

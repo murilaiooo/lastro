@@ -47,11 +47,12 @@ $p = Start-Process $Velha -ArgumentList '--silencioso', '--ventoinhas' -Wait -Pa
 Confere ($p.ExitCode -eq 0 -and (Versao) -eq $de) "a $de está instalada"
 
 Write-Host 'Fechar por completo e abrir de novo'
-Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32", CharSet = CharSet.Unicode)] public static extern System.IntPtr FindWindowW(string c, string n); [DllImport("user32")] public static extern bool PostMessageW(System.IntPtr h, int m, System.IntPtr w, System.IntPtr l);'
+Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32", CharSet = CharSet.Unicode)] public static extern System.IntPtr FindWindowW(string c, string n); [DllImport("user32")] public static extern bool PostMessageW(System.IntPtr h, int m, System.IntPtr w, System.IntPtr l); [DllImport("user32")] public static extern System.IntPtr SendMessageW(System.IntPtr h, int m, System.IntPtr w, System.IntPtr l);'
 Add-Type -AssemblyName System.Windows.Forms
 function Aberto([string]$N) { @(Get-Process $N -ErrorAction SilentlyContinue).Count -gt 0 }
 Start-Process $exe; Start-Process "$programa\Lastro.Agent.exe"; Start-Sleep 12
 Confere ((Aberto 'Lastro') -and (Aberto 'Lastro.Agent')) 'janela e ícone abertos'
+$jan = @(Get-Process Lastro)[0].MainWindowHandle; Confere ($jan -ne 0 -and [W.U]::SendMessageW($jan, 0x7F, [IntPtr]1, [IntPtr]::Zero) -ne [IntPtr]::Zero) 'a janela entrega o próprio ícone à barra de tarefas'
 $h = [W.U]::FindWindowW('LastroAgente', 'Lastro')
 # Botão direito no ícone, última linha do menu, Sim
 [W.U]::PostMessageW($h, 32769, [IntPtr]::Zero, [IntPtr]0x205) | Out-Null; Start-Sleep 2
@@ -116,6 +117,10 @@ Confere ($null -ne (Espera { (Get-Service Lastro).Status -eq 'Running' -and (Abe
 Confere ($null -ne (Espera { Aberto 'Lastro' } 30)) 'e o Lastro abriu de novo sozinho'
 Confere ((Get-ItemProperty 'HKLM:\SOFTWARE\Lastro').ControleVentoinhas -eq 1) 'a escolha das ventoinhas continuou'
 Confere ((Pede '--versao-nova').Texto -like '*é a mais nova*') 'e não oferece a mesma versão de novo'
+# Duas instalações ao mesmo tempo: a segunda desiste sem mexer em nada
+$vez = [Threading.Mutex]::new($false, 'Global\Lastro.Instalacao'); $minha = $vez.WaitOne(0); $pid0 = (Get-Process Lastro.Service)[0].Id
+$p = Start-Process $Nova -ArgumentList '--silencioso', '--ventoinhas' -Wait -PassThru; if ($minha) { $vez.ReleaseMutex() }; $vez.Dispose()
+Confere ($minha -and $p.ExitCode -ne 0 -and (Get-Process Lastro.Service)[0].Id -eq $pid0) 'uma segunda instalação ao mesmo tempo é recusada, e o gravador nem para'
 # Parar o trabalho enquanto ele espera um pedido ficaria preso: ele sai sozinho com este
 try { Invoke-WebRequest 'http://localhost:8765/fim' -UseBasicParsing -TimeoutSec 5 | Out-Null } catch { }
 Wait-Job $servidor -Timeout 10 | Out-Null; Remove-Job $servidor -Force
