@@ -488,7 +488,7 @@ Cancelado	Canceled
 Cancelado.	Canceled.
 Cancelado. Nada foi instalado	Canceled. Nothing was installed
 Cancelado. Nada mudou	Canceled. Nothing changed
-Cancelando	Cancelling
+Cancelando	Canceling
 Cancelar	Cancel
 Cancelar a calibração	Cancel calibration
 Cancelar configuração	Cancel setup
@@ -1412,7 +1412,7 @@ Main
 Maior	Higher
 Maior · 	Highest · 
 Maior · {0}	Highest · {0}
-Maiores trechos	Largest folders
+Maiores trechos	Busiest times
 Mais	More
 Mais CPU nos 2 min finais: {0}	Most CPU in the final 2 min: {0}
 Mais ajustes	More settings
@@ -1876,7 +1876,7 @@ O controlador de luz não respondeu	The light controller did not respond
 O controlador de luz não respondeu. Nada mudou	The light controller did not respond. Nothing changed
 O controlador de luz respondeu de um jeito desconhecido	The light controller replied in an unknown way
 O controlador de luz respondeu de um jeito desconhecido. Nada mudou	The light controller replied in an unknown way. Nothing changed
-O controle copiado não está sob comando	The followed control is not under command
+O controle copiado não está sob comando	The followed fan is not being controlled
 O controle copiado não existe neste PC.	The followed control does not exist in this PC.
 O controle copiado: {0}	The followed control: {0}
 O controle das ventoinhas usa este programa. Antes, volte as ventoinhas ao automático	Fan control uses this program. First, return the fans to automatic
