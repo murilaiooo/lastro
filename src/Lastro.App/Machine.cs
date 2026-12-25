@@ -187,7 +187,7 @@ internal static class Samples
         [new("Encaixe 1", 8192, "DDR5", "Memória Exemplo", "KIT-5200", 5200, 5200, 1.1), new("Encaixe 2", 8192, "DDR5", "Memória Exemplo", "KIT-5200", 5200, 5200, 1.1)]),
         [new("Vídeo Integrado Exemplo", "32.0.101.10", 0.1, null, null, null, null, null, null)], ["AES", "AVX", "AVX2", "FMA"]);
     public static readonly (string Title, double? Value)[] Volts = [("Linha de 12 V", 12.1), ("Linha de 5 V", 5.03), ("Linha de 3,3 V", 3.32), ("Núcleos do processador", 1.12), ("Controlador de memória (SoC)", 1.2), ("Memória", null)];
-    public static readonly (string Letter, string Label, long Free, long Size)[] Volumes = [("C:", "Sistema", 374_000_000_000, 999_000_000_000), ("D:", "Jogos", 821_000_000_000, 1_999_000_000_000), ("E:", "Arquivos", 1_989_000_000_000, 3_999_000_000_000)];
+    public static (string Letter, string Label, long Free, long Size)[] Volumes => [("C:", Lang.English ? "System" : "Sistema", 374_000_000_000, 999_000_000_000), ("D:", Lang.English ? "Games" : "Jogos", 821_000_000_000, 1_999_000_000_000), ("E:", Lang.English ? "Files" : "Arquivos", 1_989_000_000_000, 3_999_000_000_000)];
     public static readonly DiskState[] Disks =
     [
         new("SSD Exemplo 1 TB", 1e12, true, false, new(false, 4210, 0, 0, 0, 0)), new("HD Exemplo 2 TB", 2e12, true, false, new(false, 18_300, 0, 0, 0, 0)),

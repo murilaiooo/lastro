@@ -126,7 +126,7 @@ internal static partial class Program
     /// <summary>Ctrl+Shift+F10 liga e desliga o overlay, também no meio do jogo. A escolha fica gravada.</summary>
     private static void ToggleOverlay()
     {
-        var p = UserPrefs.Refresh();
+        var p = Prefs();
         var on = !p.OverlayNow.On;
         UserPrefs.Save(p with { Overlay = p.OverlayNow with { On = on } });
         _tip = on ? "Lastro: overlay ligado" : "Lastro: overlay desligado";
@@ -136,7 +136,7 @@ internal static partial class Program
     /// <summary>Começa ou para a medição de benchmark. O overlay mostra o tempo; o resultado vem numa notificação.</summary>
     private static void ToggleBench()
     {
-        var seconds = UserPrefs.Refresh().OverlayNow.BenchSeconds;
+        var seconds = Prefs().OverlayNow.BenchSeconds;
         _ = Task.Run(async () =>
         {
             try
@@ -165,10 +165,10 @@ internal static partial class Program
             {
                 Names.Forget(); // o serviço pode ter reiniciado: manda tudo de novo
                 (_live, _heat) = (null, null);
-                PublishTemperatures(UserPrefs.Refresh(), null);
+                PublishTemperatures(Prefs(), null);
                 _problem = true;
                 _tip = "Lastro: o gravador não está respondendo";
-                if (UserPrefs.Refresh().StoppedNotice && Environment.TickCount64 - _lastOk > 30 * 60_000 && Environment.TickCount64 - _lastDeadNotice > 86_400_000 && !state.FullScreen)
+                if (Prefs().StoppedNotice && Environment.TickCount64 - _lastOk > 30 * 60_000 && Environment.TickCount64 - _lastDeadNotice > 86_400_000 && !state.FullScreen)
                 {
                     _lastDeadNotice = Environment.TickCount64;
                     Tray(1, "O gravador está parado", "O Lastro não grava nada há 30 minutos.");
@@ -208,7 +208,7 @@ internal static partial class Program
             while (Names.Scan() is { Length: > 0 } l) { await _pipe.AskAsync<bool>(Op.AgentIdentity, new AgentIdentity(l)); Names.Sent(l); }
         }
         _live = await _pipe.AskAsync<LiveReply>(Op.Live);
-        var prefs = UserPrefs.Refresh();
+        var prefs = Prefs();
         await Overlay(prefs);
         _tip = prefs.Tray switch
         {
@@ -334,7 +334,7 @@ internal static partial class Program
     private static void Menu()
     {
         var m = CreatePopupMenu();
-        void Text(string s) => AppendMenuW(m, 3, 0, s); // só leitura
+        void Text(string s) => Item(m, 3, 0, s); // só leitura
         if (_problem) Text("O gravador não está respondendo");
         else if (_paused) Text("Coleta pausada");
         else if (_live is { CpuW: { } c, GpuW: { } g } l)
@@ -342,10 +342,10 @@ internal static partial class Program
             Text($"{c + g:0} W em CPU e GPU");
             Text($"GPU {TemperatureDisplay.Format(l.GpuC, UserPrefs.Now.Fahrenheit)} · ↓ {l.RxMbit:0.0} Mbit/s");
         }
-        AppendMenuW(m, 0x800, 0, null);
-        if (_pending is not null) AppendMenuW(m, 0, 4, "Responder: o que você viu na queda?");
-        AppendMenuW(m, 0, 1, "Abrir o Lastro");
-        AppendMenuW(m, 0, 6, "Temperaturas e ícones da bandeja");
+        Item(m, 0x800, 0, null);
+        if (_pending is not null) Item(m, 0, 4, "Responder: o que você viu na queda?");
+        Item(m, 0, 1, "Abrir o Lastro");
+        Item(m, 0, 6, "Temperaturas e ícones da bandeja");
         // Só perfis que a pessoa já ativou na tela: ali ela viu o que cada um comanda
         var ready = _problem || _heat is not { Control: null } ? [] : _profiles.Where(r => r.ApprovedUtcMs is not null).GroupBy(r => r.Profile).Select(g => g.MaxBy(r => r.Revision)!).OrderBy(r => r.Name).Take(20).ToArray();
         if (ready.Length > 0)
@@ -354,14 +354,14 @@ internal static partial class Program
             for (var i = 0; i < ready.Length; i++)
             {
                 var r = ready[i];
-                AppendMenuW(sub, r.Active ? 8 : 0, 100 + i, r.Name.Replace("&", "&&"));
+                Item(sub, r.Active ? 8 : 0, 100 + i, r.Name.Replace("&", "&&"));
             }
-            AppendMenuW(m, 0x10, sub, "Perfil das ventoinhas");
+            Item(m, 0x10, sub, "Perfil das ventoinhas");
         }
-        if (_heat?.Controls.Any(x => x.Mode is Lastro.Core.Thermal.ChannelState.Manual or Lastro.Core.Thermal.ChannelState.Curve or Lastro.Core.Thermal.ChannelState.Armed or Lastro.Core.Thermal.ChannelState.Fault) == true) AppendMenuW(m, 0, 5, "Devolver as ventoinhas ao firmware");
-        AppendMenuW(m, _problem ? 3 : 0, 2, _paused ? "Voltar a gravar" : "Pausar por 1 h");
-        AppendMenuW(m, 0x800, 0, null);
-        AppendMenuW(m, 0, 3, "Fechar o Lastro por completo");
+        if (_heat?.Controls.Any(x => x.Mode is Lastro.Core.Thermal.ChannelState.Manual or Lastro.Core.Thermal.ChannelState.Curve or Lastro.Core.Thermal.ChannelState.Armed or Lastro.Core.Thermal.ChannelState.Fault) == true) Item(m, 0, 5, "Devolver as ventoinhas ao firmware");
+        Item(m, _problem ? 3 : 0, 2, _paused ? "Voltar a gravar" : "Pausar por 1 h");
+        Item(m, 0x800, 0, null);
+        Item(m, 0, 3, "Fechar o Lastro por completo");
         SetMenuDefaultItem(m, 1, 0);
         GetCursorPos(out var p);
         SetForegroundWindow(_hwnd);
@@ -389,7 +389,7 @@ internal static partial class Program
     private static void Quit()
     {
         if (_leaving) return;
-        if (MessageBoxW(_hwnd, "As ventoinhas voltam para o controle automático da placa, e o Lastro para de gravar.\n\nEle volta quando você abrir o Lastro ou entrar no Windows de novo.\n\nFechar agora?", "Fechar o Lastro por completo", 0x4 | 0x20 | 0x10000) != 6) return;
+        if (MessageBoxW(_hwnd, Lang.Show("As ventoinhas voltam para o controle automático da placa, e o Lastro para de gravar.\n\nEle volta quando você abrir o Lastro ou entrar no Windows de novo.\n\nFechar agora?"), Lang.Show("Fechar o Lastro por completo"), 0x4 | 0x20 | 0x10000) != 6) return;
         _leaving = true;
         _ = Task.Run(async () =>
         {
@@ -425,7 +425,7 @@ internal static partial class Program
 
     private static void Tray(int action, string? title = null, string? text = null)
     {
-        var d = new NotifyData { Size = Marshal.SizeOf<NotifyData>(), Hwnd = _hwnd, Id = 1, Flags = 1 | 2 | 4, Message = WmTray, Icon = (_paused || _problem) && _iconPaused != 0 ? _iconPaused : _icon, Tip = _tip, Info = text ?? "", Title = title ?? "" };
+        var d = new NotifyData { Size = Marshal.SizeOf<NotifyData>(), Hwnd = _hwnd, Id = 1, Flags = 1 | 2 | 4, Message = WmTray, Icon = (_paused || _problem) && _iconPaused != 0 ? _iconPaused : _icon, Tip = Lang.Show(_tip), Info = Lang.Show(text), Title = Lang.Show(title) };
         if (title is not null) d.Flags |= 0x10;
         Shell_NotifyIconW(action, ref d);
     }
@@ -478,6 +478,8 @@ internal static partial class Program
     [DllImport("user32")] private static extern bool GetMonitorInfoW(nint m, ref MonitorInfo i);
     [DllImport("user32")] private static extern nint CreatePopupMenu();
     [DllImport("user32", CharSet = CharSet.Unicode)] private static extern bool AppendMenuW(nint m, int flags, nint id, string? s);
+    private static UserPrefs Prefs() { var p = UserPrefs.Refresh(); Lang.Follow(p.Language); return p; }
+    private static void Item(nint m, int flags, nint id, string? s) => AppendMenuW(m, flags, id, s is null ? null : Lang.Show(s));
     [DllImport("user32")] private static extern bool SetMenuDefaultItem(nint m, int item, int byPos);
     [DllImport("user32")] private static extern bool DestroyMenu(nint m);
     [DllImport("user32")] private static extern bool GetCursorPos(out Point p);

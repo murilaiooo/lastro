@@ -69,7 +69,7 @@ internal sealed partial class SessionsPage : Page
         if (start is { } o) l.Add(new(o, Math.Min(now, v.To), v.To >= now - 60_000 ? "Ligado agora" : "Continua depois do período", "Acc", true));
         _all = [.. l.Where(s => s.To > v.From)];
         _note.Text = "Cada vez que o PC ficou ligado, do início ao desligamento";
-        _table.Show(Cols, _all.Select(s => new Row(s.From, new(Time.Local(s.From).ToString("ddd, d MMM, HH:mm", Time.Pt), s.From, "Ink"), new(s.Open ? "–" : Time.Local(s.To).ToString("ddd, d MMM, HH:mm", Time.Pt), s.To), new(Time.Ms(s.To - s.From), s.To - s.From), new(s.End, s.End, s.Ink))), 0);
+        _table.Show(Cols, _all.Select(s => new Row(s.From, new(Time.Local(s.From).ToString(Time.F("ddd, d MMM, HH:mm"), Time.Pt), s.From, "Ink"), new(s.Open ? "–" : Time.Local(s.To).ToString(Time.F("ddd, d MMM, HH:mm"), Time.Pt), s.To), new(Time.Ms(s.To - s.From), s.To - s.From), new(s.End, s.End, s.Ink))), 0);
         Side();
     }
 
@@ -110,7 +110,7 @@ internal sealed partial class SessionsPage : Page
         var q = new RangeRequest(s.From, s.To);
         if (!await W.Ask(async p => { sum = await p.AskAsync<SummaryReply>(Op.Summary, q); apps = await p.AskAsync<AppRow[]>(Op.Apps, q); }) || seq != _seq) return;
         _side.Children.Clear();
-        _side.Children.Add(Ui.Head(Time.Local(s.From).ToString("d 'de' MMMM, HH:mm", Time.Pt)));
+        _side.Children.Add(Ui.Head(Time.Local(s.From).ToString(Time.F("d 'de' MMMM, HH:mm"), Time.Pt)));
         _side.Children.Add(Ui.Text(s.End, 12.5, ink: s.Ink, margin: new(0, 2, 0, 12)));
         _side.Children.Add(Ui.Rule());
         Add("Duração", Time.Ms(s.To - s.From));
@@ -154,7 +154,7 @@ internal sealed partial class SessionsPage : Page
     {
         _side.Children.Clear();
         _side.Children.Add(Ui.Head(g.Name));
-        _side.Children.Add(Ui.Text($"{Time.Local(g.FromUtcMs).ToString("ddd, d MMM, HH:mm", Time.Pt)} a {Time.Local(g.ToUtcMs):HH:mm}", 12.5, ink: "Ink2", margin: new(0, 2, 0, 12)));
+        _side.Children.Add(Ui.Text($"{Time.Local(g.FromUtcMs).ToString(Time.F("ddd, d MMM, HH:mm"), Time.Pt)} a {Time.Local(g.ToUtcMs):HH:mm}", 12.5, ink: "Ink2", margin: new(0, 2, 0, 12)));
         _side.Children.Add(Ui.Rule());
         Add("Em primeiro plano", Time.Ms(g.PlayedMs));
         if (g.AvgFps is { } fps)

@@ -8,7 +8,11 @@ namespace Lastro.App;
 
 internal static class Time
 {
-    public static readonly CultureInfo Pt = CultureInfo.GetCultureInfo("pt-BR");
+    public static CultureInfo Pt => Lang.Culture;
+    /// <summary>O formato de data no idioma da tela: dia antes do mês em português, mês antes do dia em inglês.</summary>
+    public static string F(string format) => !Lang.English ? format : format.Replace("dd/MM", "MM/dd").Replace("d 'de' MMMM", "MMMM d").Replace("d MMM yyyy", "MMM d, yyyy").Replace("ddd d", "ddd d").Replace("d MMM", "MMM d");
+    /// <summary>Número digitado: aceita vírgula ou ponto.</summary>
+    public static bool Read(string s, out double v) => double.TryParse(s.Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out v);
     /// <summary>Meia-noite local de uma data fixa. Todo pixel da régua é um número inteiro de passos a partir daqui.</summary>
     public static readonly DateTime Origin = new(2020, 1, 1);
 
@@ -45,10 +49,11 @@ internal static class Program
             instance = new(dev);
         }
         using var one = instance;
+        if (shot) { var seen = new HashSet<string>(); Lang.Missed = t => { if (seen.Add(t)) try { System.IO.File.AppendAllText(System.IO.Path.Combine(args[captureIndex + 1], "sem-ingles.txt"), t.Replace("\n", "\\n") + "\n"); } catch (System.IO.IOException) { } }; }
         if (instance is { First: false }) { Environment.ExitCode = instance.Send(action); return; }
         if (action.Kind != WindowAction.Show) { Environment.ExitCode = 1; return; }
-        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Time.Pt;
-        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("pt-BR")));
+        UserPrefs.Refresh(); Speech.Follow(); Speech.Start(); CultureInfo.CurrentUICulture = Time.Pt;
+        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(Time.Pt.Name)));
         var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
         app.DispatcherUnhandledException += (_, e) =>
         {
@@ -58,7 +63,6 @@ internal static class Program
             e.Handled = true;
         };
         app.Resources.MergedDictionaries.Add((ResourceDictionary)Application.LoadComponent(new("/Lastro;component/Theme.xaml", UriKind.Relative)));
-        UserPrefs.Refresh();
         if (args.Contains("--escuro") || args.Contains("--claro")) Theme.Apply(app, args.Contains("--escuro")); else Theme.Apply();
         var w = new MainWindow(PipeClient.FromArgs(args), args);
         if (instance is not null)

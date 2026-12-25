@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -22,6 +22,9 @@
     <ProjectReference Include="..\..\src\Lastro.Storage\Lastro.Storage.csproj" />
     <ProjectReference Include="..\..\src\Lastro.Contracts\Lastro.Contracts.csproj" />
     <ProjectReference Include="..\..\src\Lastro.Sources\Lastro.Sources.csproj" />
+    <!-- O leitor de C# que já vem no SDK: nenhum pacote novo -->
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(NetCoreRoot)sdk\$(NETCoreSdkVersion)\Roslyn\bincore\Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(NetCoreRoot)sdk\$(NETCoreSdkVersion)\Roslyn\bincore\Microsoft.CodeAnalysis.CSharp.dll" />
     <Compile Include="..\..\src\Lastro.Service\ThermalHost.cs" Link="ThermalHost.cs" />
   </ItemGroup>
 

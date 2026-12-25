@@ -1,6 +1,6 @@
 # Grava as telas da página do projeto num Windows descartável deste PC, com dados inventados, e monta os GIFs. Abre uma janela.
-#   pwsh .\tools\bancada\telas.ps1 -Saida <pasta nova> [-Modos simples,completo-1] [-So config-dados,config-sobre]
-param([Parameter(Mandatory)][string]$Saida, [string[]]$Modos = @('simples', 'completo-1', 'completo-2', 'completo-3', 'completo-4', 'completo-5', 'completo-6', 'notebook'), [string[]]$So)
+#   pwsh .\tools\bancada\telas.ps1 -Saida <pasta nova> [-Modos simples,completo-1] [-So config-dados,config-sobre] [-Idioma en]
+param([Parameter(Mandatory)][string]$Saida, [string[]]$Modos = @('simples', 'completo-1', 'completo-2', 'completo-3', 'completo-4', 'completo-5', 'completo-6', 'notebook'), [string[]]$So, [ValidateSet('pt', 'en')][string]$Idioma = 'pt')
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath($Saida, $PWD.Path); $entra = "$Saida\entra"; $sai = "$Saida\sai"
 if (Test-Path $Saida) { throw 'A pasta de saída precisa ser nova.' }
@@ -18,7 +18,7 @@ $quais = ($Modos | ForEach-Object { "'$_'" }) -join ','
 Copy-Item C:\entra C:\b -Recurse; `$env:DOTNET_ROOT = 'C:\b\dotnet'
 foreach (`$m in $quais) {
     `$t = Get-Date; `$env:RUNNER_TEMP = `$null
-    & C:\b\pwsh\pwsh.exe -NoProfile -ExecutionPolicy Bypass -File C:\b\proj\tools\telas\gravar.ps1 -Modo `$m -Saida ".local\`$m" $(if ($So) { "-So '$($So -join ',')'" }) *> "C:\sai\`$m.txt"
+    & C:\b\pwsh\pwsh.exe -NoProfile -ExecutionPolicy Bypass -File C:\b\proj\tools\telas\gravar.ps1 -Modo `$m -Idioma $Idioma -Saida ".local\`$m" $(if ($So) { "-So '$($So -join ',')'" }) *> "C:\sai\`$m.txt"
     Copy-Item "C:\b\proj\.local\`$m" "C:\sai\quadros-`$m" -Recurse
     "`$m em `$([int]((Get-Date) - `$t).TotalSeconds) s" | Add-Content C:\sai\resumo.txt -Encoding utf8
 }

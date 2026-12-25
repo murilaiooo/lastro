@@ -5,7 +5,7 @@ namespace Lastro.Contracts;
 /// <summary>Conversões de apresentação. A coleta, o histórico e o controle usam Celsius.</summary>
 public static class TemperatureDisplay
 {
-    private static readonly CultureInfo Pt = CultureInfo.GetCultureInfo("pt-BR");
+    private static CultureInfo Pt => Lang.Culture;
     public static string Unit(bool fahrenheit) => fahrenheit ? "°F" : "°C";
     public static string Name(bool fahrenheit) => fahrenheit ? "Graus Fahrenheit" : "Graus Celsius";
     public static double ToDisplay(double celsius, bool fahrenheit, bool difference = false) =>

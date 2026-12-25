@@ -6,22 +6,22 @@
 
 Hardware monitor and history for Windows 11 PCs. It records temperatures, fans, energy, network and program usage, and it can control the fans. The data stays on the PC. When it opens, and once an hour, it asks this page whether there is a new version, and you can turn that off. Apart from that, it only uses the internet when you click to look for or install something.
 
-The app interface is in Brazilian Portuguese.
+The app and the installer speak English and Brazilian Portuguese. They follow the Windows language, and you can switch in Settings.
 
-![Lastro's live home screen: one sentence says whether everything is fine, with fan modes and lights one click away](docs/imagens/inicio.gif)
+![Lastro's live home screen: one sentence says whether everything is fine, with fan modes and lights one click away](docs/imagens/en/inicio.gif)
 
 *Every screen on this page uses made-up data and a simulated board. No number comes from a real PC.*
 
 ## Download and install
 
-**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.7.0.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
+**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.8.0.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
 
-![The installer: it explains each permission, installs, and says when it is ready](docs/imagens/instalador.gif)
+![The installer: it explains each permission, installs, and says when it is ready](docs/imagens/en/instalador.gif)
 
-1. Open the downloaded file and click **Começar** (Start).
+1. Open the downloaded file and click **Get started**.
 2. Read what Lastro needs. Each permission says what it is for, and the optional ones have a switch.
-3. Click **Instalar** (Install). Windows asks once for permission: answer **Yes**.
-4. In about a minute you see **Tudo pronto** (All set). Lastro finds the parts by itself and hides what your PC does not have.
+3. Click **Install**. Windows asks once for permission: answer **Yes**.
+4. In about a minute you see **All set**. Lastro finds the parts by itself and hides what your PC does not have.
 
 **Windows may show "Windows protected your PC".** The installer does not have a paid digital signature yet, so Windows does not know the author. Do not turn off any protection. If you downloaded it from this page and want to continue, click **More info** and then **Run anyway**. If in doubt, do not open it.
 
@@ -31,12 +31,12 @@ The app interface is in Brazilian Portuguese.
 Open Terminal in the file's folder and compare the result with the `.sha256` file on the same page:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.7.0.exe
+Get-FileHash .\Instalar-Lastro-2.8.0.exe
 ```
 
 </details>
 
-**After that, new versions arrive inside Lastro**: the version button in the top bar turns into **Atualizar** (Update), you click it, accept the Windows prompt, and it reopens already updated. If the new version does not work, the previous one comes back by itself. Lastro only accepts files signed by the project. If you have 2.5.1 or earlier, you need to download it here one more time.
+**After that, new versions arrive inside Lastro**: the version button in the top bar turns into **Update**, you click it, accept the Windows prompt, and it reopens already updated. If the new version does not work, the previous one comes back by itself. Lastro only accepts files signed by the project. If you have 2.5.1 or earlier, you need to download it here one more time.
 
 **If something fails halfway**, the installer undoes what it did and leaves the PC as it was. **To remove it**, use Windows Settings, Installed apps, Lastro. The fans go back to the PC's own control, and you choose whether to delete the history.
 
@@ -52,7 +52,7 @@ Get-FileHash .\Instalar-Lastro-2.7.0.exe
 
 ## On a laptop
 
-![Home on a laptop: battery in place of the fans](docs/imagens/notebook-inicio.gif)
+![Home on a laptop: battery in place of the fans](docs/imagens/en/notebook-inicio.gif)
 
 - Shows the battery: charge, how long it should last, how much it is using, health and full cycles, depending on what it reports
 - Integrated graphics, dedicated graphics, or both. A dedicated card that Windows switched off to save battery appears as asleep, and Lastro does not wake it
@@ -66,11 +66,11 @@ Get-FileHash .\Instalar-Lastro-2.7.0.exe
 
 | | |
 | --- | --- |
-| **Parts, with the battery**<br>![Parts, with the battery](docs/imagens/notebook-simples-pecas.gif) | **Temperatures**<br>![Temperatures](docs/imagens/notebook-temperaturas-simples.gif) |
+| **Parts, with the battery**<br>![Parts, with the battery](docs/imagens/en/notebook-simples-pecas.gif) | **Temperatures**<br>![Temperatures](docs/imagens/en/notebook-temperaturas-simples.gif) |
 
 </details>
 
-## State of 2.7.0
+## State of 2.8.0
 
 Fan control was proven with the installed program: six real fans obeyed, and returned to the firmware when the program was killed on purpose. **Do not replace your fan control with it yet**: sleep, hibernation and several days of use are still missing. From a cold start, the service opened in 18 seconds and the fans followed their curves in about 24, in a single measurement. The numbers are in [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -89,20 +89,20 @@ Lastro was made and proven on **a single PC**: Ryzen 9000, GeForce RTX 5060, MSI
 | Battery | | Laptops with Windows 11, depending on what the battery reports | |
 | Memory temperature | DDR5 on an AMD platform | | Intel and DDR4 |
 
-A part Lastro does not know never receives commands: the board itself keeps looking after it. Under **Configurações, Sobre** (Settings, About) there is a compatibility report, without personal data, to copy and paste on the project page.
+A part Lastro does not know never receives commands: the board itself keeps looking after it. Under **Settings, About** there is a compatibility report, without personal data, to copy and paste on the project page.
 
 ## Everything it does
 
-This applies to version 2.7.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
+This applies to version 2.8.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
 
 **Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and disks](#parts-and-disks) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
 
 ### Fans
 
-![Fans in Silent mode: the speed rises when the PC gets warmer](docs/imagens/ventoinhas-modos.gif)
+![Fans in Quiet mode: the speed rises when the PC gets warmer](docs/imagens/en/ventoinhas-modos.gif)
 
 - Live speed of each fan, with chart and history
-- Ready-made modes: PC automatic, Silent, Balanced and Cool
+- Ready-made modes: PC automatic, Quiet, Balanced and Cool
 - Fixed speed or a curve for each fan
 - 🧪 Several types of curve: graph with points, linear, trigger, automatic, combined, and one that follows another fan
 - 🧪 Sensors you create: the highest, the average, the difference, with an offset in degrees or read from a file
@@ -118,15 +118,15 @@ Control passed on six real fans, with failures caused on purpose ([result](docs/
 
 | | |
 | --- | --- |
-| **One card per fan**<br>![One card per fan](docs/imagens/ventoinhas-comando.gif) | **Dragging the curve**<br>![A point of the curve being dragged](docs/imagens/ventoinhas-curvas.gif) |
-| **First choice**<br>![First choice](docs/imagens/ventoinhas-inicio.gif) | **Settings of one fan**<br>![Settings of one fan](docs/imagens/ventoinhas-detalhe.gif) |
-| **Starting a profile**<br>![Starting a profile](docs/imagens/ventoinhas-perfis.gif) | **Step by step calibration**<br>![Step by step calibration](docs/imagens/ventoinhas-calibracao.gif) |
+| **One card per fan**<br>![One card per fan](docs/imagens/en/ventoinhas-comando.gif) | **Dragging the curve**<br>![A point of the curve being dragged](docs/imagens/en/ventoinhas-curvas.gif) |
+| **First choice**<br>![First choice](docs/imagens/en/ventoinhas-inicio.gif) | **Settings of one fan**<br>![Settings of one fan](docs/imagens/en/ventoinhas-detalhe.gif) |
+| **Starting a profile**<br>![Starting a profile](docs/imagens/en/ventoinhas-perfis.gif) | **Step by step calibration**<br>![Step by step calibration](docs/imagens/en/ventoinhas-calibracao.gif) |
 
 </details>
 
 ### Temperatures
 
-![Live temperatures: one word and one chart for each part](docs/imagens/temperaturas-simples.gif)
+![Live temperatures: one word and one chart for each part](docs/imagens/en/temperaturas-simples.gif)
 
 - Processor, graphics card, motherboard, SSD and hard disk, depending on what each part reports
 - One word for each part: normal, hot or very hot
@@ -140,13 +140,13 @@ Control passed on six real fans, with failures caused on purpose ([result](docs/
 
 | | |
 | --- | --- |
-| **All sensors**<br>![All sensors](docs/imagens/temperaturas.gif) | **Alerts per sensor**<br>![Alerts per sensor](docs/imagens/temperaturas-alertas.gif) |
+| **All sensors**<br>![All sensors](docs/imagens/en/temperaturas.gif) | **Alerts per sensor**<br>![Alerts per sensor](docs/imagens/en/temperaturas-alertas.gif) |
 
 </details>
 
 ### Parts and disks
 
-![Parts: the details of each one and the health of the disks](docs/imagens/simples-pecas.gif)
+![Parts: the details of each one and the health of the disks](docs/imagens/en/simples-pecas.gif)
 
 - Processor, graphics card and memory usage, with history
 - Processor and graphics card clock speed, and the usage of each core
@@ -161,24 +161,24 @@ Control passed on six real fans, with failures caused on purpose ([result](docs/
 
 | | |
 | --- | --- |
-| **Summary**<br>![Summary](docs/imagens/hardware.gif) | **Processor**<br>![Processor](docs/imagens/hardware-processador.gif) |
-| **Graphics card**<br>![Graphics card](docs/imagens/hardware-video.gif) | **Memory**<br>![Memory](docs/imagens/hardware-memoria.gif) |
-| **Disks**<br>![Disks](docs/imagens/hardware-discos.gif) | **Disk space and health**<br>![Disk space and health](docs/imagens/armazenamento.gif) |
+| **Summary**<br>![Summary](docs/imagens/en/hardware.gif) | **Processor**<br>![Processor](docs/imagens/en/hardware-processador.gif) |
+| **Graphics card**<br>![Graphics card](docs/imagens/en/hardware-video.gif) | **Memory**<br>![Memory](docs/imagens/en/hardware-memoria.gif) |
+| **Disks**<br>![Disks](docs/imagens/en/hardware-discos.gif) | **Disk space and health**<br>![Disk space and health](docs/imagens/en/armazenamento.gif) |
 
 </details>
 
 ### Lights
 
-![Lights: the pattern moves between the fans, the same way it goes to the PC](docs/imagens/luzes.gif)
+![Lights: the pattern moves between the fans, the same way it goes to the PC](docs/imagens/en/luzes.gif)
 
-- 21 patterns that use all the fans as a single screen, each fan with its own role. In the eclipse, the top one is the Sun, the bottom one is the horizon and the rear ones are the starry sky. In the prism, white light comes from behind and opens into colours at the front. There are also lava lamp, black hole, tide, fireflies, silk, aurora and others
-- Each pattern has its own colours. In 16 of them you can pick your own, and Lastro creates shadow, neighbouring colour and glow from it
+- 21 patterns that use all the fans as a single screen, each fan with its own role. In the eclipse, the top one is the Sun, the bottom one is the horizon and the rear ones are the starry sky. In the prism, white light comes from behind and opens into colors at the front. There are also lava lamp, black hole, tide, fireflies, silk, aurora and others
+- Each pattern has its own colors. In 16 of them you can pick your own, and Lastro creates shadow, neighboring color and glow from it
 - 🧪 The processor temperature becomes a thermometer that climbs from one fan to the next, and the sound volume becomes a meter
 - Smooth movement: no light changes by more than a fifth of the scale from one frame to the next, and a test checks that in every pattern except the one that follows sound
-- 🧪 You say where yours are: Lastro lights each fan in a colour and you point to its place. From one to eight
+- 🧪 You say where yours are: Lastro lights each fan in a color and you point to its place. From one to eight
 - Fans appear where they are in the PC, using the same calculation that goes to the real lights
 - The board's original effects are still there. They work with Lastro closed and, 🧪 if you want, are stored for when the PC turns on
-- Colour, speed, brightness, three profiles, a colour wheel, and a way back to the lights you had before Lastro
+- Color, speed, brightness, three profiles, a color wheel, and a way back to the lights you had before Lastro
 
 The patterns need the Lastro icon to be running.
 
@@ -189,13 +189,13 @@ It works on the MSI MAG B650 TOMAHAWK WIFI. The board accepted and confirmed the
 
 | | |
 | --- | --- |
-| **All effects**<br>![All effects](docs/imagens/luzes-avancado.gif) | **Where your fans are**<br>![Where your fans are](docs/imagens/simples-luzes-lugares.gif) |
+| **All effects**<br>![All effects](docs/imagens/en/luzes-avancado.gif) | **Where your fans are**<br>![Where your fans are](docs/imagens/en/simples-luzes-lugares.gif) |
 
 </details>
 
 ### Tuning
 
-![Rules: power plan, priority and cores for each program](docs/imagens/simples-regras.gif)
+![Rules: power plan, priority and cores for each program](docs/imagens/en/simples-regras.gif)
 
 - 🧪 Power limit for GeForce cards, within the range the card accepts, with a one-click return to default. It resets on restart and does not work while another card tuning program is open
 - 🧪 Maximum clock speed for GeForce cards, with the same rules. Lastro does not go above the factory speed
@@ -203,14 +203,14 @@ It works on the MSI MAG B650 TOMAHAWK WIFI. The board accepted and confirmed the
 
 ### Drivers and updates
 
-![Drivers: status, installed version and newest version](docs/imagens/simples-drivers.gif)
+![Drivers: status, installed version and newest version](docs/imagens/en/simples-drivers.gif)
 
 - One screen just for drivers: status, installed version, date and the newest known version
 - Searches Windows Update and, for GeForce cards, NVIDIA itself
 - Button to the manufacturer's site. The BIOS appears with its installed version, and Lastro never installs it
 - 🧪 Install a Windows Update driver from Lastro, one at a time, with a restore point when Windows allows it
 - 🧪 Install the GeForce driver from Lastro: it downloads from NVIDIA's site and only opens if NVIDIA's signature is correct
-- Programs with a new version, from the official winget catalogue: update one, update all or ignore
+- Programs with a new version, from the official winget catalog: update one, update all or ignore
 - List of what was updated, with the previous version
 
 Nothing updates by itself, not even Lastro: it tells you, and you decide. When the newest version cannot be known, the screen says where it looked. Updating a program was tested for real; installing drivers was not yet.
@@ -220,13 +220,13 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 | | |
 | --- | --- |
-| **Programs with a new version**<br>![Programs with a new version](docs/imagens/simples-atualizar.gif) | |
+| **Programs with a new version**<br>![Programs with a new version](docs/imagens/en/simples-atualizar.gif) | |
 
 </details>
 
 ### Energy
 
-![Measured energy and cost](docs/imagens/energia.gif)
+![Measured energy and cost](docs/imagens/en/energia.gif)
 
 - Measured consumption of the processor and graphics card, which is not that of the whole PC
 - Cost on the electricity bill, with your price per kWh
@@ -234,7 +234,7 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ### Internet
 
-![Live internet: current speed and who used it](docs/imagens/internet-simples.gif)
+![Live internet: current speed and who used it](docs/imagens/en/internet-simples.gif)
 
 - Current speed, download and upload
 - How much each program used, with history
@@ -247,14 +247,14 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 | | |
 | --- | --- |
-| **Traffic per app**<br>![Traffic per app](docs/imagens/rede.gif) | **Blocking a program**<br>![Blocking a program](docs/imagens/simples-bloquear.gif) |
-| **Destinations, optional**<br>![Destinations, optional](docs/imagens/rede-destinos.gif) | |
+| **Traffic per app**<br>![Traffic per app](docs/imagens/en/rede.gif) | **Blocking a program**<br>![Blocking a program](docs/imagens/en/simples-bloquear.gif) |
+| **Destinations, optional**<br>![Destinations, optional](docs/imagens/en/rede-destinos.gif) | |
 
 </details>
 
 ### Programs and usage
 
-![Programs: the most used and the ones that demanded the most from the PC](docs/imagens/simples-programas.gif)
+![Programs: the most used and the ones that demanded the most from the PC](docs/imagens/en/simples-programas.gif)
 
 - Time with each program in front
 - How much each one demanded from processor, graphics card, memory and disk
@@ -266,13 +266,13 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 | | |
 | --- | --- |
-| **Details of each app**<br>![Details of each app](docs/imagens/aplicativos.gif) | **Usage by hour and timeline**<br>![Usage by hour and timeline](docs/imagens/atividade.gif) |
+| **Details of each app**<br>![Details of each app](docs/imagens/en/aplicativos.gif) | **Usage by hour and timeline**<br>![Usage by hour and timeline](docs/imagens/en/atividade.gif) |
 
 </details>
 
 ### Taskbar
 
-![Temperatures and batteries on the taskbar, with the colour following the value](docs/imagens/barra-de-tarefas.gif)
+![Temperatures and batteries on the taskbar, with the color following the value](docs/imagens/barra-de-tarefas.gif)
 
 - Processor and graphics card temperature next to the clock, always in sight
 - Battery of wireless mice, keyboards, headsets and controllers, which appear and disappear on their own
@@ -282,7 +282,7 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ### Games
 
-![Comparison of two measurements of a game](docs/imagens/jogos-comparar.gif)
+![Comparison of two measurements of a game](docs/imagens/en/jogos-comparar.gif)
 
 - List of sessions, with duration, temperature and power
 - 🧪 Frames per second (FPS), 1% lows and stutters
@@ -295,13 +295,13 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 | | |
 | --- | --- |
-| **Sessions**<br>![Sessions](docs/imagens/jogos.gif) | **Settings of the numbers on top of the game**<br>![Settings of the numbers on top of the game](docs/imagens/sobreposicao.gif) |
+| **Sessions**<br>![Sessions](docs/imagens/en/jogos.gif) | **Settings of the numbers on top of the game**<br>![Settings of the numbers on top of the game](docs/imagens/en/sobreposicao.gif) |
 
 </details>
 
 ### History and problems
 
-![History: summary of the period and recorded problems](docs/imagens/simples-historico.gif)
+![History: summary of the period and recorded problems](docs/imagens/en/simples-historico.gif)
 
 - Unexpected shutdowns, freezes and Windows errors
 - What was happening on the PC before and after each problem, without claiming the cause
@@ -315,14 +315,14 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 | | |
 | --- | --- |
-| **Before and after a problem**<br>![Before and after a problem](docs/imagens/saude.gif) | **Each time the PC was on**<br>![Each time the PC was on](docs/imagens/sessoes.gif) |
-| **Report for the period**<br>![Report for the period](docs/imagens/relatorios.gif) | |
+| **Before and after a problem**<br>![Before and after a problem](docs/imagens/en/saude.gif) | **Each time the PC was on**<br>![Each time the PC was on](docs/imagens/en/sessoes.gif) |
+| **Report for the period**<br>![Report for the period](docs/imagens/en/relatorios.gif) | |
 
 </details>
 
 ### Alerts and the icon next to the clock
 
-![Choosing the alerts and the icon](docs/imagens/config-avisos.gif)
+![Choosing the alerts and the icon](docs/imagens/en/config-avisos.gif)
 
 - Hot part, stopped fan, disk filling up, disk health getting worse, PC that shut down by itself, and recording stopped
 - Temperatures in icons next to the clock
@@ -333,29 +333,30 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ### Appearance and ease of use
 
-![Home in the light theme](docs/imagens/simples-inicio-claro.gif)
+![Home in the light theme](docs/imagens/en/simples-inicio-claro.gif)
 
 - Simple mode, with ten screens, and full mode, with everything in the menu
-- Search at the top: type "barulho" (noise) or "disco cheio" (disk full) and get to the right screen
-- Live background on the home screen, Tide or Aurora, in the colour of the lights or of the temperature, with a switch to turn the motion off
+- Search at the top: type "noise" or "drive full" and get to the right screen
+- Live background on the home screen, Tide or Aurora, in the color of the lights or of the temperature, with a switch to turn the motion off
 - Text and charts that grow with the window
-- Smooth, live charts, with a fixed colour for each area, without hiding spikes or missing readings
+- Smooth, live charts, with a fixed color for each area, without hiding spikes or missing readings
 - Light theme, dark theme or the same as Windows
 - Celsius or Fahrenheit
+- English or Portuguese, following Windows or your choice
 
 <details>
 <summary>More appearance screens</summary>
 
 | | |
 | --- | --- |
-| **Main settings**<br>![Main settings](docs/imagens/simples-configuracoes.gif) | **Full mode dashboard**<br>![Full mode dashboard](docs/imagens/painel.gif) |
-| **Dashboard in the light theme**<br>![Dashboard in the light theme](docs/imagens/painel-claro.gif) | **Full mode settings**<br>![Full mode settings](docs/imagens/config-geral.gif) |
+| **Main settings**<br>![Main settings](docs/imagens/en/simples-configuracoes.gif) | **Full mode dashboard**<br>![Full mode dashboard](docs/imagens/en/painel.gif) |
+| **Dashboard in the light theme**<br>![Dashboard in the light theme](docs/imagens/en/painel-claro.gif) | **Full mode settings**<br>![Full mode settings](docs/imagens/en/config-geral.gif) |
 
 </details>
 
 ### Your data
 
-![Retention and backups](docs/imagens/config-dados.gif)
+![Retention and backups](docs/imagens/en/config-dados.gif)
 
 - Everything stays on the PC: no account, no cloud and no uploads
 - Space limit and retention period, with an estimate of how much it will take
@@ -366,13 +367,13 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 | | |
 | --- | --- |
-| **What Lastro records**<br>![What Lastro records](docs/imagens/config-gravacao.gif) | **Energy price**<br>![Energy price](docs/imagens/config-energia.gif) |
+| **What Lastro records**<br>![What Lastro records](docs/imagens/en/config-gravacao.gif) | **Energy price**<br>![Energy price](docs/imagens/en/config-energia.gif) |
 
 </details>
 
 ### Automation
 
-![About, with the compatibility report to copy](docs/imagens/config-sobre.gif)
+![About, with the compatibility report to copy](docs/imagens/en/config-sobre.gif)
 
 - Terminal commands to see readings, switch profiles and control the window
 - Queries in JSON or CSV, read-only
@@ -432,6 +433,6 @@ These documents are in Portuguese. Some of them mention older plans, drawings an
 
 Lastro includes modules from [PawnIO](https://github.com/namazso/PawnIO.Modules) (LGPL 2.1) and [PresentMon](https://github.com/GameTechDev/PresentMon) (MIT). The full list is in [third_party/licencas/LEIA-ME.txt](third_party/licencas/LEIA-ME.txt).
 
-## Licence
+## License
 
-[Apache 2.0](LICENSE). You can use, copy, change and distribute it, as long as you keep the licence and the credits in the [NOTICE](NOTICE) file. Third-party components follow their own licences.
+[Apache 2.0](LICENSE). You can use, copy, change and distribute it, as long as you keep the license and the credits in the [NOTICE](NOTICE) file. Third-party components follow their own licenses.

@@ -179,7 +179,7 @@ internal sealed class DriversHome : SimplePage
     public override void Show(View v) { }
     private async void Load() { if (_have is null) { await Task.Run(Machine.Read); _have = await Task.Run(PresentDrivers.List); } Draw(); }
 
-    private static string Day(DateOnly? d) => d is { } x ? x.ToString("dd/MM/yyyy", Time.Pt) : "sem data";
+    private static string Day(DateOnly? d) => d is { } x ? x.ToString(Time.F("dd/MM/yyyy"), Time.Pt) : "sem data";
     /// <summary>A BIOS escreve mês/dia/ano.</summary>
     internal static string? BiosDay(string? s) => DateOnly.TryParseExact(s, "MM/dd/yyyy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? Day(d) : s;
     private static void Open(string url) { try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true })?.Dispose(); } catch (System.ComponentModel.Win32Exception) { } }
@@ -323,7 +323,7 @@ internal sealed class UpdatesHome : SimplePage
         if (Updates.Memory.Ignored.Length > 0) { var b = Ui.Button(Updates.Memory.Ignored.Length == 1 ? "Mostrar de novo o programa ignorado" : $"Mostrar de novo os {Updates.Memory.Ignored.Length} ignorados", () => { foreach (var i in Updates.Memory.Ignored) Updates.Ignore(i, false); }); (b.HorizontalAlignment, b.Margin) = (HorizontalAlignment.Left, new(0, 14, 0, 0)); _done.Children.Add(b); }
         if (Updates.Memory.Done.Length == 0) return;
         _done.Children.Add(Title("O que já foi atualizado"));
-        foreach (var n in Updates.Memory.Done.Take(12)) _done.Children.Add(PartsHome.Line(n.Name, $"{n.At.ToString("d MMM, HH:mm", Time.Pt)}. De {n.From ?? "versão desconhecida"} para {n.To}", (n.Text, n.Ok ? "Acc" : "Warn")));
+        foreach (var n in Updates.Memory.Done.Take(12)) _done.Children.Add(PartsHome.Line(n.Name, $"{n.At.ToString(Time.F("d MMM, HH:mm"), Time.Pt)}. De {n.From ?? "versão desconhecida"} para {n.To}", (n.Text, n.Ok ? "Acc" : "Warn")));
     }
 }
 

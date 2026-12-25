@@ -162,7 +162,7 @@ internal sealed class Spark : Drawn
         dc.Pop(); dc.Pop();
         if (_at < 0) return;
         var when = _from + (long)(_at / w * (_to - _from)); var p = _a.Where(q => float.IsFinite(q.V)).MinBy(q => Math.Abs(q.T - when)); if (p.T == 0) return;
-        var ago = (_to - p.T) / 1000; var time = _live ? ago < 5 ? "agora" : ago < 60 ? $"há {ago} s" : $"há {ago / 60} min" : Time.Local(p.T).ToString(_to - _from > 2 * 86_400_000L ? "d MMM, HH:mm" : "HH:mm", Time.Pt);
+        var ago = (_to - p.T) / 1000; var time = _live ? ago < 5 ? "agora" : ago < 60 ? $"há {ago} s" : $"há {ago / 60} min" : Time.Local(p.T).ToString(_to - _from > 2 * 86_400_000L ? Time.F("d MMM, HH:mm") : "HH:mm", Time.Pt);
         var words = NameA + _say(p.V);
         if (Ink2 is not null && _b.Where(q => float.IsFinite(q.V)).DefaultIfEmpty().MinBy(q => Math.Abs(q.T - when)) is { T: > 0 } q2) words += ", " + NameB + _say(q2.V);
         if (Math.Abs(p.T - when) > Math.Max(_gap, (_to - _from) / 24)) return;

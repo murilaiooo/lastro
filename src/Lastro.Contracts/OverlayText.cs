@@ -11,12 +11,12 @@ public sealed record OverlayRow(string Kind, string Label, string Value, bool Wa
 /// <summary>O que o overlay mostra, a partir dos dados de agora. Sem desenho aqui: só texto, em português, com vírgula decimal.</summary>
 public static class OverlayText
 {
-    private static readonly CultureInfo Pt = CultureInfo.GetCultureInfo("pt-BR");
+    private static CultureInfo Pt => Lang.Culture;
 
     public static List<OverlayRow> Rows(FramesLive f, LiveReply? live, OverlayPrefs p, ThermalLive? heat = null)
     {
         var rows = new List<OverlayRow>();
-        if (f.Why is { } why) { if (p.Shown.Contains("status")) rows.Add(new("linha", "Quadros", why, true)); return rows; }
+        if (f.Why is { } why) { if (p.Shown.Contains("status")) rows.Add(new("linha", Lang.Show("Quadros"), Lang.Show(why), true)); return rows; }
         foreach (var item in p.Shown)
             switch (item)
             {
@@ -47,7 +47,7 @@ public static class OverlayText
                 case "energia": if (live is { CpuW: { } cw, GpuW: { } gw }) rows.Add(new("linha", "CPU + GPU", N(cw + gw, 0) + " W")); break;
                 case "modo": if (Mode(f.PresentMode) is { } m) rows.Add(new("linha", "Tela", m, m == "Compositor")); break;
             }
-        return rows;
+        return Lang.English ? [.. rows.Select(r => r with { Label = Lang.Show(r.Label), Value = Lang.Show(r.Value) })] : rows;
     }
 
     /// <summary>Modo de apresentação em uma palavra. "Compositor" quer dizer que o Windows está montando a tela: costuma somar atraso.</summary>

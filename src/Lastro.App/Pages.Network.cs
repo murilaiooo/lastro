@@ -234,7 +234,7 @@ internal sealed partial class NetworkPage : Page
         var cols = !live ? Past : wide ? WideNow : MidNow;
         var now = _now is { Ok: true } ok ? ok.Rows.ToDictionary(r => r.Id) : null;
         Cell Speed(double? bps) => new(now is null || bps is null ? "–" : bps < 125 ? "0" : $"{Rate(bps.Value * 8 / 1e6)} Mbps", now is null ? null : bps ?? 0, bps >= 125 ? "Ink" : "Ink2");
-        static string Rate(double mbps) => mbps < .1 ? "< 0,1" : View.Speed(mbps);
+        static string Rate(double mbps) => mbps < .1 ? "< " + Time.N(.1, 1) : View.Speed(mbps);
         static Cell B(long b) => new(b == 0 ? "–" : Time.Bytes(b), b);
         double all = n.Attributed;
         Row Line(object tag, string name, long rx, long tx, (double, double)? speed, bool share, bool last, string ink)
@@ -264,7 +264,7 @@ internal sealed partial class NetworkPage : Page
         if (_app is { } chosen && (_table.SelectedItem as Row)?.Tag is not long) _table.Choose(chosen.Id);
         _foot.Text = find.Length > 0 && hits.Length == 0 ? $"Nenhum aplicativo com \"{find}\" usou a rede neste intervalo." : Words(v, n);
     }
-    private static string Percent(double p) => p is > 0 and < .001 ? "< 0,1 %" : Time.N(p * 100, p < .0995 ? 1 : 0) + " %";
+    private static string Percent(double p) => p is > 0 and < .001 ? "< " + Time.N(.1, 1) + " %" : Time.N(p * 100, p < .0995 ? 1 : 0) + " %";
 
     /// <summary>De onde vêm os números e o que falta neles.</summary>
     private static string Words(View v, NetAppsReply n)

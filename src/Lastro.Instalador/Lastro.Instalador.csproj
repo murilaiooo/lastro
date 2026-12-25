@@ -9,6 +9,8 @@
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="System.IO.Compression" />
     <Resource Include="..\assets\lastro.ico" Link="lastro.ico" />
+    <Compile Include="..\Lastro.Contracts\Lang.cs" Link="Lang.cs" />
+    <EmbeddedResource Include="..\Lastro.Contracts\en.tsv" LogicalName="en.tsv" />
   </ItemGroup>
   <!-- Com o pacote dentro é o instalador que a pessoa baixa. Sem ele é o desinstalador que fica no PC -->
   <ItemGroup Condition="'$(Pacote)' != ''"><EmbeddedResource Include="$(Pacote)" LogicalName="pacote.zip" /></ItemGroup>

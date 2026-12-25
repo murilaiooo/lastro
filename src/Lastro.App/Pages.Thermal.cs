@@ -337,7 +337,7 @@ internal sealed class HeatPage : Page
     }
 
     // Alertas ------------------------------------------------------------------------------------
-    internal static void Events(Table t, ThermalEventRow[] ev) => t.Show(EventCols, ev.Select(e => new Row(e.Id, new(Time.Local(e.UtcMs).ToString("d MMM, HH:mm:ss", Time.Pt), e.UtcMs, "Ink"), new(Say.Event(e.Kind), e.Kind, e.Severity >= 2 ? "Crit" : e.Severity == 1 ? "Warn" : "Ink2"), new(e.Detail, e.Detail), e.EndUtcMs is { } z ? new(Time.Ms(z - e.UtcMs), z - e.UtcMs) : new("–"))), 0);
+    internal static void Events(Table t, ThermalEventRow[] ev) => t.Show(EventCols, ev.Select(e => new Row(e.Id, new(Time.Local(e.UtcMs).ToString(Time.F("d MMM, HH:mm:ss"), Time.Pt), e.UtcMs, "Ink"), new(Say.Event(e.Kind), e.Kind, e.Severity >= 2 ? "Crit" : e.Severity == 1 ? "Warn" : "Ink2"), new(e.Detail, e.Detail), e.EndUtcMs is { } z ? new(Time.Ms(z - e.UtcMs), z - e.UtcMs) : new("–"))), 0);
 
     private void Open()
     {

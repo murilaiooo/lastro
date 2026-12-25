@@ -94,7 +94,7 @@ internal static partial class Program
     {
         Size = Marshal.SizeOf<NotifyData>(), Hwnd = _hwnd, Item = icon.Item, Message = WmTemperatureTray,
         Id = 2, Flags = 0x20 | 0x80 | 1 | 2 | 4, Icon = icon.Handle != 0 ? icon.Handle : _icon,
-        Tip = icon.Tip, Info = "", Title = "", Version = 4,
+        Tip = Lang.Show(icon.Tip), Info = "", Title = "", Version = 4,
     };
 
     private static void RestoreTemperatures()

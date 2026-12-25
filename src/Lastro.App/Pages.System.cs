@@ -96,7 +96,7 @@ internal sealed class HardwarePage : Page
                 Put(_low, use, s.CommitMaxMib is { } cm ? $"A memória reservada chegou a {Time.N(cm / 1024, 1)} GB. Ela inclui o que os programas pediram e ainda não usaram." : gaps, cpu);
                 break;
             case "Discos":
-                Put(_top, Chart("Leitura e gravação", "MB por segundo, todos os discos somados", "MB/s"), gaps, new("Leitura", "ADisk", v.S.DiskReadMb), new("Gravação", "ADisk2", v.S.DiskWriteMb));
+                Put(_top, Chart("Leitura e gravação", "MB por segundo, todos os discos somados", "MB/s"), gaps, new("Leitura", "ADisk", v.S.DiskReadMb), new(Lang.English ? "Writing" : "Gravação", "ADisk2", v.S.DiskWriteMb));
                 Put(_low, Chart("Temperatura do SSD", Say.Degrees, Say.CUnit), s.NvmeCMax is { } mx ? $"Máximo {Say.C(mx)} entre os SSDs" : gaps, new Line("SSD", "ADisk", Say.DegreesOf(v.S.NvmeC)));
                 break;
             default:

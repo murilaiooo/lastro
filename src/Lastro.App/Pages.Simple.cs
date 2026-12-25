@@ -883,6 +883,7 @@ internal sealed class SettingsHome : SimplePage
         var p = UserPrefs.Now;
         FrameworkElement[] parts = [
             Ui.Stack(SettingsPage.Group("Aparência",
+                Speech.Line(W),
                 SettingsPage.Line("Tema", "Sistema acompanha o Windows", Ui.Picker("Tema", ["Sistema", "Claro", "Escuro"], () => Cap(UserPrefs.Now.Theme), t => { Save(UserPrefs.Now with { Theme = t.ToLowerInvariant() }); W.Dispatcher.BeginInvoke(W.Retheme); })),
                 SettingsPage.Line("Tamanho da tela", "Automático cresce junto com a janela", Grow.Picker()),
                 SettingsPage.Line("Fundo do Início", "A cor segue as luzes ou a temperatura, e o ritmo segue o uso do PC", Ui.Picker("Fundo do Início", [Sky.Sea, Sky.Aurora], () => Sky.Kind, x => Save(UserPrefs.Now with { Sky = x }))),

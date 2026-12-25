@@ -57,7 +57,7 @@ internal static class Program
 
     private static void Tick()
     {
-        var prefs = UserPrefs.Refresh().OverlayNow;
+        var prefs = UserPrefs.Refresh().OverlayNow; Lang.Follow(UserPrefs.Now.Language);
         if (!prefs.On || Environment.TickCount64 - _lastOn > 15_000) { DestroyWindow(_hwnd); return; }
         Fetch(prefs);
         if (_frames is not { } f) { if (_shown) { ShowWindow(_hwnd, 0); _shown = false; } _bridge?.Dispose(); _bridge = null; return; }

@@ -35,6 +35,9 @@ public static partial class AppUpdate
     [GeneratedRegex(@"^\d{1,4}\.\d{1,4}\.\d{1,4}$", RegexOptions.CultureInvariant)] private static partial Regex Number();
     [GeneratedRegex("^[0-9a-f]{64}$", RegexOptions.CultureInvariant)] private static partial Regex Hash();
 
+    /// <summary>As frases do aviso no idioma da tela. Versões antigas do Lastro só leem as em português.</summary>
+    private static string[] News(string[] lines) => [.. (Lang.English && lines.Any(l => l.StartsWith("news: ", StringComparison.Ordinal)) ? lines.Where(l => l.StartsWith("news: ", StringComparison.Ordinal)).Select(l => l[6..]) : lines.Where(l => l.StartsWith("novidade: ", StringComparison.Ordinal)).Select(l => l[10..])).Take(8)];
+
     /// <summary>Lê o aviso e confere a assinatura. Qualquer coisa fora do lugar: nulo.</summary>
     public static AppRelease? Read(string text, IReadOnlyList<string> keys)
     {
@@ -52,7 +55,7 @@ public static partial class AppUpdate
             string One(string name) => lines.Single(l => l.StartsWith(name + ": ", StringComparison.Ordinal))[(name.Length + 2)..];
             var (v, size, hash) = (One("versao"), long.Parse(One("tamanho"), System.Globalization.CultureInfo.InvariantCulture), One("sha256"));
             if (!Number().IsMatch(v) || !Hash().IsMatch(hash) || size is < 1_000_000 or > 1_000_000_000) return null;
-            return new(Version.Parse(v), $"Instalar-Lastro-{v}.exe", size, hash, [.. lines.Where(l => l.StartsWith("novidade: ", StringComparison.Ordinal)).Select(l => l[10..]).Take(8)]);
+            return new(Version.Parse(v), $"Instalar-Lastro-{v}.exe", size, hash, News(lines));
         }
         catch (Exception e) when (e is FormatException or OverflowException or InvalidOperationException or CryptographicException) { return null; }
     }

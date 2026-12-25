@@ -130,7 +130,7 @@ sealed class Sim(Store s)
                 ["placa/nome"] = "Placa-mãe de exemplo", ["placa/bios"] = "1.0", ["ram/gb"] = Notebook ? "16" : "32", ["windows/versao"] = "25H2", ["windows/build"] = "26200", ["disco/lista"] = "SSD de exemplo 1 TB, SSD de exemplo 2 TB, HD de exemplo 4 TB",
             });
             foreach (var (n, k) in new[] { ("Navegador", "app"), ("Editor de código", "app"), ("Editor de vídeo", "app"), ("Planilhas", "app"), ("Bate-papo", "app"), ("Player de música", "app"), ("Assistente de IA local", "ai"), ("Jogo de corrida", "game"), ("Jogo de aventura", "game"), ("Cópia na nuvem", "app"), ("Serviços do Windows", "service"), ("Gerenciador de janelas", "system") })
-                _a[n] = s.AppId("vitrine:" + n, n, n, k);
+                _a[n] = s.AppId("vitrine:" + n, n, Name(n), k);
             _disks = [s.Component("nvme", "ex1", "SSD de exemplo 1 TB", utc), s.Component("nvme", "ex2", "SSD de exemplo 2 TB", utc), s.Component("sata", "ex3", "HD de exemplo 4 TB", utc)];
             _vol = [s.Component("volume", "C", "C:", utc), s.Component("volume", "D", "D:", utc), s.Component("volume", "E", "E:", utc)];
             s.RepairDeadBoots(Boot, 300); Engine = s.Resume(Boot, 300); if (Boot > 1) s.DismissGameHint(_a["Editor de vídeo"]);
@@ -179,6 +179,13 @@ sealed class Sim(Store s)
         });
     }
 
+    // As mesmas pessoas inventadas, para a página em inglês
+    private static readonly bool English = Environment.GetEnvironmentVariable("LASTRO_IDIOMA") == "en";
+    private static string Name(string n) => !English ? n : n switch
+    {
+        "Navegador" => "Browser", "Editor de código" => "Code editor", "Editor de vídeo" => "Video editor", "Planilhas" => "Spreadsheets", "Bate-papo" => "Chat", "Player de música" => "Music player",
+        "Assistente de IA local" => "Local AI assistant", "Jogo de corrida" => "Racing game", "Jogo de aventura" => "Adventure game", "Cópia na nuvem" => "Cloud backup", "Gerenciador de janelas" => "Window manager", _ => n,
+    };
     private (string App, double Share)[] Uses(Phase p) => [(p.App, 1), ("Player de música", .12), ("Bate-papo", .14), ("Cópia na nuvem", .2), ("Serviços do Windows", .16), ("Navegador", .4), ("Gerenciador de janelas", .1)];
     private (long Id, long Rx, long Tx)[] Net(long utc, double sec)
     {

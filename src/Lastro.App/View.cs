@@ -49,15 +49,15 @@ internal sealed record Period(string Kind, int Back = 0, DateTime A = default, D
         var (a, b) = Range(now, first);
         return (Kind, Back) switch
         {
-            (Custom, _) => a == b.AddDays(-1) ? a.ToString("d MMM yyyy", Time.Pt) : $"{a.ToString(a.Year == b.AddDays(-1).Year ? "d MMM" : "d MMM yyyy", Time.Pt)} a {b.AddDays(-1).ToString("d MMM yyyy", Time.Pt)}",
-            (Stretch, _) => a.Date == b.Date || b == a.Date.AddDays(1) ? $"{(a.Date == now.Date ? "" : a.ToString("d MMM, ", Time.Pt))}{Hour(a, b)} a {Hour(b, a)}" : $"{a.ToString("d MMM, HH:mm", Time.Pt)} a {b.ToString("d MMM, HH:mm", Time.Pt)}",
+            (Custom, _) => a == b.AddDays(-1) ? a.ToString(Time.F("d MMM yyyy"), Time.Pt) : $"{a.ToString(a.Year == b.AddDays(-1).Year ? Time.F("d MMM") : Time.F("d MMM yyyy"), Time.Pt)} a {b.AddDays(-1).ToString(Time.F("d MMM yyyy"), Time.Pt)}",
+            (Stretch, _) => a.Date == b.Date || b == a.Date.AddDays(1) ? $"{(a.Date == now.Date ? "" : a.ToString(Time.F("d MMM, "), Time.Pt))}{Hour(a, b)} a {Hour(b, a)}" : $"{a.ToString(Time.F("d MMM, HH:mm"), Time.Pt)} a {b.ToString(Time.F("d MMM, HH:mm"), Time.Pt)}",
             (_, 0) => Kind,
             ("Hoje", 1) => "Ontem",
-            ("Hoje", _) => a.ToString("ddd, d MMM", Time.Pt),
-            _ when Rolling => a.Date == now.Date ? $"{a:HH:mm} a {b:HH:mm}" : $"{a.ToString("d MMM, HH:mm", Time.Pt)} a {b.ToString(a.Date == b.Date ? "HH:mm" : "d MMM, HH:mm", Time.Pt)}",
+            ("Hoje", _) => a.ToString(Time.F("ddd, d MMM"), Time.Pt),
+            _ when Rolling => a.Date == now.Date ? $"{a:HH:mm} a {b:HH:mm}" : $"{a.ToString(Time.F("d MMM, HH:mm"), Time.Pt)} a {b.ToString(a.Date == b.Date ? "HH:mm" : Time.F("d MMM, HH:mm"), Time.Pt)}",
             ("Este mês", _) => a.ToString("MMMM yyyy", Time.Pt),
             ("Este ano", _) => a.ToString("yyyy"),
-            _ => $"{a.ToString("d MMM", Time.Pt)} a {b.AddDays(-1).ToString("d MMM", Time.Pt)}",
+            _ => $"{a.ToString(Time.F("d MMM"), Time.Pt)} a {b.AddDays(-1).ToString(Time.F("d MMM"), Time.Pt)}",
         };
     }
 
@@ -112,7 +112,7 @@ internal sealed class View
     public bool Empty => Sum.OnMs == 0;
     public double Kwh => Sum.CpuKwh + Sum.GpuKwh;
     public bool HasBefore => Before is not null && BeforeSum is { OnMs: > 0 };
-    public string Clock(long utc) => Time.Local(utc).ToString(To - From <= 3_600_000 ? "HH:mm:ss" : To - From <= 2 * 86_400_000L ? "HH:mm" : "d MMM, HH:mm", Time.Pt);
+    public string Clock(long utc) => Time.Local(utc).ToString(To - From <= 3_600_000 ? "HH:mm:ss" : To - From <= 2 * 86_400_000L ? "HH:mm" : Time.F("d MMM, HH:mm"), Time.Pt);
     public string Until => Sel is not null ? "no trecho" : Period is { Kind: "Hoje", Back: 0 } ? "até agora" : "no período";
     /// <summary>Comparação pedida sem nada para comparar.</summary>
     public string NoBefore => Before is not null && !HasBefore ? $" · {Period.BeforeName} não tem medidas para comparar" : "";
@@ -130,7 +130,7 @@ internal sealed class View
         return parts.Count == 0 ? Empty ? "O Lastro não gravou nada neste período" : "Sem lacunas" : char.ToUpper(parts[0][0]) + string.Join(" · ", parts)[1..];
     }
 
-    public static string Money(double v) => v is > 0 and < .005 ? $"< {UserPrefs.Now.Currency} 0,01" : $"{UserPrefs.Now.Currency} {Time.N(v, 2)}";
+    public static string Money(double v) => v is > 0 and < .005 ? $"< {UserPrefs.Now.Currency} {Time.N(.01, 2)}" : $"{UserPrefs.Now.Currency} {Time.N(v, 2)}";
     public static string Cost(double kwh) => Money(kwh * UserPrefs.Now.Tariff);
 
     /// <summary>E6 simplificado: CPU e GPU medidas, mais o resto informado pela pessoa, dividido pela eficiência da fonte. Nulo sem esse número.</summary>

@@ -25,7 +25,7 @@ internal sealed class Bars : Drawn
         AutomationProperties.SetHelpText(this, _v.Length == 0 ? "Sem uso no período" : string.Join(". ", _v.OrderByDescending(x => x.Ms).Take(5).Select(Say)));
         InvalidateVisual();
     }
-    private string Say((long Start, long Ms) b) => $"{Time.Local(b.Start).ToString(_step >= 86_400 ? "ddd, d MMM" : _to - _from > 86_400_000 ? "ddd, HH:mm" : "HH:mm", Time.Pt)}: {Time.Ms(b.Ms)}";
+    private string Say((long Start, long Ms) b) => $"{Time.Local(b.Start).ToString(_step >= 86_400 ? Time.F("ddd, d MMM") : _to - _from > 86_400_000 ? "ddd, HH:mm" : "HH:mm", Time.Pt)}: {Time.Ms(b.Ms)}";
 
     private Rect Box(int i)
     {

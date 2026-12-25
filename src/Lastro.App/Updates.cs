@@ -125,7 +125,7 @@ internal static class Updates
         catch (System.ComponentModel.Win32Exception) { text = "Cancelado. Nada mudou"; }
         catch (TimeoutException) { text = "Passou de 30 minutos. A instalação pode continuar por conta própria"; }
         Installing = null; State[key] = (text, ok ? "Acc" : "Warn");
-        if (!Machine.Sample) Save(Memory with { Done = [new(DateTime.Now, key, d.For.Device, d.For.Version, d.Offer.Date?.ToString("dd/MM/yyyy", Time.Pt) ?? "nova", ok, text), .. Memory.Done.Take(199)] });
+        if (!Machine.Sample) Save(Memory with { Done = [new(DateTime.Now, key, d.For.Device, d.For.Version, d.Offer.Date?.ToString(Time.F("dd/MM/yyyy"), Time.Pt) ?? "nova", ok, text), .. Memory.Done.Take(199)] });
         Changed?.Invoke();
         return ok;
     }

@@ -27,7 +27,7 @@ internal abstract class Drawn : FrameworkElement
     protected static readonly Typeface Face = new(new FontFamily("Segoe UI Variable Text, Segoe UI"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
     protected static readonly Typeface Bold = new(new FontFamily("Segoe UI Variable Text, Segoe UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
     protected static Brush B(string key) => (Brush)Application.Current.Resources[key];
-    protected FormattedText T(string s, string ink = "Ink2", double size = 12, bool bold = false) => new(s, Time.Pt, FlowDirection.LeftToRight, bold ? Bold : Face, size, B(ink), VisualTreeHelper.GetDpi(this).PixelsPerDip);
+    protected FormattedText T(string s, string ink = "Ink2", double size = 12, bool bold = false) => new(Lang.Show(s), Time.Pt, FlowDirection.LeftToRight, bold ? Bold : Face, size, B(ink), VisualTreeHelper.GetDpi(this).PixelsPerDip);
     protected static void H(DrawingContext dc, Brush b, double y, double x0, double x1) => dc.DrawRectangle(b, null, new(x0, Math.Round(y), Math.Max(0, x1 - x0), 1));
     protected static void V(DrawingContext dc, Brush b, double x, double y0, double y1, double w = 1) => dc.DrawRectangle(b, null, new(Math.Round(x), y0, w, Math.Max(0, y1 - y0)));
 
@@ -81,14 +81,14 @@ internal abstract class Drawn : FrameworkElement
         int[] steps = [60, 120, 300, 600, 1800, 3600, 7200, 14_400, 21_600, 43_200];
         if (steps.FirstOrDefault(s => seconds / s <= most) is > 0 and var step && seconds <= 2.5 * 86_400)
         {
-            for (var t = a.Date; t <= b; t = t.AddSeconds(step)) if (t >= a) yield return (t, t.TimeOfDay == default && t != a ? t.ToString("d MMM", Time.Pt) : t.ToString("HH:mm"));
+            for (var t = a.Date; t <= b; t = t.AddSeconds(step)) if (t >= a) yield return (t, t.TimeOfDay == default && t != a ? t.ToString(Time.F("d MMM"), Time.Pt) : t.ToString("HH:mm"));
             yield break;
         }
         var days = seconds / 86_400;
         if (days <= 100)
         {
             var d = new[] { 1, 2, 5, 7, 14 }.First(x => days / x <= most || x == 14);
-            for (var t = a.Date; t <= b; t = t.AddDays(d)) if (t >= a) yield return (t, t.ToString(days <= 8 ? "ddd d" : "d MMM", Time.Pt));
+            for (var t = a.Date; t <= b; t = t.AddDays(d)) if (t >= a) yield return (t, t.ToString(days <= 8 ? Time.F("ddd d") : Time.F("d MMM"), Time.Pt));
             yield break;
         }
         var m = new[] { 1, 2, 3, 6, 12 }.First(x => days / 30.4 / x <= most || x == 12);
@@ -275,7 +275,7 @@ internal sealed class TimeChart : Drawn
         var i = (int)((x - L) / W * _lines[0].V.Length);
         var hole = i < _ground.Length ? (GroundKind)_ground[i] : GroundKind.On;
         var when = Time.Local(At(x));
-        var rows = new List<(FormattedText Text, string? Ink)> { (T(when.ToString(_to - _from <= 3_600_000 ? "HH:mm:ss" : _to - _from <= 2 * 86_400_000L ? "HH:mm" : _to - _from <= 60 * 86_400_000L ? "ddd, d MMM, HH:mm" : "d MMM yyyy", Time.Pt), "Ink2"), null) };
+        var rows = new List<(FormattedText Text, string? Ink)> { (T(when.ToString(_to - _from <= 3_600_000 ? "HH:mm:ss" : _to - _from <= 2 * 86_400_000L ? "HH:mm" : _to - _from <= 60 * 86_400_000L ? Time.F("ddd, d MMM, HH:mm") : Time.F("d MMM yyyy"), Time.Pt), "Ink2"), null) };
         if (_following) rows.Clear(); // a hora já está no gráfico sob o mouse
         foreach (var l in _lines)
         {
@@ -341,7 +341,7 @@ internal sealed class TimeChart : Drawn
         if (_lines.Length > 0 && (int)((_cursor - L) / W * _lines[0].V.Length) is var i)
         {
             var missing = i < _ground.Length && (GroundKind)_ground[i] == GroundKind.Off ? "desligado" : "sem leitura";
-            Say(Time.Local(At(_cursor)).ToString("dd/MM/yyyy HH:mm:ss", Time.Pt) + ". " +
+            Say(Time.Local(At(_cursor)).ToString(Time.F("dd/MM/yyyy HH:mm:ss"), Time.Pt) + ". " +
                 string.Join(", ", _lines.Where(l => i < l.V.Length).Select(l =>
                     !float.IsFinite(l.V[i]) ? $"{l.Name} {missing}" : $"{l.Name} {Short(l.V[i])} {Unit}")));
         }
@@ -389,7 +389,7 @@ internal sealed class Lanes : Drawn
             GroundKind.On or GroundKind.Void => "ligado, uso desconhecido",
             _ => "sem leitura"
         };
-        Announce($"{at:dd/MM/yyyy HH:mm:ss}, {state}");
+        Announce($"{at.ToString(Time.F("dd/MM/yyyy HH:mm:ss"), Time.Pt)}, {state}");
         InvalidateVisual();
     }
     public void Show(SeriesReply s, long from, long to) { (_s, _from, _to) = (s, from, to); Height = ShowTimes ? 102 : 76; InvalidateVisual(); }
@@ -457,7 +457,7 @@ internal sealed class Heat : Drawn
         if (_s is not { } s) return;
         var (used, known) = Count(s, _slot);
         var status = known == 0 ? "sem registro" : $"{used} intervalos com uso, {known} com registro, de seis intervalos de dez minutos";
-        Announce($"{_first.AddHours(_slot):dd/MM HH:mm}, {status}");
+        Announce($"{_first.AddHours(_slot).ToString(Time.F("dd/MM HH:mm"), Time.Pt)}, {status}");
         InvalidateVisual();
     }
     private static (int Used, int Known) Count(SeriesReply s, int slot)
@@ -481,7 +481,7 @@ internal sealed class Heat : Drawn
         for (var d = 0; d < 7; d++)
         {
             var day = _first.AddDays(d);
-            var label = T(day == DateTime.Today ? "Hoje" : day.ToString("ddd d", Time.Pt), size: 12.5);
+            var label = T(day == DateTime.Today ? "Hoje" : day.ToString(Time.F("ddd d"), Time.Pt), size: 12.5);
             dc.DrawText(label, new(0, d * h + (h - 3 - label.Height) / 2));
             for (var k = 0; k < 24; k++)
             {

@@ -53,7 +53,7 @@ internal abstract class Page(MainWindow w) : Grid
         return new(title, sub, c, link);
     }
 
-    protected static string Day(long utc) => Time.Local(utc) is var t && t.Date == DateTime.Today ? t.ToString("HH:mm") : t.ToString(t.Year == DateTime.Today.Year ? "d MMM, HH:mm" : "d MMM yyyy", Time.Pt);
+    protected static string Day(long utc) => Time.Local(utc) is var t && t.Date == DateTime.Today ? t.ToString("HH:mm") : t.ToString(t.Year == DateTime.Today.Year ? Time.F("d MMM, HH:mm") : Time.F("d MMM yyyy"), Time.Pt);
     protected static string Ink(EventRow e) => e.Severity >= 2 ? "Crit" : e.Severity == 1 ? "Warn" : "Down";
     /// <summary>Pedido de desligar e atualização são detalhe, não acontecimento.</summary>
     protected static bool Worth(EventRow e) => e.Kind is not ("stop_request" or "update" or "clock");
@@ -527,7 +527,7 @@ internal sealed class HealthPage : Page
         _span.Text = any ? "Janela de 15 minutos" : "";
         foreach (var r in _rows) { r.Chart.Moment = e.UtcMs; r.Chart.Show(from, to, s.Ground, [], new Line(r.Name, r.Ink, r.V(s))); }
         var off = inc is null ? "" : $" O PC voltou às {Time.Local(inc.UtcHi):HH:mm}, {Time.Ms(inc.UtcHi - inc.UtcLo)} depois do último sinal. Causa indeterminada.";
-        _note.Text = $"{e.Title}, {Time.Local(e.UtcMs).ToString("d 'de' MMMM, HH:mm:ss", Time.Pt)}.{off}{(any ? "" : " O Lastro ainda não gravava nesse momento, então não há medidas de antes e depois.")}";
+        _note.Text = $"{e.Title}, {Time.Local(e.UtcMs).ToString(Time.F("d 'de' MMMM, HH:mm:ss"), Time.Pt)}.{off}{(any ? "" : " O Lastro ainda não gravava nesse momento, então não há medidas de antes e depois.")}";
         if (inc is null) return;
         if (inc.Answer is { } a) { _ask.Children.Add(Ui.Text("Você viu: " + a switch { "went_black" => "apagou de vez", "froze" => "travou e você desligou", "outage" => "faltou luz", _ => "não sabe" }, bold: true)); return; }
         var q = Ui.Text("O que você viu?", bold: true, margin: new(0, 0, 14, 0)); q.VerticalAlignment = VerticalAlignment.Center;

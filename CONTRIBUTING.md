@@ -69,6 +69,6 @@ Guarde os números, inclusive os que deram errado, em `docs/resultados`. O exemp
 ## Privacidade e textos
 
 - Nada de telemetria. Internet só no clique da pessoa.
-- Telas e textos em português do Brasil, em palavras do dia a dia.
+- Telas e textos nascem em português do Brasil, em palavras do dia a dia. Cada texto novo precisa da linha em inglês em `src/Lastro.Contracts/en.tsv`: um teste acusa o que faltar.
 - Imagens do projeto usam só dados inventados: `--dev` com a placa simulada.
 - Sem nomes de pessoas, pastas, redes ou números de série em código, testes, imagens ou commits.

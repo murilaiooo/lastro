@@ -315,7 +315,7 @@ internal sealed class FansPage : Page
     {
         string? j = null;
         if (!await W.Ask(async p => j = await p.AskAsync<string>(Op.ProfileGet, new RevisionRequest(r.Revision)))) return;
-        var d = new Microsoft.Win32.SaveFileDialog { FileName = string.Concat(r.Name.Split(Path.GetInvalidFileNameChars())) + ".lastro-perfil.json", Filter = "Perfil do Lastro|*.json" };
+        var d = new Microsoft.Win32.SaveFileDialog { FileName = string.Concat(r.Name.Split(Path.GetInvalidFileNameChars())) + ".lastro-perfil.json", Filter = Lang.Show("Perfil do Lastro|*.json") };
         if (d.ShowDialog(W) != true) return;
         try { File.WriteAllText(d.FileName, j); Told("Salvo em " + Path.GetFileName(d.FileName)); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Told("Não deu para salvar: " + e.Message); }
     }
@@ -324,7 +324,7 @@ internal sealed class FansPage : Page
     internal void PickFile()
     {
         var known = OtherCurves.Folder;
-        var d = new Microsoft.Win32.OpenFileDialog { Filter = "Perfil ou configuração|*.json", Title = "Escolher perfil do Lastro ou configuração de outro programa" };
+        var d = new Microsoft.Win32.OpenFileDialog { Filter = Lang.Show("Perfil ou configuração|*.json"), Title = Lang.Show("Escolher perfil do Lastro ou configuração de outro programa") };
         if (Directory.Exists(known)) d.InitialDirectory = known;
         if (d.ShowDialog(W) == true) Import(d.FileName);
     }

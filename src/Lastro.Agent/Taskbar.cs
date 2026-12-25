@@ -56,15 +56,15 @@ internal static unsafe partial class Program
 
     private static void BarMenu()
     {
-        var m = CreatePopupMenu(); var p = UserPrefs.Refresh();
-        foreach (var b in _batteries) AppendMenuW(m, 3, 0, $"{b.Name.Replace("&", "&&")}: {b.Full}");
-        if (_batteries.Length > 0) AppendMenuW(m, 0x800, 0, null);
-        AppendMenuW(m, p.BarCpu ? 8 : 0, 1, "Temperatura do processador");
-        AppendMenuW(m, p.BarGpu ? 8 : 0, 2, "Temperatura da placa de vídeo");
-        AppendMenuW(m, p.BarBatteries ? 8 : 0, 3, "Bateria dos aparelhos sem fio");
-        AppendMenuW(m, 0x800, 0, null);
-        AppendMenuW(m, 0, 4, "Abrir o Lastro");
-        AppendMenuW(m, 0, 5, "Tirar da barra de tarefas");
+        var m = CreatePopupMenu(); var p = Prefs();
+        foreach (var b in _batteries) Item(m, 3, 0, $"{b.Name.Replace("&", "&&")}: {b.Full}");
+        if (_batteries.Length > 0) Item(m, 0x800, 0, null);
+        Item(m, p.BarCpu ? 8 : 0, 1, "Temperatura do processador");
+        Item(m, p.BarGpu ? 8 : 0, 2, "Temperatura da placa de vídeo");
+        Item(m, p.BarBatteries ? 8 : 0, 3, "Bateria dos aparelhos sem fio");
+        Item(m, 0x800, 0, null);
+        Item(m, 0, 4, "Abrir o Lastro");
+        Item(m, 0, 5, "Tirar da barra de tarefas");
         GetCursorPos(out var at); SetForegroundWindow(_hwnd);
         var cmd = TrackPopupMenu(m, 0x100 | 0x20, at.X, at.Y, 0, _hwnd, 0);
         DestroyMenu(m);
@@ -79,7 +79,7 @@ internal static unsafe partial class Program
     private static void BarTick(bool fresh)
     {
         if (_bar == 0) return;
-        var p = UserPrefs.Refresh(); var now = Environment.TickCount64;
+        var p = Prefs(); var now = Environment.TickCount64;
         if (!p.Bar || _locked || _leaving) { BarHide(); return; }
         if (p.BarBatteries && _sample is null) AskBatteries(now);
         var items = _sample?.ToArray() ?? TaskbarText.Items(p, _live, _heat, _batteries);

@@ -104,7 +104,7 @@ internal sealed class ReportPage : Page
         _table.Show(_narrow ? SlimCols : DayCols, _days.Select(x =>
         {
             var k = x.CpuKwh + x.GpuKwh;
-            Cell[] c = [new(x.Today ? "Hoje" : Date(x.Date).ToString("ddd, d MMM", Time.Pt), x.Date, "Ink"), T(x.OnMs), T(x.UseMs), T(x.AwayMs), T(x.GameMs), new(Time.Kwh(k), k), new(View.Cost(k), k), new(Time.Bytes(x.RxB), x.RxB), new(Time.Bytes(x.TxB), x.TxB), new(Say.C(x.GpuCMax), x.GpuCMax)];
+            Cell[] c = [new(x.Today ? "Hoje" : Date(x.Date).ToString(Time.F("ddd, d MMM"), Time.Pt), x.Date, "Ink"), T(x.OnMs), T(x.UseMs), T(x.AwayMs), T(x.GameMs), new(Time.Kwh(k), k), new(View.Cost(k), k), new(Time.Bytes(x.RxB), x.RxB), new(Time.Bytes(x.TxB), x.TxB), new(Say.C(x.GpuCMax), x.GpuCMax)];
             return new Row(x.Date, _narrow ? [.. c.Where((_, i) => i is not (3 or 8))] : c);
         }), 0);
     }
@@ -112,7 +112,7 @@ internal sealed class ReportPage : Page
     private void Copy()
     {
         if (_v is not { } v) return;
-        try { Clipboard.SetText(string.Join(Environment.NewLine, Facts(v).Select(f => $"{f.Name}: {f.Value}").Concat(_heat.Count == 0 ? [] : [_heatHead, .. _heat.Select(f => $"{f.Name}: {f.Text}")]))); _done.Text = "Resumo copiado"; }
+        try { Clipboard.SetText(string.Join(Environment.NewLine, Facts(v).Select(f => $"{Lang.Show(f.Name)}: {Lang.Show(f.Value)}").Concat(_heat.Count == 0 ? [] : [Lang.Show(_heatHead), .. _heat.Select(f => $"{Lang.Show(f.Name)}: {Lang.Show(f.Text)}")]))); _done.Text = "Resumo copiado"; }
         catch (System.Runtime.InteropServices.ExternalException) { _done.Text = "A área de transferência está ocupada. Tente de novo"; }
     }
 

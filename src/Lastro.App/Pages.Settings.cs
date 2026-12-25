@@ -73,7 +73,7 @@ internal sealed class SettingsPage : Page
         AutomationProperties.SetName(t, label);
         void Read(bool leaving)
         {
-            var ok = double.TryParse(t.Text.Trim().Replace('.', ','), System.Globalization.NumberStyles.AllowDecimalPoint, Time.Pt, out var v) && v >= min && v <= max;
+            var ok = Time.Read(t.Text, out var v) && v >= min && v <= max;
             if (ok) Save(set(UserPrefs.Now, v)); else Tell($"Use um número de {Time.N(min, min % 1 == 0 ? 0 : 1)} a {Time.N(max)}", "Crit", true);
             if (leaving && !ok) { t.Text = value.ToString(format, Time.Pt); Tell(""); } else if (ok) value = v;
         }
@@ -263,6 +263,7 @@ internal sealed class SettingsPage : Page
                 }));
                 body = Two(Group("Aparência e abertura",
                         Line("Mostrar tudo sempre", Mode.Full ? "Desligado, o Lastro volta ao modo simples, com o essencial na frente e o avançado à parte" : "Troca o modo simples pelo menu completo, com todas as telas", Ui.Switch("Mostrar tudo sempre", Mode.Full, x => W.Dispatcher.BeginInvoke(() => W.SetFull(x)))),
+                        Speech.Line(W),
                         Line("Tema", "Sistema acompanha o Windows", Ui.Picker("Tema", ["Sistema", "Claro", "Escuro"], () => Cap(UserPrefs.Now.Theme), t => { Save(UserPrefs.Now with { Theme = t.ToLowerInvariant() }); W.Dispatcher.BeginInvoke(W.Retheme); })),
                         Line("Tamanho da tela", "Automático cresce junto com a janela", Grow.Picker()),
                         Line("Unidade de temperatura", "Na tela, nas notificações de GPU e nos ícones dos sensores",
@@ -301,7 +302,7 @@ internal sealed class SettingsPage : Page
         _pause.Content = s.Paused ? "Voltar a gravar" : "Pausar";
         _pausedNote.Visibility = _copyNote.Visibility = Visibility.Visible;
         _pausedNote.Text = s.Paused && s.PausedUntilUtcMs is { } u ? $"Pausada até {Time.Local(u):HH:mm}" : "Pausar deixa uma lacuna marcada no histórico";
-        _copyNote.Text = s.BackupNote ?? (s.LastBackupUtcMs is { } b ? Time.Local(b).ToString("d 'de' MMMM, HH:mm", Time.Pt) : "Nenhuma cópia ainda");
+        _copyNote.Text = s.BackupNote ?? (s.LastBackupUtcMs is { } b ? Time.Local(b).ToString(Time.F("d 'de' MMMM, HH:mm"), Time.Pt) : "Nenhuma cópia ainda");
         _size.Text = Time.Bytes(s.DbBytes);
         _sources.Children.Clear(); _self.Children.Clear();
         foreach (var x in s.Sources) _sources.Children.Add(Ui.Fact(x.Name, x.Detail, x.Ok ? x.Detail == "Lendo" ? "Acc" : "Ink2" : x.Detail.StartsWith("Desligada", StringComparison.Ordinal) ? "Ink2" : "Warn"));

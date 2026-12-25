@@ -6,6 +6,8 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
+using Lastro.Contracts;
+
 namespace Lastro.App;
 
 /// <summary>Busca do topo: a pessoa escreve o que sente ou quer ("barulho", "disco cheio") e chega à tela certa. Nada do que ela digita é guardado.</summary>
@@ -48,9 +50,9 @@ internal static class Finder
     /// <summary>Cada palavra escrita precisa começar alguma palavra do lugar. As de ligação não contam. O nome vale mais que os sinônimos.</summary>
     internal static Place[] Find(string typed)
     {
-        var words = Flat(typed).Split([' ', ',', '.', '?', '!'], StringSplitOptions.RemoveEmptyEntries).Where(w => w.Length > 1 && w is not ("de" or "do" or "da" or "os" or "as" or "meu" or "minha" or "pc" or "ver" or "esta" or "ta" or "muito" or "que" or "um" or "uma" or "no" or "na" or "em" or "com" or "para" or "computador" or "como" or "mais")).ToArray();
+        var words = Flat(typed).Split([' ', ',', '.', '?', '!'], StringSplitOptions.RemoveEmptyEntries).Where(w => w.Length > 1 && w is not ("de" or "do" or "da" or "os" or "as" or "meu" or "minha" or "pc" or "ver" or "esta" or "ta" or "muito" or "que" or "um" or "uma" or "no" or "na" or "em" or "com" or "para" or "the" or "my" or "to" or "of" or "in" or "on" or "is" or "how" or "what" or "computador" or "como" or "mais")).ToArray();
         if (words.Length == 0) return [.. All.Take(8)];
-        return [.. All.Select((p, i) => (p, i, Hits: words.Count(w => Flat(p.Words).Split(' ').Any(x => x.StartsWith(w, StringComparison.Ordinal) || x.Length > 3 && w.StartsWith(x, StringComparison.Ordinal))), Name: words.Count(w => Flat(p.Name).Split(' ').Any(x => x.StartsWith(w, StringComparison.Ordinal)))))
+        return [.. All.Select((p, i) => (p, i, Hits: words.Count(w => Flat(Lang.Show(p.Words)).Split(' ').Any(x => x.StartsWith(w, StringComparison.Ordinal) || x.Length > 3 && w.StartsWith(x, StringComparison.Ordinal))), Name: words.Count(w => Flat(Lang.Show(p.Name)).Split(' ').Any(x => x.StartsWith(w, StringComparison.Ordinal)))))
             .Where(x => x.Hits + x.Name > 0).OrderByDescending(x => x.Hits + x.Name * .5).ThenBy(x => x.i).Take(8).Select(x => x.p)];
     }
 

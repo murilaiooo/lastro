@@ -45,6 +45,7 @@ internal sealed class Trio : Panel
 /// <param name="Part">De 0 a 1, desenha a barra da coluna.</param>
 internal sealed record Cell(string Text, IComparable? Sort = null, string Ink = "Ink2", double? Part = null)
 {
+    public string Shown => Lang.Show(Text);
     public double PartWidth => Math.Clamp(Part ?? 0, 0, 1) * 64;
     public Brush Brush => (Brush)Application.Current.Resources[Ink];
 }
@@ -56,7 +57,7 @@ internal sealed class Row(object? tag, params Cell[] c) : System.ComponentModel.
     public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
     /// <summary>Valores novos na mesma linha: foco, seleção e rolagem não se mexem.</summary>
     public void Take(Row other) { if (C.SequenceEqual(other.C)) return; C = other.C; PropertyChanged?.Invoke(this, new(nameof(C))); }
-    public override string ToString() => string.Join(", ", C.Select(x => x.Text)); // nome da linha para leitor de tela
+    public override string ToString() => string.Join(", ", C.Select(x => x.Shown)); // nome da linha para leitor de tela
 }
 
 /// <param name="Width">0 divide o que sobra.</param>
@@ -77,7 +78,7 @@ internal sealed class Table : DataGrid
     {
         base.OnRender(d);
         if (_rows.Count > 0 || None.Length == 0 || ActualWidth < 60) return;
-        d.DrawText(new FormattedText(None, Time.Pt, FlowDirection.LeftToRight, new Typeface(FontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 13, (Brush)FindResource("Ink2"), VisualTreeHelper.GetDpi(this).PixelsPerDip) { MaxTextWidth = ActualWidth - 16 }, new(8, 48));
+        d.DrawText(new FormattedText(Lang.Show(None), Time.Pt, FlowDirection.LeftToRight, new Typeface(FontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 13, (Brush)FindResource("Ink2"), VisualTreeHelper.GetDpi(this).PixelsPerDip) { MaxTextWidth = ActualWidth - 16 }, new(8, 48));
     }
     public event Action<Row>? Opened;
 
@@ -168,7 +169,7 @@ internal sealed class Table : DataGrid
     {
         var grid = new FrameworkElementFactory(typeof(Grid));
         var text = new FrameworkElementFactory(typeof(TextBlock));
-        text.SetBinding(TextBlock.TextProperty, new Binding($"C[{i}].Text"));
+        text.SetBinding(TextBlock.TextProperty, new Binding($"C[{i}].Shown"));
         text.SetBinding(TextBlock.ForegroundProperty, new Binding($"C[{i}].Brush"));
         text.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
         if (c.Right)
@@ -190,15 +191,15 @@ internal sealed class Table : DataGrid
         else
         {
             text.SetValue(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis);
-            text.SetBinding(FrameworkElement.ToolTipProperty, new Binding($"C[{i}].Text"));
+            text.SetBinding(FrameworkElement.ToolTipProperty, new Binding($"C[{i}].Shown"));
         }
         grid.AppendChild(text);
-        var col = new DataGridTemplateColumn { Header = c.Header, CellTemplate = new() { VisualTree = grid }, CanUserSort = true, SortMemberPath = $"C[{i}].Sort", Width = c.Width > 0 ? new(c.Width) : new(1, DataGridLengthUnitType.Star) };
+        var col = new DataGridTemplateColumn { Header = Lang.Show(c.Header), CellTemplate = new() { VisualTree = grid }, CanUserSort = true, SortMemberPath = $"C[{i}].Sort", Width = c.Width > 0 ? new(c.Width) : new(1, DataGridLengthUnitType.Star) };
         // A célula é reciclada. O nome deve acompanhar a mesma linha e o mesmo valor do texto.
         var style = new Style(typeof(DataGridCell), (Style)Application.Current.Resources[typeof(DataGridCell)]);
-        style.Setters.Add(new Setter(AutomationProperties.NameProperty, new Binding($"C[{i}].Text")
+        style.Setters.Add(new Setter(AutomationProperties.NameProperty, new Binding($"C[{i}].Shown")
         {
-            Converter = new CellName(c.Header)
+            Converter = new CellName(Lang.Show(c.Header))
         }));
         col.CellStyle = style;
         if (c.Right) col.HeaderStyle = (Style)Application.Current.Resources["HeadRight"];
@@ -210,7 +211,7 @@ internal sealed class Table : DataGrid
         public object Convert(object value, Type type, object parameter, System.Globalization.CultureInfo culture)
         {
             var text = value as string;
-            if (string.IsNullOrWhiteSpace(text) || text is "–" or "—") text = "sem informação";
+            if (string.IsNullOrWhiteSpace(text) || text is "–" or "—") text = Lang.Show("sem informação");
             return string.IsNullOrWhiteSpace(header) ? text : $"{header}, {text}";
         }
 

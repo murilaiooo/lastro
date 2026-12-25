@@ -51,7 +51,7 @@ internal sealed class SpacePart : Grid
         if (s.Waiting is { } wait)
         {
             var undo = Ui.Button("Manter como está", async () => { if (await W.Ask(x => x.AskAsync<bool>(Op.ThermalPolicyCancel))) { _tell("Mudança cancelada", "Acc"); Load(); } });
-            head.Children.Add(SettingsPage.Line($"Passa a {(wait.QuotaBytes is { } wq ? Time.Bytes(wq) : "sem limite")} em {(s.WaitingUtcMs is { } at ? Time.Local(at).ToString("d 'de' MMMM, HH:mm", Time.Pt) : "breve")}", "Até lá nada é apagado por causa desta mudança", undo));
+            head.Children.Add(SettingsPage.Line($"Passa a {(wait.QuotaBytes is { } wq ? Time.Bytes(wq) : "sem limite")} em {(s.WaitingUtcMs is { } at ? Time.Local(at).ToString(Time.F("d 'de' MMMM, HH:mm"), Time.Pt) : "breve")}", "Até lá nada é apagado por causa desta mudança", undo));
         }
 
         // Escolhas
@@ -93,9 +93,9 @@ internal sealed class SpacePart : Grid
             right.Children.Add(Ui.Text(double.IsInfinity(days) || days > 3650 ? $"Com {Time.Bytes(lim)}, tudo cabe nos prazos ao lado por mais de 10 anos." : $"Com {Time.Bytes(lim)}, o histórico completo cabe por cerca de {(days >= 730 ? $"{days / 365:0} anos" : $"{Math.Max(1, days):0} dias")}. Depois disso: {string.Join(", ", reach.Select((x, i) => $"{what[i]} de {(x >= 730 ? $"{Math.Min(99, x / 365):0} anos" : $"{Math.Max(0, x):0} dias")}"))}.", margin: new(0, 12, 0, 16), wrap: true));
         }
         right.Children.Add(Ui.Text("Agora no disco", 13, true, margin: new(0, 8, 0, 4)));
-        string Since(int i) => s.OldestUtcMs[i] is { } u ? $"{Mb(s.Cost[i])}, desde {Time.Local(u).ToString("d MMM yyyy", Time.Pt)}" : "Nada ainda";
+        string Since(int i) => s.OldestUtcMs[i] is { } u ? $"{Mb(s.Cost[i])}, desde {Time.Local(u).ToString(Time.F("d MMM yyyy"), Time.Pt)}" : "Nada ainda";
         foreach (var (n, v) in new[] { ("Leituras", Since(0)), ("Minutos", Since(1)), ("Horas", Since(2)), ("Dias", Since(3)), ("Leituras recentes, quando houver 7 dias", "Cerca de " + Mb(s.JournalBytes)), ("Banco inteiro do Lastro", Time.Bytes(s.DbBytes)), ("Cópias de segurança", Time.Bytes(s.BackupBytes)), ("Livre no disco", Time.Bytes(s.VolumeFree)) }) right.Children.Add(Ui.Fact(n, v));
-        if (s.LastClean is { } c) right.Children.Add(Ui.Text($"Última limpeza, {Time.Local(c.UtcMs).ToString("d MMM, HH:mm", Time.Pt)}: {c.Detail}", 12.5, ink: "Ink2", margin: new(0, 10, 0, 0), wrap: true));
+        if (s.LastClean is { } c) right.Children.Add(Ui.Text($"Última limpeza, {Time.Local(c.UtcMs).ToString(Time.F("d MMM, HH:mm"), Time.Pt)}: {c.Detail}", 12.5, ink: "Ink2", margin: new(0, 10, 0, 0), wrap: true));
 
         Children.Clear();
         (_left, _right, _divider) = (left, right, Ui.VRule(24, 24));

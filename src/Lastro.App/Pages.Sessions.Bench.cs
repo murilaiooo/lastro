@@ -43,7 +43,7 @@ internal sealed partial class SessionsPage
         }
         var other = _benches.FirstOrDefault(x => x.Id == _against && x.Id != b.Id);
         _side.Children.Add(Ui.Head(b.Name));
-        _side.Children.Add(Ui.Text(Time.Local(b.FromUtcMs).ToString("ddd, d MMM, HH:mm:ss", Time.Pt) + $" · {Time.Ms((long)b.Frames.DurationMs)}", 12.5, ink: "Ink2", margin: new(0, 2, 0, 12)));
+        _side.Children.Add(Ui.Text(Time.Local(b.FromUtcMs).ToString(Time.F("ddd, d MMM, HH:mm:ss"), Time.Pt) + $" · {Time.Ms((long)b.Frames.DurationMs)}", 12.5, ink: "Ink2", margin: new(0, 2, 0, 12)));
         _side.Children.Add(Ui.Rule());
         string D(double? a, double? z, string unit = "", bool lowerBetter = false)
         {
@@ -70,7 +70,7 @@ internal sealed partial class SessionsPage
         var others = _benches.Where(x => x.Id != b.Id).OrderBy(x => x.AppId != b.AppId).ThenByDescending(x => x.FromUtcMs).Take(30).ToArray();
         if (others.Length > 0)
         {
-            string Label(BenchRow x) => $"{(x.AppId == b.AppId ? "" : x.Name + ", ")}{Time.Local(x.FromUtcMs):dd/MM HH:mm}{(x.Note is { } n ? " · " + n : "")}";
+            string Label(BenchRow x) => $"{(x.AppId == b.AppId ? "" : x.Name + ", ")}{Time.Local(x.FromUtcMs).ToString(Time.F("dd/MM HH:mm"), Time.Pt)}{(x.Note is { } n ? " · " + n : "")}";
             var names = others.Select(Label).Prepend("Nenhuma").ToArray();
             _side.Children.Add(Ui.Text("Comparar com", 13, true, margin: new(0, 18, 0, 6)));
             _side.Children.Add(Ui.Picker("Comparar com", names, () => other is null ? "Nenhuma" : Label(other), pick =>

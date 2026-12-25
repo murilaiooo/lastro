@@ -17,6 +17,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Lastro.Contracts;
 using Microsoft.Win32;
 
 namespace Lastro.Instalador;
@@ -38,13 +39,27 @@ internal sealed class Wizard : Window
     private static SolidColorBrush B(int rgb, byte a = 255) { var b = new SolidColorBrush(Color.FromArgb(a, (byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb)); b.Freeze(); return b; }
     private static bool Pawn { get { using var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\PawnIO"); return k is not null; } }
 
+    /// <summary>O idioma escolhido no Lastro. Quem já usava antes de haver escolha continua em português. Na primeira vez, o do Windows.</summary>
+    private static string Tongue()
+    {
+        if (Environment.GetEnvironmentVariable("LASTRO_IDIOMA") is { Length: > 0 } test) return test;
+        try
+        {
+            var f = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Lastro", "tela.json");
+            if (File.Exists(f)) return System.Text.RegularExpressions.Regex.Match(File.ReadAllText(f), "\"Language\"\\s*:\\s*\"(\\w*)\"") is { Success: true } m ? m.Groups[1].Value : "pt";
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        return "";
+    }
+
     public Wizard(bool remove, bool update, string? shots)
     {
+        Lang.Follow(Tongue());
         // Ao desinstalar, este arquivo precisa mudar de pasta
         if (!remove) _held = new(Work.Me, FileMode.Open, FileAccess.Read, FileShare.Read);
         _update = update && !remove && _old is not null && Work.HasPackage;
         _shots = shots is not null; _order.Remove = remove;
-        (Title, Width, Height, WindowStyle, ResizeMode, Background) = (remove ? "Desinstalar o Lastro" : "Instalar o Lastro", 880, 600, WindowStyle.None, ResizeMode.CanMinimize, B(0x0A0D12));
+        (Title, Width, Height, WindowStyle, ResizeMode, Background) = (Lang.Show(remove ? "Desinstalar o Lastro" : "Instalar o Lastro"), 880, 600, WindowStyle.None, ResizeMode.CanMinimize, B(0x0A0D12));
         (FontFamily, FontSize, Foreground, UseLayoutRounding, WindowStartupLocation) = (new FontFamily("Segoe UI Variable Text, Segoe UI"), 14, Ink, true, WindowStartupLocation.CenterScreen);
         Icon = BitmapFrame.Create(new Uri("pack://application:,,,/lastro.ico"));
         TextOptions.SetTextFormattingMode(this, TextFormattingMode.Ideal);
@@ -88,7 +103,7 @@ internal sealed class Wizard : Window
         else _order.Driver = false;
         Add("\uE9F5", "Poder cuidar das ventoinhas", "Só em peças já conferidas, e nada muda até você escolher um modo. Em notebook, quase sempre o fabricante não deixa.", Switch("Permitir o controle das ventoinhas", _order.Fans, v => _order.Fans = v));
         var go = Primary("Instalar", Run); var shield = new TextBlock { Text = "\uEA18", FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), Margin = new Thickness(0, 1, 9, 0), VerticalAlignment = VerticalAlignment.Center };
-        go.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { shield, new TextBlock { Text = "Instalar" } } }; AutomationProperties.SetName(go, "Instalar");
+        go.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { shield, new TextBlock { Text = Lang.Show("Instalar") } } }; AutomationProperties.SetName(go, Lang.Show("Instalar"));
         var note = Text("O Windows vai perguntar uma vez se você permite. Responda Sim.", 13.5, Ink); note.VerticalAlignment = VerticalAlignment.Center; note.Margin = new Thickness(16, 0, 0, 0);
         Show(Stack(Text("O que o Lastro precisa", 30, Ink, 0, bold: true), Text("Suas medidas nunca saem deste PC. Você pode desinstalar quando quiser.", 14.5, Soft, 2), rows), Row(go, Quiet("Voltar", Welcome), note), go);
     }
@@ -113,7 +128,7 @@ internal sealed class Wizard : Window
     }
     private void Step(int n, string text)
     {
-        var all = _order.Remove ? 4.0 : 7.0; _part.Text = text; _sea.Level = .12 + .33 * n / all;
+        var all = _order.Remove ? 4.0 : 7.0; _part.Text = Lang.Show(text); _sea.Level = .12 + .33 * n / all;
         _bar.BeginAnimation(WidthProperty, new DoubleAnimation(768 * Math.Min(1, n / all), TimeSpan.FromMilliseconds(SystemParameters.ClientAreaAnimation ? 700 : 0)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
     }
 
@@ -130,7 +145,7 @@ internal sealed class Wizard : Window
         try { File.AppendAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "lastro-instalador.txt"), l + Environment.NewLine); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         _log.Add(l); var p = l.Split(['|'], 3);
         if (p[0] == "@passo" && p.Length == 3 && int.TryParse(p[1], out var n)) Step(n, p[2]);
-        else if (p[0] == "@aviso") { var t = l.Substring(7); _notes.Add(t); _part.Text = t; }
+        else if (p[0] == "@aviso") { var t = l.Substring(7); _notes.Add(t); _part.Text = Lang.Show(t); }
         else if (p[0] == "@erro") wrong ??= l.Substring(6);
     }
 
@@ -149,7 +164,7 @@ internal sealed class Wizard : Window
         var go = Primary("Tentar de novo", () => { if (_update) Run(); else if (_order.Remove) Goodbye(); else Permissions(); });
         var all = Stack(Mark(), Text(title, 34, Ink, 18, bold: true), Text(why, 16, Warn, 8)); foreach (var n in _notes.Skip(Math.Max(0, _notes.Count - 3))) all.Children.Add(Text(n, 14, Soft, 8));
         all.Children.Add(Text("Se acontecer de novo, copie os detalhes e conte na página do Lastro no GitHub. Nada é enviado sozinho.", 14, Soft, 14));
-        Button copy = null!; copy = Quiet("Copiar detalhes", () => { try { Clipboard.SetText(string.Join(Environment.NewLine, _log.Prepend($"Lastro {_new}, Windows {Environment.OSVersion.Version}"))); copy.Content = "Copiado"; } catch (COMException) { copy.Content = "Não deu, tente de novo"; } });
+        Button copy = null!; copy = Quiet("Copiar detalhes", () => { try { Clipboard.SetText(string.Join(Environment.NewLine, _log.Prepend($"Lastro {_new}, Windows {Environment.OSVersion.Version}"))); copy.Content = Lang.Show("Copiado"); } catch (COMException) { copy.Content = Lang.Show("Não deu, tente de novo"); } });
         Show(all, Row(go, copy, Quiet(_update ? "Voltar ao Lastro" : "Fechar", () => { if (_update) Open(); Close(); })), go);
     }
     private static void Open()
@@ -174,7 +189,7 @@ internal sealed class Wizard : Window
     private static StackPanel Stack(params UIElement[] all) { var s = new StackPanel(); foreach (var x in all) s.Children.Add(x); return s; }
     private static StackPanel Row(params UIElement[] all) { var s = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 18, 0, 0) }; foreach (var x in all) s.Children.Add(x); return s; }
     private static TextBlock Text(string s, double size, Brush ink, double top = 0, bool bold = false) =>
-        new() { Text = s, FontSize = size, Foreground = ink, Margin = new Thickness(0, top, 0, 0), TextWrapping = TextWrapping.Wrap, FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal, FontFamily = new FontFamily(size >= 28 ? "Segoe UI Variable Display, Segoe UI" : "Segoe UI Variable Text, Segoe UI"), MaxWidth = 768, HorizontalAlignment = HorizontalAlignment.Left };
+        new() { Text = Lang.Show(s), FontSize = size, Foreground = ink, Margin = new Thickness(0, top, 0, 0), TextWrapping = TextWrapping.Wrap, FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal, FontFamily = new FontFamily(size >= 28 ? "Segoe UI Variable Display, Segoe UI" : "Segoe UI Variable Text, Segoe UI"), MaxWidth = 768, HorizontalAlignment = HorizontalAlignment.Left };
     /// <summary>As quatro linhas da marca, as mesmas do app.</summary>
     private static UIElement Mark()
     {
@@ -191,7 +206,7 @@ internal sealed class Wizard : Window
     }
     private static Button Primary(string s, Action go) => Make<Button>(s, Accent, Dark, B(0xA6DD9C), new Thickness(26, 11, 26, 12), go);
     private static Button Quiet(string s, Action go) { var b = Make<Button>(s, B(0xFFFFFF, 0x14), Ink, B(0xFFFFFF, 0x28), new Thickness(20, 11, 20, 12), go); b.Margin = new Thickness(10, 0, 0, 0); return b; }
-    private static Button Glyph(string s, string name, Action go) { var b = Make<Button>(s, Brushes.Transparent, Soft, B(0xFFFFFF, 0x22), new Thickness(18, 13, 18, 13), go); (b.FontFamily, b.FontSize) = (new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), 11); b.IsTabStop = false; AutomationProperties.SetName(b, name); return b; }
+    private static Button Glyph(string s, string name, Action go) { var b = Make<Button>(s, Brushes.Transparent, Soft, B(0xFFFFFF, 0x22), new Thickness(18, 13, 18, 13), go); (b.FontFamily, b.FontSize) = (new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), 11); b.IsTabStop = false; AutomationProperties.SetName(b, Lang.Show(name)); return b; }
     private static T Make<T>(string s, Brush back, Brush ink, Brush over, Thickness pad, Action go) where T : ButtonBase, new()
     {
         var box = new FrameworkElementFactory(typeof(Border), "Box"); box.SetValue(Border.CornerRadiusProperty, new CornerRadius(9)); box.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(BackgroundProperty)); box.SetValue(Border.PaddingProperty, new TemplateBindingExtension(PaddingProperty)); box.SetValue(Border.BorderThicknessProperty, new Thickness(2)); box.SetValue(Border.BorderBrushProperty, Brushes.Transparent);
@@ -199,7 +214,7 @@ internal sealed class Wizard : Window
         var t = new ControlTemplate(typeof(T)) { VisualTree = box };
         Trigger On(DependencyProperty p, object v, DependencyProperty set, object to, string? target = "Box") { var x = new Trigger { Property = p, Value = v }; x.Setters.Add(target is null ? new Setter(set, to) : new Setter(set, to, target)); return x; }
         t.Triggers.Add(On(IsMouseOverProperty, true, Border.BackgroundProperty, over)); t.Triggers.Add(On(ButtonBase.IsPressedProperty, true, OpacityProperty, .8)); t.Triggers.Add(On(IsKeyboardFocusedProperty, true, Border.BorderBrushProperty, Brushes.White)); t.Triggers.Add(On(IsEnabledProperty, false, OpacityProperty, .4));
-        var b = new T { Content = s, Background = back, Foreground = ink, Padding = pad, FontSize = 15, FontWeight = FontWeights.SemiBold, Template = t, Cursor = Cursors.Hand, FocusVisualStyle = null };
+        var b = new T { Content = Lang.Show(s), Background = back, Foreground = ink, Padding = pad, FontSize = 15, FontWeight = FontWeights.SemiBold, Template = t, Cursor = Cursors.Hand, FocusVisualStyle = null };
         b.Click += (_, _) => go(); return b;
     }
     private static UIElement Switch(string name, bool on, Action<bool> set)
@@ -209,10 +224,10 @@ internal sealed class Wizard : Window
         ToggleButton b = null!; b = Make<ToggleButton>("", Brushes.Transparent, Ink, B(0xFFFFFF, 0x10), new Thickness(4), () => Draw(true)); b.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { word, pill } };
         void Draw(bool move)
         {
-            var v = b.IsChecked == true; set(v); word.Text = v ? "Sim" : "Não"; pill.Background = v ? Accent : Brushes.Transparent; pill.BorderBrush = v ? Accent : Soft; knob.Fill = v ? Dark : Soft;
+            var v = b.IsChecked == true; set(v); word.Text = Lang.Show(v ? "Sim" : "Não"); pill.Background = v ? Accent : Brushes.Transparent; pill.BorderBrush = v ? Accent : Soft; knob.Fill = v ? Dark : Soft;
             ((TranslateTransform)knob.RenderTransform).BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(v ? 20 : 0, TimeSpan.FromMilliseconds(move && SystemParameters.ClientAreaAnimation ? 170 : 0)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
         }
-        b.IsChecked = on; b.VerticalAlignment = VerticalAlignment.Center; AutomationProperties.SetName(b, name); Draw(false); return b;
+        b.IsChecked = on; b.VerticalAlignment = VerticalAlignment.Center; AutomationProperties.SetName(b, Lang.Show(name)); Draw(false); return b;
     }
 
     // Retratos para a página do projeto e para conferir o desenho. Não instala nada ------------------------

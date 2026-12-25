@@ -373,7 +373,7 @@ internal sealed class MainWindow : Window
     {
         var (a0, b0) = _period.Range(DateTime.Now, _first);
         if (_period.Short) (a0, b0) = (a0.Date, a0.Date.AddDays(1));
-        TextBox Day(DateTime d, string name) { var t = new TextBox { Width = 110, Text = d.ToString("dd/MM/yyyy") }; AutomationProperties.SetName(t, name); return t; }
+        TextBox Day(DateTime d, string name) { var t = new TextBox { Width = 110, Text = d.ToString(Time.F("dd/MM/yyyy")) }; AutomationProperties.SetName(t, name); return t; }
         var (a, b) = (Day(a0, "Primeiro dia"), Day(b0.AddDays(-1) > DateTime.Today ? DateTime.Today : b0.AddDays(-1), "Último dia"));
         var wrong = Ui.Text("", 12, ink: "Crit", margin: new(0, 8, 0, 0));
         wrong.Visibility = Visibility.Collapsed;

@@ -165,7 +165,7 @@ internal static class Film
             default: return false;
         }
     }
-    private static string Name(ButtonBase b) => AutomationProperties.GetName(b) is { Length: > 0 } n ? n : b.Content as string ?? Seen<TextBlock>(b).FirstOrDefault(t => t.Text.Length > 1)?.Text ?? "";
+    private static string Name(ButtonBase b) => AutomationProperties.GetName(b) is { Length: > 0 } n ? n : (b switch { Button x => x.Content, RadioButton x => x.Content, _ => b.Content }) as string ?? Seen<TextBlock>(b).FirstOrDefault(t => t.Text.Length > 1)?.Text ?? "";
     private static async Task Walk(FrameworkElement to, FrameworkElement root, double part)
     {
         await Glide(to.TranslatePoint(new(to.ActualWidth * part, to.ActualHeight / 2), root));

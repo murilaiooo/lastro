@@ -1,5 +1,5 @@
 # Abre o app com dados inventados e grava cada tela em uso. Mexe no ponteiro: só num Windows descartável, na bancada ou no GitHub.
-param([Parameter(Mandatory)][ValidateSet('simples', 'completo-1', 'completo-2', 'completo-3', 'completo-4', 'completo-5', 'completo-6', 'notebook')][string]$Modo, [Parameter(Mandatory)][string]$Saida, [string]$So)
+param([Parameter(Mandatory)][ValidateSet('simples', 'completo-1', 'completo-2', 'completo-3', 'completo-4', 'completo-5', 'completo-6', 'notebook')][string]$Modo, [Parameter(Mandatory)][string]$Saida, [string]$So, [ValidateSet('pt', 'en')][string]$Idioma = 'pt')
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -and $env:USERNAME -ne 'WDAGUtilityAccount') { throw 'Só num Windows descartável: este roteiro mexe no ponteiro do mouse. No PC, use tools\bancada\telas.ps1.' }
 if (-not $env:RUNNER_TEMP) { $env:RUNNER_TEMP = Join-Path ([IO.Path]::GetTempPath()) "telas-$Modo"; New-Item -ItemType Directory $env:RUNNER_TEMP | Out-Null }
@@ -10,7 +10,8 @@ Add-Type -Namespace Ligar -Name Animacoes -MemberDefinition '[DllImport("user32"
 [Ligar.Animacoes]::SystemParametersInfo(0x1043, 0, [IntPtr]1, 3) | Out-Null
 $dados = Join-Path $env:RUNNER_TEMP 'vitrine'; $diario = Join-Path $env:RUNNER_TEMP 'vitrine.txt'
 $env:LASTRO_TELA = Join-Path $env:RUNNER_TEMP 'tela.json'
-'{"Theme":"escuro","Tariff":0.9,"Currency":"R$","StartPeriod":"Últimas 24 horas"}' | Set-Content $env:LASTRO_TELA -Encoding utf8
+$env:LASTRO_IDIOMA = $Idioma # os nomes inventados dos programas também mudam
+('{"Theme":"escuro","Tariff":TARIFA,"Currency":"MOEDA","StartPeriod":"Últimas 24 horas","Language":"' + $Idioma + '"}').Replace('TARIFA', $(if ($Idioma -eq 'en') { '0.17' } else { '0.9' })).Replace('MOEDA', $(if ($Idioma -eq 'en') { 'US$' } else { 'R$' })) | Set-Content $env:LASTRO_TELA -Encoding utf8
 if ($Modo -eq 'notebook') { $env:LASTRO_PECAS = 'notebook' }
 $vitrine = (Get-ChildItem "$raiz\tools\Lastro.Vitrine\bin\Release" -Recurse -Filter Lastro.Vitrine.exe | Select-Object -First 1).FullName
 $app = (Get-ChildItem "$raiz\src\Lastro.App\bin\Release" -Recurse -Filter Lastro.exe | Select-Object -First 1).FullName

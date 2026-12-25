@@ -16,7 +16,8 @@ namespace Lastro.App;
 internal sealed class LightsHome : SimplePage
 {
     private static readonly (string Name, byte R, byte G, byte B)[] Inks = [("Branco", 255, 255, 255), ("Vermelho", 255, 0, 0), ("Laranja", 255, 80, 0), ("Amarelo", 255, 200, 0), ("Verde", 0, 255, 0), ("Ciano", 0, 255, 255), ("Azul", 0, 0, 255), ("Roxo", 130, 0, 255), ("Rosa", 255, 0, 110)];
-    private static readonly string[] Speeds = ["Devagar", "Média", "Rápida"], Places = ["Tudo", "Conector JRAINBOW1", "Conector JRAINBOW2"];
+    private static string[] Speeds => ["Devagar", Lang.English ? "Medium" : "Média", "Rápida"];
+    private static readonly string[] Places = ["Tudo", "Conector JRAINBOW1", "Conector JRAINBOW2"];
     private readonly Stage _fan = new(); private readonly StackPanel _s = new(), _form = new(), _act = new(); private readonly WrapPanel _effects = new(), _native = new(), _row = new(), _low = new(); private readonly StackPanel _plain = new(); private readonly Border _spill = new() { IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Top, Height = 220 };
     private readonly TextBlock _now = Ui.Text("", 13.5, ink: "Ink2"), _name = Ui.Text("", 40, wrap: true), _look = Ui.Text("", 14.5, ink: "Ink2", margin: new(0, 4, 0, 0), wrap: true), _said = Ui.Text("", 13.5, margin: new(0, 10, 0, 0), wrap: true);
     private LightBook _book = LightBook.Load(); private LightSetup _pick = new(); private LightSetup? _lit; private int _board; private bool _found, _busy, _more, _exact, _build;

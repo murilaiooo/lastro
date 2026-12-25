@@ -1,0 +1,3357 @@
+ (cópia)	 (copy)
+ (de fábrica {0}, aceita de {1} a {2})	 (factory {0}, accepts {1} to {2})
+ 1 disco sem leitura.	 1 drive with no reading.
+ E mais {0}.	 And {0} more.
+ Entre uma e outra mudou: {0}.	 Between one and the other, this changed: {0}.
+ Fora do histórico: {0}.	 Left out of the history: {0}.
+ Nada mudou no PC entre elas, pelo que o Lastro viu: pode ser o próprio jogo, a cena ou a configuração.	 Nothing changed in the PC between them, as far as Lastro saw: it may be the game itself, the scene or the settings.
+ O Lastro ainda não gravava nesse momento, então não há medidas de antes e depois.	 Lastro was not recording yet at that moment, so there are no measurements before and after.
+ O PC voltou às {0}, {1} depois do último sinal. Causa indeterminada.	 The PC came back at {0}, {1} after the last sign of life. Cause undetermined.
+ abaixo de {0} {1}{2}	 below {0} {1}{2}
+ acima de {0} {1}{2}	 above {0} {1}{2}
+ e na NVIDIA	 and at NVIDIA
+ e outros	 and others
+ em RPM	 in RPM
+ está aberto	 is open
+ fechou com erro	 closed with an error
+ sem leitura	 no reading
+ {0} discos sem leitura.	 {0} drives with no reading.
+ {0} ficou mais tempo na frente: {1}.	 {0} was in front the longest: {1}.
+ {0} não deram para ler.	 {0} could not be read.
+ · antes {0}	 · before {0}
+ · em uso	 · in use
+ · ninguém usa ainda	 · not used yet
+ · sem medidas	 · no measurements
+ · usada por {0}	 · used by {0}
+ · {0} não tem medidas para comparar	 · {0} has no measurements to compare
+ · {0}cobertura {1} %	 · {0}coverage {1}%
+ · {0}{1} em uso desde {2}/{3}	 · {0}{1} in use since {3}/{2}
+"{0}" --vigia {1} {2} {3} {4}	
+# processadores lógicos	# logical processors
+### Relatório de compatibilidade do Lastro\n\n	### Lastro compatibility report\n\n
+, a leitura mais alta de cada um	, the highest reading of each one
+, aceita até {0} GB	, accepts up to {0} GB
+, chegou a {0} {1}	, reached {0} {1}
+, de {0},	, from {0},
+, lida há {0} min	, read {0} min ago
+, no mesmo grupo do agendador	, in the same scheduler group
+, pelo perfil {0}	, using the {0} profile
+, rotação	, rotation
+, segundo o Windows	, according to Windows
+, telas atualizadas na sua pasta	, screens updated in your folder
+, {0} % em uso	, {0}% in use
+, {0} Wh de fábrica	, {0} Wh from the factory
+, {0} bits	, {0} bits
+, {0} sem saber	, {0} unknown
+- nenhuma que aceite comando\n	- none that accepts commands\n
+-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{0}" -Elevado -Tela -Dono {1} {2}	
+-NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand {0}	
+-i {0} -pl {1}	
+. No mesmo tempo a placa mediu {0}	. In the same time the adapter measured {0}
+1 aviso do Windows	1 Windows warning
+1 coisa para você ver	1 thing for you to see
+1 dia gravado. Escolha um período maior para comparar dias.	1 day recorded. Choose a longer period to compare days.
+1 driver tem versão nova	1 driver has a new version
+1 peça está com problema no driver	1 part has a driver problem
+1 problema registrado	1 problem recorded
+1 programa tem versão nova	1 program has a new version
+1. Você manda procurar	1. You start the check
+2. Aparece a lista	2. The list appears
+200 W (de fábrica 200 W, aceita de 100 W a 220 W)	200 W (factory 200 W, accepts 100 W to 220 W)
+3. Você escolhe	3. You choose
+@erro|A instalação fechou antes de começar. Um antivírus pode ter impedido.	
+@erro|A instalação parou no meio. Abra o instalador de novo para completar.	
+@erro|O Windows não abriu a instalação.	
+@erro|O Windows não deixou o roteiro de instalação rodar (código {0}). Em PC de empresa ou escola, a política pode impedir.	
+@passo|1|Abrindo o pacote	
+A NVIDIA respondeu com um arquivo estranho. Nada mudou	NVIDIA replied with an unexpected file. Nothing changed
+A NVML devolveu o código {0}	NVML returned code {0}
+A Restauração do Sistema está desligada neste PC, então não haverá ponto de restauração.	System Restore is turned off on this PC, so there will be no restore point.
+A atualização ainda está pendente	The refresh is still pending
+A bandeja está no limite de {0} sensores	The tray is at the limit of {0} sensors
+A batida sai viva da frente e chega escura atrás	The beat leaves the front bright and arrives dark at the back
+A cabeça queima branca, a cauda esfria e ele salta de uma ventoinha para a outra	The head burns white, the tail cools and it jumps from one fan to the next
+A cada 15 dias	Every 15 days
+A cada {0} dias	Every {0} days
+A calibração de {0} não veio: o Lastro mede de novo.	The calibration of {0} did not come in: Lastro measures it again.
+A comunicação foi interrompida ou há outro controlador aberto	Communication was interrupted or another controller is open
+A conta não fecha	The calculation does not add up
+A cor segue as luzes ou a temperatura, e o ritmo segue o uso do PC	The color follows the lights or the temperature, and the pace follows PC usage
+A curva {0} está em RPM. Calibre a ventoinha no Lastro antes de usar.	The {0} curve is in RPM. Calibrate the fan in Lastro before using it.
+A curva {0} é de um tipo que o Lastro não conhece e ficou de fora.	The {0} curve is of a type Lastro does not know and was left out.
+A cópia anterior à migração não passou na verificação.	The copy from before the migration did not pass verification.
+A cópia da configuração antiga não serve	The copy of the old setup is not usable
+A cópia de {0} saiu diferente.	The copy of {0} came out different.
+A cópia não passou na verificação.	The copy did not pass verification.
+A cópia saiu vazia.	The copy came out empty.
+A desinstalação não terminou	The uninstall did not finish
+A devolução ainda não foi confirmada.	The hand-back has not been confirmed yet.
+A estimativa aparece em Energia e nos Relatórios, sempre com a palavra estimado. Monitor e acessórios ficam de fora.	The estimate appears in Energy and in Reports, always with the word estimated. Monitor and accessories are left out.
+A faixa de temperatura que ela tenta manter	The temperature range it tries to keep
+A ferramenta da NVIDIA não respondeu	NVIDIA's tool did not respond
+A gravação do histórico está pausada	History recording is paused
+A gravação está pausada	Recording is paused
+A instalação fechou antes de começar. Um antivírus pode ter impedido.	The installation closed before it started. An antivirus may have blocked it.
+A instalação não abriu. Nada mudou.	The installation did not open. Nothing changed.
+A instalação não terminou	The installation did not finish
+A instalação parou no meio. Abra o instalador de novo para completar.	The installation stopped midway. Open the installer again to finish.
+A internet caiu no meio. Nada mudou	The internet dropped midway. Nothing changed
+A janela vai de 2 a 600 s.	The window goes from 2 to 600 s.
+A leitura de rede por aplicativo parou, código {0}	Per-app network reading stopped, code {0}
+A leitura do controlador não confirmou o estado	The controller reading did not confirm the state
+A leitura por programa pode estar desligada. Dá para ligar em Opções avançadas de Configurações, na parte Gravação.	Per-program readings may be off. You can turn them on in Settings, Advanced options, under Recording.
+A leitura travou. Encerrando para o agendamento tentar reabrir.	The reading froze. Closing so the scheduler can try to reopen it.
+A leitura térmica está desligada.	Thermal reading is off.
+A leitura térmica está encerrando.	Thermal reading is shutting down.
+A limpeza do histórico não apaga este trecho	The history cleanup does not delete this range
+A lista de processos não bateu com a API documentada. Fonte desligada.	The process list did not match the documented API. Source turned off.
+A lista de programas não respondeu	The list of programs did not respond
+A lista mostra os programas abertos agora. Abra o seu antes, se ele não aparecer. Prioridade maior faz o Windows atender esse programa primeiro. Limitar os núcleos ajuda alguns jogos e atrapalha outros: teste. Programas protegidos, como jogos com antitrapaça, podem recusar.	The list shows the programs open right now. Open yours first if it is not there. Higher priority makes Windows serve this program first. Limiting the cores helps some games and hurts others: test it. Protected programs, such as games with anti-cheat, may refuse.
+A lista mostra os programas abertos agora. O Windows pede o seu Sim. Programas do próprio Windows ficam de fora.	The list shows the programs open right now. Windows asks for your Yes. Windows' own programs are left out.
+A lua cobre o sol em cima, e atrás o céu escurece e mostra as estrelas	The moon covers the sun above, and behind it the sky darkens and shows the stars
+A luz anda como uma onda	The light moves like a wave
+A luz branca vem de trás e se abre em cores na frente	White light comes from behind and splits into colors in front
+A luz vai e volta	The light goes back and forth
+A maior	The highest
+A maior das duas	The higher of the two
+A medição não encontrou resposta consistente em nenhum medidor.	The measurement found no consistent response from any tachometer.
+A memória reservada chegou a {0} GB. Ela inclui o que os programas pediram e ainda não usaram.	Committed memory reached {0} GB. It includes what programs asked for and have not used yet.
+A menor	The lowest
+A nota usa o que o próprio disco informa. Um disco pode falhar sem avisar: mantenha cópia do que é importante.	The rating uses what the drive itself reports. A drive can fail without warning: keep a copy of what matters.
+A partir de	Starting at
+A pasta do sensor não é uma pasta local disponível	The sensor folder is not an available local folder
+A pasta do sensor precisa ser local	The sensor folder must be local
+A pessoa fechou o Lastro por completo	The person closed Lastro completely
+A peça está em repouso	The part is asleep
+A peça não aceitou o comando	The part did not accept the command
+A peça não confirmou o comando	The part did not confirm the command
+A peça não informa	The part does not report it
+A placa NVIDIA voltou a responder	The NVIDIA card is responding again
+A placa ainda não confirmou que voltou a mandar. Tente de novo.	The board has not confirmed that it is back in charge. Try again.
+A placa de vídeo esquentar	The graphics card gets hot
+A placa de vídeo parou de responder	The graphics card stopped responding
+A placa de vídeo reduziu a velocidade por calor em {0} de {1} de jogo. Ventilação, curva das ventoinhas e poeira são o primeiro lugar para olhar.	The graphics card slowed down because of heat for {0} of {1} of play. Airflow, the fan curve and dust are the first places to look.
+A placa não aceitou o novo limite	The card did not accept the new limit
+A placa não aceitou o pedido	The board did not accept the request
+A placa não aceitou. Código {0}	The card did not accept it. Code {0}
+A placa não confirmou a mudança. Outro programa pode estar cuidando das luzes	The board did not confirm the change. Another program may be handling the lights
+A placa-mãe e a placa de vídeo decidem sozinhas.	The motherboard and the graphics card decide on their own.
+A primeira linha do sensor é grande demais	The first line of the sensor is too long
+A primeira tela ao abrir o aplicativo	The first screen when the app opens
+A primeira temperatura tem de ser menor que a segunda.	The first temperature must be lower than the second.
+A regra	The rule
+A revisão ainda precisa ser aprovada na tela.	The revision still needs to be approved on the screen.
+A rotação oscilou fora da faixa estável	The rotation swung outside the stable range
+A rotação pedida vira velocidade pela calibração. Cria uma cópia da curva na outra unidade	The requested rotation becomes a speed through calibration. Creates a copy of the curve in the other unit
+A temperatura de emergência vai de 40 a 110 °C.	The emergency temperature goes from 40 to 110 °C.
+A temperatura de repouso tem de ser menor que a de carga.	The idle temperature must be lower than the load temperature.
+A temperatura deste processador ainda não é lida pelo Lastro	Lastro does not read this processor's temperature yet
+A thread das peças parou: {0}	The parts thread stopped: {0}
+A velocidade cai quando esquenta.	The speed drops when it gets hotter.
+A velocidade fixa	The fixed speed
+A ventoinha não respondeu como esperado.	The fan did not respond as expected.
+A ventoinha não voltou a girar	The fan did not spin again
+A ventoinha parou a {0} %, e ela não pode parar	The fan stopped at {0}%, and it is not allowed to stop
+A versão anterior está inteira em {0}	The previous version is intact in {0}
+A versão anterior foi salva. As mudanças recentes continuam no rascunho.	The previous version was saved. Recent changes are still in the draft.
+A versão instalada já é mais nova	The installed version is already newer
+A versão {0} de {1} será apagada. Não dá para desfazer.	Version {0} of {1} will be deleted. This cannot be undone.
+A versão {0} está disponível. Se algo der errado, a de agora volta sozinha.	Version {0} is available. If something goes wrong, the current one comes back on its own.
+A versão {0} já está aqui. Reparar repõe os programas e mantém o histórico.	Version {0} is already here. Repair puts the programs back and keeps the history.
+A volta também falhou: {0}	Going back also failed: {0}
+A {0} está em	The {0} one is at
+A {0}ª da fila está em	Number {0} in line is at
+A água sobe com espuma e desce deixando a areia molhada	The water rises with foam and falls, leaving the sand wet
+A área de transferência está ocupada. Tente de novo	The clipboard is busy. Try again
+A última cópia falhou: {0}	The last backup failed: {0}
+Abaixo da velocidade de parada, desliga de vez	Below the stop speed, it turns off completely
+Abaixo de	Below
+Abaixo do primeiro ponto e acima do último, muda na hora	Below the first point and above the last, changes right away
+Aberto	Open
+Abra o componente pelo agendamento do Lastro com permissão de administrador.	Open the component from Lastro's scheduled task with administrator permission.
+Abre uma cópia com o meio das curvas mais baixo. Mínimos e topo ficam iguais, e nada vale até você salvar e ativar	Opens a copy with the middle of the curves lower. Minimums and the top stay the same, and nothing applies until you save and activate
+Abrindo a instalação	Opening the installation
+Abrindo o Lastro e conferindo	Opening Lastro and checking
+Abrindo o pacote	Opening the package
+Abrir	Open
+Abrir a página do projeto no navegador	Open the project page in the browser
+Abrir assistente	Open the assistant
+Abrir em	Open on
+Abrir junto com o Windows	Open along with Windows
+Abrir o Gerenciador de Dispositivos do Windows	Open Windows Device Manager
+Abrir o Lastro	Open Lastro
+Abrir o ícone	Open the icon
+Abrir os aplicativos de inicialização do Windows. Ligue o Lastro para o ícone abrir sozinho	Open Windows startup apps. Turn Lastro on so the icon opens by itself
+Abrir perfis	Open profiles
+Abrir site da {0}	Open the {0} website
+Acc	
+Aceitar e atualizar	Accept and update
+Aceitar falta	Accept missing
+Aceitar falta de um sensor	Accept a missing sensor
+Aceitar os termos e procurar	Accept the terms and check
+Aceite o aviso do Windows para continuar	Accept the Windows prompt to continue
+Acende e apaga de uma vez	Turns on and off at once
+Acende e apaga devagar	Turns on and off slowly
+Acender cada uma de uma cor	Light each one in a different color
+Acer	
+Aceso no PC	Lit on the PC
+Acima de	Above
+Acompanha	Follow
+Acompanha outra	Follows another
+Acompanha outra ventoinha	Follows another fan
+Acompanha {0}	Follows {0}
+Acompanhar {0}	Follow {0}
+Acontecimentos	Events
+Acontecimentos de temperatura e ventoinha	Temperature and fan events
+AdapterLuid	
+Adicionar	Add
+Adicionar em {0}	Add to {0}
+Advanced Micro	
+Advanced Micro Devices	
+Agora	Now
+Agora no disco	On disk now
+Agora {0} %, neste modo {1} %	Now {0}%, in this mode {1}%
+Agora {0} {1}, {2} {3}	Now {0} {1}, {2} {3}
+Agora: leitura ao vivo. Histórico: período ou trecho selecionado; os resumos podem incluir dados nas bordas do intervalo.	Now: live reading. History: selected period or range; summaries may include data at the edges of the range.
+Aguardando leitura	Waiting for a reading
+Aguardando o inventário do gravador. É possível continuar em observação.	Waiting for the recorder's inventory. You can keep going in watch-only mode.
+Aguarde a confirmação de devolução.	Wait for the hand-back confirmation.
+Aguarde a medição antes de atualizar os sensores.	Wait for the measurement before refreshing the sensors.
+Ainda não está no comando	Not in control yet
+Ainda não leu	Not read yet
+Ainda não procurei	Not checked yet
+Ainda não procurou	Not checked yet
+Ajustado	Adjusted
+Ajuste	Offset
+Ajuste em graus	Offset in degrees
+Ajuste em pontos	Offset in points
+Ajuste fora do limite.	Offset out of range.
+Ajuste proporcional	Proportional adjustment
+Ajustes e medidas	Settings and measurements
+Alerta	Alert
+Alerta de temperatura ou ventoinha	Temperature or fan alert
+Alerta fora do limite.	Alert out of range.
+Alerta inválido.	Invalid alert.
+Alerta ligado	Alert on
+Alertas	Alerts
+Alertas ilegíveis, vale o padrão: {0}	Alerts unreadable, using the default: {0}
+Alertas salvos	Saved alerts
+Algo falhou nesta tela, e a gravação continua no serviço.\n\n{0}	Something failed on this screen. Recording continues in the service.\n\n{0}
+Alguém prendeu este programa nesta versão, pelo winget	Someone pinned this program to this version, through winget
+AllowMissingSensor	
+Alta	High
+Alternar o ícone deste sensor ao lado do relógio	Toggle this sensor's icon next to the clock
+Além delas, fica uma por mês, dos últimos 6 meses	Besides those, one per month is kept for the last 6 months
+Amarelo	Yellow
+Ampliar	Zoom in
+Anel de cores	Color ring
+Ano anterior	Previous year
+Anotação	Note
+Anotação da medição	Measurement note
+Anotação: {0}	Note: {0}
+Antes e depois do evento	Before and after the event
+Antes, o Lastro pede ao Windows um ponto de restauração, se não houver um das últimas 24 horas.	Before that, Lastro asks Windows for a restore point if there is none from the last 24 hours.
+Antes, volte as ventoinhas ao automático: o Lastro está no comando das da placa de vídeo.	First, return the fans to automatic: Lastro is in control of the graphics card's fans.
+Anti-trapaça fechado. Voltando a ler	Anti-cheat closed. Reading again
+Antivírus do Windows	Windows antivirus
+Ao abrir e de hora em hora. Pergunta à página do Lastro no GitHub e não envia nada do PC. Instalar é sempre você quem decide	When it opens and once an hour. It asks Lastro's page on GitHub and sends nothing from the PC. Installing is always your decision
+Ao chegar perto, os registros mais antigos saem sozinhos	When it gets close, the oldest records go away on their own
+Ao lado do relógio, sempre à vista. Some com tela cheia e quando não há espaço	Next to the clock, always in sight. Hidden in full screen and when there is no room
+Ao vivo	Live
+Apaga todos os destinos já guardados. Não tem volta	Deletes all destinations already stored. This cannot be undone
+Apagadas	Off
+Apagando o histórico	Deleting the history
+Apagar	Delete
+Apagar a regra de {0}	Delete the rule for {0}
+Apagar alerta	Delete alert
+Apagar esta medição? Não tem volta.	Delete this measurement? This cannot be undone.
+Apagar histórico	Delete history
+Apagar histórico de destinos	Delete destination history
+Apagar medição	Delete measurement
+Apagar o mais antigo	Delete the oldest
+Apagar também o histórico	Also delete the history
+Apagar todo o histórico de destinos? Não tem volta. As exclusões por aplicativo continuam.	Delete the entire destination history? This cannot be undone. Per-app exclusions remain.
+Apagou de vez	It switched off suddenly
+Aparece por cima do jogo enquanto o Lastro mede os quadros, sem entrar no jogo. Atalho: {0}, também no meio da partida	Appears over the game while Lastro measures the frames, without entering the game. Shortcut: {0}, even in the middle of a session
+Aparelho Bluetooth	Bluetooth device
+Aparelho Logitech	Logitech device
+Aparelhos Bluetooth, controles do Xbox, fones da Apple e aparelhos sem fio da Logitech	Bluetooth devices, Xbox controllers, Apple headphones and Logitech wireless devices
+Aparência	Appearance
+Aparência dos números por cima do jogo	Look of the numbers over the game
+Aparência e abertura	Appearance and startup
+ApicId	
+Aplicando	Applying
+Aplicar	Apply
+Aplicar mudanças	Apply changes
+Aplicar no PC	Apply to the PC
+Aplicativo	App
+Aplicativo privado	Private app
+Aplicativos	Apps
+Aplicativos mais usados	Most used apps
+Application	
+Application Error	
+Application Hang	
+Application,	
+ApplicationFrameWindow	
+AppsUseLightTheme	
+Apresentação	Presentation
+Arco-íris	Rainbow
+Arco-íris da placa	Board rainbow
+Arco-íris piscando	Blinking rainbow
+ArgusMonitor	
+Armazenamento	Storage
+Arquivo	File
+Arquivo .sensor	.sensor file
+Arquivo .sensor, escrito por outro programa	.sensor file, written by another program
+Arquivo diferente do original: {0}	File differs from the original: {0}
+Arquivo fora do manifesto: {0}	File not in the manifest: {0}
+Arquivo mais velho que isto conta como sem leitura	A file older than this counts as no reading
+Arquivos	Files
+Arraste os pontos. Dois cliques criam, botão direito apaga. No teclado: setas, Page Up e Page Down, Insert e Delete.	Drag the points. Double-click creates one, right-click deletes it. On the keyboard: arrows, Page Up and Page Down, Insert and Delete.
+As chamas sobem na frente e o clarão treme atrás	The flames rise in front and the glow flickers behind
+As cores passam girando	The colors go around
+As curvas formam um círculo: uma depende da outra.	The curves form a loop: one depends on the other.
+As duas últimas partidas tiveram {0} FPS de média; antes, a mediana era {1}.{2}	The last two sessions averaged {0} FPS; before, the median was {1}.{2}
+As faixas medidas substituirão as faixas anotadas neste rascunho.	The measured ranges will replace the ranges noted in this draft.
+As leituras disponíveis aparecem em Temperaturas. O firmware continua decidindo a velocidade nas ventoinhas que já estavam sob controle dele.	The available readings are in Temperatures. The firmware keeps deciding the speed of the fans that were already under its control.
+As leituras, depois os resumos	Readings first, then summaries
+As luzes se empilham	The lights stack up
+As mudanças em {0} ainda não foram salvas e serão perdidas.	The changes to {0} have not been saved and will be lost.
+As peças do seu PC	The parts of your PC
+As temperaturas param de ser guardadas. A proteção e as curvas continuam	Temperatures stop being stored. Protection and curves keep working
+As temperaturas precisam crescer, sem repetir.	Temperatures must increase, without repeating.
+As ventoinhas voltam a obedecer à placa-mãe e à placa de vídeo	The fans go back to obeying the motherboard and the graphics card
+As ventoinhas voltam a obedecer à placa-mãe e à placa de vídeo.	The fans go back to obeying the motherboard and the graphics card.
+As ventoinhas voltam para o controle automático da placa, e o Lastro para de gravar.\n\nEle volta quando você abrir o Lastro ou entrar no Windows de novo.\n\nFechar agora?	The fans go back to the motherboard's automatic control, and Lastro stops recording.\n\nIt comes back when you open Lastro or sign in to Windows again.\n\nClose now?
+As ventoinhas voltam para o controle do próprio PC. O driver PawnIO, se houver, continua: outros programas podem usar. Ele tem a linha dele em Aplicativos instalados.	The fans go back to the PC's own control. The PawnIO driver, if present, stays: other programs may use it. It has its own entry in Installed apps.
+Associações para o rascunho	Pairings for the draft
+Atenção	Attention
+Ativado em	Activated on
+Ativar	Activate
+Ativar {0}	Activate {0}
+Atividade	Activity
+Atualiza um, todos ou nenhum. Dá para ignorar os que não interessam.	Update one, all or none. You can ignore the ones you do not care about.
+Atualizado	Updated
+Atualizado. Reinicie o PC para terminar	Updated. Restart the PC to finish
+Atualizando o inventário…	Refreshing the inventory…
+Atualizando para a {0}	Updating to {0}
+Atualizando…	Refreshing…
+Atualizar	Update
+Atualizar drivers	Update drivers
+Atualizar inventário	Refresh inventory
+Atualizar o Lastro	Update Lastro
+Atualizar o Lastro para {0}. A sua versão é a {1}	Update Lastro to {0}. Your version is {1}
+Atualizar programas	Update programs
+Atualizar todos	Update all
+Atualizar {0}	Update {0}
+Atualização instalada	Update installed
+Atualize o inventário ou remova as associações indisponíveis.	Refresh the inventory or remove the unavailable pairings.
+Até	To
+Até apertar de novo	Until pressed again
+Até lá nada é apagado por causa desta mudança	Until then nothing is deleted because of this change
+Aurora	
+Automática	Automatic
+Automática, busca a velocidade que segura a temperatura	Automatic, finds the speed that holds the temperature
+Automático	Automatic
+Automático cresce junto com a janela	Automatic grows along with the window
+Automático da placa de vídeo	Graphics card automatic
+Automático da placa-mãe	Motherboard automatic
+Automático do PC	PC automatic
+Avançado	Advanced
+Avisando	Alerting
+Avisar de desligamento inesperado	Tell me about an unexpected shutdown
+Avisar de gravador parado	Tell me when the recorder stops
+Avisar de ventoinha e temperatura	Fan and temperature alerts
+Avisar dos alertas de temperatura e ventoinha	Tell me about temperature and fan alerts
+Avisar quando	Tell me when
+Avisar quando um disco piorar	Tell me when a drive gets worse
+Avisar quando um programa usar a internet pela primeira vez	Tell me when a program uses the internet for the first time
+Aviso	Warning
+Aviso de suspensão indisponível	Sleep notice unavailable
+Avisos	Alerts
+Avisos automáticos falharam: {0}	Automatic warnings failed: {0}
+Avisos de disco no período	Drive warnings in the period
+Avisos e eventos	Warnings and events
+Avisos e incidentes	Warnings and incidents
+Azul	Blue
+BIOS da placa	Card BIOS
+BIOS da placa-mãe	Motherboard BIOS
+Back	
+Backup	
+Bahnschrift	
+Baixa e instala o PawnIO, um driver gratuito de outro autor, do endereço oficial dele. Instalar é aceitar a licença dele.	Downloads and installs PawnIO, a free driver by another author, from its official address. Installing means accepting its license.
+Baixado	Downloaded
+Baixando	Downloading
+Baixando 	Downloading 
+Baixando agora	Downloading now
+Baixando agora. Enviando {0}	Downloading now. Uploading {0}
+Baixando da NVIDIA	Downloading from NVIDIA
+Baixando da NVIDIA, {0} %	Downloading from NVIDIA, {0}%
+Baixando e instalando. O Windows pode pedir o seu Sim	Downloading and installing. Windows may ask for your Yes
+Baixando, {0} %	Downloading, {0}%
+Banco inteiro do Lastro	Lastro's whole database
+Bare	
+Barra de tarefas	Taskbar
+BaseBoardManufacturer	
+BaseBoardProduct	
+Basic	
+Bateria	Battery
+Bateria do notebook	Laptop battery
+Bateria dos aparelhos sem fio	Battery of wireless devices
+Bateria em {0}. Ligue o notebook na tomada	Battery at {0}. Plug in the laptop
+Baterias na barra de tarefas	Batteries on the taskbar
+Bloco cortado.	Truncated block.
+Bloco da versão {0}. Atualize o Lastro.	Block from version {0}. Update Lastro.
+Bloco danificado.	Damaged block.
+Bloco de núcleos {0}	Core block {0}
+Bloco fora do limite.	Block out of range.
+Bloqueados	Blocked
+Bloquear	Block
+Bloquear a internet de um programa	Block a program's internet
+Bloquear internet	Block internet
+Bloquear um programa	Block a program
+Bluetooth	
+Body	
+Bolhas quentes sobem de uma ventoinha para a outra	Hot bubbles rise from one fan to the next
+Bom	Good
+Bomba	Pump
+BootId	
+Box	
+Branco	White
+Brilho	Brightness
+BugcheckCode	
+Buraco negro	Black hole
+Busca	Search
+Buscar	Search
+Buscar aplicativo	Search for an app
+Buscar domínio ou aplicativo	Search for a domain or app
+Buscar sensor	Search for a sensor
+Buscar uma tela ou ajuste (Ctrl+K)	Search for a screen or setting (Ctrl+K)
+CPU, média	CPU, average
+CPU, média e máxima	CPU, average and maximum
+Cabem seis sensores. Tire um antes	Six sensors fit. Remove one first
+Cada cor cobre a anterior, luz por luz	Each color covers the last one, light by light
+Cada indicador é independente. Use as setas para ordenar. Nenhum selecionado oculta o painel sem parar a gravação.	Each item is independent. Use the arrows to reorder. With none selected, the panel hides but recording continues.
+Cada luz pisca no seu tempo, até todas entrarem no mesmo ritmo	Each light blinks in its own time, until they all fall into the same rhythm
+Cada período com o PC ligado	Each period with the PC on
+Cada placa-mãe tem o seu jeito de falar com as luzes. Até agora só um modelo foi conferido, a MSI MAG B650 TOMAHAWK WIFI. Em outro, escrever sem saber poderia estragar algo, então o Lastro não mexe.	Each motherboard has its own way of talking to the lights. So far only one model has been verified, the MSI MAG B650 TOMAHAWK WIFI. On another one, writing without knowing could break something, so Lastro leaves it alone.
+Cada programa com a versão que você tem e a nova.	Each program with the version you have and the new one.
+Cada valor lido	Every value read
+Cada ventoinha de uma cor	Each fan in a different color
+Cada vez que o PC ficou ligado, do início ao desligamento	Each time the PC was on, from start to shutdown
+Cada vez que você salva, nasce uma versão nova. As antigas continuam aqui para voltar atrás.	Each time you save, a new version is created. The old ones stay here in case you want to go back.
+Calibrar	Calibrate
+Calibrar ventoinha	Calibrate fan
+Calibration	
+Calibração	Calibration
+Calibração cancelada: {0}	Calibration cancelled: {0}
+Calibração concluída	Calibration complete
+Calibração pronta	Calibration done
+Calor nos últimos 10 minutos	Heat over the last 10 minutes
+Caminho inesperado: {0}	Unexpected path: {0}
+Caminho inválido no manifesto.	Invalid path in the manifest.
+Caminho inválido no pacote.	Invalid path in the package.
+Canal local: {0}	Local channel: {0}
+Canal: {0}	Channel: {0}
+Cancelado	Cancelled
+Cancelado.	Cancelled.
+Cancelado. Nada foi instalado	Cancelled. Nothing was installed
+Cancelado. Nada mudou	Cancelled. Nothing changed
+Cancelando	Cancelling
+Cancelar	Cancel
+Cancelar a calibração	Cancel calibration
+Cancelar configuração	Cancel setup
+Canto	Corner
+Canto do overlay	Overlay corner
+Capacidade	Capacity
+Carga	Charge
+Cargas completas	Full charges
+Celsius (°C)	
+Cerca de {0}	About {0}
+Cerca de {0} do histórico mais antigo serão apagados.	About {0} of the oldest history will be deleted.
+Chegou a {0} °C	It reached {0} °C
+Chip	
+Chipset	
+Chuva neon	Neon rain
+Ciano	Cyan
+Claro	Light
+Clique para abrir e atualizar.	Click to open and update.
+Clock CPU	CPU clock
+Clock GPU	GPU clock
+Clock da CPU	CPU clock
+Clock da CPU: {0}	CPU clock: {0}
+Clock da GPU	GPU clock
+Cobertura	Coverage
+Cobertura {0} %  ·  Sensores da CPU e da placa de vídeo	Coverage {0}%  ·  CPU and graphics card sensors
+Codificação desconhecida.	Unknown encoding.
+Colado	Flush
+Coleta pausada	Recording paused
+Colocando os programas no lugar	Putting the programs in place
+Coluna desconhecida.	Unknown column.
+Com 10 %, a outra a 50 dá 55. Sem isto, dá 60	With 10%, the other at 50 gives 55. Without this, it gives 60
+Com alguém usando	With someone using it
+Com alguém, ou sem saber	With someone, or unknown
+Com as curvas que você trouxe de outro programa.	With the curves you brought from another program.
+Com dois programas da lista abertos, vale o que está mais em cima.	When two programs on the list are open, the one higher up wins.
+Com erro no Windows (código {0})	Error in Windows (code {0})
+Com o jogo aberto, aperte {0}. O overlay mostra o tempo. A duração fica em Configurações, Overlay.	With the game open, press {0}. The overlay shows the time. The duration is in Settings, Overlay.
+Com o jogo na frente	With the game in front
+Com {0}, o histórico completo cabe por cerca de {1}. Depois disso: {2}.	With {0}, the full history fits for about {1}. After that: {2}.
+Com {0}, tudo cabe nos prazos ao lado por mais de 10 anos.	With {0}, everything fits within the periods beside this for more than 10 years.
+Comandar a placa de vídeo exige o componente de sensores	Controlling the graphics card requires the sensor component
+Comando	Command
+Comando desconhecido.	Unknown command.
+Combina curvas	Combines curves
+Combina outras curvas	Combines other curves
+Combina sensores	Combines sensors
+Combina sensores: a maior, a média, a diferença	Combines sensors: the highest, the average, the difference
+Combinada	Combined
+Combinado	Combined
+Cometa em oito	Figure-eight comet
+Começar	Get started
+Começo	Start
+Começo do trecho marcado. Use as setas e confirme com Enter	Start of the marked range. Use the arrow keys and confirm with Enter
+Command	
+CommandMode	
+Como a conta de luz é calculada	How the electricity bill is calculated
+Como a placa faz	As the board does it
+Como chegou à tela	How it reached the screen
+Como ele funciona	How it works
+Como foi	How it went
+Como foi, {0}	How it went, {0}
+Como sabemos	How we know
+Como terminou	How it ended
+Como você quer as ventoinhas?	How do you want your fans?
+Compactador Exemplo	Example Archiver
+Compactação desconhecida.	Unknown compression.
+Compacto	Compact
+Comparar	Compare
+Comparar com	Compare with
+Comparar com temperaturas	Compare with temperatures
+Comparação concluída	Comparison finished
+Compilação do Windows	Windows build
+Componente	Component
+Composed	
+Composed: Flip	
+Compositor	
+Composta	Composite
+Comum com jogo ou trabalho pesado. Com o PC parado, vale conferir as ventoinhas.	Common during games or heavy work. With the PC idle, check the fans.
+Concluir	Finish
+Concluir leva os pares ao editor de curvas. Eles passam a fazer parte do perfil quando você o salva. Para comandar ventoinhas, a ativação continua sendo uma ação separada.	Finish takes the pairs to the curve editor. They become part of the profile when you save it. To control fans, activation is still a separate action.
+Condição do alerta	Alert condition
+Conector JRAINBOW1	JRAINBOW1 header
+Conector JRAINBOW2	JRAINBOW2 header
+Conector JRAINBOW{0}	JRAINBOW{0} header
+Conector M.2 1	M.2 slot 1
+Conector sem medidor	Header with no tachometer
+Conexão	Connection
+Conexão de rede	Network connection
+Conferida antes de substituir a antiga	Checked before replacing the old one
+Conferindo	Checking
+Conferindo a assinatura	Checking the signature
+Conferindo a assinatura da NVIDIA	Checking NVIDIA's signature
+Conferindo os sensores	Checking the sensors
+Conferindo os sensores antes de voltar a comandar	Checking the sensors before taking control again
+Conferindo os sensores depois de uma pausa	Checking the sensors after a pause
+Conferindo quais medidores voltam a acelerar	Checking which tachometers speed up again
+Conferir no fabricante	Check with the manufacturer
+Configurar	Set up
+Configurations	
+Configuração ausente. Rode o instalador do componente de sensores.	Setup missing. Run the sensor component's installer.
+Configuração ausente. Rode o instalador.	Setup missing. Run the installer.
+Configuração concluída	Setup complete
+Configuração {0} ausente.	Setting {0} missing.
+Configurações	Settings
+Configurações ilegíveis, vale o padrão: {0}	Settings unreadable, using the default: {0}
+Confira	Check it
+Confira os medidores encontrados	Check the tachometers found
+Confirmado	Confirmed
+Confirmado: o próprio programa pediu esse nome e recebeu o endereço usado ({0}). Provável: outro programa pediu, ou o endereço atende mais de um nome ({1}). Sem nome: nenhum pedido visto, comum com DNS criptografado no navegador ({2}).{3}	Confirmed: the program itself asked for that name and received the address used ({0}). Likely: another program asked, or the address serves more than one name ({1}). No name: no request seen, common with encrypted DNS in the browser ({2}).{3}
+Confirmar este par	Confirm this pair
+Confirmar {0} como medidor de {1}	Confirm {0} as the tachometer for {1}
+Consolas	
+Consumo do processador e da placa de vídeo	Processor and graphics card consumption
+Consumo do resto do PC	Consumption of the rest of the PC
+Consumo do resto do PC, em watts	Consumption of the rest of the PC, in watts
+Conta	Calculation
+Conta de luz	Electricity bill
+Conta entre as curvas	Calculation between the curves
+Conta entre os sensores	Calculation between the sensors
+Contador de GPU recusado, código {0}	GPU counter refused, code {0}
+Contador de temperatura recusado, código {0}	Temperature counter refused, code {0}
+Contadores de energia do processador e da placa NVIDIA, lidos a cada 2 s.	Energy counters of the processor and the NVIDIA card, read every 2 s.
+Contagem fora do limite.	Count out of range.
+Contagem inválida no bloco térmico.	Invalid count in the thermal block.
+Contar no GitHub	Tell us on GitHub
+Continua depois do período	Continues after the period
+Continuar	Continue
+Continuar sem inventário	Continue without inventory
+Contra vai e vem	Prevent hunting
+Controlador de memória (SoC)	Memory controller (SoC)
+Controlador do chipset	Chipset controller
+Controle	Controller
+Controle não encontrado.	Control not found.
+Controle {0}	Controller {0}
+ControleVentoinhas	
+Controles identificados	Controls identified
+Controls	
+Copiado	Copied
+Copiando e conferindo os arquivos	Copying and checking the files
+Copiar	Copy
+Copiar detalhes	Copy details
+Copiar faixas medidas	Copy measured ranges
+Copiar o relatório de compatibilidade	Copy the compatibility report
+Copiar para este rascunho as faixas dentro dos limites do canal	Copy the ranges within the channel limits to this draft
+Copiar resumo	Copy summary
+Cor	Color
+Cor de destaque	Accent color
+Cor exata	Exact color
+Cor exata, perfis e mais	Exact color, profiles and more
+Cor fixa	Solid color
+Coração	Heart
+Cores do desenho	Design colors
+Corpo vazio.	Empty body.
+Correlação entre {0} e {1}: {2}. Vai de -1 a 1 e não diz qual causa qual	Correlation between {0} and {1}: {2}. It goes from -1 to 1 and does not say which causes which
+Correspondência entre o arquivo e este PC	Match between the file and this PC
+Cortinas de luz se dobram entre as estrelas	Curtains of light fold among the stars
+Costuma levar menos de 1 minuto.	It usually takes less than 1 minute.
+Cresce até os prazos acima e depois quase para	It grows until the limits above and then almost stops
+Criando o serviço que grava o histórico	Creating the service that records the history
+Criar regra	Create rule
+Criar uma curva…	Create a curve…
+Crit	
+Créditos. Os nomes dos sensores e a leitura do chip da placa-mãe tiveram o LibreHardwareMonitor (MPL 2.0) como referência.	Credits. Sensor names and the reading of the motherboard chip used LibreHardwareMonitor (MPL 2.0) as a reference.
+Crítico	Critical
+Ctl	
+Ctrl+Shift+F10	
+Ctrl+Shift+F11	
+CurrentBuild	
+CurrentConfigFileName	
+Curva	Curve
+Curva Gabinete	Case curve
+Curva Placa de vídeo	Graphics card curve
+Curva Processador	Processor curve
+Curva de temperatura	Temperature curve
+Curva desta ventoinha	Curve for this fan
+Curva em RPM	Curve in RPM
+Curva em RPM precisa de calibração com este tacômetro.	An RPM curve needs calibration with this tachometer.
+Curva {0}	{0} curve
+Curvas	Curves
+Curvas das ventoinhas	Fan curves
+Curvas e sensores criados	Curves and sensors created
+Curvas que combinam ou acompanham outras só funcionam em %.	Curves that combine or follow others only work in %.
+Curvas, velocidade fixa, sensores, limites e calibração de cada ventoinha.	Curves, fixed speed, sensors, limits and calibration for each fan.
+Custo	Cost
+Custo do próprio Lastro	Cost of Lastro itself
+Custo estimado	Estimated cost
+Custo · CPU + GPU	Cost · CPU + GPU
+CustomConfigFolder	
+CustomSensors	
+Câmera	Camera
+Código de parada {0}	Stop code {0}
+Código {0}	Code {0}
+Cópia automática	Automatic backup
+Cópia de segurança	Backup
+Cópia de segurança feita e conferida.	Backup made and checked.
+Cópias de segurança	Backups
+Cópias de segurança e exportação	Backups and export
+Cópias recentes	Recent backups
+Da tela onde o jogo está	Of the screen the game is on
+Da {0} para a {1}. Histórico e ajustes continuam.	From {0} to {1}. History and settings are kept.
+Dados	Data
+Dados e cópias	Data and backups
+Dança de dois	Dance for two
+Data da BIOS	BIOS date
+De	From
+De 0 a 100 % da capacidade. {0}	From 0 to 100% of the capacity. {0}
+De 0 a 100 %.	From 0 to 100%.
+De olho	Watching
+De {0} para {1}	From {0} to {1}
+De {0}, em todos os discos	Of {0}, across all drives
+Deadband	
+DedicatedVideoMemory	
+Default string	
+Deixar o PC mais frio	Make the PC cooler
+Deixar o PC mais silencioso	Make the PC quieter
+Deixe do seu jeito	Make it yours
+Dell	
+Densidade e largura do painel	Panel density and width
+Dentro dos 5 % que o padrão da fonte aceita	Within the 5% the power supply standard allows
+Depois	Later
+Depois de 1 minuto nesta temperatura	After 1 minute at this temperature
+Depois de 30 minutos sem gravar	After 30 minutes without recording
+Depois de fechado por completo, o componente de sensores pode levar um minuto para voltar: {0}	After a full exit, the sensor component may take a minute to come back: {0}
+Depois deste tempo, conta como ninguém usando. Vale daqui em diante	After this time, it counts as nobody using it. Applies from now on
+Depois disso ficam as horas e os dias. A lista de partidas de jogo usa estes minutos	After that, hours and days remain. The list of game sessions uses these minutes
+Depois disso, o mais antigo sai sozinho. Há também um teto de espaço, cerca de 10 MB	After that, the oldest goes away on its own. There is also a space cap of about 10 MB
+Descartar mudanças	Discard changes
+Description	
+Desempenho	Performance
+Desenho em movimento	Moving design
+Desenhos em movimento	Moving designs
+Desenhos, cor, velocidade e brilho	Designs, color, speed and brightness
+Desfazendo a instalação	Undoing the installation
+Desfazer (Ctrl+Z)	Undo (Ctrl+Z)
+Desfazer uma atualização	Undo an update
+Desinstalando	Uninstalling
+Desinstalar	Uninstall
+Desinstalar o Lastro	Uninstall Lastro
+Desktop Window Manager	
+Desligada	Off
+Desligada nas configurações	Turned off in settings
+Desligado	Off
+Desligado no Windows	Turned off in Windows
+Desligado normalmente	Shut down normally
+Desligado, as medidas continuam guardadas para quando você instalar de novo.	When off, the measurements stay stored for when you install again.
+Desligado, o Início e as Luzes ficam parados até o Lastro reabrir	When off, Home and Lights stay still until Lastro reopens
+Desligado, o Lastro volta ao modo simples, com o essencial na frente e o avançado à parte	When off, Lastro goes back to the simple view, with the essentials up front and the advanced part set aside
+Desligamento inesperado	Unexpected shutdown
+Desligamentos inesperados	Unexpected shutdowns
+Destinos	Destinations
+Destinos da rede	Network destinations
+Destinos indisponíveis	Destinations unavailable
+Destinos, trechos e a comparação com o contador do Windows.	Destinations, ranges and the comparison with the Windows counter.
+DetailsURL	
+Detalhado	Detailed
+Detalhe	Detail
+Detalhe de 2 em 2 segundos	Detail every 2 seconds
+Detalhe de uma versão mais nova.	Detail from a newer version.
+Detalhes	Details
+Detectar medidor	Detect tachometer
+Detectar medidor de rotação	Detect tachometer
+Devagar	Slow
+Devolução	Hand back
+Devolução pedida. Confira nos cartões quem comanda.	Return requested. Check the cards to see who is in control.
+Devolva todos os canais ao firmware e conclua a medição anterior.	Hand all channels back to the firmware and finish the previous measurement.
+Devolve esta ventoinha ao automático	Returns this fan to automatic
+Devolvendo	Handing back
+Devolver	Hand back
+Devolver ao automático	Return to automatic
+Devolver as ventoinhas ao firmware	Give the fans back to the firmware
+Devolver: {0}	Hand back: {0}
+Devolvido a pedido	Handed back on request
+Devolvido para medir	Handed back to measure
+Dia	Day
+Dia a dia	Day by day
+Dia anterior	Previous day
+Dias	Days
+Dias que você quer guardar	Days you want to keep
+Dica	Tip
+Diferença	Difference
+Diferença proporcional	Proportional difference
+Direta	Direct
+Direta, Compositor ou Exclusiva	Direct, Compositor or Exclusive
+Direto, em camada da placa	Direct, on a hardware layer
+Direto, sem o compositor	Direct, without the compositor
+Disco	Drive
+Disco de exemplo	Example drive
+Disco {0}	Drive {0}
+Disco {0}: {1}. {2}	Drive {0}: {1}. {2}
+Disco, gravação	Drive, writing
+Disco, leitura	Drive, reading
+Discos	Drives
+Discos SATA	SATA drives
+Discos saudáveis.	Drives are healthy.
+Dispensar	Dismiss
+Display	
+DisplayVersion	
+DisplayedTime	
+Disponível	Available
+Distância da borda	Distance from the edge
+Do histórico do Lastro	Of Lastro's history
+Dobras de cor deslizam como tecido ao vento	Folds of color glide like fabric in the wind
+Dois programas não podem mandar ao mesmo tempo. Para usar um modo do Lastro, feche o {0} primeiro.	Two programs cannot be in charge at the same time. To use a Lastro mode, close {0} first.
+Dois riscos seguidos, um logo atrás do outro	Two streaks, one right after the other
+Domínio	Domain
+Dono	Owner
+Dormindo	Asleep
+Dormindo para poupar bateria	Asleep to save battery
+Down	
+Download	
+Download agora	Download now
+DownloadURL	
+DownloadURLFileSize	
+Driver	
+Driver PawnIO	PawnIO driver
+Driver da placa de vídeo	Graphics card driver
+Driver de vídeo	Graphics driver
+Driver de vídeo reiniciou	Graphics driver restarted
+Driver instalado	Driver installed
+DriverDesc	
+DriverVersion	
+Drivers	
+Duas luzes passeiam separadas e dançam quando se encontram	Two lights wander apart and dance when they meet
+Duas piscadas e uma pausa	Two blinks and a pause
+Duelo	Duel
+Duplicar	Duplicate
+Dura cerca de {0}	Lasts about {0}
+Durante	For
+Duração	Duration
+Duração da medição	Measurement duration
+Durou	Lasted
+E mais {0}, em Travamentos e avisos.	And {0} more, in Freezes and warnings.
+E o tamanho das letras	And the size of the text
+E/S de escrita do serviço por dia (inclui IPC)	Service write I/O per day (includes IPC)
+EVGA Precision X1	
+Eclipse	
+Edge	
+Editar	Edit
+Editar curva	Edit curve
+Editar {0}	Edit {0}
+Editor de Exemplo	Example Editor
+Efeito	Effect
+Eficiência da fonte	Power supply efficiency
+Eficiência da fonte, por cento	Power supply efficiency, in percent
+Ele	It
+Ele descobre sozinho as peças que você tem. Tudo fica guardado só neste PC, sem conta e sem anúncio.	It finds the parts you have on its own. Everything is stored only on this PC, with no account and no ads.
+Ele não lê o título das janelas, o que você digita, endereços da internet nem nomes de arquivos. De cada programa, guarda o nome e quanto ele usou. O domínio de destino (exemplo.com.br, nunca a página) só é guardado se você ligar o histórico de destinos em Gravação.	It does not read window titles, what you type, internet addresses or file names. For each program, it stores the name and how much it used. The destination domain (example.com, never the page) is only stored if you turn on the destination history in Recording.
+Em atividade	Active
+Em carga	Under load
+Em dia	Up to date
+Em porcentagem da velocidade da outra	As a percentage of the other fan's speed
+Em primeiro plano	In the foreground
+Em repouso	Idle
+Em uso	In use
+Em uso por {0}	In use by {0}
+Em uso. Sem leitura de temperatura	In use. No temperature reading
+Em {0} o Windows perdeu parte dos eventos, e ali os valores são um mínimo	During {0} Windows lost part of the events, so the values there are a minimum
+Em {0}. Troque pelo valor da sua conta	In {0}. Replace it with the value from your bill
+Em {0}. Troque pelo valor da sua conta de luz	In {0}. Replace it with the value from your electricity bill
+Embaixo, atrás	Bottom, back
+Embaixo, na frente	Bottom, front
+Emergência	Emergency
+Empurrão para voltar a girar	Kick to start spinning again
+Enable	
+Encaixe	Socket
+Encaixe 1	Slot 1
+Encaixe 2	Slot 2
+Encaixe A2	Slot A2
+Encaixe B2	Slot B2
+Encaixes	Slots
+Encerramento anterior deixou ventoinhas emprestadas ({0}). Devolvidas à placa	The previous shutdown left fans on loan ({0}). Handed back to the board
+Encerrar: {0}	End: {0}
+Endereço inesperado do chip: {0}	Unexpected chip address: {0}
+Energia	Energy
+Energia da CPU	CPU energy
+Energia e GPU	Energy and GPU
+Energia e custo	Energy and cost
+Energia medida	Measured energy
+Energia medida, CPU + GPU	Measured energy, CPU + GPU
+Energia por programa	Energy per program
+Energia sem ninguém	Energy with nobody there
+Energia vem dos contadores do processador e da placa NVIDIA. A tomada não é medida: pediria um medidor externo. A temperatura do processador e as ventoinhas da placa-mãe vêm do componente de sensores, o único que roda como administrador. A rede de cada programa só é lida se você ligar em Gravação.	Energy comes from the counters in the processor and the NVIDIA card. The wall outlet is not measured: that would need an external meter. The processor temperature and the motherboard fans come from the sensor component, the only one that runs as administrator. Each program's network is only read if you turn it on in Recording.
+Energia · CPU + GPU	Energy · CPU + GPU
+Energia, CPU + GPU	Energy, CPU + GPU
+Energia, prioridade e núcleos ao abrir	Power, priority and cores when it opens
+Engasgos	Stutters
+English	English
+Entrada 5 do chip (não confirmada)	Chip input 5 (not confirmed)
+Enviado	Uploaded
+Enviando agora	Uploading now
+Enviando pedido ao gravador…	Sending the request to the recorder…
+Equilibrado	Balanced
+Erro corrigido ou detectado pelo processador, pela memória ou pelo barramento (WHEA). Um ou outro isolado acontece; vários seguidos pedem atenção a memória, overclock e temperatura.	An error corrected or detected by the processor, the memory or the bus (WHEA). An isolated one happens; several in a row call for attention to memory, overclocking and temperature.
+Erro de disco	Drive error
+Erro de hardware informado pelo Windows	Hardware error reported by Windows
+Erro em disco NVMe	NVMe drive error
+ErrorSource	
+ErrorType	
+Escolha -Ventoinhas ou -SoLeitura.	Choose -Ventoinhas or -SoLeitura.
+Escolha até 10 anos	Choose up to 10 years
+Escolha como usar	Choose how to use it
+Escolha de 1 a 16 curvas.	Choose 1 to 16 curves.
+Escolha de 1 a 16 sensores.	Choose 1 to 16 sensors.
+Escolha qual medidor acompanha esta ventoinha. A medição assistida compara a resposta dos medidores enquanto a velocidade varia em patamares supervisionados.	Choose which tachometer goes with this fan. The assisted measurement compares how the tachometers respond while the speed varies in supervised steps.
+Escolha um alerta para mudar, ou crie um novo. Um alerta avisa uma vez e só volta a avisar depois que a medida se recuperar.	Choose an alert to change, or create a new one. An alert notifies once and only notifies again after the measurement recovers.
+Escolha um aplicativo na lista.	Choose an app from the list.
+Escolha um ponto de partida. Dá para ajustar tudo depois, e nada muda no PC até você ativar.	Choose a starting point. You can adjust everything later, and nothing changes on the PC until you activate it.
+Escolha um sensor na lista e ponha no gráfico	Choose a sensor from the list and add it to the chart
+Escolha uma curva	Choose a curve
+Escolha uma curva ou velocidade em alguma ventoinha primeiro	First choose a curve or a speed for at least one fan
+Escolha uma curva.	Choose a curve.
+Escolha uma partida na lista. Se um jogo não aparece aqui, marque-o como jogo em Aplicativos, no botão Editar.	Choose a session from the list. If a game does not appear here, mark it as a game in Apps, with the Edit button.
+Escolha uma sessão na lista.	Choose a session from the list.
+Escolher	Choose
+Escolher manualmente	Choose manually
+Escolher manualmente o medidor	Choose the tachometer manually
+Escolher o período	Choose the period
+Escolher o que o painel mostra e em que ordem	Choose what the dashboard shows and in what order
+Escolher perfil do Lastro ou configuração de outro programa	Choose a Lastro profile or another program's configuration
+Escolher sensores	Choose sensors
+Escolhido	Selected
+Escolhido. O ícone do Lastro assume as luzes em alguns segundos.	Chosen. The Lastro icon takes over the lights in a few seconds.
+Esconder as ocultas	Hide the hidden ones
+Esconder até o Lastro abrir de novo	Hide until Lastro opens again
+Esconder de gravações	Hide from recordings
+Esconder ocultos ({0})	Hide hidden ({0})
+Escreva com as suas palavras: barulho, disco cheio, conta de luz	Use your own words: noise, full drive, electricity bill
+Escuro	Dark
+Espaço	Space
+Espaço e saúde	Space and health
+Espaço nos discos	Drive space
+Espaço para avisar	Space for the alert
+Espaço previsto por tempo guardado	Expected space by time kept
+Espaço térmico	Thermal space
+Espera antes de trocar	Wait before switching
+Espera entre passos	Wait between steps
+Esperando as leituras	Waiting for the readings
+Esperando o seu Sim	Waiting for your Yes
+Esperando o seu Sim. Depois, baixa e instala	Waiting for your Yes. Then it downloads and installs
+Esperando um jogo	Waiting for a game
+Espetáculo	Showcase
+Esse período ainda não chegou	That period has not happened yet
+Esta peça não confirmou que pode parar.	This part has not confirmed that it can stop.
+Esta semana	This week
+Esta tela volta sozinha quando o gravador responder.	This screen comes back on its own when the recorder responds.
+Esta ventoinha não aceita outro nome.	This fan does not accept another name.
+Esta ventoinha não tem medidor de rotação. Escolha o par dela antes.	This fan has no tachometer. Choose its pair first.
+Esta ventoinha pode parar	This fan can stop
+Estado	Status
+Este PC	This PC
+Este PC não informa	This PC does not report it
+Este PC não informa temperaturas ao Lastro	This PC does not report temperatures to Lastro
+Este PC não tem	This PC does not have it
+Este PC não tem SSD NVMe	This PC has no NVMe SSD
+Este PC não tem contador de energia do processador	This PC has no processor energy counter
+Este PC não tem placa NVIDIA	This PC has no NVIDIA card
+Este PC não tem placa de vídeo que o Lastro saiba ler	This PC has no graphics card that Lastro knows how to read
+Este PC não tem temperatura interna informada pelo fabricante	This PC has no internal temperature reported by the manufacturer
+Este PC tem processador ARM, e o Lastro ainda não funciona nele.	This PC has an ARM processor, and Lastro does not work on it yet.
+Este ano	This year
+Este aplicativo deixa de entrar no histórico de destinos, e o que já havia dele é apagado	This app stops being added to the destination history, and what was already there is deleted
+Este arquivo só desinstala. Baixe o instalador completo na página do Lastro.	This file only uninstalls. Download the full installer from the Lastro page.
+Este arquivo só desinstala. Baixe o instalador completo.	This file only uninstalls. Download the full installer.
+Este aviso	This alert
+Este efeito	This effect
+Este modo não pode ser usado: {0}	This mode cannot be used: {0}
+Este mês	This month
+Este perfil deixa todas as ventoinhas com o firmware.	This profile leaves all fans to the firmware.
+Este perfil está em uso. Ative outro ou devolva ao firmware antes.	This profile is in use. Activate another one or hand back to the firmware first.
+Este perfil não comanda nenhuma ventoinha.	This profile does not control any fan.
+Este processador Intel não informa a temperatura do conjunto	This Intel processor does not report the package temperature
+Este programa não pode ser bloqueado por aqui	This program cannot be blocked here
+Este programa pede que você aceite os termos dele	This program asks you to accept its terms
+Estimativa inicial para {0} sensores, antes de medir este PC. Fica mais certa depois de um dia ligado.	Initial estimate for {0} sensors, before measuring this PC. It gets more accurate after a day of use.
+Estimativa pela gravação deste PC, em {0} dias ligados, com {1} sensores.	Estimate from this PC's recording, over {0} days on, with {1} sensors.
+Estimativa provisória: só {0} dias ligados medidos até agora, com {1} sensores.	Provisional estimate: only {0} days on measured so far, with {1} sensors.
+Está a {0}, há 1 minuto em {1} ou mais.	It is at {0}, and has been at {1} or more for 1 minute.
+Está bom assim. Se quiser mudar, escolha um modo abaixo.	It is fine like this. If you want to change it, choose a mode below.
+Está parado. O Lastro não acorda o disco só para olhar	It is asleep. Lastro does not wake the drive just to look
+Etapa opcional. Faça a medição com o PC em repouso. O gravador guarda o resultado quando a coleta termina com sucesso.	Optional step. Measure with the PC idle. The recorder stores the result when the collection finishes successfully.
+Etapa {0} de {1} · {2}	Step {0} of {1} · {2}
+EventID={0}	
+EventLog	
+Evento	Event
+Evita que o alerta abra e feche sem parar	Keeps the alert from opening and closing nonstop
+Excluir	Delete
+Excluir perfil	Delete profile
+Exclusiva	Exclusive
+Exemplo do que mudou nesta versão	Example of what changed in this version
+Exemplo.Editor	
+Exemplo.Navegador	
+Exemplo.Zip	
+Exportar	Export
+ExpressVPN.SystemService.exe	
+Extra	
+FPS e gráfico	FPS and chart
+FPS médio	Average FPS
+Fabricante	Manufacturer
+Fahrenheit (°F)	
+Faixa de quadros inválida.	Invalid frame range.
+Faixa evitada inválida.	Invalid avoided range.
+Faixa ou passo inválido.	Invalid range or step.
+Faixas a evitar	Ranges to avoid
+Faixas de velocidade a evitar	Speed ranges to avoid
+Faixas instáveis: {0}	Unstable ranges: {0}
+Falha	Failure
+Falha ao começar: {0}	Failed to start: {0}
+Falha ao fechar o último minuto: {0}	Failed to close the last minute: {0}
+Falha de hardware ou driver registrada pelo Windows	Hardware or driver failure recorded by Windows
+Falhou: {0}	Failed: {0}
+Falta a primeira fonte	The first source is missing
+Falta a temperatura do processador ou um medidor de rotação para montar este modelo	The processor temperature or a tachometer is missing, so this preset cannot be built
+Falta a temperatura do processador ou um medidor de rotação.	The processor temperature or a tachometer is missing.
+Falta espaço	Not enough space
+Falta espaço no disco	Not enough space on the drive
+Falta espaço no disco do Windows. São precisos {0} GB livres	Not enough space on the Windows drive. {0} GB free are needed
+Falta espaço no disco do Windows. São precisos {0} GB livres.	Not enough space on the Windows drive. {0} GB free are needed.
+Falta uma fonte	A source is missing
+Falta você aceitar os termos do catálogo	You still need to accept the catalog terms
+Falta {0} no pacote.	{0} is missing from the package.
+Faltam {0} sem medida	{0} missing measurements
+Faltou luz	The power went out
+Fan GPU {0}	GPU fan {0}
+FanControl	
+FanCurves	
+FanSensors	
+FanSpeed	
+Faz a conta com os que responderam. Sem isto, um sensor mudo deixa o resultado sem valor	Calculates with the ones that responded. Without this, one silent sensor leaves the result with no value
+Fazendo a cópia	Making the backup
+Fazer cópia agora	Back up now
+Faça uma cópia do que é importante antes de qualquer outra coisa.	Back up what matters before anything else.
+Fechar	Close
+Fechar minhas ventoinhas	Close my fans
+Fechar o Lastro por completo	Close Lastro completely
+Fechar opções avançadas	Close advanced options
+Fechar: {0}	Close: {0}
+Feche o programa e salve o seu trabalho antes. Alguns pedem o seu Sim de administrador. O winget não volta sozinho para a versão anterior.	Close the program and save your work first. Some ask for your administrator Yes. winget does not go back to the previous version on its own.
+Feito aqui	Made here
+Feito por você em Opções avançadas.	Made by you in Advanced options.
+Ferramentas de IA no próprio PC podem ler os dados, nunca mudar: configure o programa (qualquer um com MCP) para abrir "C:\Program Files\Lastro\Lastro.exe" --mcp. Ficam expostos só estes assuntos, os mesmos de Lastro.exe --consulta: {0}. Nada sai do PC por aí; quem lê é o programa que você configurar.	AI tools on this PC can read the data, never change it: set up the program (any with MCP) to open "C:\Program Files\Lastro\Lastro.exe" --mcp. Only these subjects are exposed, the same ones as Lastro.exe --consulta: {0!}. Nothing leaves the PC that way; the reader is the program you set up.
+Fica em C:\ProgramData\Lastro\sensores e tem só um número em °C. Outro programa escreve, o Lastro lê	It lives in C:\ProgramData\Lastro\sensores and holds a single number in °C. Another program writes it, Lastro reads it
+Fica parada com a placa fria	Stays still while the card is cool
+Ficaram na frente usando a placa de vídeo como um jogo. Marcados como jogo, entram nesta lista com as partidas antigas.	They stayed in front using the graphics card the way a game does. Marked as games, they join this list with their past sessions.
+File	
+FilePath	
+Files	Files
+Filtra a lista pelo nome	Filters the list by name
+Fim	End
+Fim não registrado	End not recorded
+FireStorm	
+Firmware	
+Fixa	Fixed
+Focus	
+Fogo e gelo aceleram, batem, e um dos dois vence	Fire and ice speed up, clash, and one of them wins
+Fogueira	Campfire
+Folga	Margin
+Folga antes de descer	Margin before going down
+Folga para acabar	Margin to end
+Folga para o alerta acabar	Margin for the alert to end
+Fonte	Font
+Fonte do overlay	Overlay font
+Fontes	Sources
+Fora da barra de tarefas	Removed from the taskbar
+Fora da faixa que a placa aceita	Outside the range the card accepts
+Fora do PC	Not in the PC
+Fora do histórico de destinos	Left out of the destination history
+Fora do histórico: {0}.	Left out of the history: {0}.
+Fora do limite da peça ou controle desconhecido	Outside the part's limit or unknown control
+Fora dos 5 % que o padrão da fonte aceita. Confira com um multímetro antes de trocar peça	Outside the 5% the power supply standard allows. Check with a multimeter before replacing any part
+ForceApply	
+Formato desconhecido nesta versão do Windows	Unknown format in this Windows version
+FrameTime	
+Frente, em cima	Front, top
+Frente, embaixo	Front, bottom
+Frente, no meio	Front, middle
+Funcionando	Working
+Funcionar em segundo plano	Run in the background
+Funcionou no seu PC?	Did it work on your PC?
+Fundo	Background
+Fundo do Início	Home background
+Fundo do overlay	Overlay background
+Fundo em movimento	Moving background
+GB de memória física	GB of physical memory
+GB em uso na placa	GB in use on the card
+GPU NVIDIA	
+GPU por programa	GPU per program
+GPU, máxima	GPU, maximum
+Gabinete	Case
+Gabinete 1	Case 1
+Gabinete 2	Case 2
+Gabinete 3	Case 3
+Gabinete 4	Case 4
+Gabinete 5	Case 5
+Gabinete 6	Case 6
+Gabinete frente	Front case
+Gabinete trás	Rear case
+Games	Games
+Gastando	Using
+Gatilho	Trigger
+Gatilho, duas velocidades	Trigger, two speeds
+Geral	General
+Gerenciador de janelas do Windows	Windows window manager
+GiB	
+Gigabyte	
+Global\Access_ISABUS.HTP.Method	
+Global\Access_PCI	
+Global\Access_SMBUS.HTP.Method	
+Global\Lastro.Sensores	
+Gotas coloridas caem e se misturam no chão molhado	Colored drops fall and blend on the wet ground
+Graus	Degrees
+Graus Celsius	Degrees Celsius
+Graus Fahrenheit	Degrees Fahrenheit
+Graus a mais, por quantos segundos	Degrees above, for how many seconds
+Graus a menos, por quantos segundos	Degrees below, for how many seconds
+Graus para descer	Degrees to go down
+Graus para subir	Degrees to go up
+Gravado	Written
+Gravado na vida	Lifetime writes
+Gravador	Recorder
+Gravador parado	Recorder stopped
+Gravando	Recording
+Gravando a cada 2 s	Recording every 2 s
+Gravando de novo	Recording again
+Gravando. Partida {0}, época {1}, {2} eventos novos. Pronto em {3} s.	Recording. Start {0}, epoch {1}, {2} new events. Ready in {3} s.
+Gravar o efeito de agora na memória da placa	Store the current effect in the board's memory
+Gravação	Recording
+Gravação pausada	Recording paused
+Grave	Severe
+Gravidade	Severity
+Gravidade do alerta	Alert severity
+Gráfico	Graph
+Gráfico do ritmo	Frame pacing chart
+Gráfico, com quantos pontos quiser	Graph, with as many points as you want
+Gráficos dos últimos 10 minutos.	Charts of the last 10 minutes.
+Gráficos dos últimos 10 minutos. A linha tracejada marca onde a peça passa a estar quente.	Charts of the last 10 minutes. The dashed line marks where the part starts to be hot.
+Gráficos, à esquerda	Charts, on the left
+Guarda {0} % do que guardava nova	Holds {0}% of what it held when new
+Guardado em	Saved on
+Guardado no perfil {0}.	Saved in profile {0}.
+Guardar	Keep
+Guardar a escolha de agora no perfil {0}	Save the current choice in profile {0}
+Guardar aqui	Save here
+Guardar leituras completas por	Keep full readings for
+Guardar menos	Keep less
+Guardar o detalhe por	Keep the detail for
+Guardar o resumo por dia por	Keep the daily summary for
+Guardar o resumo por hora por	Keep the hourly summary for
+Guardar o resumo por minuto por	Keep the per-minute summary for
+Guardar os minutos por aplicativo por	Keep the minutes per app for
+Guardar por	Keep for
+HD Exemplo 2 TB	Example HDD 2 TB
+HD de exemplo {0} TB	Example HDD {0} TB
+HD de exemplo {0} TB, {1}	Example HDD {0} TB, {1}
+Habilitar etapas de medição nesta sessão do assistente	Enable measurement steps in this assistant session
+Hardware	
+Hardware Composed: Independent Flip	
+Hardware: Independent Flip	
+Hardware: Legacy Copy to front buffer	
+Hardware: Legacy Flip	
+HardwareInformation.BiosString	
+HardwareInformation.qwMemorySize	
+HeadRight	
+Hewlett	
+Histerese fora do limite.	Hysteresis out of range.
+Histograma de quadros corrompido.	Corrupted frame histogram.
+Histograma de quadros cortado.	Truncated frame histogram.
+Histograma de quadros em formato desconhecido.	Frame histogram in an unknown format.
+Histórico	History
+Histórico copiado e conferido em {0}	History copied and checked in {0}
+Histórico de destinos	Destination history
+Histórico de destinos apagado.	Destination history deleted.
+Histórico de destinos desligado	Destination history is off
+Histórico em disco	History on disk
+Histórico pausado: o limite de espaço foi atingido	History paused: the space limit was reached
+Hoje	Today
+Hora a hora	Hour by hour
+Hora do pico	Time of peak
+Horas	Hours
+Horas ligado	Hours on
+Horário	Time
+Houve um desligamento inesperado. O que você viu?	There was an unexpected shutdown. What did you see?
+Hover	
+HysteresisConfig	
+HysteresisValueDown	
+HysteresisValueUp	
+Há duas curvas chamadas {0}. Só a primeira veio.	There are two curves named {0}. Only the first one came in.
+Há identificadores, fontes ou canais inválidos no perfil.	There are invalid identifiers, sources or channels in the profile.
+Há pedidos térmicos demais em andamento.	Too many thermal requests in progress.
+Há um atalho dentro de {0}	There is a link inside {0}
+Há uma medição em andamento.	A measurement is in progress.
+IA local	Local AI
+Icons	
+Identidade NVIDIA duplicada	Duplicate NVIDIA identity
+Identificador repetido ou vazio.	Repeated or empty identifier.
+Identifier	
+Idioma	Language
+Idle	
+IdleFanSpeed	
+IdleTemperature	
+Ignorar	Ignore
+IgnoreHysteresisAtLimits	
+Igual	Same
+Igual ao do Windows	Same as Windows
+Importado	Imported
+Importar	Import
+Importar de um arquivo…	Import from a file…
+Impressora	Printer
+Inclui sensores que estão fora do PC	Includes sensors that are not in this PC
+Indicador de benchmark	Benchmark indicator
+Indisponível	Unavailable
+Inferior direito	Bottom right
+Inferior esquerdo	Bottom left
+Informação	Information
+Informação só entra na lista. As outras notificam	Information only goes to the list. The others notify
+Informe o consumo em Configurações	Enter the consumption in Settings
+Informe o resto do PC em Tarifa	Enter the rest of the PC in Rate
+Iniciar calibração	Start calibration
+Ink	
+Ink2	
+Instabilidade medida	Measured instability
+Instalada	Installed
+Instalado	Installed
+Instalando	Installing
+Instalando o driver PawnIO, do endereço oficial dele	Installing the PawnIO driver, from its official address
+Instalando. A tela pode piscar por alguns minutos	Installing. The screen may blink for a few minutes
+Instalar	Install
+Instalar agora	Install now
+Instalar o Lastro	Install Lastro
+Instalar o driver PawnIO	Install the PawnIO driver
+Instalar o driver {0} da NVIDIA?	Install NVIDIA driver {0}?
+Instalar {0}?	Install {0}?
+Instalar-Lastro-{0}.exe	
+Instruções	Instructions
+Inteiro de histograma inválido.	Invalid histogram integer.
+Intel	
+IntelMSR.bin	
+Interior do notebook	Inside the laptop
+Internet	
+Internet baixada no período	Internet downloaded over the period
+Internet nos últimos 10 minutos	Internet over the last 10 minutes
+Intervalo fora do limite.	Range out of bounds.
+Intervalo vazio.	Empty range.
+Inventário	Inventory
+Inventário atualizado	Inventory refreshed
+Início	Home
+IsHidden	
+IsInstalled=0 and IsHidden=0 and Type='Driver'	
+Janela	Window
+Janela da média	Averaging window
+Janela de 15 minutos	15-minute window
+Janela medida de {0}.	Measured window of {0}.
+Janelas do Windows	Windows windows
+Jogado	Played
+Jogo	Game
+Jogos	Games
+Jogos em tela cheia exclusiva	Games in exclusive full screen
+Jogos na frente	Games in front
+Juntando leituras para a média	Gathering readings for the average
+Já existe outra versão instalada	Another version is already installed
+Já existe um serviço Lastro em outro lugar.	There is already a Lastro service somewhere else.
+Já há uma instalação em andamento.	An installation is already in progress.
+Já usou {0} % da vida útil prevista	Already used {0}% of its expected lifespan
+Keyboard	
+LM Studio	
+Lamp	
+Language	Idioma
+Laranja	Orange
+Largura inválida.	Invalid width.
+LastSeen	
+Lastro	
+Lastro Sensores	
+Lastro com PawnIO e NVML	Lastro with PawnIO and NVML
+Lastro na barra de tarefas	Lastro on the taskbar
+Lastro overlay	
+Lastro {0} disponível	Lastro {0} available
+Lastro {0}, Windows {1}	
+Lastro, versão nova	Lastro, new version
+Lastro-	
+Lastro-Quadros	
+Lastro-Rede	
+Lastro-Rede-dev	
+Lastro.Agent	
+Lastro.Agent.exe	
+Lastro.Instalador.exe	
+Lastro.Overlay	
+Lastro.Overlay.exe	
+Lastro.Sensores	
+Lastro.Sensores.dev	
+Lastro.Service	
+Lastro.Service.exe	
+Lastro.Tela.{0}.{1}.{2}	
+Lastro.Temperatura/{0}{1}	
+Lastro.dev	
+Lastro.exe	
+Lastro.preparo-*-pacote	
+Lastro.preparo-{0}-pacote	
+Lastro: CPU {0} %, GPU {1} %, memória {2} GB	Lastro: CPU {0}%, GPU {1}%, memory {2} GB
+Lastro: coleta pausada	Lastro: recording paused
+Lastro: o gravador não está respondendo	Lastro: the recorder is not responding
+Lastro: overlay desligado	Lastro: overlay off
+Lastro: overlay ligado	Lastro: overlay on
+Lastro: tempo até contar como sem ninguém	Lastro: time until it counts as nobody there
+Lastro: {0} W · GPU {1}	
+Lastro: ↓ {0} e ↑ {1} Mbit/s	Lastro: ↓ {0} and ↑ {1} Mbit/s
+LastroAgente	
+LastroBarra	
+LastroOverlay	
+Launcher	
+Layout	
+Layout do overlay	Overlay layout
+Leitura	Reading
+Leitura de processador e placa-mãe indisponível. Veja as fontes e o componente de sensores no assistente.	Processor and motherboard readings unavailable. See the sources and the sensor component in the assistant.
+Leitura dos quadros parou: {0}	Frame reading stopped: {0}
+Leitura e gravação	Reading and writing
+Leitura e gravação nos últimos 10 minutos	Reads and writes over the last 10 minutes
+Leitura em {0} % do tempo	Readings {0}% of the time
+Leitura fora do prazo	Reading past its deadline
+Leitura mínima	Minimum readings
+Leitura mínima da janela	Minimum readings in the window
+Leitura por aplicativo desde {0}	Per-app readings since {0}
+Leitura por aplicativo em {0} % do tempo	Per-app readings {0}% of the time
+Leitura térmica ausente, temperatura alta ou comunicação interrompida	No thermal reading, high temperature or interrupted communication
+Leitura velha	Old reading
+Leitura: {0}	Reading: {0}
+Leituras	Readings
+Leituras completas	Full readings
+Leituras de agora indisponíveis. O histórico continua na tela.	Current readings unavailable. The history stays on the screen.
+Leituras de agora indisponíveis. Veja o histórico no período.	Current readings unavailable. See the history for the period.
+Leituras recentes, quando houver 7 dias	Recent readings, once there are 7 days
+Lendo	Reading
+Lendo a internet	Reading the internet
+Lendo as luzes	Reading the lights
+Lendo as peças	Reading the parts
+Lendo as peças deste PC.	Reading this PC's parts.
+Lendo as peças e a saúde dos discos.	Reading the parts and the health of the drives.
+Lendo e gravando {0} MB/s agora	Reading and writing {0} MB/s now
+Lendo o histórico	Reading the history
+Lendo o que está guardado.	Reading what is stored.
+Lendo os discos	Reading the drives
+Lendo os drivers	Reading the drivers
+Lendo os programas	Reading the programs
+Lenovo	
+Ler a temperatura do processador	Read the processor temperature
+Ler as peças como administrador	Read the parts as administrator
+Leva cerca de um minuto, e seu histórico continua.	It takes about a minute, and your history is kept.
+Leva cerca de um minuto. Deixe esta janela aberta.	It takes about a minute. Leave this window open.
+Levar ao rascunho	Take to the draft
+Leve	Light
+Liberar	Unblock
+Liberar a internet de {0}	Unblock {0}'s internet
+Lido	Read
+Lido, gravado e ocupado são do período. Vida usada, horas e gravado na vida são o que o próprio SSD informa. Nos discos SATA o Lastro lê só a temperatura.	Read, written and busy are for the period. Life used, hours and written in its lifetime are what the SSD itself reports. On SATA drives Lastro reads only the temperature.
+Ligada, mostra quanto cada programa baixou e enviou, daqui em diante. Lê só o tamanho do tráfego e o processo: nunca o conteúdo, e nenhum endereço é guardado.	When on, it shows how much each program downloaded and uploaded from now on. It reads only the traffic size and the process: never the content, and no address is stored.
+Ligado	On
+Ligado agora	On now
+Ligado por {0}{1}	On for {0}{1}
+Ligado, em uso e sem ninguém	On, in use and nobody there
+Ligado, guarda para quais domínios cada programa falou (exemplo.com.br), com os bytes por hora. Só neste PC. Nunca o endereço, a página, o conteúdo ou senha. Prazo, exclusão por aplicativo e apagar ficam em Configurações, Gravação.	When on, it stores which domains each program talked to (example.com), with the bytes per hour. Only on this PC. Never the address, the page, the content or a password. Retention, per-app exclusion and deletion are in Settings, Recording.
+Ligando	Turning on
+Ligar	Turn on
+Ligar a rede por aplicativo	Turn on network per app
+Ligar, desligar e escolher o que aparece	Turn on, off and choose what shows
+Limiar térmico para acionar a proteção	Temperature that triggers the protection
+Limitada pela temperatura	Limited by temperature
+Limite	Limit
+Limite de espaço	Space limit
+Limite de potência	Power limit
+Limite de potência da GPU	GPU power limit
+Limite de potência da placa de vídeo	Graphics card power limit
+Limite de potência em watts	Power limit in watts
+Limite do alerta	Alert limit
+Limite em MB, de 20 a 100.000	Limit in MB, from 20 to 100,000
+Limite fora do permitido.	Limit outside what is allowed.
+Limite pequeno demais	Limit too small
+Limite sugerido	Suggested limit
+Limites	Limits
+Limites e proteção	Limits and protection
+Limpar ícones de temperatura	Clear temperature icons
+Linear	
+Linear, de uma temperatura a outra	Linear, from one temperature to another
+Linha de 12 V	12 V rail
+Linha de 3,3 V	3.3 V rail
+Linha de 5 V	5 V rail
+Linha do tempo	Timeline
+Linha do tempo de atividade	Activity timeline
+Link	
+Lista de processos recusada, código {0}	Process list refused, code {0}
+Lista vazia.	Empty list.
+Listas, à direita	Lists, on the right
+LiveKernelEvent	
+Livre no disco	Free on the drive
+Livre nos extremos	Free at the ends
+LoadFanSpeed	
+LoadTemperature	
+Local\Lastro.Agente	
+Local\Lastro.Agente.dev	
+Local\Lastro.Janela.{0}	
+Local\Lastro.Overlay	
+Local\Lastro.Overlay.dev	
+Localizar	Locate
+Log Application: {0}	Application log: {0}
+Log do Windows: {0}	Windows log: {0}
+LongPowerButtonPressDetected	
+LookupValue	
+LpcIO.bin	
+Lugar da {0}ª ventoinha do conector JRAINBOW{1}	Position of fan {0} on the JRAINBOW{1} header
+Luzes	Lights
+Luzes da placa-mãe	Motherboard lights
+Luzes em cada uma	Lights on each one
+Luzes em cada ventoinha	Lights on each fan
+Lâmpada de lava	Lava lamp
+MB por segundo, todos os discos somados	MB per second, all drives combined
+MMM d	
+MMM d, yyyy	
+MMMM d	
+MMMM yyyy	
+Main	
+Maior	Higher
+Maior · 	Highest · 
+Maior · {0}	Highest · {0}
+Maiores trechos	Largest folders
+Mais	More
+Mais CPU nos 2 min finais: {0}	Most CPU in the final 2 min: {0}
+Mais ajustes	More settings
+Mais jogado: {0}	Most played: {0}
+Mais ocupado {0} %, média {1} %	Busiest {0}%, average {1}%
+Mais quente	Hottest
+Mais quente do PC	Hottest in the PC
+Mais quente do PC a {0} pede {1}	Hottest in the PC at {0} asks for {1}
+Mais usados	Most used
+Mais {0}	{0} more
+Mais {0} sem programa identificado.	{0} more with no identified program.
+Manda esta velocidade agora	Sends this speed now
+Mandar o texto a outro programa	Send the text to another program
+Manifesto inválido.	Invalid manifest.
+Mantenha a opção desmarcada para acompanhar temperaturas e rotação. Cada medição exige confirmação e depende da autorização do gravador.	Leave the option unchecked to follow temperatures and rotation. Each measurement asks for confirmation and depends on the recorder's authorization.
+Manter ao ligar o PC	Keep when the PC turns on
+Manter como está	Keep as it is
+Manual	
+ManualControl	
+ManualControlValue	
+Marca Exemplo	Example Brand
+Marca Exemplo Placa B-100	Example Brand Board B-100
+Marcar como favorita	Mark as favorite
+Marcar como favorito	Mark as favorite
+Maré	Tide
+Maré ou Aurora, e desligar o movimento	Tide or Aurora, and stopping the motion
+MaxFanSpeed	
+Maximizar ou restaurar	Maximize or restore
+MaximumCommand	
+MaximumPercent	
+MaximumTemperature	
+Mbit/s	
+Mbps	
+Medida do gráfico	Chart measure
+Medido	Measured
+Medidor de rotação	Tachometer
+Medidor de rotação desta ventoinha	Tachometer for this fan
+Medidor de rotação não encontrado.	Tachometer not found.
+Medidor escolhido	Chosen tachometer
+Medidor fora do PC	Tachometer not in this PC
+Medidor indisponível	Tachometer unavailable
+Medidor informado pela peça	Tachometer reported by the part
+Medidor: {0}.	Tachometer: {0}.
+Medidores de rotação	Tachometers
+Medindo	Measuring
+Medindo a resposta	Measuring the response
+Medindo a rotação no patamar alto	Measuring the rotation at the high step
+Medindo a velocidade máxima	Measuring the maximum speed
+Medindo a {0} %	Measuring at {0}%
+Medindo {0}	Measuring {0}
+Medindo {0} por {1} s	Measuring {0} for {1} s
+Medindo {0}. Ctrl+Shift+F11 para parar	Measuring {0}. Ctrl+Shift+F11 to stop
+Medir de novo	Measure again
+Medir rotação e calibrar	Measure rotation and calibrate
+Medium	Medium
+Medição começou	Measurement started
+Medição de benchmark	Benchmark measurement
+Medição de benchmark gravada: {0}, {1} quadros, {2} FPS médio.	Benchmark measurement recorded: {0}, {1} frames, {2} average FPS.
+Medição iniciada	Measurement started
+Medição parada sem quadros	Measurement stopped with no frames
+Medição salva	Measurement saved
+Medições	Measurements
+Medições indisponíveis. Você pode revisar os pares informados pelas peças e montar um perfil em modo firmware.	Measurements unavailable. You can review the pairs reported by the parts and build a profile in firmware mode.
+Megabits por segundo	Megabits per second
+Megabits por segundo · a maior janela de 2 s de cada ponto	Megabits per second · the highest 2 s window of each point
+Megabits por segundo · arraste para escolher um trecho	Megabits per second · drag to select a range
+Megabits por segundo · só os bytes deste aplicativo, sem cabeçalhos	Megabits per second · only this app's bytes, without headers
+Meio-termo entre barulho e temperatura.	Middle ground between noise and temperature.
+Meio-termo entre ruído e temperatura. Bom para começar.	Middle ground between noise and temperature. A good start.
+Memory Junction	
+Memória	Memory
+Memória Exemplo	Example Memory
+Memória GPU	GPU memory
+Memória RAM	RAM
+Memória de vídeo	Graphics memory
+Memória de vídeo, máxima	Graphics memory, maximum
+Memória do gravador	Recorder memory
+Memória em uso	Memory in use
+Memória em uso nos últimos 10 minutos	Memory in use over the last 10 minutes
+Memória em uso, média	Memory in use, average
+Memória reservada	Committed memory
+Memória rápida (cache)	Fast memory (cache)
+Memória, GB	Memory, GB
+Memória, máxima	Memory, maximum
+Memória, média e máxima	Memory, average and maximum
+Memória, placa de vídeo, disco, histórico e tipo de cada programa.	Memory, graphics card, drive, history and type of each program.
+Menor	Lower
+Menos barulho. Acelera quando o PC esquenta.	Less noise. Speeds up when the PC gets hot.
+Menos calor, com um pouco menos de desempenho	Less heat, with slightly less performance
+Menos ruído no dia a dia. Só acelera de verdade quando esquenta.	Less noise day to day. It only really speeds up when things get hot.
+Menos watts: menos calor e barulho, e um pouco menos de desempenho. Mais watts: o contrário. A placa aceita de {0} a {1} W. O Windows pede o seu Sim, e o ajuste some ao reiniciar o PC.	Fewer watts: less heat and noise, and slightly less performance. More watts: the opposite. The card accepts {0} to {1} W. Windows asks for your Yes, and the setting goes away when the PC restarts.
+Mensagem de erro de captura	Capture error message
+Menta	Mint
+Metadados inválidos no bloco térmico.	Invalid metadata in the thermal block.
+Meteoro	Meteor
+Meteoro da placa	Board meteor
+Meteoro duplo	Double meteor
+Meu perfil	My profile
+Meu uso	My usage
+Meus jogos	My games
+Micro-Star	
+Microsoft	
+Microsoft-Windows-Kernel-General	
+Microsoft-Windows-Kernel-Power	
+Microsoft-Windows-UserPnp	
+Microsoft-Windows-WER-SystemErrorReporting	
+Microsoft-Windows-WHEA-Logger	
+Microsoft-Windows-WindowsUpdateClient	
+Microsoft.DotNet.	
+Microsoft.Update.Session	
+Microsoft\WindowsApps\winget.exe	
+Microsoft® Windows	
+Milissegundos	Milliseconds
+MinFanSpeed	
+Minhas ventoinhas	My fans
+Minimizar	Minimize
+MinimumCommand	
+MinimumPercent	
+MinimumTemperature	
+Minutos	Minutes
+Minutos com alguém usando. {0}	Minutes with someone using it. {0}
+Minutos de cada aplicativo	Minutes of each app
+Mistura	Mix
+Modelo do processador, placa, memória e placa-mãe	Processor, card, memory and motherboard models
+Modelo {0}	{0} preset
+Modelo {0} montado. Confira e ative	{0} preset ready. Check it and activate
+Modo das ventoinhas	Fan mode
+Modo de apresentação	Presentation mode
+Modo de uso	Usage mode
+Modo do Início	Home mode
+Modo do Lastro	Lastro mode
+Modo {0}, em {1} de {2}. Se algo falhar, elas aceleram ou voltam ao automático.	{0} mode, on {1} of {2}. If something fails, they speed up or go back to automatic.
+Modos das ventoinhas	Fan modes
+Moeda	Currency
+Monitor	
+Mostra quadros por segundo e temperaturas. Liga e desliga com {0}	Shows frames per second and temperatures. Turn it on and off with {0}
+Mostrando também	Also showing
+Mostrar	Show
+Mostrar de novo o programa ignorado	Show the ignored program again
+Mostrar de novo os {0} ignorados	Show the {0} ignored ones again
+Mostrar junto, embaixo	Show together, below
+Mostrar menos	Show less
+Mostrar na barra de tarefas	Show on the taskbar
+Mostrar o período anterior junto	Show the previous period alongside
+Mostrar ocultos	Show hidden
+Mostrar ocultos ({0})	Show hidden ({0})
+Mostrar só este trecho, com mais detalhe	Show only this range, with more detail
+Mostrar só os principais	Show only the main ones
+Mostrar só os principais efeitos	Show only the main effects
+Mostrar também os drivers que vêm com o Windows	Also show the drivers that come with Windows
+Mostrar todos	Show all
+Mostrar todos os efeitos	Show all effects
+Mostrar tudo sempre	Always show everything
+Mostrar {0} {1}	Show {0} {1}
+Motivo desconhecido.	Unknown reason.
+Mouse	
+Mover para antes	Move earlier
+Mover para baixo	Move down
+Mover para cima	Move up
+Mover para depois	Move later
+Mover {0} para baixo	Move {0} down
+Mover {0} para cima	Move {0} up
+Mozilla/5.0 (Windows NT 10.0; Win64; x64)	
+MpDefenderCoreService	
+MsBetweenDisplayChange	
+MsBetweenPresents	
+MsMpEng	
+Muda com o uso	Changes with usage
+Muda só o desenho. Em sequência são as que a luz percorre uma depois da outra; as que acendem juntas contam uma vez.	Changes only the drawing. In sequence means the light goes through one after the other; fans that light up together count once.
+Mudança	Change
+Mudança cancelada	Change cancelled
+Mudanças no sistema	System changes
+Mudanças não salvas	Unsaved changes
+Mudar	Change
+Mudar as luzes	Change the lights
+Mudar o nome	Change the name
+Mudar o nome de {0}	Change the name of {0}
+Mudou na semana antes: {0}	Changed in the week before: {0}
+Muito quente	Very hot
+Muito quente: {0}	Very hot: {0}
+Máx. hist.	Max. hist.
+Máxima	Maximum
+Máxima de {0}, {1}	Maximum {0}, {1}
+Máxima sem leitura	Maximum with no reading
+Máximo {0} % · {1} W	Maximum {0}% · {1} W
+Máximo {0} GB	Maximum {0} GB
+Máximo {0} entre os SSDs	Maximum {0} among the SSDs
+Máximo {0} {1} · {2}	Maximum {0} {1} · {2}
+Méd. hist.	Avg. hist.
+Média	Average
+Média antes da queda	Average before the crash
+Média de cada ponto do gráfico, ou a maior janela de 2 s dentro dele	Average of each point on the chart, or the highest 2 s window inside it
+Média de {0} dias: {1} em uso, {2} e {3} por dia. Duplo clique ou Enter abre o dia.	Average of {0} days: {1} in use, {2} and {3} per day. Double-click or Enter opens the day.
+Média de {0} s de {1}	{0} s average of {1}
+Média no tempo	Average over time
+Média no tempo, para ignorar picos	Average over time, to ignore spikes
+Médio	Medium
+Método	Method
+Método de ajuste do sensor	Sensor adjustment method
+Mês anterior	Previous month
+Mín. hist.	Min. hist.
+Mínima e máxima	Minimum and maximum
+Mínima, média e máxima	Minimum, average and maximum
+Mínimo {0}, média {1}, máximo {2} {3}. {4}	Minimum {0}, average {1}, maximum {2} {3}. {4}
+Música	Music
+NT SERVICE\Lastro	
+NVIDIA Corporation	
+Na escala do overlay	At the overlay's scale
+Na frente	In front
+Na placa de rede	On the network adapter
+Na tela, nas notificações de GPU e nos ícones dos sensores	On screen, in GPU notifications and in the sensor icons
+Na tomada, carregada	Plugged in, charged
+Na tomada, carregando	Plugged in, charging
+Na tomada, sem carregar agora	Plugged in, not charging right now
+Nada	Nothing
+Nada aconteceu neste período	Nothing happened in this period
+Nada ainda	Nothing yet
+Nada com "{0}" neste intervalo.	Nothing with "{0}" in this range.
+Nada com esse nome. Tente uma palavra só, como calor ou internet.	Nothing with that name. Try a single word, like heat or internet.
+Nada encontrado	Nothing found
+Nada fora do normal neste período.	Nothing out of the ordinary in this period.
+Nada gravado neste trecho	Nothing recorded in this range
+Nada medido neste período	Nothing measured in this period
+Nada neste período	Nothing in this period
+Nada neste período com esta gravidade	Nothing in this period with this severity
+Nada no Windows Update	Nothing on Windows Update
+Nada precisa ser apagado agora, mas o histórico vai alcançar menos tempo.	Nothing needs to be deleted now, but the history will cover less time.
+Name	
+Nav	
+Navegador Exemplo	Example Browser
+Necessário	Required
+Nenhum	None
+Nenhum alerta criado	No alerts created
+Nenhum aplicativo com "{0}" usou a rede neste intervalo.	No app with "{0}" used the network in this range.
+Nenhum aviso, temperaturas normais e espaço livre nos discos.	No warnings, normal temperatures and free space on the drives.
+Nenhum aviso. As temperaturas estão sem leitura agora.	No warnings. There are no temperature readings right now.
+Nenhum aviso. Período: {0}.	No warnings. Period: {0}.
+Nenhum aviso. Uma peça está quente, o que é comum com jogo ou trabalho pesado.	No warnings. One part is hot, which is common during games or heavy work.
+Nenhum controle apareceu no inventário.	No controls appeared in the inventory.
+Nenhum dia gravado neste período.	No days recorded in this period.
+Nenhum disco SATA	No SATA drives
+Nenhum disco respondeu.	No drive responded.
+Nenhum em primeiro plano neste período	None in the foreground in this period
+Nenhum erro de dados	No data errors
+Nenhum evento neste período	No events in this period
+Nenhum evento para mostrar neste período. Escolha um período maior ou outra gravidade.	No events to show in this period. Choose a longer period or another severity.
+Nenhum evento · {0}	No events · {0}
+Nenhum jogo em primeiro plano por 1 minuto ou mais neste período	No game in the foreground for 1 minute or more in this period
+Nenhum jogo sendo medido agora	No game being measured right now
+Nenhum medidor	No tachometer
+Nenhum medidor de rotação respondeu	No tachometer responded
+Nenhum na frente {0}	None in front {0}
+Nenhum par personalizado escolhido. Os pares já informados pelos componentes continuam disponíveis.	No custom pair chosen. The pairs already reported by the components remain available.
+Nenhum pente de memória com sensor respondeu	No memory module with a sensor responded
+Nenhum perfil guardado. Crie um novo ou importe de outro programa	No saved profiles. Create one or import from another program
+Nenhum problema registrado	No problems recorded
+Nenhum programa com leitura neste período.	No program with readings in this period.
+Nenhum programa ficou 1 minuto na frente neste período.	No program was in front for 1 minute in this period.
+Nenhum programa para atualizar	No programs to update
+Nenhum sensor com "{0}".	No sensor with "{0}".
+Nenhum sensor respondeu	No sensor responded
+Nenhum setor com defeito	No bad sectors
+Nenhum tacômetro disponível nesta fonte.	No tachometer available in this source.
+Nenhum.	None.
+Nenhuma	None
+Nenhuma ainda.	None yet.
+Nenhuma curva ainda. Escolha um modelo pronto ou crie a sua.	No curves yet. Choose a ready-made preset or create your own.
+Nenhuma cópia ainda	No backups yet
+Nenhuma faixa instável cabe dentro dos limites desta ventoinha.	No unstable range fits within this fan's limits.
+Nenhuma medida neste período.	No measurements in this period.
+Nenhuma medição neste período. Com o jogo aberto, {0} {1}	No measurements in this period. With the game open, {0} {1}
+Nenhuma mudança · {0}	No changes · {0}
+Nenhuma neste período	None in this period
+Nenhuma peça respondeu	No part responded
+Nenhuma placa física respondeu	No physical adapter responded
+Nenhuma ventoinha com medidor de rotação foi encontrada.	No fan with a tachometer was found.
+Nenhuma ventoinha encontrada	No fans found
+Nesse modo nenhuma janela fica por cima do jogo. Se você já usa um programa de sobreposição que desenha dentro do jogo, o Lastro entrega o texto a ele, quando ele aceita	In this mode no window can sit over the game. If you already use an overlay program that draws inside the game, Lastro hands it the text, when that program accepts it
+Neste PC	On this PC
+Neste período só existe o total da placa. A leitura por aplicativo começou em {0}.	This period only has the adapter total. Per-app readings started on {0}.
+Neste ritmo, {0} no mês	At this pace, {0} for the month
+Net	
+NickName	
+Ninguém usa ainda	Not used yet
+No Windows Update\n{0}	On Windows Update\n{0}
+No arquivo	In the file
+No gráfico	In the chart
+No instante	At that moment
+No máximo um aviso por dia	At most one alert a day
+No patamar máximo a rotação é baixa demais. Confira o pareamento	At the top step the rotation is too low. Check the pairing
+Nome	Name
+Nome de arquivo reservado	Reserved file name
+Nome desta ventoinha. Vazio volta ao original	Name for this fan. Empty goes back to the original
+Nome deste sensor. Vazio volta ao original	Name for this sensor. Empty goes back to the original
+Nome do aplicativo	App name
+Nome do arquivo .sensor	Name of the .sensor file
+Nome do perfil	Profile name
+Nome ou tipo inválido.	Invalid name or type.
+Nome ou validade de arquivo recusados	File name or validity refused
+Nome salvo.	Name saved.
+Nomes dados por você	Names you gave
+Normal	
+Nos 30 dias antes	In the 30 days before
+Not Specified	
+Notebook	Laptop
+Notebook N-14	Laptop N-14
+Notebook: as ventoinhas ficam com o fabricante.	Laptop: the fans stay with the manufacturer.
+Notificações do Windows	Windows notifications
+Nova curva	New curve
+Nova regra	New rule
+Novo alerta	New alert
+Novo perfil	New profile
+Novo sensor	New sensor
+Nuvens roxas, raios que descem e o brilho que sobra	Purple clouds, lightning coming down and the glow that remains
+Não	No
+Não abriu os sensores: {0}	Could not open the sensors: {0}
+Não achado	Not found
+Não acompanha a temperatura. A emergência continua valendo	Does not follow the temperature. The emergency still applies
+Não atribuído	Unassigned
+Não atribuído: {0} vistos sem saber de qual programa	Unassigned: {0} seen without knowing which program
+Não atualizou. Código {0}	Did not update. Code {0}
+Não avisar	Do not alert
+Não deu certo	That did not work
+Não deu para baixar. Nada mudou	Could not download. Nothing changed
+Não deu para desfazer tudo: {0}	Could not undo everything: {0}
+Não deu para entender a resposta do winget	Could not understand winget's reply
+Não deu para gravar a preferência no seu perfil	Could not save the preference in your profile
+Não deu para gravar a sua escolha.	Could not save your choice.
+Não deu para guardar a configuração de antes. Nada mudou	Could not save the previous setup. Nothing changed
+Não deu para guardar a sua escolha. Nada mudou	Could not save your choice. Nothing changed
+Não deu para guardar o modo no seu perfil.	Could not save the mode in your profile.
+Não deu para ler as peças deste PC.	Could not read this PC's parts.
+Não deu para ler: {0}	Could not read: {0}
+Não deu para montar este modo agora.	Could not build this mode right now.
+Não deu para perguntar agora. Confira a internet e tente de novo.	Could not check right now. Check your internet and try again.
+Não deu para procurar	Could not check
+Não deu para salvar a ordem	Could not save the order
+Não deu para salvar a preferência	Could not save the preference
+Não deu para salvar o progresso neste perfil do Windows.	Could not save the progress in this Windows profile.
+Não deu para salvar: {0}	Could not save: {0}
+Não deu, tente de novo	That did not work, try again
+Não dá para importar	Cannot import
+Não está mais no PC	No longer in the PC
+Não está no PC	Not in this PC
+Não foi possível confirmar o estado do controlador	Could not confirm the state of the controller
+Não foi salvo	Not saved
+Não houve dois patamares estáveis para montar a tabela	There were not two stable steps to build the table
+Não há faixa segura para calibrar	There is no safe range to calibrate
+Não há patamar seguro ou tacômetro para comparar	There is no safe step or tachometer to compare
+Não há versão guardada para repor.	There is no saved version to restore.
+Não identificado	Not identified
+Não mostrar mais {0}	Stop showing {0}
+Não mudar	Do not change
+Não observado	Not observed
+Não registrar destinos	Do not record destinations
+Não registrar {0}	Do not record {0}
+Não respondeu	Did not respond
+Não respondeu a tempo	Did not respond in time
+Não sei	Not sure
+Não é	It is not
+Não é o PC inteiro: monitor, placa-mãe, discos e perda da fonte ficam de fora.	This is not the whole PC: monitor, motherboard, drives and power supply losses are left out.
+Não é um arquivo de curvas que o Lastro conheça: falta a parte das ventoinhas.	Not a curve file that Lastro knows: the fan part is missing.
+Não é um arquivo de curvas que o Lastro conheça: {0}	Not a curve file that Lastro knows: {0}
+Não é um bloco térmico.	Not a thermal block.
+Núcleo	Core
+Núcleos	Cores
+Núcleos do processador	Processor cores
+Número longo demais.	Number too long.
+Números na barra de tarefas	Numbers on the taskbar
+Números no jogo	Numbers in the game
+Números por cima do jogo	Numbers over the game
+O Firewall do Windows não aceitou a mudança	Windows Firewall did not accept the change
+O Firewall do Windows não respondeu.	Windows Firewall did not respond.
+O Lastro ainda não funciona em PC com processador ARM.	Lastro does not work on PCs with an ARM processor yet.
+O Lastro ainda não sabe controlar as luzes deste PC	Lastro does not know how to control this PC's lights yet
+O Lastro comandava {0} ventoinhas e agora achou {1}.	Lastro was controlling {0} fans and now found {1}.
+O Lastro compara os seus programas com o catálogo oficial da Microsoft.	Lastro compares your programs with Microsoft's official catalog.
+O Lastro continua aberto	Lastro is still open
+O Lastro cuida delas	Lastro takes care of them
+O Lastro escolhe o limite pela previsão ao lado, com folga	Lastro chooses the limit from the forecast beside this, with some room
+O Lastro está cuidando das ventoinhas	Lastro is taking care of the fans
+O Lastro está ligando junto com o Windows. Os dados aparecem aqui em alguns segundos.	Lastro is starting along with Windows. The data shows up here in a few seconds.
+O Lastro foi fechado por completo. As ventoinhas ficaram com a placa.	Lastro was closed completely. The fans were left with the board.
+O Lastro foi fechado por completo. Devolvendo e saindo	Lastro was closed completely. Handing back and exiting
+O Lastro foi feito em um PC só. Conte como ele se saiu no seu: funcionou, faltou ou deu errado. Leia o texto abaixo, copie e cole na página do projeto. Nada é enviado sozinho, e não vão nomes, pastas, números de série nem programas.	Lastro was built on a single PC. Tell us how it did on yours: what worked, what was missing or what went wrong. Read the text below, copy it and paste it on the project page. Nothing is sent on its own, and it has no names, folders, serial numbers or programs.
+O Lastro já está medindo este PC. Os gráficos começam vazios e vão se enchendo com o tempo.	Lastro is already measuring this PC. The charts start empty and fill up over time.
+O Lastro não achou aqui uma ventoinha que saiba comandar. Quem cuida delas é a própria placa	Lastro did not find a fan here that it knows how to control. The board itself takes care of them
+O Lastro não achou neste PC uma ventoinha que saiba comandar. Hoje ele comanda as das placas GeForce e as de uma placa-mãe conferida, a MSI MAG B650 TOMAHAWK WIFI. Nos outros casos, quem cuida delas continua sendo a própria placa. Você pode ajudar a incluir a sua em Configurações, Sobre.	Lastro did not find a fan it knows how to control in this PC. Today it controls the ones on GeForce cards and on one verified motherboard, the MSI MAG B650 TOMAHAWK WIFI. In other cases, the board itself keeps taking care of them. You can help add yours in Settings, About.
+O Lastro não conhece {0} {1} deste arquivo, e nada deles foi trazido: {2}{3}	Lastro does not recognize {0} {1} in this file, and nothing from them was brought in: {2}{3}
+O Lastro não conseguiu comandar esta ventoinha.	Lastro could not control this fan.
+O Lastro não grava nada há 30 minutos.	Lastro has not recorded anything for 30 minutes.
+O Lastro não gravou nada neste período	Lastro recorded nothing in this period
+O Lastro não instala BIOS nem firmware. Use a página do fabricante	Lastro does not install BIOS or firmware. Use the manufacturer's page
+O Lastro não tem medidas deste período.	Lastro has no measurements from this period.
+O Lastro passa a comandar as ventoinhas com este perfil	Lastro takes control of the fans with this profile
+O Lastro passa a comandar:\n\n{0}\n\nAs outras continuam no automático. Se uma leitura falhar ou esquentar demais, a ventoinha vai a 100 % ou volta ao firmware.	Lastro will control:\n\n{0}\n\nThe others stay on automatic. If a reading fails or gets too hot, the fan goes to 100% or back to the firmware.
+O Lastro precisa do Windows 10 versão 1809 ou mais novo.	Lastro needs Windows 10 version 1809 or newer.
+O Lastro saiu deste PC	Lastro is off this PC
+O Lastro só lê esta ventoinha. Quem decide a velocidade é a BIOS ou a placa de vídeo.	Lastro only reads this fan. Its speed is decided by the BIOS or the graphics card.
+O Lastro só mostra a rotação.	Lastro only shows the rotation.
+O Lastro usa este componente. Pode ser preciso reiniciar o PC	Lastro uses this component. The PC may need to restart
+O PC desligar sem aviso	The PC shuts down without warning
+O PC parou sem desligar normalmente mais de uma vez. Em cada um, Saúde do sistema mostra os números de antes da queda.	The PC stopped without shutting down normally more than once. For each one, System health shows the numbers from before the crash.
+O PC parou sem desligar normalmente. Os números de antes da queda ajudam a separar temperatura, energia e carga.	The PC stopped without shutting down normally. The numbers from before the crash help tell temperature, power and load apart.
+O PC parou sozinho	The PC stopped on its own
+O PC parou sozinho. O que você viu?	The PC stopped on its own. What did you see?
+O PC quase não foi usado	The PC was barely used
+O PawnIO recusou o módulo {0}	PawnIO refused the {0} module
+O PresentMon não mandou as colunas de processo e tempo de quadro.	PresentMon did not send the process and frame time columns.
+O Windows Update demorou demais. Tente de novo	Windows Update took too long. Try again
+O Windows Update não oferece mais este driver	Windows Update no longer offers this driver
+O Windows Update não respondeu. Código {0}	Windows Update did not respond. Code {0}
+O Windows guardou um relatório de travamento de hardware ou driver sem desligar o PC. Os códigos 141 e 117 são da placa de vídeo; o 1a8 é de dispositivo que demorou a voltar da suspensão.	Windows saved a hardware or driver crash report without shutting down the PC. Codes 141 and 117 are from the graphics card; 1a8 is a device that took too long to come back from sleep.
+O Windows não abriu a instalação.	Windows did not open the installation.
+O Windows não autorizou a leitura de rede por aplicativo para esta conta	Windows did not authorize per-app network reading for this account
+O Windows não autorizou a medição de quadros para esta conta	Windows did not authorize frame measurement for this account
+O Windows não conseguiu gravar o despejo de memória	Windows could not write the memory dump
+O Windows não conseguiu instalar e manteve o driver anterior	Windows could not install it and kept the previous driver
+O Windows não deixou abrir a instalação. Nada mudou.	Windows did not allow the installation to open. Nothing changed.
+O Windows não deixou abrir o medidor de quadros	Windows did not allow the frame meter to open
+O Windows não deixou o roteiro de instalação rodar (código {0}). Em PC de empresa ou escola, a política pode impedir.	Windows did not let the installation script run (code {0}). On a work or school PC, policy may block it.
+O Windows não informou o clock da CPU	Windows did not report the CPU clock
+O Windows não registrou a causa	Windows did not record the cause
+O Windows não respondeu	Windows did not respond
+O Windows recusou a leitura de rede por aplicativo: {0} ({1})	Windows refused the per-app network reading: {0} ({1})
+O Windows reiniciou o driver de vídeo porque a placa parou de responder por alguns segundos. Costuma vir do driver, de overclock ou subtensão, de temperatura ou da energia que chega à placa. Vários seguidos apontam para a placa ou o driver, não para um jogo só.	Windows restarted the graphics driver because the card stopped responding for a few seconds. It usually comes from the driver, overclocking or undervolting, temperature, or the power reaching the card. Several in a row point to the card or the driver, not to a single game.
+O Windows reiniciou o driver porque a placa parou de responder. Veja em Saúde do sistema o que estava na frente e a temperatura em cada vez.	Windows restarted the driver because the card stopped responding. In System health, see what was in front and the temperature each time.
+O Windows vai perguntar uma vez se você permite. Responda Sim.	Windows will ask once for your permission. Answer Yes.
+O ajuste proporcional vai de −100 a 100 %.	The proportional adjustment goes from −100 to 100%.
+O ajuste vai de −50 a 50 °C.	The offset goes from −50 to 50 °C.
+O anel de cores em piscadas duplas	The color ring in double blinks
+O arquivo baixado não confere com o catálogo. Nada foi instalado	The downloaded file does not match the catalog. Nothing was installed
+O arquivo baixado não é o que foi assinado. Ele foi apagado.	The downloaded file is not the one that was signed. It was deleted.
+O arquivo baixado é maior que o anunciado.	The downloaded file is larger than announced.
+O arquivo do sensor está velho	The sensor file is old
+O arquivo do sensor não abriu	The sensor file did not open
+O arquivo do sensor não pôde ser lido	The sensor file could not be read
+O arquivo do sensor não tem um número válido	The sensor file does not have a valid number
+O arquivo do sensor não é um arquivo local disponível	The sensor file is not an available local file
+O arquivo do sensor tem data futura	The sensor file has a future date
+O arquivo está vazio ou passa de 2 MB.	The file is empty or larger than 2 MB.
+O arquivo não tem a assinatura da NVIDIA. Foi apagado, e nada mudou	The file does not have NVIDIA's signature. It was deleted, and nothing changed
+O arquivo não tem nenhuma curva salva. Ele pode não ser o perfil que está em uso.	The file has no saved curves. It may not be the profile in use.
+O arquivo original não é alterado, e o Lastro guarda uma cópia dele. Nada passa a valer agora: você confere tudo na próxima tela e só depois ativa.	The original file is not changed, and Lastro keeps a copy of it. Nothing takes effect now: you check everything on the next screen and only then activate it.
+O arquivo passa de 2 MB.	The file is larger than 2 MB.
+O arquivo é da versão {0}, que não foi conferida. Olhe cada curva antes de usar.	The file is from version {0}, which has not been verified. Look at each curve before using it.
+O arquivo{0} vem do site da NVIDIA e só é aberto se tiver a assinatura dela. Para voltar atrás, use Desfazer uma atualização.	The file{0} comes from NVIDIA's website and is only opened if it carries NVIDIA's signature. To go back, use Undo an update.
+O banco está corrompido: {0}	The database is corrupted: {0}
+O banco é da versão {0}. Atualize o Lastro.	The database is from version {0}. Update Lastro.
+O bloqueio é do Firewall do Windows e vale mesmo com o Lastro fechado. Um clique desfaz.	The block is done by Windows Firewall and works even with Lastro closed. One click undoes it.
+O catálogo é da Microsoft. Os termos estão em aka.ms/microsoft-store-terms-of-transaction.	The catalog is Microsoft's. The terms are at aka.ms/microsoft-store-terms-of-transaction.
+O chip da placa-mãe não respondeu	The motherboard chip did not respond
+O chip de ventoinhas desta placa não é um NCT6687D	This board's fan chip is not an NCT6687D
+O componente de sensores não abriu neste PC. O Lastro funciona, com menos temperaturas.	The sensor component did not open on this PC. Lastro works, with fewer temperatures.
+O componente de sensores parou de responder com ventoinhas emprestadas. Encerrando	The sensor component stopped responding with fans on loan. Closing
+O componente de sensores saiu logo depois de abrir.	The sensor component quit right after opening.
+O controlador de luz não respondeu	The light controller did not respond
+O controlador de luz não respondeu. Nada mudou	The light controller did not respond. Nothing changed
+O controlador de luz respondeu de um jeito desconhecido	The light controller replied in an unknown way
+O controlador de luz respondeu de um jeito desconhecido. Nada mudou	The light controller replied in an unknown way. Nothing changed
+O controle copiado não está sob comando	The followed control is not under command
+O controle copiado não existe neste PC.	The followed control does not exist in this PC.
+O controle copiado: {0}	The followed control: {0}
+O controle das ventoinhas usa este programa. Antes, volte as ventoinhas ao automático	Fan control uses this program. First, return the fans to automatic
+O controle de ventoinhas ainda não foi autorizado neste PC	Fan control has not been authorized on this PC yet
+O controle não existe neste PC.	The control does not exist in this PC.
+O desenho segue o que foi filmado em um PC de verdade com esta placa, no devagar. O Piscar duplo e parte das outras velocidades são aproximados.	The drawing follows what was filmed on a real PC with this board, on slow. Double blink and some of the other speeds are approximate.
+O detalhe de 2 em 2 segundos com mais de {0} dias será apagado.	The 2-second detail older than {0} days will be deleted.
+O disco está quase cheio. O detalhe novo não é guardado até haver espaço.	The drive is almost full. New detail is not stored until there is space.
+O disco não entregou a página de saúde	The drive did not provide its health page
+O disco não informa setores com defeito	The drive does not report bad sectors
+O disco não respondeu como deveria. Repetido, olhe a saúde do disco em Armazenamento e o cabo ou o encaixe.	The drive did not respond as it should. If it repeats, check the drive health in Storage and the cable or slot.
+O download não terminou. Nada mudou.	The download did not finish. Nothing changed.
+O driver PawnIO não abriu	The PawnIO driver did not open
+O driver PawnIO não entrou (código {0}). O Lastro funciona sem a temperatura do processador, e dá para tentar de novo abrindo o instalador.	The PawnIO driver was not installed (code {0}). Lastro works without the processor temperature, and you can try again by opening the installer.
+O driver PawnIO não está instalado: sem temperatura do processador e sem ventoinhas da placa-mãe.	The PawnIO driver is not installed: no processor temperature and no motherboard fans.
+O driver de vídeo reiniciou {0} vezes nesta semana	The graphics driver restarted {0} times this week
+O driver não respondeu	The driver did not respond
+O driver recusou {0}	The driver refused {0}
+O efeito escolhido fica gravado na placa-mãe e volta sozinho quando o PC liga, sem precisar de nenhum programa aberto.\n\nEla aguenta um número limitado de gravações: use só quando decidir.	The chosen effect is stored on the motherboard and comes back on its own when the PC turns on, with no program open.\n\nThe board can only be written a limited number of times: use this only once you have decided.
+O empréstimo expirou	The loan expired
+O empurrão faz a ventoinha sair do zero	The kick gets the fan moving from zero
+O endereço do chip mudou entre duas leituras	The chip address changed between two readings
+O firmware manda	The firmware is in charge
+O gravador ainda não respondeu.	The recorder has not responded yet.
+O gravador está encerrando.	The recorder is shutting down.
+O gravador está parado	The recorder has stopped
+O gravador não confirmou a atualização	The recorder did not confirm the refresh
+O gravador não confirmou o cancelamento. Confira o estado da medição.	The recorder did not confirm the cancellation. Check the measurement status.
+O gravador não confirmou que parou. Tente de novo em um minuto.	The recorder did not confirm that it stopped. Try again in a minute.
+O gravador não está respondendo	The recorder is not responding
+O gravador não está respondendo. Esta tela volta sozinha quando ele responder.	The recorder is not responding. This screen comes back on its own when it does.
+O gravador não está respondendo. O que já estava na tela continua aqui.	The recorder is not responding. What was already on the screen stays here.
+O gravador não respondeu.	The recorder did not respond.
+O gravador permite verificar os canais elegíveis que estão com o firmware.	The recorder allows checking the eligible channels that are with the firmware.
+O gravador precisa responder para verificar conflitos e permissões.	The recorder needs to respond to check for conflicts and permissions.
+O gravador recusou a medição	The recorder refused the measurement
+O gravador respondeu: {0}	The recorder replied: {0}
+O gravador saiu logo depois de abrir.	The recorder quit right after opening.
+O histórico começa em {0}.	The history starts on {0}.
+O histórico continua em {0}	The history stays in {0}
+O histórico de temperaturas parou: o limite foi atingido.	The temperature history stopped: the limit was reached.
+O histórico não está em {0}. Nada foi mudado, para não começar um histórico vazio.	The history is not in {0}. Nothing was changed, so as not to start an empty history.
+O instalador terminou com o código {0}, e a versão continua {1}. Reinicie o PC e confira	The installer finished with code {0}, and the version is still {1}. Restart the PC and check
+O inventário mudou	The inventory changed
+O limite está tomado por trechos protegidos.	The limit is taken up by protected ranges.
+O limite foi atingido e faltam blocos elegíveis. As leituras pararam de entrar, os resumos continuam	The limit was reached and there are no eligible blocks. Readings stopped being added, summaries continue
+O limite menor passou a valer, 24 h depois do pedido	The smaller limit took effect, 24 h after the request
+O mais antigo de tudo	The oldest of everything
+O medidor de quadros foi alterado e não vai rodar	The frame meter was modified and will not run
+O medidor de quadros não está na pasta do Lastro	The frame meter is not in the Lastro folder
+O medidor de quadros parou (código {0})	The frame meter stopped (code {0})
+O medidor de rotação não respondeu	The tachometer did not respond
+O mesmo controle aparece duas vezes.	The same control appears twice.
+O modo firmware ainda não foi confirmado.	Firmware mode has not been confirmed yet.
+O modo não foi ligado. As ventoinhas continuam como estavam.	The mode was not turned on. The fans stay as they were.
+O monitoramento do chip da placa-mãe está desligado	Monitoring on the motherboard chip is off
+O monitoramento está desligado no chip	Monitoring is off on the chip
+O navegador não abriu	The browser did not open
+O notebook não informa	The laptop does not report it
+O painel está vazio. Use Organizar para escolher o que ele mostra.	The dashboard is empty. Use Arrange to choose what it shows.
+O pedido expirou antes de ser executado.	The request expired before it was carried out.
+O pedido falhou	The request failed
+O pedido falhou.	The request failed.
+O pedido não foi aceito. Tente de novo.	The request was not accepted. Try again.
+O pedido não foi executado.	The request was not carried out.
+O pente mais quente	The hottest module
+O perfil deixa este controle com o firmware	The profile leaves this control with the firmware
+O perfil foi alterado fora do Lastro.	The profile was changed outside Lastro.
+O perfil não pode ser ativado	The profile cannot be activated
+O perfil precisa de nome.	The profile needs a name.
+O perfil precisa de um nome de até 60 letras.	The profile needs a name of up to 60 letters.
+O perfil tem um círculo.	The profile has a loop.
+O perfil {0} caiu várias vezes seguidas. As ventoinhas ficaram com a placa até você ligar o perfil de novo	The {0} profile failed several times in a row. The fans stay with the board until you turn the profile on again
+O perfil {0} está esperando: {1}	The {0} profile is waiting: {1}
+O perfil {0} voltou {1} s depois de o serviço abrir	The {0} profile came back {1} s after the service opened
+O perfil é de uma versão mais nova do Lastro.	The profile is from a newer Lastro version.
+O plano escolhido não existe mais no Windows	The chosen plan no longer exists in Windows
+O ponto mais quente que o fabricante informa	The hottest point the manufacturer reports
+O primeiro trecho aparece em alguns segundos.	The first stretch appears in a few seconds.
+O processador Intel não disse qual é o limite dele	The Intel processor did not say what its limit is
+O processo vigia não abriu	The watchdog process did not open
+O processo vigia parou	The watchdog process stopped
+O programa de luzes do fabricante está aberto e também manda nelas. Vale a última mudança, feita aqui ou lá. Ele pode repor o efeito dele quando o PC liga.	The manufacturer's lighting program is open and also controls the lights. The last change wins, whether made here or there. It may bring back its own effect when the PC turns on.
+O programa está aberto, ou outra instalação está em andamento. Feche e tente de novo	The program is open, or another installation is in progress. Close it and try again
+O programa fechou sozinho. O módulo diz onde o erro aconteceu: se é um arquivo do próprio programa, o problema costuma ser dele; se é do Windows ou de um driver (nvwgf2umx, igd, amdxx), vale olhar o driver.	The program closed on its own. The module says where the error happened: if it is a file from the program itself, the problem is usually there; if it is from Windows or a driver (nvwgf2umx, igd, amdxx), the driver is worth a look.
+O programa ficou sem responder e foi fechado. Às vezes é o próprio programa; às vezes é um disco lento ou a memória cheia naquele momento.	The program stopped responding and was closed. Sometimes it is the program itself; sometimes it is a slow drive or full memory at that moment.
+O programa não está mais nesta pasta. Se ele se atualizou, bloqueie de novo	The program is no longer in this folder. If it updated itself, block it again
+O próprio PC cuida delas	The PC itself takes care of them
+O próprio PC está cuidando das ventoinhas	The PC itself is taking care of the fans
+O próprio disco avisa que pode falhar. Copie os seus arquivos agora	The drive itself warns that it may fail. Copy your files now
+O que a fonte entrega agora	What the power supply is delivering now
+O que aconteceu	What happened
+O que aparece aqui é a mesma conta que vai para as ventoinhas.	What you see here is the same calculation that goes to the fans.
+O que decide a velocidade de {0}	What decides the speed of {0}
+O que entrou e saiu	What came in and went out
+O que esteve na frente	What was in front
+O que está deixando o PC lento	What is slowing the PC down
+O que está protegido não cabe. O menor limite possível agora é {0} MB.	What is protected does not fit. The smallest possible limit now is {0} MB.
+O que fazer quando encher	What to do when it fills up
+O que havia antes voltou a rodar.	The previous version is running again.
+O que já foi atualizado	What has already been updated
+O que já foi gravado continua aqui até o prazo. Nada novo é guardado.	What was already recorded stays here until it expires. Nothing new is stored.
+O que já foi gravado continua aqui. Nada novo é lido até ligar de novo.	What was already recorded stays here. Nothing new is read until you turn it back on.
+O que mostrar	What to show
+O que o Lastro grava	What Lastro records
+O que o Lastro precisa	What Lastro needs
+O que o Windows registrou	What Windows recorded
+O que o ícone mostra ao lado do relógio	What the icon shows next to the clock
+O que pede atenção e os últimos eventos	What needs attention and the latest events
+O que sai primeiro	What goes first
+O que tem versão nova	What has a new version
+O que veio	What came in
+O que você procura?	What are you looking for?
+O que você viu?	What did you see?
+O que é guardado, por quanto tempo e quanto ocupa	What is stored, for how long and how much space it takes
+O sensor deu um valor impossível	The sensor gave an impossible value
+O sensor não existe mais	The sensor no longer exists
+O sensor não existe neste PC: {0}	The sensor does not exist in this PC: {0}
+O sensor não respondeu	The sensor did not respond
+O sensor {0} lê um arquivo. Copie o arquivo para a pasta de sensores do Lastro.	The {0} sensor reads a file. Copy the file to Lastro's sensors folder.
+O sensor {0} não tem identificador e ficou de fora.	The {0} sensor has no identifier and was left out.
+O sensor {0} é de um tipo que o Lastro não conhece e ficou de fora.	The {0} sensor is of a type Lastro does not know and was left out.
+O serviço do Lastro abriu mais de quatro vezes em dez minutos. As ventoinhas ficam com a placa até você ligar o perfil de novo	The Lastro service opened more than four times in ten minutes. The fans stay with the board until you turn the profile on again
+O serviço está parando	The service is stopping
+O serviço fechou a conexão.	The service closed the connection.
+O serviço parou de renovar. {0} voltou à placa	The service stopped renewing. {0} went back to the board
+O seu PC por dentro	Inside your PC
+O sol desce no céu, o mar reflete e a cidade acende	The sun goes down in the sky, the sea reflects it and the city lights up
+O tempo de resposta vai de 0 a 120 s.	The response time goes from 0 to 120 s.
+O tempo do PC tem de crescer.	The PC's time must increase.
+O texto acompanha a escala do Windows	The text follows the Windows scale
+O texto fica sempre opaco	The text is always opaque
+O total da placa está acima.	The adapter total is above.
+O uso de cada peça continua na tela Início. Ler o processador depende do driver PawnIO, que o instalador do Lastro oferece.	The usage of each part is still on the Home screen. Reading the processor depends on the PawnIO driver, which the Lastro installer offers.
+O vigia devolveu as ventoinhas ({0}) ao firmware em {1} ms	The watchdog handed the fans ({0}) back to the firmware in {1} ms
+O vigia não abriu	The watchdog did not open
+O vigia não conseguiu abrir a placa	The watchdog could not open the board
+O vigia não conseguiu devolver tudo. Faltou {0}	The watchdog could not hand everything back. Missing: {0}
+O vigia parou. Devolvendo as ventoinhas à placa	The watchdog stopped. Handing the fans back to the board
+O volume do som sobe de baixo para cima	The sound volume rises from the bottom up
+O winget demorou demais. Tente de novo	winget took too long. Try again
+O winget do Windows não está neste PC, e o driver PawnIO ficou de fora. O Lastro funciona sem a temperatura do processador.	Windows winget is not on this PC, so the PawnIO driver was left out. Lastro works without the processor temperature.
+O winget não encontrou uma atualização que sirva neste PC	winget did not find an update that fits this PC
+O winget não está neste PC	winget is not on this PC
+O winget não está neste PC. Ele vem no Instalador de Aplicativo, da Microsoft Store	winget is not on this PC. It comes with App Installer, from the Microsoft Store
+O winget não respondeu. Código {0}	winget did not respond. Code {0}
+O {0} abriu	{0} opened
+O {0} cuida delas	{0} takes care of them
+O {0} está aberto	{0} is open
+O {0} está aberto e já comanda as ventoinhas	{0} is open and already controls the fans
+O {0} está aberto e já cuida disto. Para ajustar aqui, feche-o antes.	{0} is open and already handles this. To adjust it here, close it first.
+O {0} está aberto e também manda na velocidade. Feche-o antes	{0} is open and also controls the speed. Close it first
+O {0} está aberto e também manda no limite. Feche-o antes	{0} is open and also controls the limit. Close it first
+O {0} está cuidando das ventoinhas	{0} is taking care of the fans
+O ícone da bandeja não está aberto	The tray icon is not open
+O ícone do Lastro ao lado do relógio está fechado. {0} só vale com ele aberto.	The Lastro icon next to the clock is closed. {0} only works while it is open.
+O ícone do Lastro ficou fechado por {0}. Nesse tempo faltam o seu uso e o nome dos programas.	The Lastro icon was closed for {0}. For that time your usage and the program names are missing.
+O ícone vai abrir um pouco depois da entrada no Windows: {0}	The icon will open a little after you sign in to Windows: {0}
+O ícone é quem mede se há alguém usando e manda os avisos. Com ele fechado, nenhum aviso aparece.	The icon is what measures whether someone is using the PC and sends the alerts. With it closed, no alerts appear.
+O último dia vem antes do primeiro	The last day comes before the first
+Obrigado por testar. Se algo não funcionou, conte na página do projeto para ser arrumado.	Thanks for trying it. If something did not work, tell us on the project page so it can be fixed.
+Ocorrência não encontrada.	Event not found.
+Ocultar	Hide
+Ocupado	Busy
+Offset	
+Olhe para o PC: cada ventoinha acendeu de uma cor. Diga aqui onde cada cor está. Duas da mesma cor dividem o mesmo fio e contam como uma.	Look at your PC: each fan lit up in one color. Say here where each color is. Two of the same color share the same cable and count as one.
+OnPri	
+Onda de cor	Color wave
+Onde aplicar	Where to apply
+Onde aplicar as luzes	Where to apply the lights
+Onde ela vibra ou apita. Como 40 a 45; 60 a 63	Where it vibrates or whines. Like 40 to 45; 60 to 63
+Ontem	Yesterday
+Opcional, do fabricante\n{0}	Optional, from the manufacturer\n{0}
+Opcional. Junta ou suaviza temperaturas para usar em uma curva.	Optional. Combines or smooths temperatures for use in a curve.
+Opcional. Mede a rotação em cada velocidade e onde a ventoinha para. Leva até 8 minutos	Optional. Measures the rotation at each speed and where the fan stops. Takes up to 8 minutes
+OpenConsole.exe	
+Opções avançadas	Advanced options
+Opções avançadas: {0}	Advanced options: {0}
+Opções de {0}	Options for {0}
+Opções do perfil	Profile options
+Ordenar por	Sort by
+Organizar	Arrange
+Organizar os sensores de temperatura	Arrange the temperature sensors
+Origem	Source
+Origem desconhecida.	Unknown source.
+Origem e cálculo	Source and calculation
+Origem {0}	Source {0}
+Originais da placa	Built into the board
+Os alertas de Temperaturas, na aba Alertas. Um aviso por acontecimento	The alerts from Temperatures, on the Alerts tab. One notification per event
+Os aplicativos somam {0}, sem cabeçalhos{1}	The apps add up to {0}, without headers{1}
+Os desenhos passam de uma ventoinha para a outra. Diga onde ficam as suas para tudo sair no lugar certo.	The designs move from one fan to the next. Say where yours are so everything ends up in the right place.
+Os minutos por aplicativo com mais de {0} dias serão apagados, e as partidas de jogo dessa época saem da lista.	The minutes per app older than {0} days will be deleted, and the game sessions from that time leave the list.
+Os minutos, as horas e os dias ficam para sempre. Diminuir apaga o detalhe mais antigo, aos poucos	Minutes, hours and days are kept forever. A lower value deletes the oldest detail, little by little
+Os números são do PC inteiro enquanto o jogo estava na frente.	The numbers are for the whole PC while the game was in front.
+Os outros	The others
+Os primeiros aparecem em até um minuto de uso da rede.	The first ones appear within a minute of network use.
+Os quatro números do Resumo, no Painel	The four numbers of the Summary, on the Dashboard
+Os que mais exigiram do PC	The ones that demanded the most from the PC
+Os que você mais usou	The ones you used the most
+Os resumos precisam durar pelo menos tanto quanto as leituras	Summaries must last at least as long as the readings
+Os trechos protegidos não cabem nesse limite. O menor que funciona agora é {0}.	The protected ranges do not fit in that limit. The smallest that works now is {0}.
+Ou diga por quanto tempo	Or say for how long
+Outra conta	Another account
+Outro controlador está ativo	Another controller is active
+Outro programa assumiu este controle	Another program took over this control
+Outro programa está segurando o barramento da memória	Another program is holding the memory bus
+Outro programa está segurando o barramento da placa-mãe	Another program is holding the motherboard bus
+Outro programa está segurando o barramento do processador	Another program is holding the processor bus
+Outro programa está usando a área de transferência. Tente de novo	Another program is using the clipboard. Try again
+Outro programa está usando o nome do Lastro.	Another program is using Lastro's name.
+Outro programa já comanda esta ventoinha	Another program already controls this fan
+Outro programa trocou a porta do barramento da memória	Another program changed the memory bus port
+Outro tamanho…	Another size…
+Outros	Others
+Outros {0} aplicativos	Other {0} apps
+Overlay	
+Overlay de jogo	Game overlay
+OwnName	
+PC desligado	PC shut down
+PC inteiro, estimado	Whole PC, estimated
+PC ligado	PC on
+PC ligado por {0}	PC on for {0}
+PC mais frio, com mais barulho.	Cooler PC, with more noise.
+PCIe {0}.0, {1} vias	PCIe {0}.0, {1} lanes
+Package	
+Padrão	Default
+Padrão, sem medidor	Default, no tachometer
+Painel	Dashboard
+PairedFanSensor	
+Par escolhido para revisão	Pair chosen for review
+Para abaixo de	Stops below
+Para abaixo de, volta com	Stops below, comes back with
+Para deixar mais fria e silenciosa	To make it cooler and quieter
+Para descer	To go down
+Para desfazer, o Windows abre o Gerenciador de Dispositivos: escolha a peça, Propriedades, Driver e Reverter driver. A BIOS nunca é instalada pelo Lastro.	To undo, Windows opens Device Manager: choose the part, Properties, Driver and Roll Back Driver. Lastro never installs the BIOS.
+Para medir, confirme o modo de uso e deixe a ventoinha sob gestão do firmware.	To measure, confirm the usage mode and leave the fan under firmware management.
+Para onde foi	Where it went
+Para poupar bateria	To save battery
+Para quais domínios cada programa falou, por hora. Só neste PC. Nunca endereço, página, conteúdo ou senha. Liga também a rede por aplicativo	Which domains each program talked to, per hour. Only on this PC. Never an address, page, content or password. Also turns on network per app
+Para sempre	Forever
+Para subir	To go up
+Para usar, feche o {0} primeiro.	To use it, close {0} first.
+Para voltar, abra Configurações e ligue de novo.	To bring it back, open Settings and turn it on again.
+Parada	Stopped
+Paradas	Stopped
+Parado.	Stopped.
+Parando o Lastro. As ventoinhas voltam para a placa	Stopping Lastro. The fans go back to the motherboard
+Parar de guardar	Stop storing
+Pareamento	Pairing
+Pareamento concluído	Pairing completed
+Parecem jogos	These look like games
+ParentID	
+Parte	Share
+Parte da CPU usada	Share of CPU used
+Parte da janela que precisa ter leitura para a média valer	Share of the window that must have readings for the average to count
+Parte da tela	Part of the screen
+Parte do trabalho do processador	Share of the processor's work
+Parte dos apps	Share of apps
+Partida depois de um desligamento inesperado	Start after an unexpected shutdown
+Partidas	Sessions
+Partidas e desempenho	Sessions and performance
+Partidas, quadros por segundo e temperaturas	Sessions, frames per second and temperatures
+Passa a {0} em {1}	Changes to {0} on {1}
+Passa de uma cor para outra	Goes from one color to another
+Passo	Step
+Passo e espera	Step and wait
+Passo ou empurrão fora do limite.	Step or kick out of range.
+Passou da vida útil prevista pelo fabricante. Mantenha uma cópia dos seus arquivos	Past the lifespan the manufacturer expected. Keep a copy of your files
+Passou de 30 minutos. A instalação pode continuar por conta própria	It took more than 30 minutes. The installation may continue on its own
+Passou de 8 minutos	It took more than 8 minutes
+Pasta recusada, é um atalho: {0}	Folder refused, it is a link: {0}
+Patamares	Steps
+Path	
+Pausa entre as voltas	Pause between rounds
+Pausada até {0}	Paused until {0}
+Pausado	Paused
+Pausado às {0}	Paused at {0}
+Pausar	Pause
+Pausar a tela. A gravação continua	Pause the screen. Recording continues
+Pausar deixa uma lacuna marcada no histórico	Pausing leaves a marked gap in the history
+Pausar por 1 h	Pause for 1 h
+Pedido de cancelamento recebido	Cancellation request received
+Pedido de desligamento	Shutdown requested
+Pedido de devolução concluído	Fans handed back
+Pedido de gráfico fora do limite.	Chart request out of range.
+Pedido de reinício	Restart requested
+Pedido desconhecido	Unknown request
+Pedido feito. As ventoinhas estão voltando ao automático do PC.	Request sent. The fans are going back to the PC's automatic control.
+Pedido {0}: {1}	Request {0}: {1}
+Pelo Firewall do Windows	With Windows Firewall
+Pelo compositor do Windows	Through the Windows compositor
+Pelo compositor, com cópia	Through the compositor, with a copy
+Pelo sensor da placa-mãe	From the motherboard sensor
+Pente {0}	Module {0}
+Pente {0}, {1}	Module {0}, {1}
+Percentual	Percentage
+Perfil	Profile
+Perfil aberto. Confira e salve	Profile opened. Check it and save
+Perfil ativado	Profile activated
+Perfil das ventoinhas	Fan profile
+Perfil do Lastro|*.json	Lastro profile|*.json
+Perfil em branco	Blank profile
+Perfil excluído	Profile deleted
+Perfil grande demais.	Profile too large.
+Perfil ilegível: {0}	Unreadable profile: {0}
+Perfil não encontrado.	Profile not found.
+Perfil ou configuração|*.json	Profile or configuration|*.json
+Perfil salvo	Profile saved
+Perfil vazio.	Empty profile.
+Perfil {0} ativado	{0} profile activated
+Perfil {0}: {1}	Profile {0}: {1}
+Perfis	Profiles
+Perfis guardados	Saved profiles
+Pergunta o que você viu quando ele volta	Asks what you saw when it comes back
+Pergunta o que você viu quando o PC volta	Asks what you saw when the PC comes back
+Permitir o controle das ventoinhas	Allow fan control
+Personalizado	Custom
+Personalizado…	Custom…
+Período	Period
+Período anterior	Previous period
+Período ao abrir	Period on opening
+Período arredondado para horas inteiras	Period rounded to whole hours
+Período seguinte	Next period
+Peça	Part
+Peça desconhecida	Unknown part
+Peças	Parts
+Peças do PC	PC parts
+Peças encontradas	Parts found
+Peças, drivers, atualizações e versões, com o valor antigo e o novo quando o Lastro viu os dois.	Parts, drivers, updates and versions, with the old and new value when Lastro saw both.
+Pico	Peak
+Pico medido	Measured peak
+Pico observado {0} W	Observed peak {0} W
+Pico {0}{1}	Peak {0}{1}
+Picos em laranja	Peaks in orange
+Pilha	Stack
+Piscar	Blink
+Piscar duplo	Double blink
+Placa B-100	Board B-100
+Placa NVIDIA	NVIDIA card
+Placa de Vídeo Exemplo	Example Graphics Card
+Placa de vídeo	Graphics card
+Placa de vídeo 	Graphics card 
+Placa de vídeo 1	Graphics card 1
+Placa de vídeo 2	Graphics card 2
+Placa de vídeo chegou a {0}. A do processador e as de cada peça ficam em Temperaturas.	The graphics card reached {0}. The processor's and each part's temperatures are in Temperatures.
+Placa de vídeo de exemplo	Example graphics card
+Placa de vídeo na barra de tarefas	Graphics card on the taskbar
+Placa de vídeo quente	Graphics card is hot
+Placa de vídeo simulada	Simulated graphics card
+Placa de vídeo, máxima	Graphics card, maximum
+Placa de vídeo, qualquer sensor	Graphics card, any sensor
+Placa de vídeo, ventoinhas	Graphics card, fans
+Placa simulada	Simulated board
+Placa simulada, nada aqui é deste PC. 	Simulated board, nothing here is from this PC. 
+Placa simulada, nada aqui é deste PC. {0}	Simulated board, nothing here is from this PC. {0}
+Placa simulada. Este inventário é de demonstração.	Simulated board. This inventory is a demonstration.
+Placa simulada. Nenhum número desta tela é deste PC.	Simulated board. No number on this screen is from this PC.
+Placa-mãe	Motherboard
+Placa-mãe de exemplo	Example motherboard
+Placa-mãe e processador	Motherboard and processor
+Placa-mãe simulada	Simulated motherboard
+Placa-mãe {0} {1} fora da lista conferida. As ventoinhas dela não são lidas nem comandadas.	Motherboard {0} {1} is not on the verified list. Its fans are neither read nor controlled.
+Placa-mãe, qualquer sensor	Motherboard, any sensor
+Placa-mãe: {0}	Motherboard: {0}
+Planetas da placa	Board planets
+Plano de energia	Power plan
+Plano {0}	{0} plan
+Plot	
+Pode desligar	Can be turned off
+Pode parar	Can stop
+Poder cuidar das ventoinhas	Be able to take care of the fans
+Points	
+Ponto apagado	Point deleted
+Ponto criado em {0} {1}, {2} {3}	Point created at {0} {1}, {2} {3}
+Ponto do fabricante	Manufacturer point
+Ponto informado pelo fabricante	Point reported by the manufacturer
+Ponto mais quente	Hottest point
+Ponto {0} de {1}: {2} {3}, {4} {5}	Point {0} of {1}: {2} {3}, {4} {5}
+Ponto {0} do fabricante	Manufacturer point {0}
+Ponto {0}, temperatura	Point {0}, temperature
+Ponto {0}, velocidade	Point {0}, speed
+Pontos por segundo ao descer	Points per second going down
+Pontos por segundo ao subir	Points per second going up
+Pontos por segundo. Zero muda na hora	Points per second. Zero changes right away
+Pontos somados à velocidade da outra	Points added to the other fan's speed
+Por 1 hora	For 1 hour
+Por 15 minutos	For 15 minutes
+Por 24 horas	For 24 hours
+Por 4 horas	For 4 hours
+Por cento	Percent
+Por cento da capacidade	Percent of capacity
+Por cento de todos os núcleos	Percent of all cores
+Por enquanto o Lastro só mostra os números. {0}.	For now Lastro only shows the numbers. {0}.
+Por enquanto, só leitura.	Read-only for now.
+Por exemplo: driver novo, DLSS ligado	For example: new driver, DLSS on
+Por ser uma janela por cima do jogo, ele pode tirar o jogo do modo de tela direta em placas sem camadas de hardware. A linha "Como chega à tela" mostra se isso aconteceu.	Because it is a window over the game, it may take the game out of direct display mode on cards without hardware layers. The "How it reaches the screen" line shows whether that happened.
+Por {0}	By {0}
+Por {0} o ícone da bandeja esteve fechado, e não dá para saber se havia alguém usando.	For {0} the tray icon was closed, so there is no way to know whether someone was using the PC.
+Porcentagem do valor em Celsius antes da conversão para exibição	Percentage of the value in Celsius before conversion for display
+Porcentagem fora de 0 a 100.	Percentage outside 0 to 100.
+Porta 	Port 
+Porta SATA reiniciada	SATA port reset
+Português	Português
+Potência	Power
+Potência CPU	CPU power
+Potência GPU	GPU power
+Potência agora	Power now
+Potência da placa de vídeo	Graphics card power
+Potência de {0}	Power of {0}
+Potência do processador	Processor power
+Potência do processador e da placa de vídeo no período	Processor and graphics card power over the period
+Potência e velocidade da placa de vídeo	Graphics card power and speed
+Potência média	Average power
+Potência no período	Power over the period
+Pouco espaço em disco	Low drive space
+Pouco espaço em {0}	Low space on {0}
+Poucos pontos em comum para comparar	Too few points in common to compare
+PowerButtonTimestamp	
+Prazo do histórico de destinos	Destination history retention
+Precisa da rede por aplicativo ligada	Needs network per app turned on
+Precisa de atenção	Needs attention
+Precisam de você	Need you
+PrecisionX_x64	
+Preparando	Getting ready
+Preparando o pareamento	Getting the pairing ready
+PresentMode	
+PresentMon com soma diferente da esperada: {0}	PresentMon with an unexpected checksum: {0}
+PresentMon não abriu: {0}	PresentMon did not open: {0}
+PresentMon saiu com código {0}: {1}	PresentMon exited with code {0}: {1}
+PresentMon-2.6.1-x64.exe	
+Previsto	Expected
+Previsão	Forecast
+Preço do kWh	Price per kWh
+Pri	
+Primeira menos as outras	First minus the others
+Primeira vez na internet	First time on the internet
+Primeiro dia	First day
+Primeiro plano	Foreground
+Prioridade	Priority
+Prioridade {0}	{0} priority
+Prisma	Prism
+Problemas registrados	Recorded problems
+ProcessID	
+Processador	Processor
+Processador 	Processor 
+Processador (Tctl)	Processor (Tctl)
+Processador (sensor da placa)	Processor (board sensor)
+Processador de Exemplo 10 núcleos	Example Processor 10 cores
+Processador de Exemplo 8 núcleos	Example Processor 8 cores
+Processador de exemplo	Example processor
+Processador e bomba nunca param	Processor and pump never stop
+Processador e placa de vídeo	Processor and graphics card
+Processador e placa de vídeo, somados	Processor and graphics card, added up
+Processador inteiro	Whole processor
+Processador na barra de tarefas	Processor on the taskbar
+Processador simulado	Simulated processor
+Processador, máxima	Processor, maximum
+Processador, placa de vídeo e SSD	Processor, graphics card and SSD
+Processador, placa de vídeo e discos	Processor, graphics card and drives
+Processador, placa de vídeo e memória	Processor, graphics card and memory
+Processador, qualquer sensor	Processor, any sensor
+Processador, último minuto	Processor, last minute
+Processadores lógicos	Logical processors
+ProcessorNameString	
+Procurando	Checking
+Procurando a partida: {0} %	Looking for the starting point: {0}%
+Procurando qual medidor desacelera	Looking for the tachometer that slows down
+Procurando versões novas	Looking for new versions
+Procurando…	Looking…
+Procurar	Check
+Procurar agora	Check now
+Procurar atualização	Check for updates
+Procurar de novo	Search again
+Procurar programas com versão nova	Look for programs with a new version
+Procurar usa a internet. Nada é instalado sem você clicar.	Checking uses the internet. Nothing is installed unless you click.
+Procurar versão nova sozinho	Look for a new version automatically
+Procurar versões novas	Look for new versions
+Procurar versões novas no Windows Update e na NVIDIA	Look for new versions on Windows Update and NVIDIA
+Procurei às {0} no Windows Update{1}. Os fabricantes podem ter versões que não estão lá.	Checked at {0} on Windows Update{1}. Manufacturers may have versions that are not there.
+Procurei às {0} no catálogo oficial do winget, da Microsoft. Programas de fora dele não aparecem.{1}	Checked at {0} in winget's official catalog, from Microsoft. Programs outside it do not appear.{1}
+Procurou em {0}	Checked on {0}
+Progman	
+Programa	Program
+Programa aberto agora	Program open now
+Programas	Programs
+Programas abertos enquanto o ícone da bandeja estava fechado, ou que ele não conseguiu nomear.	Programs opened while the tray icon was closed, or that it could not name.
+Programas que mais exigem	Most demanding programs
+Programas que prometem atualizar todos os drivers ficam de fora	Programs that promise to update every driver are left out
+Programas sem internet	Programs without internet
+Pronto	Done
+Pronto, voltar ao desenho	Done, back to the design
+Pronto. A placa aceitou o teto de {0} MHz.	Done. The card accepted the {0} MHz cap.
+Pronto. A placa confirmou {0} W.	Done. The card confirmed {0} W.
+Pronto. A placa confirmou. Vale até o PC desligar.	Done. The board confirmed it. It lasts until the PC turns off.
+Pronto. A placa voltou ao padrão.	Done. The card is back to default.
+Pronto. As luzes mudam em alguns segundos.	Done. The lights change in a few seconds.
+Pronto. As luzes voltaram ao que eram antes do Lastro.	Done. The lights are back to what they were before Lastro.
+Pronto. Gravado na placa.	Done. Stored on the board.
+Pronto. O Lastro {0} está gravando	Done. Lastro {0} is recording
+Pronto. Perfil {0} aplicado.	Done. Profile {0} applied.
+Proporcional	Proportional
+Proportional	
+Proteger trecho	Protect range
+Proteja até 7 dias por vez.	Protect up to 7 days at a time.
+Proteção	Protection
+ProtonVPN.WireGuardService.exe	
+Provável	Likely
+Prévia, ainda não aplicada	Preview, not applied yet
+Pulsa, trocando de cor	Pulses, changing color
+Pulso de cor	Color pulse
+Pôr do sol neon	Neon sunset
+Pôr na bandeja	Add to tray
+Pôr no gráfico	Add to chart
+Quadro	Frame
+Quadro grande demais.	Frame too large.
+Quadros	Frames
+Quadros dos jogos	Game frames
+Quando	When
+Quando a saúde dele passa a atenção ou ruim	When its health changes to attention or bad
+Quando encher	When it fills up
+Quando o Lastro deve chamar você	When Lastro should call you
+Quando o PC foi usado	When the PC was used
+Quando o programa abre, o Lastro muda o que você escolheu. O plano de energia volta quando ele fecha, e se você trocar o plano no meio, a sua escolha vale.	When the program opens, Lastro changes what you chose. The power plan goes back when it closes, and if you switch plans in the meantime, your choice wins.
+Quando o {0} fechar, as ventoinhas já voltam ao automático do PC.	When {0} closes, the fans go straight back to the PC's automatic control.
+Quando passa 1 minuto nesta temperatura ou acima. No máximo um aviso a cada 30 minutos	After 1 minute at this temperature or above. At most one alert every 30 minutes
+Quando você usou o PC	When you used the PC
+Quanto cada programa baixa e envia. Lê o tamanho do tráfego e o processo, nunca o conteúdo. Nenhum endereço é guardado	How much each program downloads and uploads. It reads the traffic size and the process, never the content. No address is stored
+Quanto guardar	How much to keep
+Quanto maior, mais devagar reage	The larger it is, the slower it reacts
+Quanto mais forte a cor, maior a parte da hora com alguém usando. Contorno vazio é hora sem registro.	The stronger the color, the larger the part of the hour with someone using it. An empty outline is an hour with no record.
+Quanto mais quente, mais rápido. Uma curva pode servir a várias ventoinhas.	The hotter it gets, the faster it spins. One curve can serve several fans.
+Quanto muda por vez, e de quanto em quanto tempo	How much it changes at a time, and how often
+Quanto o processador e a placa de vídeo gastaram	How much the processor and graphics card used
+Quanto o processador trabalhou	How much the processor worked
+Quanto resta e quem mais grava	How much is left and who writes the most
+Quanto tempo usei o PC	How long I used the PC
+Quantos graus abaixo da carga antes de começar a descer	How many degrees below load before it starts going down
+Quatro números do período, escolhidos em Configurações	Four numbers for the period, chosen in Settings
+Quem avisa é o ícone do Lastro ao lado do relógio.	The alert comes from the Lastro icon next to the clock.
+Quem confirma que ela está girando	What confirms that it is spinning
+Quem decide a velocidade	What decides the speed
+Quem dispara a emergência	What triggers the emergency
+Quem mais leu e gravou	What read and wrote the most
+Quem mais usou	Who used the most
+Quem manda agora é o {0}.	{0} is in charge right now.
+Quem pesou nos últimos 10 minutos	What weighed the most in the last 10 minutes
+Quem pinta este desenho é o ícone do Lastro ao lado do relógio. Com ele fechado, as luzes param no último quadro.	This design is painted by the Lastro icon next to the clock. With it closed, the lights stop on the last frame.
+Quem usou a internet	Who used the internet
+Quente	Hot
+Quente: {0}	Hot: {0}
+Radar	
+Rascunho recuperado	Draft recovered
+Reabrir assistente	Reopen the assistant
+Realtek	
+Realtek - Net - 11.30	
+Recalibrar	Recalibrate
+Recebendo	Receiving
+Recebido	Received
+Rede	Network
+Rede Exemplo 2.5 GbE	Example Network 2.5 GbE
+Rede física	Physical network
+Rede por aplicativo	Network per app
+Rede por aplicativo ainda não era coletada	Network per app was not being collected yet
+Rede por aplicativo desligada	Network per app is off
+Rede por aplicativo indisponível	Network per app unavailable
+Rede por aplicativo no intervalo	Network per app in this range
+Rede por aplicativo, último trecho: {0}	Network per app, last stretch: {0}
+Rede · Mbps	Network · Mbps
+Reexibir	Show again
+Refazer (Ctrl+Y)	Redo (Ctrl+Y)
+Refrigerado	Cool
+Refrigeração	Cooling
+Regras para cada programa	Rules for each program
+Regras por programa	Rules per program
+Reguladores (VRM)	Regulators (VRM)
+Reinicie o PC e tente de novo	Restart the PC and try again
+Reinicie o PC para terminar	Restart the PC to finish
+Relatório	Report
+Relatório de compatibilidade	Compatibility report
+Relatório de compatibilidade do Lastro	Lastro compatibility report
+Relatórios	Reports
+ReleaseDateTime	
+Relâmpago	Lightning
+Relógio	Clock
+Relógio ajustado	Clock adjusted
+Remover	Remove
+Remover associação para {0}	Remove the pairing for {0}
+Remover todos os ícones	Remove all icons
+Renomear	Rename
+Reparar	Repair
+Repetem a mesma luz em cada fio, sem formar desenho. Em troca, funcionam com o Lastro fechado e podem ficar gravados para quando o PC liga.	They repeat the same light on each cable, without forming a picture. In return, they work with Lastro closed and can be stored for when the PC turns on.
+Repetição vazia.	Empty repetition.
+Repetições	Repetitions
+Repondo o que havia antes	Restoring the previous version
+Repouso e carga	Idle and load
+Respira na sua cor, com faíscas coloridas	Breathes in your color, with colored sparks
+Respiração da placa	Board breathing
+Responder: o que você viu na queda?	Answer: what did you see when it crashed?
+ResponseTimeDown	
+ResponseTimeUp	
+Resposta curta em {0}	Short reply in {0}
+Resposta desconhecida.	Unknown reply.
+Resposta fora de ordem.	Reply out of order.
+Restam {0} GB livres de {1} GB.	{0} GB free of {1} GB.
+Restaurar ordem padrão	Restore default order
+Resumo	Summary
+Resumo completo e uma linha por dia	Full summary and one line per day
+Resumo copiado	Summary copied
+Resumo do Painel	Dashboard summary
+Resumo do período	Summary of the period
+Resumo por dia	Daily summary
+Resumo por hora	Hourly summary
+Resumo por minuto	Per-minute summary
+Resumo térmico incompleto.	Incomplete thermal summary.
+Resumos ocupam pouco e contam anos. Leituras ocupam muito e contam dias	Summaries take little space and cover years. Readings take a lot and cover days
+Revisão	Review
+Roda de cores. Os campos ao lado fazem o mesmo pelo teclado	Color wheel. The fields beside it do the same from the keyboard
+Rode de dentro da pasta de entrega, feita por preparar.ps1.	Run it from inside the delivery folder made by preparar.ps1.
+Rosa	Pink
+Rotação	Rotation
+Rotação das ventoinhas	Fan rotation
+Rotação e velocidade de agora	Rotation and speed right now
+Rotação fora de 0 a 30.000.	Rotation outside 0 to 30,000.
+Rotação medida em cada velocidade	Rotation measured at each speed
+Rotações por minuto	Rotations per minute
+Rotações por minuto · arraste para escolher um trecho	Rotations per minute · drag to select a range
+Roxo	Purple
+Ruim	Bad
+Rule	
+Rápida	Fast
+SQLite {0} é antigo demais.	SQLite {0} is too old.
+SSD Exemplo 1 TB	Example SSD 1 TB
+SSD de exemplo {0} TB	Example SSD {0} TB
+SSD simulado	Simulated SSD
+SSD, máxima	SSD, maximum
+SSD, qualquer sensor	SSD, any sensor
+Salvar	Save
+Salvar CSV	Save CSV
+Salvar anotação	Save note
+Salvar as curvas do gráfico em CSV	Save the chart curves as CSV
+Salvar em CSV	Save as CSV
+Salve o que estiver fazendo. A tela, o som ou a internet podem piscar, e pode ser preciso reiniciar. O Windows vai pedir o seu Sim. {0} Ao instalar, você aceita os termos do fabricante.	Save what you are doing. The screen, sound or internet may blink, and a restart may be needed. Windows will ask for your Yes. {0} By installing, you accept the manufacturer's terms.
+Salvo	Saved
+Salvo como rascunho, com pendências	Saved as a draft, with things to fix
+Salvo em {0}	Saved to {0}
+Salvo no gravador	Saved in the recorder
+Salvo, sem comandar	Saved, not in control
+Saúde	Health
+Saúde do sistema	System health
+Saúde dos discos	Drive health
+Se acontecer de novo, copie os detalhes e conte na página do Lastro no GitHub. Nada é enviado sozinho.	If it happens again, copy the details and tell us on Lastro's GitHub page. Nothing is sent on its own.
+Se algum está para falhar	Whether one is about to fail
+Se gravar mais	If it records more
+Se uma ficar sem valor, o resultado também fica	If one has no value, neither does the result
+Se uma leitura falhar ou o PC esquentar demais, elas aceleram ou voltam ao automático.	If a reading fails or the PC gets too hot, they speed up or go back to automatic.
+Seda	Silk
+Segoe Fluent Icons	
+Segoe Fluent Icons, Segoe MDL2 Assets	
+Segoe MDL2 Assets	
+Segoe UI	
+Segoe UI Variable Display, Segoe UI	
+Segoe UI Variable Text	
+Segoe UI Variable Text, Segoe UI	
+Segue Mais quente do PC, {0}	Follows Hottest in the PC, {0}
+Segue {0}{1}	Follows {0}{1}
+Segundos antes de trocar	Seconds before switching
+Segundos para descer	Seconds to go down
+Segundos para subir	Seconds to go up
+Segundos seguidos além da temperatura. Zero troca na hora	Seconds in a row past the temperature. Zero switches right away
+Segundos seguidos antes de avisar	Seconds in a row before alerting
+Segurança	Security
+Segurar a velocidade	Hold the speed
+Sel	
+Selecione um medidor de rotação válido.	Select a valid tachometer.
+SelectedCommand	
+SelectedCommandStepDown	
+SelectedCommandStepUp	
+SelectedControl	
+SelectedFanCurve	
+SelectedFanCurves	
+SelectedHysteresis	
+SelectedMixFunction	
+SelectedOffset	
+SelectedResponseTime	
+SelectedResponseTimeDown	
+SelectedResponseTimeUp	
+SelectedSensors	
+SelectedStart	
+SelectedStop	
+SelectedTempSource	
+SelectedTemperatureSensors	
+SelectedTime	
+Sem avisos	No warnings
+Sem comando	Not controlled
+Sem dados no período	No data in this period
+Sem destinos neste intervalo	No destinations in this range
+Sem driver instalado	No driver installed
+Sem ele não dá para continuar. Nada mudou neste PC.	It cannot continue without it. Nothing changed on this PC.
+Sem entrada ou bloqueado	No input or locked
+Sem fundo	No background
+Sem instabilidade detectada nos patamares medidos.	No instability detected in the measured steps.
+Sem internet	No internet
+Sem lacunas	No gaps
+Sem leitura	No reading
+Sem leitura agora	No reading right now
+Sem leitura agora.	No reading right now.
+Sem leitura das temperaturas agora	No temperature readings right now
+Sem leitura das ventoinhas agora	No fan readings right now
+Sem leitura de temperatura não dá para calibrar com segurança	Without a temperature reading it is not safe to calibrate
+Sem leitura de ventoinhas agora	No fan readings right now
+Sem leitura por aplicativo neste intervalo	No per-app readings in this range
+Sem limite	No limit
+Sem limite de espaço	No space limit
+Sem medida ainda	No measurement yet
+Sem medida nos últimos 10 minutos.	No measurements in the last 10 minutes.
+Sem medidas	No measurements
+Sem medidas neste período	No measurements in this period
+Sem medidas. O Lastro ainda não gravava.	No measurements. Lastro was not recording yet.
+Sem medidor	No tachometer
+Sem medidor de rotação	No tachometer
+Sem mouse nem teclado	No mouse or keyboard
+Sem ninguém	Nobody there
+Sem nome	No name
+Sem nome conhecido	No known name
+Sem pausa	No pause
+Sem permissão	No permission
+Sem permissão de administrador.	No administrator permission.
+Sem peso para repartir.	No weight to split.
+Sem pico no período	No peak in this period
+Sem resposta	No response
+Sem uso no período	No usage in this period
+Semana anterior	Previous week
+Sempre a mesma velocidade	Always the same speed
+Sensor	
+Sensor com ajuste	Sensor with offset
+Sensor com ajuste em graus	Sensor with an offset in degrees
+Sensor de temperatura	Temperature sensor
+Sensor do alerta	Alert sensor
+Sensor fora do PC	Sensor not in this PC
+Sensor que não está no PC	Sensor that is not in the PC
+Sensor {0}	
+Sensores	Sensors
+Sensores criados	Created sensors
+Sensores de temperatura	Temperature sensors
+Sensores de temperatura no período	Temperature sensors in the period
+Sensores demais.	Too many sensors.
+Serviço	Service
+Serviços do Windows	Windows services
+Sessões	Sessions
+Setas esquerda e direita mudam a hora. Setas para cima e para baixo mudam o dia.	Left and right arrows change the hour. Up and down arrows change the day.
+Setas movem o ponto. Ctrl dá precisão. Shift fixa um eixo ao arrastar. Page Up e Page Down trocam de ponto. 	Arrows move the point. Ctrl gives precision. Shift locks an axis while dragging. Page Up and Page Down switch points. 
+Seus dados ficam neste PC. O Lastro não tem conta e não envia o que mede. Ao abrir e de hora em hora ele pergunta à página dele no GitHub se saiu versão nova, e você pode desligar isso ao lado. Fora isso, só usa a internet quando você clica para procurar ou instalar atualizações: pergunta à Microsoft pelos programas e drivers, e à NVIDIA pelo modelo da placa.	Your data stays on this PC. Lastro has no account and does not send what it measures. When it opens and once an hour, it asks its GitHub page whether there is a new version, and you can turn that off beside this text. Other than that, it only uses the internet when you click to look for or install updates: it asks Microsoft about programs and drivers, and NVIDIA about the card model.
+Shell_TrayWnd	
+Silenciado	Muted
+Silenciado por 1 hora	Muted for 1 hour
+Silenciar por 1 h	Mute for 1 h
+Silenciar por 1 hora: {0}	Mute for 1 hour: {0}
+Silencioso	Quiet
+Sim	Yes
+Sistema	System
+Sistema acompanha o Windows	System follows Windows
+Situação	Status
+SleepInProgress	
+SmbusPIIX4.bin	
+SnippingTool.exe	
+Sobe um passo por vez enquanto a temperatura passa do limite de carga, e desce devagar quando sobra folga. Muito acima do limite, vai direto à máxima.	Goes up one step at a time while the temperature is above the load limit, and comes down slowly when there is room. Far above the limit, it goes straight to maximum.
+Sobra no bloco.	Leftover data in the block.
+Sobre	About
+Som	Sound
+Som Exemplo	Example Sound
+Som do Windows	Windows sound
+Soma	Sum
+Somado ao que a curva pede	Added to what the curve asks for
+Some de gravações, transmissões e capturas de tela. Continua na sua tela	Hidden from recordings, streams and screenshots. It stays on your screen
+Soquete do processador	Processor socket
+Step	
+Sua cor acesa, com clarões brancos	Your color on, with white flashes
+Suas medidas nunca saem deste PC. Você pode desinstalar quando quiser.	Your measurements never leave this PC. You can uninstall whenever you want.
+Suas regras	Your rules
+Suas ventoinhas agora	Your fans now
+Sub	
+Subir e descer	Up and down
+Superior direito	Top right
+Superior esquerdo	Top left
+Surfshark.Service.exe	
+Suspenso por {0}	Suspended for {0}
+Suspensão	Sleep
+Switch	
+System	
+SystemTime	
+SystemUsesLightTheme	
+São leituras do sensor da placa-mãe, atualizadas a cada 10 segundos. Servem para acompanhar mudanças, não para medir com precisão. O Lastro só lê, nunca altera tensão.	These are readings from the motherboard sensor, updated every 10 seconds. They are good for following changes, not for precise measurement. Lastro only reads voltages and never changes them.
+Série com tamanho errado.	Series with the wrong size.
+Só a primeira metade	First half only
+Só a segunda metade	Second half only
+Só avisos	Warnings only
+Só durante medição	Only while measuring
+Só em peças já conferidas, e nada muda até você escolher um modo. Em notebook, quase sempre o fabricante não deixa.	Only on verified parts, and nothing changes until you choose a mode. On laptops, the manufacturer almost never allows it.
+Só leitura	Read-only
+Só muda o símbolo. Os valores não são convertidos	Only changes the symbol. The values are not converted
+Só muda quando a temperatura anda o bastante, pelo tempo pedido	Only changes when the temperature moves enough, for the time you set
+Só onde ainda não há um nome seu	Only where you have not set a name yet
+Só quando necessário	Only when needed
+Só temperaturas e ventoinhas. O resto do histórico do Lastro não entra nesta conta	Temperatures and fans only. The rest of Lastro's history is not part of this
+Só {0}	Only {0}
+Sólido	Solid
+Tab	
+Tabela do período	Table for the period
+Tamanho	Size
+Tamanho da tela	Screen size
+Tamanho do overlay	Overlay size
+Tarifa	Rate
+TaskbarCreated	
+Tctl	
+Tctl/Tdie	
+Tela	Screen
+Tela ao abrir	Screen on opening
+Tela azul	Blue screen
+Tela cheia exclusiva	Exclusive full screen
+Tem versão nova	New version available
+Tem {0}. Mantenha uma cópia dos seus arquivos	It has {0}. Keep a copy of your files
+Tema	Theme
+Tema claro ou escuro	Light or dark theme
+Temp. CPU	CPU temp.
+Temp. GPU	GPU temp.
+Temperatura	Temperature
+Temperatura CPU	CPU temperature
+Temperatura GPU	GPU temperature
+Temperatura da GPU	GPU temperature
+Temperatura da placa de vídeo	Graphics card temperature
+Temperatura da placa de vídeo no período	Graphics card temperature over the period
+Temperatura de carga	Load temperature
+Temperatura de emergência	Emergency temperature
+Temperatura de repouso	Idle temperature
+Temperatura do NVMe	NVMe temperature
+Temperatura do SSD	SSD temperature
+Temperatura do processador	Processor temperature
+Temperatura do processador e da placa de vídeo nos últimos 10 minutos	Processor and graphics card temperature over the last 10 minutes
+Temperatura do processador no período	Processor temperature over the period
+Temperatura dos discos	Drive temperature
+Temperatura em	Temperature in
+Temperatura mais baixa, com mais ruído.	Lower temperature, with more noise.
+Temperatura máxima	Maximum temperature
+Temperatura mínima	Minimum temperature
+Temperatura para avisar	Temperature for the alert
+Temperatura que move a curva	Temperature that drives the curve
+Temperaturas	Temperatures
+Temperaturas e bateria dos aparelhos sem fio, ao lado do relógio	Temperatures and battery of wireless devices, next to the clock
+Temperaturas e ventoinhas	Temperatures and fans
+Temperaturas e ícones da bandeja	Temperatures and tray icons
+Temperaturas lidas	Temperatures read
+Temperaturas normais	Normal temperatures
+Temperaturas, máxima e média	Temperatures, maximum and average
+Temperaturas, máxima e média (simuladas)	Temperatures, maximum and average (simulated)
+Temperaturas, ventoinhas, luzes, internet e atualizações do seu PC, num lugar só.	Your PC's temperatures, fans, lights, internet and updates, all in one place.
+Temperature	
+TemperatureSensors	
+Tempestade	Storm
+Tempo com a janela na frente. {0}	Time with the window in front. {0}
+Tempo de CPU	CPU time
+Tempo de CPU soma os núcleos. Lido e gravado incluem arquivos, rede e outros dispositivos.	CPU time adds up the cores. Read and written include files, network and other devices.
+Tempo de GPU	GPU time
+Tempo de GPU de cada aplicativo. É a leitura mais pesada do Lastro	GPU time of each app. It is Lastro's heaviest reading
+Tempo de quadro	Frame time
+Tempo de quadro, mediana	Frame time, median
+Tempo de quadro, picos	Frame time, peaks
+Tempo de quadro, picos: esta e a outra	Frame time, peaks: this one and the other
+Tempo de uso	Usage time
+Tempo em atividade	Active time
+Tempo em primeiro plano ao longo do período	Time in the foreground over the period
+Tempo em que o processador trabalhou para cada um	Time the processor worked for each one
+Tempo para gravar, pior do minuto	Time to record, worst of the minute
+Tempo seguido antes de avisar	Time in a row before alerting
+Tempo sem mouse nem teclado	Time with no mouse or keyboard
+Tempos inválidos no bloco térmico.	Invalid times in the thermal block.
+Tensão, segundo a BIOS	Voltage (BIOS)
+Tensões da placa-mãe	Motherboard voltages
+Tentar de novo	Try again
+Testar	Test
+Testar e medir	Test and measure
+Testar uma velocidade	Test a speed
+Teto, atrás	Roof, back
+Teto, na frente	Roof, front
+Texto ao passar o mouse	Text on hover
+Texto do ícone	Icon text
+Thunder Master	
+Tile	
+TimeDeltaInMs	
+TimeInSeconds	
+Tipo	Type
+Tipo de detalhe desconhecido.	Unknown detail type.
+Tipografia do overlay	Overlay typeface
+Tirando os programas, o serviço e a tarefa	Removing the programs, the service and the task
+Tirar a fonte {0}	Remove source {0}
+Tirar da bandeja	Remove from tray
+Tirar da barra de tarefas	Remove from the taskbar
+Tirar do gráfico	Remove from chart
+Tirar dos favoritos	Remove from favorites
+Toda mudança vale na hora. Não precisa salvar.	Every change applies right away. There is no need to save.
+Toda semana	Every week
+Todas as luzes desligadas	All lights off
+Todas as peças lidas agora estão em uma faixa tranquila.	Every part read right now is in a comfortable range.
+Todas as ventoinhas	All fans
+Todo dia	Every day
+Todo mês	Every month
+Todo o histórico	All history
+Todos	All
+Todos os desenhos, um se dissolvendo no outro	Every design, each one dissolving into the next
+Todos os drivers estão funcionando	All drivers are working
+Todos os eventos	All events
+Todos os sensores, alertas e comparações.	All sensors, alerts and comparisons.
+Tornar privado	Make private
+Total	
+Total por programa e velocidade de agora	Total per program and speed right now
+Transporte da VPN, já contado acima	VPN transport, already counted above
+Travamento da placa de vídeo registrado pelo Windows	Graphics card crash recorded by Windows
+Travamentos e avisos	Freezes and warnings
+Travou e eu desliguei	It froze and I turned it off
+TrayNotifyWnd	
+Trazer de outro programa	Bring from another program
+Trecho	Range
+Trecho protegido da limpeza	Range protected from cleanup
+Trechos protegidos nunca entram na limpeza	Protected ranges are never cleaned up
+Troca de cor	Color change
+Troca entre os originais a cada 30 segundos	Switches between the built-in ones every 30 seconds
+Troca este modo simples pelo menu completo, com todas as telas e gráficos. Dá para voltar em Configurações, Geral	Replaces this simple view with the full menu, with every screen and chart. You can switch back in Settings, General
+Troca o modo simples pelo menu completo, com todas as telas	Replaces the simple view with the full menu, with every screen
+Trocando as luzes	Changing the lights
+Trocando o modo	Changing the mode
+Trocar de perfil	Switch profile
+Trocar o desenho das luzes	Change the light design
+Tráfego da placa de rede	Network adapter traffic
+Trás	Back
+Três luzes, cada uma na sua velocidade	Three lights, each at its own speed
+Tudo	Everything
+Tudo certo com o seu PC	Your PC is all good
+Tudo foi desfeito. Este PC ficou como estava.	Everything was undone. This PC is as it was before.
+Tudo o que o Windows registrou	Everything Windows recorded
+Tudo pronto	All set
+Térmica	Thermal
+Térmica, volta perdida: {0}	Thermal, lost cycle: {0}
+Um aviso por dia para cada disco	One alert a day for each drive
+Um disco de fogo gira na frente e puxa as estrelas de trás	A disc of fire spins in front and pulls in the stars from behind
+Um disco estiver enchendo	A drive is filling up
+Um disco pede atenção	A drive needs attention
+Um disco piorar	A drive gets worse
+Um disco pode falhar	A drive may fail
+Um disco precisa ser trocado	A drive needs to be replaced
+Um feixe varre o gabinete e acende o que encontra	A beam sweeps the case and lights up what it finds
+Um instante.	One moment.
+Um instante…	One moment…
+Um perfil exportado daqui ou a configuração de outro programa de ventoinhas	A profile exported from here or another fan program's configuration
+Um ponto a cada {0}{1}	One point every {0}{1}
+Um programa	A program
+Um risco de luz que gira	A streak of light that spins
+Um sensor bruto de proteção não responde	A raw protection sensor is not responding
+Um sensor de emergência não existe neste PC.	An emergency sensor does not exist in this PC.
+Um serviço do Windows está ocupado. Tente mais tarde	A Windows service is busy. Try later
+Um serviço do Windows grava o histórico, mesmo com a janela fechada.	A Windows service records the history, even with the window closed.
+Um termômetro que sobe de baixo para cima	A thermometer that rises from the bottom up
+Um teto menor deixa a placa mais fria e silenciosa, com menos desempenho. Vai de {0} a {1} MHz e some ao reiniciar o PC. Passar da velocidade de fábrica (overclock) o Lastro não faz.	A lower cap makes the card cooler and quieter, with less performance. It goes from {0} to {1} MHz and goes away when the PC restarts. Lastro does not go past the factory speed (overclocking).
+Um ícone perto do relógio. Dá para desligar no Windows, em Aplicativos de inicialização.	An icon near the clock. You can turn it off in Windows, under Startup apps.
+Uma cor só, parada	A single color, still
+Uma curva sem nome ficou de fora.	A curve with no name was left out.
+Uma devolução não foi confirmada.	A hand-back was not confirmed.
+Uma faixa com todas as cores passa pelas ventoinhas	A band with every color passes through the fans
+Uma fonte 80 Plus Gold fica perto de 90	An 80 Plus Gold power supply is close to 90
+Uma medição grava cada quadro de um trecho do jogo, para comparar antes e depois de mudar driver, configuração ou peça.	A measurement records every frame of a stretch of the game, so you can compare before and after changing a driver, a setting or a part.
+Uma regra deste PC impede a instalação	A rule on this PC prevents the installation
+Uma ventoinha ou temperatura sair do normal	A fan or temperature is out of the ordinary
+Unidade de temperatura	Temperature unit
+Unidades de cálculo	Compute units
+Unknown	Unknown
+Up	
+Upload	
+Upload agora	Upload now
+Usa a velocidade que a outra está mesmo recebendo	Uses the speed the other one is actually getting
+Usa as curvas e os nomes que você já configurou lá.	Uses the curves and names you already set up there.
+Usa uma curva onde cabe um sensor.	It uses a curve where a sensor belongs.
+Usa uma curva que não existe.	It uses a curve that does not exist.
+Usada por {0}	Used by {0}
+Usando a bateria	On battery
+Usar	Use
+Usar esta configuração	Use this configuration
+Usar este modo	Use this mode
+Usar o medidor informado pela peça	Use the tachometer reported by the part
+Usar o perfil {0}	Use profile {0}
+Usar os nomes de lá	Use the names from there
+Usar os nomes do arquivo	Use the names from the file
+Use as setas esquerda e direita para ler o estado em cada instante.	Use the left and right arrow keys to read the state at each moment.
+Use até {0} curvas e sensores e {1} canais.	Use up to {0} curves and sensors and {1} channels.
+Use de 2 a {0} pontos.	Use 2 to {0} points.
+Use dia/mês/ano, como 05/12/2026	Use month/day/year, like 12/05/2026
+Use o PowerShell de 64 bits.	Use 64-bit PowerShell.
+Use só o nome de um arquivo .sensor, sem pasta.	Use only the name of a .sensor file, without a folder.
+Use um número de 20 a 100.000	Use a number from 20 to 100,000
+Use um número de {0} a {1}	Use a number from {0} to {1}
+User32	
+Uso	Usage
+Uso CPU	CPU usage
+Uso GPU	GPU usage
+Uso da CPU, média	CPU usage, average
+Uso da GPU, média	GPU usage, average
+Uso da placa de vídeo	Graphics card usage
+Uso de cada processador lógico	Usage of each logical processor
+Uso de cada processador lógico agora	Usage of each logical processor now
+Uso do PC	PC usage
+Uso do PC ao longo do período	PC usage over the period
+Uso do processador	Processor usage
+Uso do processador ao longo do período	Processor usage over the period
+Uso do processador, médio	Processor usage, average
+Uso médio {0} %	Average usage {0}%
+Uso médio {0} % · não foi limitada por temperatura. O limite de potência não foi medido em parte do período	Average usage {0}% · it was not limited by temperature. The power limit was not measured for part of the period
+Uso médio {0} % · {1}	Average usage {0}% · {1}
+Uso por hora, últimos 7 dias	Usage by hour, last 7 days
+Uso por hora, últimos sete dias	Usage by hour, last seven days
+Uso, velocidade, temperatura e histórico de cada peça.	Usage, speed, temperature and history of each part.
+Usou {0} % da vida útil prevista	Used {0}% of its expected lifespan
+VACUUM INTO $f	
+Vaga-lumes	Fireflies
+Vaivém	Back and forth
+Vale daqui a 24 horas	Takes effect in 24 hours
+Vale fechar o que estiver pesado e conferir se as ventoinhas estão girando.	Consider closing anything heavy and checking that the fans are spinning.
+Vale na hora	Applies right away
+Vale na próxima vez que abrir	Applies the next time you open it
+Vale para todo o histórico. Jogos entram na lista de partidas e nos totais de jogo.	Applies to all history. Games join the session list and the gaming totals.
+Vale quando a temperatura cai até aqui	Applies when the temperature drops to this
+Vale quando a temperatura chega aqui. Entre as duas, fica como estava	Applies when the temperature reaches this. Between the two, it stays as it was
+Validade do arquivo	File validity
+Valor fora do limite.	Value out of range.
+Valor impossível	Impossible value
+Value	
+Variação observada: {0} RPM	Observed variation: {0} RPM
+Vazio usa os sensores da própria curva	Empty uses the curve's own sensors
+Veja em Jogos, Medições.	See it in Games, Measurements.
+Veja o módulo de cada erro em Saúde do sistema, em Todos os eventos. Módulo do próprio programa aponta para ele; de driver, para o driver.	See the module of each error in System health, under All events. A module from the program itself points to the program; one from a driver, to the driver.
+Veja se há programas para atualizar	See whether there are programs to update
+Velocidade	Speed
+Velocidade das luzes	Light speed
+Velocidade de teste de {0}, por cento	Test speed for {0}, in percent
+Velocidade em carga	Load speed
+Velocidade em repouso	Idle speed
+Velocidade fixa	Fixed speed
+Velocidade fixa de {0}, por cento	Fixed speed for {0}, in percent
+Velocidade fora de 0 a 100 %.	Speed outside 0 to 100%.
+Velocidade máxima	Maximum speed
+Velocidade máxima da placa de vídeo	Maximum graphics card speed
+Velocidade máxima em megahertz	Maximum speed in megahertz
+Velocidade média	Average speed
+Velocidade mínima	Minimum speed
+Velocidade não informada	Speed not reported
+Velocidade por temperatura, em detalhe	Speed by temperature, in detail
+Vem de trás, cai na frente e deixa a brasa acesa	Comes from behind, falls in front and leaves the embers glowing
+Vence em	Expires in
+VendorId	
+Ventoinha	Fan
+Ventoinha 	Fan 
+Ventoinha GPU 1	GPU fan 1
+Ventoinha GPU 2	GPU fan 2
+Ventoinha a acompanhar	Fan to follow
+Ventoinha a configurar	Fan to set up
+Ventoinha da GPU	GPU fan
+Ventoinha de processador ou bomba não pode parar.	A processor fan or pump cannot stop.
+Ventoinha indisponível	Fan unavailable
+Ventoinha mais rápida	Fastest fan
+Ventoinha parada	Fan stopped
+Ventoinha que não está no PC	Fan that is not in this PC
+Ventoinha {0}	Fan {0}
+Ventoinhas	Fans
+Ventoinhas da placa de vídeo	Graphics card fans
+Ventoinhas desenhadas com o efeito escolhido	Fans drawn with the chosen effect
+Ventoinhas ligadas em sequência	Fans connected in sequence
+Ventoinhas ligadas lá	Fans turned on there
+Ventoinhas no conector JRAINBOW{0}	Fans on the JRAINBOW{0} header
+Ver	View
+Ver alertas	See alerts
+Ver aplicativos	See apps
+Ver as {0} mudanças	See the {0} changes
+Ver bateria	See battery
+Ver com mais detalhe	See in more detail
+Ver discos	See drives
+Ver em Temperaturas	See in Temperatures
+Ver na NVIDIA	See at NVIDIA
+Ver no Windows	See in Windows
+Ver no fabricante	See at the manufacturer
+Ver nos gráficos	See in the charts
+Ver o que foi	See what it was
+Ver o que mudou	See what changed
+Ver programas para atualizar	See programs to update
+Ver temperaturas	See temperatures
+Ver tudo	See all
+Ver ventoinhas	See fans
+Verde	Green
+Vermelho	Red
+Version	
+Versão	Version
+Versão do Lastro	Lastro version
+Versão do Windows	Windows version
+Versão do arquivo	File version
+Versão do arquivo desconhecida.	Unknown file version.
+Versão do protocolo diferente. Atualize a interface.	Different protocol version. Update the interface.
+Versão equilibrada	Balanced version
+Versão instalada desconhecida. A nova é {0}	Installed version unknown. The new one is {0}
+Versão instalada e versão nova	Installed version and new version
+Versão mais nova	Newest version
+Versão silenciosa	Quiet version
+Versão {0}	Version {0}
+Versão {0}. Procurar atualização	Version {0}. Check for updates
+Versão {0}{1} · banco 6	Version {0}{1} · database 6
+Versão, atualização do Lastro e ajuda	Version, Lastro updates and help
+Versões anteriores	Previous versions
+Vezes que ligou	Times turned on
+Vida usada	Life used
+Vigia aberto{0}	Watchdog open{0}
+Vigia: {0}	Watchdog: {0}
+Visão geral	Overview
+Você já tem a versão mais nova.	You already have the newest version.
+Você não aceitou o aviso do Windows	You did not accept the Windows prompt
+Você pode escolher outro modo quando quiser.	You can choose another mode whenever you want.
+Você pode montar e salvar tudo aqui. Para o Lastro assumir, feche o outro programa e clique em Ativar.	You can build and save everything here. For Lastro to take over, close the other program and click Activate.
+Você usou o PC por {0}	You used the PC for {0}
+Você viu: {0}	You saw: {0}
+Volta a girar em	Spins again at
+Volta da suspensão	Woke from sleep
+Volta perdida: {0}	Lost cycle: {0}
+Voltar	Back
+Voltar a acompanhar. Nada foi perdido	Go back to live. Nothing was lost
+Voltar a gravar	Resume recording
+Voltar a mostrar o tráfego todo da placa	Show all adapter traffic again
+Voltar a registrar	Record again
+Voltar a {0} (Esc)	Back to {0} (Esc)
+Voltar ao Lastro	Back to Lastro
+Voltar ao automático	Back to automatic
+Voltar ao padrão	Back to default
+Voltar ao padrão ({0} W)	Back to default ({0} W)
+Voltar ao período inteiro (Esc)	Back to the whole period (Esc)
+Voltar para todas as ventoinhas	Back to all fans
+Voltar à tela simples (Esc)	Back to the simple view (Esc)
+Voltar às luzes de antes do Lastro	Go back to the lights from before Lastro
+Volte ao pareamento para escolher um medidor.	Go back to pairing to choose a tachometer.
+Várias temperaturas só respondem assim. Uma parte pequena e separada faz isso.	Several temperatures only respond this way. A small, separate part does it.
+Vêm com o Lastro: módulos do PawnIO (LGPL 2.1), PresentMon da Intel (MIT) e SQLite (domínio público), com Microsoft.Data.Sqlite (MIT) e SQLitePCLRaw (Apache 2.0). As licenças ficam em C:\Program Files\Lastro\licencas.	Included with Lastro: PawnIO modules (LGPL 2.1), Intel's PresentMon (MIT) and SQLite (public domain), with Microsoft.Data.Sqlite (MIT) and SQLitePCLRaw (Apache 2.0). The licenses are in C:\Program Files\Lastro\licencas.
+Vídeo	Graphics
+Vídeo Integrado Exemplo	Example Integrated Graphics
+Vídeo, rede, som e chipset	Graphics, network, sound and chipset
+Warn	
+Watts	
+Watts de placa-mãe, memória, discos e ventoinhas. Use 0 para não estimar. O valor certo só um medidor de tomada diz	Watts for the motherboard, memory, drives and fans. Use 0 to skip the estimate. Only a wall power meter can tell the exact value
+Watts · média de cada ponto	Watts · average of each point
+Watts, pelo contador do próprio processador	Watts, from the processor's own counter
+Watts, pelos contadores das peças	Watts, from the parts' counters
+Windows	
+Windows 11	
+Windows Defender	
+Windows Error Reporting	
+Windows e serviços	Windows and services
+Windows {0} {1}, compilação {2}.{3}	Windows {0} {1}, build {2}.{3}
+Windows.Devices.Bluetooth.Advertisement.BluetoothLEAdvertisementWatcher	
+Windows.UI.Core.CoreWindow	
+WindowsPowerShell\v1.0\powershell.exe	
+WmiPrvSE	
+WorkerW	
+Writing	Writing
+XamlExplorerHostIslandWindow	
+Zoom	
+\Epic Games\	
+\GPU Engine(*)\Running Time	
+\Processor Information(_Total)\% Processor Performance	
+\Thermal Zone Information(*)\High Precision Temperature	
+\n**Temperaturas lidas**\n\n	\n**Temperatures read**\n\n
+\nO gravador do Lastro não respondeu.\n	\nThe Lastro recorder did not respond.\n
+\nPlaca simulada: o que vem abaixo não é deste PC.\n	\nSimulated board: what follows is not from this PC.\n
+a curva em RPM precisa de calibração. Devolvido ao firmware	the RPM curve needs calibration. Handed back to the firmware
+a curva {0}	the {0} curve
+a peça mudou. Confira e ative de novo	the part changed. Check it and activate again
+a peça não aceitou o comando três vezes. Devolvido ao firmware	the part refused the command three times. Handed back to the firmware
+a temperatura está abaixo do limiar	the temperature is below the threshold
+a temperatura fica em Temperaturas	the temperature is in Temperatures
+access denied	
+aceita comando	accepts commands
+agora {0}	now {0}
+apagou de vez	it switched off suddenly
+arraste {0}	drag {0}
+atenção	attention
+atualizar lastro versao sobre	update lastro version about
+atualizar programa versao nova update	update program new version upgrade
+até 2.600 MHz, memória 10.500 MHz	up to 2,600 MHz, memory 10,500 MHz
+até agora	so far
+até {0} MHz, memória {1} MHz	up to {0} MHz, memory {1} MHz
+até {0} ms	up to {0} ms
+aviso alerta notificacao avisar	alert warning notification notify
+barra tarefas relogio bateria mouse teclado fone controle sem fio bluetooth temperatura	taskbar clock battery mouse keyboard headset headphones controller wireless bluetooth temperature
+barulho ruido silencio silencioso alto ventoinha fan cooler quieto	noise noisy silence silent quiet loud fan cooler
+bloquear internet firewall programa impedir	block internet firewall program prevent
+calor quente esquentando frio refrigerar gelado ventoinha fan cooler	heat hot heating overheating cold cool fan cooler
+começa e para	starts and stops
+compilação #	build #
+controlador conhecido	known controller
+copia backup seguranca dados historico	copy backup safety data history
+curva ventoinha avancado manual velocidade fixa calibrar	curve fan advanced manual fixed speed calibrate
+curva {0}	{0} curve
+curva · {0}	curve · {0}
+código {0}	code {0}
+d 'de' MMMM, HH:mm	
+d 'de' MMMM, HH:mm:ss	
+d MMM	
+d MMM yyyy	
+d MMM, 	
+d MMM, HH:mm	
+d MMM, HH:mm:ss	
+dd/MM HH:mm	
+dd/MM/yyyy HH:mm:ss	
+ddd d	
+ddd, HH:mm	
+ddd, d MMM	
+ddd, d MMM, HH:mm	
+ddd, d MMM, HH:mm:ss	
+desligado ou suspenso por {0}	off or suspended for {0}
+disco cheio espaco armazenamento hd ssd guardar lotado	disk drive full space storage hdd ssd
+disco saude defeito hd ssd smart estragando peca	disk drive health defect hdd ssd smart failing
+driver atualizar nvidia amd video som rede bluetooth versao	driver update nvidia amd video sound network bluetooth version
+em uso	in use
+erro ao guardar ou ler dados	error storing or reading data
+erros ao guardar ou ler dados	errors storing or reading data
+está aberto	is open
+faltou luz	the power went out
+fixa em {0} %	fixed at {0}%
+fixa {0}	fixed {0}
+for($i=0;$i -lt 300;$i++){try{Remove-Item -LiteralPath '{0}' -Recurse -Force -ErrorAction Stop;break}catch{Start-Sleep 2}}	
+fundo onda mare aurora animacao movimento parar inicio	background wave tide aurora animation motion stop home
+gravado desde {0}	recorded since {0}
+gravado desde {0} · 	recorded since {0} · 
+historico passado resumo relatorio dia semana mes	history past summary report day week month
+há {0} min	{0} min ago
+há {0} s	{0} s ago
+importada {0}	imported {0}
+internet rede wifi velocidade download consumo dados lenta	internet network wifi speed download usage data slow
+jogo fps quadros partida desempenho game	game fps frames session performance gaming
+leitura de rede por aplicativo	per-app network reading
+leitura dos nomes de destino	reading of destination names
+lento travando pesado devagar programa processador cpu uso memoria ram	slow lag laggy freezing heavy program processor cpu usage memory ram
+ligado, uso desconhecido	on, usage unknown
+limitada pela temperatura por {0}	limited by temperature for {0}
+limite de #	limit of #
+luz energia conta custo gasto watts kwh dinheiro preco	electricity energy bill cost usage watts kwh money price
+luz luzes led rgb cor colorido efeito brilho apagar argb	light lights led rgb color color effect brightness turn off argb
+mede {0} s	measures {0} s
+medição	measurement
+medições	measurements
+memory compression	
+mudança	change
+mudanças	changes
+máx.	max.
+máxima	maximum
+média	average
+média {0} %	average {0}%
+média {0} GB	average {0} GB
+média {0} W	average {0} W
+mínima	minimum
+módulo {0}	module {0}
+no gráfico	shown
+no limite de potência por {0}	at the power limit for {0}
+no período	in the period
+no trecho	in the range
+não abriu ({0})	did not open ({0})
+não confirmada	not confirmed
+não está girando. Indo a 100 %	is not spinning. Going to 100%
+não foi limitada por temperatura nem por potência	it was not limited by temperature or power
+não informado	not reported
+não instalado	not installed
+não sabe	not sure
+não sei	not sure
+o comando foi recusado. Devolvido ao firmware	the command was refused. Handed back to the firmware
+o começo é anterior ao Lastro	the start is from before Lastro
+o firmware não confirmou a devolução	the firmware did not confirm the hand-back
+o mesmo	the same
+o sensor {0}	the {0} sensor
+outro programa	another program
+outro programa de ajuste da placa de vídeo	another graphics card tuning program
+outro programa de ventoinhas	another fan program
+overlay jogo fps numeros tela contador	overlay game fps numbers screen counter
+para {0}	to {0}
+partida ligada em {0}	start turned on at {0}
+partida {0}	start {0}
+peca modelo configuracao processador placa memoria ram qual hardware bios	part model specs processor card memory ram which hardware bios
+pedi {0} % e a peça mostra {1} %. Outro programa pode estar no comando. O Lastro saiu	I asked for {0}% and the part shows {1}%. Another program may be in control. Lastro stepped out
+pelo Lastro	by Lastro
+pelo firmware	by the firmware
+placa de vídeo	graphics card
+placa de vídeo 	graphics card 
+placa-mãe e outros	motherboard and others
+potencia limite watts placa video gpu undervolt velocidade	power limit watts video card gpu undervolt speed
+poucos quadros	few frames
+primeira coleta	first collection
+regra prioridade nucleo plano energia desempenho programa jogo	rule priority core power plan performance program game
+reinicialização	restart
+ritmo irregular, sem contagem	uneven pace, not counted
+rotação	rotation
+sc.exe {0} falhou com código {1}	sc.exe {0} failed with code {1}
+secure system	
+seguindo a curva	following the curve
+sem controlador conhecido	no known controller
+sem data	no date
+sem informação	no information
+sem leitura	no reading
+sem leitura por {0}	no readings for {0}
+sem limite	no limit
+sem medidor de rotação	no tachometer
+sem ninguém	nobody there
+sem registro	no record
+sem valor agora	no value now
+setor esperando conferência	sector waiting for a check
+setor que não pôde ser lido	sector that could not be read
+setor trocado por reserva	sector replaced by a spare
+setores esperando conferência	sectors waiting for a check
+setores que não puderam ser lidos	sectors that could not be read
+setores trocados por reserva	sectors replaced by spares
+sumiu. O comando parou	disappeared. Control stopped
+só calcula quando está em uso	only calculated while in use
+só leitura ({0})	read-only ({0})
+tema claro escuro letra tamanho aparencia fonte pequena grande	theme light dark text size appearance font small large
+temperatura calor quente graus celsius sensor esquentando	temperature heat hot degrees celsius fahrenheit sensor heating
+tempo uso horas quanto usei atividade	time use hours how long used activity
+travou e foi desligado	it froze and was turned off
+travou e você desligou	it froze and you turned it off
+travou travamento erro tela azul desligou reiniciou sozinho problema aviso	froze freeze crash error blue screen shut down restarted by itself problem warning
+ventoinhas	fans
+versão desconhecida	unknown version
+versão {0}	version {0}
+voltou a girar	is spinning again
+vídeo {0}	graphics {0}
+yyyy-MM-dd HH:mm:ss	
+{0} % da velocidade	{0}% of the speed
+{0} % de um núcleo	{0}% of one core
+{0} % do tempo ligado	{0}% of the time it was on
+{0} % em uso	{0}% in use
+{0} ({1} vezes)	{0} ({1} times)
+{0} GB e {1} GB	{0} GB and {1} GB
+{0} MB liberados para o limite de {1} MB, de {2} a {3}	{0} MB freed for the {1} MB limit, from {2} to {3}
+{0} Memória Exemplo {1}	{0} Example Memory {1}
+{0} NVMe, {1} SATA	
+{0} Nada mudou.	{0} Nothing changed.
+{0} O PC fica ligado {1} h por dia.	{0} The PC is on {1} h a day.
+{0} RPM atenção	{0} RPM, attention
+{0} RPM outro programa	{0} RPM by another program
+{0} RPM pelo Lastro	{0} RPM by Lastro
+{0} RPM pelo firmware	{0} RPM by the firmware
+{0} W em CPU e GPU	{0} W in CPU and GPU
+{0} Wh hoje{1}	{0} Wh today{1}
+{0} a {1} pede {2}	{0} at {1} asks for {2}
+{0} a {1} selecionado	{0} to {1} selected
+{0} a {1} · cobertura {2} %	{0} to {1} · coverage {2}%
+{0} a {1} · {2} · um ponto a cada {3}	{0} to {1} · {2} · one point every {3}
+{0} anos	{0} {0|year|years}
+{0} ativado	{0} activated
+{0} aviso(s) novo(s).	{0} new warning(s).
+{0} avisos do Windows	{0} Windows warnings
+{0} baixados	{0} downloaded
+{0} coisas para você ver	{0} things for you to see
+{0} com o jogo aberto. Resultado em Jogos, Medições	{0} with the game open. Results in Games, Measurements
+{0} cuida de {1}.	{0} takes care of {1}.
+{0} cuida de {1}. Neste momento, pediria de {2} % a {3} % da velocidade.	{0} takes care of {1}. Right now, it would ask for {2}% to {3}% of the speed.
+{0} cuida de {1}. Neste momento, pediria {2} % da velocidade.	{0} takes care of {1}. Right now, it would ask for {2}% of the speed.
+{0} de uso	{0} of use
+{0} de {1}	{0} of {1}
+{0} de {1} GB	
+{0} de {1} a {2}{3}	{0} from {1} to {2}{3}
+{0} de {1} com leitura	{0} of {1} with readings
+{0} de {1} em uso{2}	{0} of {1} in use{2}
+{0} de {1} peças do arquivo não existem neste PC.	{0} of {1} parts in the file do not exist in this PC.
+{0} de {1} · {2}	{0} of {1} · {2}
+{0} deixa de aparecer com nome a partir de agora.\n\nApagar também o histórico dele? O que for apagado não volta.	{0} will no longer appear by name from now on.\n\nDelete its history too? What is deleted cannot be recovered.
+{0} deixa de entrar no histórico de destinos, e o que já havia dele é apagado. Volta em Configurações, Gravação.	{0} stops being added to the destination history, and what was already there is deleted. Bring it back in Settings, Recording.
+{0} desligamentos inesperados em 30 dias	{0} unexpected shutdowns in 30 days
+{0} dia	{0} {0|day|days}
+{0} dias	{0} {0|day|days}
+{0} dos núcleos	{0} of the cores
+{0} drivers têm versão nova	{0} drivers have a new version
+{0} em %	{0} in %
+{0} em RPM	{0} in RPM
+{0} em trechos protegidos, que nunca saem sozinhos	{0} in protected ranges, which never go away on their own
+{0} entre {1}	{0} between {1}
+{0} estava desligado no outro programa: continua com o firmware.	{0} was off in the other program: it stays with the firmware.
+{0} está aberto	{0} is open
+{0} está aberto. O Lastro não comanda ventoinhas junto com ele	{0} is open. Lastro does not control fans alongside it
+{0} está aberto. O driver fica fechado até ele sair	{0} is open. The driver stays closed until it exits
+{0} está quase cheio: restam {1}	{0} is almost full: {1} left
+{0} está sem internet.	{0} has no internet.
+{0} está {1} % mais lento	{0} is {1}% slower
+{0} falhas de comunicação desde novo, em geral do cabo	{0} communication errors since new, usually from the cable
+{0} fechou com erro	{0} closed with an error
+{0} fechou com erro {1} vezes nesta semana	{0} closed with an error {1} times this week
+{0} ficou sem: {1}.	{0} was left without: {1}.
+{0} foi quem mais usou a internet	{0} used the internet the most
+{0} gravados na vida	{0} written in its lifetime
+{0} horas ligado	{0} hours on
+{0} incidentes	{0} incidents
+{0} intervalos com uso, {1} com registro, de seis intervalos de dez minutos	{0} intervals with use, {1} with records, out of six ten-minute intervals
+{0} kB	
+{0} kWh	
+{0} ligado.	{0} is on.
+{0} livres	{0} free
+{0} livres de {1}{2}	{0} free of {1}{2}
+{0} min	
+{0} ms	
+{0} muito quente: {1}	{0} very hot: {1}
+{0} na frente nos últimos 14 dias	{0} in front in the last 14 days
+{0} no nível 3, {1} no nível 2, {2} no nível 1	{0} at level 3, {1} at level 2, {2} at level 1
+{0} não confirmou a devolução	{0} did not confirm the hand-back
+{0} não pode ser usado agora.	{0} cannot be used right now.
+{0} parou de responder	{0} stopped responding
+{0} partida	{0} session
+{0} partidas	{0} {0|session|sessions}
+{0} passaram pela internet	{0} went through the internet
+{0} passaram pela placa enquanto o Lastro não gravava. Entram no total pelo contador do Windows, mas não no gráfico	{0} went through the adapter while Lastro was not recording. It counts in the total through the Windows counter, but not in the chart
+{0} pede {1}	{0} asks for {1}
+{0} pertence a outra conta. Instalação recusada.	{0} belongs to another account. Installation refused.
+{0} peças estão com problema no driver	{0} parts have a driver problem
+{0} por cento do limite em uso	{0} percent of the limit in use
+{0} precisa de atenção	{0} needs attention
+{0} problemas registrados	{0} problems recorded
+{0} processadores lógicos	{0} logical processors
+{0} programas têm versão nova	{0} programs have a new version
+{0} programas usaram a internet pela primeira vez: {1}{2}.	{0} programs used the internet for the first time: {1}{2}.
+{0} px	
+{0} recebe o pedido fixo de {1} % até você devolver. A proteção térmica continua ativa. A leitura de rotação mostra a resposta da ventoinha.	{0} gets a fixed request of {1}% until you hand it back. Thermal protection stays active. The rotation reading shows how the fan responds.
+{0} receberá comandos temporários. Deixe o PC em repouso e acompanhe a medição.\n\nSe a leitura falhar ou a temperatura subir, o gravador encerra a medição e solicita a devolução ao firmware.	{0} will receive temporary commands. Leave the PC idle and watch the measurement.\n\nIf the reading fails or the temperature rises, the recorder ends the measurement and requests the hand-back to the firmware.
+{0} rodou limitado pela temperatura	{0} ran limited by temperature
+{0} sem gravação	{0} not recorded
+{0} sensores e {1} ventoinhas no inventário	{0} sensors and {1} fans in the inventory
+{0} sensores fixados. O Windows escolhe quais ficam visíveis ao lado do relógio.	{0} {0|sensor|sensors} pinned. Windows chooses which ones stay visible next to the clock.
+{0} só começa a valer na próxima instalação completa do Lastro. Já dá para deixar pronto.	{0} only starts working after the next full Lastro installation. You can already set it up.
+{0} usou a internet pela primeira vez.	{0} used the internet for the first time.
+{0} ventoinhas	{0} {0|fan|fans}
+{0} vezes em {1}	{0} times in {1}
+{0} vieram de trechos sem leitura, pela diferença do contador.	{0} came from stretches without readings, from the counter difference.
+{0} voltou a ter internet.	{0} has internet again.
+{0} vídeo {1}	{0} graphics {1}
+{0} {1} dá {2} {3}	{0} {1} gives {2} {3}
+{0} {1} o mesmo tipo	{0} {1} of the same type
+{0} {1} peças que usam o driver do próprio Windows. Elas se atualizam com ele.	{0} {1} parts that use Windows' own driver. They update along with it.
+{0} {1} · {2} jogados · {3} em CPU e GPU	{0} {1} · {2} played · {3} in CPU and GPU
+{0} {1} · {2} {3} com o jogo aberto	{0} {1} · {2} {3} with the game open
+{0} {1}/kWh · só {2}	{0} {1}/kWh · {2} only
+{0} °C, limite de {1}. Indo a 100 %	{0} °C, limit of {1}. Going to 100%
+{0} · agora {1}{2}	{0} · now {1}{2}
+{0} · arraste para escolher um trecho	{0} · drag to select a range
+{0} · cobertura {1} %	{0} · coverage {1}%
+{0} · média {1} W	{0} · average {1} W
+{0} · um ponto a cada {1}	{0} · one point every {1}
+{0} · {1} W de resto, fonte a {2} %	{0} · {1} W for the rest, power supply at {2}%
+{0}, com {1} tarefas ao mesmo tempo	{0}, with {1} tasks at the same time
+{0}, compilação {1}	{0}, build {1}
+{0}, desde {1}	{0}, since {1}
+{0}, driver {1}	
+{0}, fonte {1}	{0}, source {1}
+{0}, processador e placa de vídeo	{0}, processor and graphics card
+{0}, rotação nos últimos 10 minutos	{0}, rotation over the last 10 minutes
+{0}, sem limite	{0}, no limit
+{0}, só do processador	{0}, processor only
+{0}, temperatura nos últimos 10 minutos	{0}, temperature over the last 10 minutes
+{0}, {1} de {2}	{0}, {1} of {2}
+{0}, {1} processadores lógicos	{0}, {1} logical processors
+{0}. De {1} para {2}	{0}. From {1} to {2}
+{0}. Devolução sem confirmação	{0}. Hand-back not confirmed
+{0}. Devolvido ao firmware	{0}. Handed back to the firmware
+{0}. Faltam {1} sem medida	{0}. {1} missing measurements
+{0}. Ligado {1}	{0}. On for {1}
+{0}. Mantenha uma cópia dos seus arquivos	{0}. Keep a copy of your files
+{0}. Nenhum respondeu agora. Mexa no aparelho e abra esta tela de novo	{0}. None responded now. Move the device and open this screen again
+{0}. O resto da rede continua sendo medido.	{0}. The rest of the network is still being measured.
+{0}. O total da placa continua sendo medido.	{0}. The adapter total is still being measured.
+{0}. Procurando…	{0}. Looking…
+{0}: de {1} a {2}	{0}: from {1} to {2}
+{0}: {1} erros de mídia	{0}: {1} media errors
+{0}: {1}, só leitura	{0}: {1}, read-only
+{0}Binary	
+{0}Data	
+{0}O Lastro comanda {1} de {2} ventoinhas{3}.	{0}Lastro controls {1} of {2} fans{3}.
+{0}O firmware não confirmou a devolução	{0}The firmware did not confirm the hand-back
+{0}O firmware não confirmou que voltou a mandar	{0}The firmware did not confirm that it is back in charge
+{0}System	
+{0}TimeCreated	
+{0}UserData	
+{0}\n\nA mudança vale daqui a 24 horas. Até lá dá para cancelar. O que for apagado não volta, a não ser por uma cópia de segurança.	{0}\n\nThe change takes effect in 24 hours. Until then you can cancel it. What is deleted cannot be recovered, except from a backup.
+{0}\n\nO que for apagado não volta, a não ser por uma cópia de segurança.	{0}\n\nWhat is deleted cannot be recovered, except from a backup.
+{0}{1}: {2} baixados e {3} enviados no total.	{0}{1}: {2} downloaded and {3} uploaded in total.
+{0}{1}\n\nAbra o perfil em Ventoinhas para corrigir.	{0}{1}\n\nOpen the profile in Fans to fix it.
+{0}º número	Number {0}
+{0}º número do Resumo	Number {0} of the Summary
+Âmbar	Amber
+É jogo	It is a game
+Ícone	Icon
+Ícone da bandeja	Tray icon
+Ícone da bandeja fechado: o uso não está sendo medido	Tray icon closed: usage is not being measured
+Ícone fixado. O Windows pode colocá-lo na área de ícones ocultos.	Icon pinned. Windows may put it in the hidden icons area.
+Ícone removido	Icon removed
+Ícones de temperatura	Temperature icons
+Última cópia	Last backup
+Última hora	Last hour
+Última limpeza, {0}: {1}	Last cleanup, {0}: {1}
+Últimas 24 horas	Last 24 hours
+Último dia	Last day
+Último segundo	Last second
+Último sinal guardado pelo Windows	Last sign of life kept by Windows
+Últimos 10 minutos	Last 10 minutes
+Últimos 10 minutos.	Last 10 minutes.
+Últimos 10 minutos. Maior velocidade baixando: {0} Mbps.	Last 10 minutes. Fastest download: {0} Mbps.
+Últimos 30 dias	Last 30 days
+Últimos 5 minutos	Last 5 minutes
+Últimos 512 quadros	Last 512 frames
+Últimos 7 dias	Last 7 days
+Útil	Useful
+– sem leitura	– no reading
+●  no gráfico	●  shown

@@ -1,9 +1,9 @@
 # Assina uma versão pronta: confere o instalador e escreve atualizacao.txt, o aviso que o Lastro das pessoas lê.
-#   pwsh .\assinar.ps1 -Exe <Instalar-Lastro-x.y.z.exe> -Novidades 'Frase curta', 'Outra' [-Chave <arquivo>]
+#   pwsh .\assinar.ps1 -Exe <Instalar-Lastro-x.y.z.exe> -Novidades 'Frase curta', 'Outra' [-News 'Short line', 'Another'] [-Chave <arquivo>]
 #   pwsh .\assinar.ps1 -CriarChaves -Chave <arquivo> -Reserva <arquivo>
 # As chaves privadas ficam fora do repositório e do GitHub. Quem tem uma delas consegue mandar atualização para todo mundo.
 [CmdletBinding()]
-param([string]$Exe, [string[]]$Novidades = @(), [string]$Chave = (Join-Path $env:USERPROFILE '.lastro-chaves\principal.chave'), [string]$Reserva, [switch]$CriarChaves, [switch]$Prova)
+param([string]$Exe, [string[]]$Novidades = @(), [string[]]$News = @(), [string]$Chave = (Join-Path $env:USERPROFILE '.lastro-chaves\principal.chave'), [string]$Reserva, [switch]$CriarChaves, [switch]$Prova)
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSVersion.Major -lt 7) { throw 'Use o PowerShell 7 (pwsh).' }
 $raiz = Split-Path $PSScriptRoot
@@ -45,7 +45,7 @@ $partes = (Get-Content -LiteralPath $Chave -Raw).Trim().Split(' ', 2)
 $texto = if ($partes[0] -eq 'aberta') { $partes[1] } else { ConvertFrom-SecureString ($partes[1] | ConvertTo-SecureString) -AsPlainText }
 $k = [Security.Cryptography.ECDsa]::Create(); $lidos = 0
 $k.ImportPkcs8PrivateKey([Convert]::FromBase64String($texto), [ref]$lidos)
-$linhas = @('Lastro, versão nova', "versao: $versao", "tamanho: $($f.Length)", "sha256: $((Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant())") + @($Novidades | ForEach-Object { "novidade: $(($_ -replace '\s+', ' ').Trim().TrimEnd('.'))" })
+$linhas = @('Lastro, versão nova', "versao: $versao", "tamanho: $($f.Length)", "sha256: $((Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant())") + @($Novidades | ForEach-Object { "novidade: $(($_ -replace '\s+', ' ').Trim().TrimEnd('.'))" }) + @($News | ForEach-Object { "news: $(($_ -replace '\s+', ' ').Trim().TrimEnd('.'))" })
 $corpo = $linhas -join "`n"
 $assinatura = [Convert]::ToBase64String($k.SignData([Text.Encoding]::UTF8.GetBytes($corpo), [Security.Cryptography.HashAlgorithmName]::SHA256))
 $saida = Join-Path $f.DirectoryName 'atualizacao.txt'

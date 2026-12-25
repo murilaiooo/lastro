@@ -85,7 +85,7 @@ internal static class Parts
         void Read()
         {
             if (t.Text == value.ToString(format, Time.Pt)) return;
-            var ok = double.TryParse(t.Text.Trim().Replace('.', ','), System.Globalization.NumberStyles.Float, Time.Pt, out var v) && v >= min && v <= max;
+            var ok = Time.Read(t.Text, out var v) && v >= min && v <= max;
             if (!ok) { t.Text = value.ToString(format, Time.Pt); t.SetResourceReference(Control.ForegroundProperty, "Crit"); return; }
             t.SetResourceReference(Control.ForegroundProperty, "Ink");
             v = Math.Clamp(Math.Round(v, digits), min, max);

@@ -1,6 +1,6 @@
 # Lastro: guia para agentes
 
-Gravador de voo e histórico de um PC Windows. Local, offline, um usuário. Textos da interface em português do Brasil.
+Gravador de voo e histórico de um PC Windows. Local, offline, um usuário. Interface em português do Brasil e inglês: por dentro tudo é português, e `Lang.Show` traduz só na saída, por `src/Lastro.Contracts/en.tsv`. Texto novo sem linha em inglês não passa no teste.
 
 ## Onde está a verdade
 
@@ -65,7 +65,7 @@ dotnet build Lastro.sln
 dotnet test
 dotnet run --project tools/Lastro.Ensaio -c Release      # quedas simuladas, sem hardware
 .\instalador\preparar.ps1                                # monta .local/entrega-<versão>
-pwsh .\instalador\publicar.ps1 -Exe <instalador> -Notas <arquivo> -Novidades '...'   # assina, confere e publica; só com o dono, e nunca pela página do GitHub
+pwsh .\instalador\publicar.ps1 -Exe <instalador> -Notas <arquivo> -Novidades '...' -News '...'   # assina, confere e publica; só com o dono, e nunca pela página do GitHub
 .\instalador\telas.ps1 -Versao 2.1.1                    # atualiza só a janela, sem administrador; vale ao reabrir
 .\tests\instalador.ps1 -Entrega <pasta> -Anterior <pasta com os programas antigos>
 pwsh .\tools\bancada\abrir.ps1 -Atual <instalador> -Saida <pasta nova>   # Windows 11 limpo na Área Restrita; abre janela, avise antes
