@@ -1,28 +1,34 @@
+<p align="center"><img src="docs/images/banner.png" alt="Lastro banner: temperature curves over time beside the project name" width="100%"></p>
+
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
 # Lastro
 
-Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. Ao abrir e de hora em hora ele pergunta a esta página se saiu versão nova, e dá para desligar. Fora isso, a internet só é usada quando você clica para procurar ou instalar alguma coisa.
+Hardware monitor and history for Windows 11 PCs. It records temperatures, fans, energy, network and program usage, and it can control the fans. The data stays on the PC. When it opens, and once an hour, it asks this page whether there is a new version, and you can turn that off. Apart from that, it only uses the internet when you click to look for or install something.
 
-![Início do Lastro ao vivo: uma frase diz se está tudo certo, e os modos das ventoinhas e as luzes ficam a um clique](docs/imagens/inicio.gif)
+The app interface is in Brazilian Portuguese.
 
-*Todas as telas desta página usam dados inventados e uma placa simulada. Nenhum número é de um PC real.*
+![Lastro's live home screen: one sentence says whether everything is fine, with fan modes and lights one click away](docs/imagens/inicio.gif)
 
-## Baixar e instalar
+*Every screen on this page uses made-up data and a simulated board. No number comes from a real PC.*
 
-**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.6.2.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
+## Download and install
 
-![O instalador: explica cada permissão, instala e avisa quando está pronto](docs/imagens/instalador.gif)
+**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.6.2.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
 
-1. Abra o arquivo baixado e clique em **Começar**.
-2. Leia o que o Lastro precisa. Cada permissão diz para que serve, e as opcionais têm uma chave.
-3. Clique em **Instalar**. O Windows pergunta uma vez se você permite: responda **Sim**.
-4. Em cerca de um minuto aparece **Tudo pronto**. O Lastro procura as peças sozinho e esconde o que o seu PC não tem.
+![The installer: it explains each permission, installs, and says when it is ready](docs/imagens/instalador.gif)
 
-**O Windows pode mostrar "O Windows protegeu o computador".** Isso acontece porque o instalador ainda não tem assinatura digital paga, então o Windows não conhece o autor. Não desligue nenhuma proteção. Se você baixou desta página e quer continuar, clique em **Mais informações** e em **Executar assim mesmo**. Na dúvida, não abra.
+1. Open the downloaded file and click **Começar** (Start).
+2. Read what Lastro needs. Each permission says what it is for, and the optional ones have a switch.
+3. Click **Instalar** (Install). Windows asks once for permission: answer **Yes**.
+4. In about a minute you see **Tudo pronto** (All set). Lastro finds the parts by itself and hides what your PC does not have.
+
+**Windows may show "Windows protected your PC".** The installer does not have a paid digital signature yet, so Windows does not know the author. Do not turn off any protection. If you downloaded it from this page and want to continue, click **More info** and then **Run anyway**. If in doubt, do not open it.
 
 <details>
-<summary>Conferir se o arquivo é o mesmo que foi publicado</summary>
+<summary>Check that the file is the one that was published</summary>
 
-Abra o Terminal na pasta do arquivo e compare o resultado com o que está no `.sha256` da mesma página:
+Open Terminal in the file's folder and compare the result with the `.sha256` file on the same page:
 
 ```powershell
 Get-FileHash .\Instalar-Lastro-2.6.2.exe
@@ -30,367 +36,367 @@ Get-FileHash .\Instalar-Lastro-2.6.2.exe
 
 </details>
 
-**Depois disso, as versões novas chegam por dentro do Lastro**: o botão da versão, na barra de cima, vira **Atualizar**, você clica, aceita o aviso do Windows, e ele abre de novo já atualizado. Se a versão nova não funcionar, a anterior volta sozinha. O Lastro só aceita arquivo com a assinatura do projeto. Quem tem a 2.5.1 ou anterior precisa baixar por aqui mais esta vez.
+**After that, new versions arrive inside Lastro**: the version button in the top bar turns into **Atualizar** (Update), you click it, accept the Windows prompt, and it reopens already updated. If the new version does not work, the previous one comes back by itself. Lastro only accepts files signed by the project. If you have 2.5.1 or earlier, you need to download it here one more time.
 
-**Se algo falhar no meio**, o instalador desfaz o que fez e deixa o PC como estava. **Para tirar**, use Configurações do Windows, Aplicativos instalados, Lastro. As ventoinhas voltam para o controle do próprio PC, e você escolhe se apaga o histórico.
+**If something fails halfway**, the installer undoes what it did and leaves the PC as it was. **To remove it**, use Windows Settings, Installed apps, Lastro. The fans go back to the PC's own control, and you choose whether to delete the history.
 
-### O que o instalador pede, e por quê
+### What the installer asks for, and why
 
-| Permissão | Para quê | Dá para recusar? |
+| Permission | What for | Can you refuse? |
 | --- | --- | --- |
-| Funcionar em segundo plano | Um serviço grava o histórico com a janela fechada | Não |
-| Ler as peças como administrador | Várias temperaturas só respondem assim | Não |
-| Abrir junto com o Windows | O ícone ao lado do relógio, com os avisos | Sim, no Windows, em Aplicativos de inicialização |
-| Driver [PawnIO](https://pawnio.eu) | Ler a temperatura do processador. É de outro autor, gratuito, e baixado do endereço oficial dele | Sim |
-| Cuidar das ventoinhas | Só em peças já conferidas, e nada muda até você escolher um modo | Sim |
+| Run in the background | A service records the history while the window is closed | No |
+| Read the parts as administrator | Several temperatures only answer that way | No |
+| Start with Windows | The icon next to the clock, with the alerts | Yes, in Windows, under Startup apps |
+| [PawnIO](https://pawnio.eu) driver | Reading the processor temperature. It is by another author, free, and downloaded from their official address | Yes |
+| Look after the fans | Only on parts already verified, and nothing changes until you choose a mode | Yes |
 
-## Em notebook
+## On a laptop
 
-![O Início num notebook: bateria no lugar das ventoinhas](docs/imagens/notebook-inicio.gif)
+![Home on a laptop: battery in place of the fans](docs/imagens/notebook-inicio.gif)
 
-- Mostra a bateria: carga, quanto deve durar, quanto está gastando, saúde e cargas completas, conforme o que ela informa
-- Placa de vídeo integrada, dedicada ou as duas. A dedicada que o Windows desligou para poupar bateria aparece como dormindo, e o Lastro não a acorda
-- Ventoinhas e luzes somem do menu quando o Lastro não as alcança. Na maioria dos notebooks o fabricante não deixa outro programa mexer nas ventoinhas
-- Temperatura que o notebook não informa aparece como falta, com o motivo
+- Shows the battery: charge, how long it should last, how much it is using, health and full cycles, depending on what it reports
+- Integrated graphics, dedicated graphics, or both. A dedicated card that Windows switched off to save battery appears as asleep, and Lastro does not wake it
+- Fans and lights disappear from the menu when Lastro cannot reach them. On most laptops the manufacturer does not let other programs touch the fans
+- A temperature the laptop does not report is shown as missing, with the reason
 
-**Nenhum notebook de verdade foi testado ainda.** As contas foram provadas com dados simulados, e o instalador, em Windows limpos e descartáveis. Se o seu for o primeiro, [conte como foi](https://github.com/murilaiooo/lastro/issues/new/choose).
+**No real laptop has been tested yet.** The calculations were proven with simulated data, and the installer on clean, disposable Windows installations. If yours is the first, [tell us how it went](https://github.com/murilaiooo/lastro/issues/new/choose).
 
 <details>
-<summary>Mais telas em notebook</summary>
+<summary>More laptop screens</summary>
 
 | | |
 | --- | --- |
-| **Peças, com a bateria**<br>![Peças, com a bateria](docs/imagens/notebook-simples-pecas.gif) | **Temperaturas**<br>![Temperaturas](docs/imagens/notebook-temperaturas-simples.gif) |
+| **Parts, with the battery**<br>![Parts, with the battery](docs/imagens/notebook-simples-pecas.gif) | **Temperatures**<br>![Temperatures](docs/imagens/notebook-temperaturas-simples.gif) |
 
 </details>
 
-## Estado da 2.6.2
+## State of 2.6.2
 
-As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. Ligando o PC do zero, o serviço abriu em 18 segundos e as ventoinhas entraram nas curvas em cerca de 24, numa medição só. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
+Fan control was proven with the installed program: six real fans obeyed, and returned to the firmware when the program was killed on purpose. **Do not replace your fan control with it yet**: sleep, hibernation and several days of use are still missing. From a cold start, the service opened in 18 seconds and the fans followed their curves in about 24, in a single measurement. The numbers are in [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
-## Funciona no meu PC?
+## Does it work on my PC?
 
-O Lastro foi feito e provado em **um PC só**: Ryzen 9000, GeForce RTX 5060, placa-mãe MSI MAG B650 TOMAHAWK WIFI e Windows 11. Nos outros ele procura o que existe e explica o que falta, mas **ninguém provou ainda**. Se você testar, [conte como foi](https://github.com/murilaiooo/lastro/issues/new/choose).
+Lastro was made and proven on **a single PC**: Ryzen 9000, GeForce RTX 5060, MSI MAG B650 TOMAHAWK WIFI motherboard and Windows 11. On others it looks for what exists and explains what is missing, but **nobody has proven it yet**. If you test it, [tell us how it went](https://github.com/murilaiooo/lastro/issues/new/choose).
 
-| Recurso | Provado | Deve funcionar, sem prova | Ainda não |
+| Feature | Proven | Should work, not proven | Not yet |
 | --- | --- | --- | --- |
-| Uso, programas, internet, histórico, discos | O PC acima | Qualquer PC com Windows 11 de 64 bits | Windows 10 e ARM não foram tentados |
-| Temperatura do processador | Ryzen 9000 | Ryzen e Threadripper de famílias próximas; Intel com sensor do conjunto | AMD antigos |
-| Consumo do processador | Ryzen 9000 | Onde o Windows mostrar o contador de energia | |
-| Temperatura, potência e ventoinhas da placa de vídeo | GeForce RTX 5060 | Outras GeForce | Radeon e Intel: uso e, onde o Windows informar, temperatura. Sem potência nem ventoinhas |
-| Ventoinhas e tensões da placa-mãe | MSI MAG B650 TOMAHAWK WIFI (MS-7D75) | | Qualquer outra: nada é lido nem comandado |
-| Luzes da placa-mãe | A mesma MSI | | Qualquer outra |
-| Bateria | | Notebooks com Windows 11, conforme o que a bateria informa | |
-| Temperatura da memória | DDR5 em plataforma AMD | | Intel e DDR4 |
+| Usage, programs, internet, history, disks | The PC above | Any PC with 64-bit Windows 11 | Windows 10 and ARM have not been tried |
+| Processor temperature | Ryzen 9000 | Ryzen and Threadripper from nearby families; Intel with a package sensor | Older AMD |
+| Processor power | Ryzen 9000 | Where Windows exposes the energy counter | |
+| Graphics card temperature, power and fans | GeForce RTX 5060 | Other GeForce cards | Radeon and Intel: usage and, where Windows reports it, temperature. No power or fans |
+| Motherboard fans and voltages | MSI MAG B650 TOMAHAWK WIFI (MS-7D75) | | Any other: nothing is read or controlled |
+| Motherboard lights | The same MSI board | | Any other |
+| Battery | | Laptops with Windows 11, depending on what the battery reports | |
+| Memory temperature | DDR5 on an AMD platform | | Intel and DDR4 |
 
-Peça que o Lastro não conhece nunca recebe comando: quem cuida dela continua sendo a própria placa. Em **Configurações, Sobre** há um relatório de compatibilidade, sem dados pessoais, para copiar e colar na página do projeto.
+A part Lastro does not know never receives commands: the board itself keeps looking after it. Under **Configurações, Sobre** (Settings, About) there is a compatibility report, without personal data, to copy and paste on the project page.
 
-## Tudo o que ele faz
+## Everything it does
 
-Vale para a versão 2.6.2. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
+This applies to version 2.6.2. The 🧪 sign marks what is ready but **still has to be proven in real use**.
 
-**Vá direto para:** [Instalar](#baixar-e-instalar) · [Notebook](#em-notebook) · [Ventoinhas](#ventoinhas) · [Temperaturas](#temperaturas) · [Peças e discos](#peças-e-discos) · [Drivers e atualizações](#drivers-e-atualizações) · [Energia](#energia) · [Internet](#internet) · [Programas e uso](#programas-e-uso) · [Jogos](#jogos) · [Histórico](#histórico-e-problemas) · [Avisos](#avisos-e-ícone-ao-lado-do-relógio) · [Aparência](#aparência-e-facilidade) · [Dados](#seus-dados) · [Automação](#automação) · [**O que vem por aí**](#o-que-vem-por-aí)
+**Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and disks](#parts-and-disks) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
 
-### Ventoinhas
+### Fans
 
-![Ventoinhas com o modo Silencioso ligado: a rotação sobe quando o PC esquenta](docs/imagens/ventoinhas-modos.gif)
+![Fans in Silent mode: the speed rises when the PC gets warmer](docs/imagens/ventoinhas-modos.gif)
 
-- Rotação de cada ventoinha ao vivo, com gráfico e histórico
-- Modos prontos: Automático do PC, Silencioso, Equilibrado e Refrigerado
-- Velocidade fixa ou curva para cada ventoinha
-- 🧪 Curvas de vários tipos: gráfico com pontos, linear, gatilho, automática, combinada e a que acompanha outra ventoinha
-- 🧪 Sensores criados por você: o maior, a média, a diferença, com ajuste em graus ou lido de um arquivo
-- 🧪 Resposta suave, para a ventoinha não ficar acelerando e freando
-- 🧪 Calibração e detecção de qual medidor é de qual ventoinha
-- Perfis: salvar, trocar, exportar e importar curvas de outro programa
-- Proteção: leitura que falha ou temperatura alta demais acelera a ventoinha ou a devolve ao automático
+- Live speed of each fan, with chart and history
+- Ready-made modes: PC automatic, Silent, Balanced and Cool
+- Fixed speed or a curve for each fan
+- 🧪 Several types of curve: graph with points, linear, trigger, automatic, combined, and one that follows another fan
+- 🧪 Sensors you create: the highest, the average, the difference, with an offset in degrees or read from a file
+- 🧪 Smooth response, so the fan does not keep speeding up and slowing down
+- 🧪 Calibration, and detection of which reading belongs to which fan
+- Profiles: save, switch, export, and import curves from another program
+- Protection: a failed reading or a temperature that is too high speeds the fan up or returns it to automatic
 
-O comando passou em seis ventoinhas reais, com falhas provocadas de propósito ([resultado](docs/resultados/ventoinhas-fisico-2.0.md)). Reiniciar passou uma vez: as curvas voltaram sozinhas. Ainda faltam suspender, hibernar e o uso por vários dias. **Não troque seu controle de ventoinhas por ele ainda.** Só uma placa-mãe é aceita para comandar: veja [Funciona no meu PC?](#funciona-no-meu-pc).
+Control passed on six real fans, with failures caused on purpose ([result](docs/resultados/ventoinhas-fisico-2.0.md)). Restarting passed once: the curves came back by themselves. Sleep, hibernation and several days of use are still missing. **Do not replace your fan control with it yet.** Only one motherboard is accepted for control: see [Does it work on my PC?](#does-it-work-on-my-pc).
 
 <details>
-<summary>Mais telas de ventoinhas</summary>
+<summary>More fan screens</summary>
 
 | | |
 | --- | --- |
-| **Um cartão por ventoinha**<br>![Um cartão por ventoinha](docs/imagens/ventoinhas-comando.gif) | **Arrastar a curva**<br>![Um ponto da curva é arrastado](docs/imagens/ventoinhas-curvas.gif) |
-| **Escolha inicial**<br>![Escolha inicial](docs/imagens/ventoinhas-inicio.gif) | **Ajustes de uma ventoinha**<br>![Ajustes de uma ventoinha](docs/imagens/ventoinhas-detalhe.gif) |
-| **Começar um perfil**<br>![Começar um perfil](docs/imagens/ventoinhas-perfis.gif) | **Calibração em etapas**<br>![Calibração em etapas](docs/imagens/ventoinhas-calibracao.gif) |
+| **One card per fan**<br>![One card per fan](docs/imagens/ventoinhas-comando.gif) | **Dragging the curve**<br>![A point of the curve being dragged](docs/imagens/ventoinhas-curvas.gif) |
+| **First choice**<br>![First choice](docs/imagens/ventoinhas-inicio.gif) | **Settings of one fan**<br>![Settings of one fan](docs/imagens/ventoinhas-detalhe.gif) |
+| **Starting a profile**<br>![Starting a profile](docs/imagens/ventoinhas-perfis.gif) | **Step by step calibration**<br>![Step by step calibration](docs/imagens/ventoinhas-calibracao.gif) |
 
 </details>
 
-### Temperaturas
+### Temperatures
 
-![Temperaturas ao vivo: cada peça com uma palavra e um gráfico](docs/imagens/temperaturas-simples.gif)
+![Live temperatures: one word and one chart for each part](docs/imagens/temperaturas-simples.gif)
 
-- Processador, placa de vídeo, placa-mãe, SSD e HD, conforme o que cada peça informa
-- Uma palavra para cada peça: normal, quente ou muito quente
-- Gráfico ao vivo e histórico, com mínima, média e máxima
-- Comparação com outro período, ou junto com potência, uso e ventoinhas
-- Alertas por sensor: acima, abaixo, parado ou sem leitura
-- Temperatura dos pentes de memória DDR5
+- Processor, graphics card, motherboard, SSD and hard disk, depending on what each part reports
+- One word for each part: normal, hot or very hot
+- Live chart and history, with minimum, average and maximum
+- Comparison with another period, or together with power, usage and fans
+- Alerts per sensor: above, below, stuck or without a reading
+- Temperature of DDR5 memory modules
 
 <details>
-<summary>Mais telas de temperaturas</summary>
+<summary>More temperature screens</summary>
 
 | | |
 | --- | --- |
-| **Todos os sensores**<br>![Todos os sensores](docs/imagens/temperaturas.gif) | **Alertas por sensor**<br>![Alertas por sensor](docs/imagens/temperaturas-alertas.gif) |
+| **All sensors**<br>![All sensors](docs/imagens/temperaturas.gif) | **Alerts per sensor**<br>![Alerts per sensor](docs/imagens/temperaturas-alertas.gif) |
 
 </details>
 
-### Peças e discos
+### Parts and disks
 
-![Peças: a ficha de cada uma e a saúde dos discos](docs/imagens/simples-pecas.gif)
+![Parts: the details of each one and the health of the disks](docs/imagens/simples-pecas.gif)
 
-- Uso do processador, da placa de vídeo e da memória, com histórico
-- Velocidade (clock) do processador e da placa de vídeo, e o uso de cada núcleo
-- Espaço livre e quem mais leu e gravou em cada período
-- Ficha do processador, da placa de vídeo, dos pentes de memória e da placa-mãe
-- Saúde de todos os discos, NVMe e SATA, com nota simples: bom, atenção ou ruim
-- Lista das peças, da BIOS e dos drivers, com o que mudou
-- 🧪 Tensões medidas pela placa-mãe, ao vivo: 12 V, 5 V, 3,3 V, processador e memória. Sem histórico, e só na placa conferida
+- Processor, graphics card and memory usage, with history
+- Processor and graphics card clock speed, and the usage of each core
+- Free space, and who read and wrote the most in each period
+- Details of the processor, graphics card, memory modules and motherboard
+- Health of every disk, NVMe and SATA, with a simple grade: good, attention or bad
+- List of parts, BIOS and drivers, with what changed
+- 🧪 Voltages measured by the motherboard, live: 12 V, 5 V, 3.3 V, processor and memory. No history, and only on the verified board
 
 <details>
-<summary>Mais telas de peças e discos</summary>
+<summary>More screens of parts and disks</summary>
 
 | | |
 | --- | --- |
-| **Resumo**<br>![Resumo](docs/imagens/hardware.gif) | **Processador**<br>![Processador](docs/imagens/hardware-processador.gif) |
-| **Placa de vídeo**<br>![Placa de vídeo](docs/imagens/hardware-video.gif) | **Memória**<br>![Memória](docs/imagens/hardware-memoria.gif) |
-| **Discos**<br>![Discos](docs/imagens/hardware-discos.gif) | **Espaço e saúde dos discos**<br>![Espaço e saúde dos discos](docs/imagens/armazenamento.gif) |
+| **Summary**<br>![Summary](docs/imagens/hardware.gif) | **Processor**<br>![Processor](docs/imagens/hardware-processador.gif) |
+| **Graphics card**<br>![Graphics card](docs/imagens/hardware-video.gif) | **Memory**<br>![Memory](docs/imagens/hardware-memoria.gif) |
+| **Disks**<br>![Disks](docs/imagens/hardware-discos.gif) | **Disk space and health**<br>![Disk space and health](docs/imagens/armazenamento.gif) |
 
 </details>
 
-### Luzes
+### Lights
 
-![Luzes: o desenho se move entre as ventoinhas, igual ao que vai para o PC](docs/imagens/luzes.gif)
+![Lights: the pattern moves between the fans, the same way it goes to the PC](docs/imagens/luzes.gif)
 
-- 21 desenhos que usam todas as ventoinhas como uma tela só, cada uma com o seu papel. No eclipse, a de cima é o Sol, a de baixo é o horizonte e as de trás são o céu com estrelas. No prisma, a luz branca vem de trás e se abre em cores na frente. Tem também lâmpada de lava, buraco negro, maré, vaga-lumes, seda, aurora e outros
-- Cada desenho tem as suas próprias cores. Em 16 deles dá para trocar pela sua, e o Lastro cria sombra, vizinha e brilho a partir dela
-- 🧪 A temperatura do processador vira um termômetro que sobe de uma ventoinha para a outra, e o volume do som, um medidor
-- Movimento suave: nenhuma luz muda mais que um quinto da escala de um quadro para o outro, e um teste confere isso em cada desenho, menos no que segue o som
-- 🧪 Você diz onde ficam as suas: o Lastro acende cada ventoinha de uma cor, e você aponta o lugar. De uma a oito
-- As ventoinhas aparecem no lugar que têm no PC, com a mesma conta que vai para as luzes de verdade
-- Os efeitos originais da placa continuam lá. Eles funcionam com o Lastro fechado e, 🧪 se você quiser, ficam gravados para quando o PC liga
-- Cor, velocidade, brilho, três perfis, roda de cores e a volta às luzes de antes do Lastro
+- 21 patterns that use all the fans as a single screen, each fan with its own role. In the eclipse, the top one is the Sun, the bottom one is the horizon and the rear ones are the starry sky. In the prism, white light comes from behind and opens into colours at the front. There are also lava lamp, black hole, tide, fireflies, silk, aurora and others
+- Each pattern has its own colours. In 16 of them you can pick your own, and Lastro creates shadow, neighbouring colour and glow from it
+- 🧪 The processor temperature becomes a thermometer that climbs from one fan to the next, and the sound volume becomes a meter
+- Smooth movement: no light changes by more than a fifth of the scale from one frame to the next, and a test checks that in every pattern except the one that follows sound
+- 🧪 You say where yours are: Lastro lights each fan in a colour and you point to its place. From one to eight
+- Fans appear where they are in the PC, using the same calculation that goes to the real lights
+- The board's original effects are still there. They work with Lastro closed and, 🧪 if you want, are stored for when the PC turns on
+- Colour, speed, brightness, three profiles, a colour wheel, and a way back to the lights you had before Lastro
 
-Os desenhos precisam do ícone do Lastro aberto.
+The patterns need the Lastro icon to be running.
 
-Funciona na MSI MAG B650 TOMAHAWK WIFI. A placa aceitou e confirmou os efeitos testados. Não precisa do programa do fabricante: se ele estiver aberto, manda nas mesmas luzes, e vale a última mudança. Outra placa-mãe ainda não tem luzes no Lastro. Luzes de memória, teclado e mouse ficam de fora.
+It works on the MSI MAG B650 TOMAHAWK WIFI. The board accepted and confirmed the effects tested. It does not need the manufacturer's program: if that is open, it controls the same lights, and the last change wins. Other motherboards do not have lights in Lastro yet. Memory, keyboard and mouse lights are not included.
 
 <details>
-<summary>Mais telas de luzes</summary>
+<summary>More light screens</summary>
 
 | | |
 | --- | --- |
-| **Todos os efeitos**<br>![Todos os efeitos](docs/imagens/luzes-avancado.gif) | **Onde ficam as suas ventoinhas**<br>![Onde ficam as suas ventoinhas](docs/imagens/simples-luzes-lugares.gif) |
+| **All effects**<br>![All effects](docs/imagens/luzes-avancado.gif) | **Where your fans are**<br>![Where your fans are](docs/imagens/simples-luzes-lugares.gif) |
 
 </details>
 
-### Ajustes
+### Tuning
 
-![Regras: plano de energia, prioridade e núcleos para cada programa](docs/imagens/simples-regras.gif)
+![Rules: power plan, priority and cores for each program](docs/imagens/simples-regras.gif)
 
-- 🧪 Limite de potência de placas GeForce, na faixa que a placa aceita, com volta ao padrão em um clique. Some ao reiniciar e não funciona com outro programa de ajuste da placa aberto
-- 🧪 Velocidade máxima (clock) de placas GeForce, com as mesmas regras. Acima da velocidade de fábrica o Lastro não vai
-- 🧪 Regras por programa: plano de energia, prioridade e metade dos núcleos. O plano volta quando o programa fecha, com aviso se ele apagar a tela ou suspender o PC
+- 🧪 Power limit for GeForce cards, within the range the card accepts, with a one-click return to default. It resets on restart and does not work while another card tuning program is open
+- 🧪 Maximum clock speed for GeForce cards, with the same rules. Lastro does not go above the factory speed
+- 🧪 Rules per program: power plan, priority and half the cores. The plan returns when the program closes, with a warning if it would turn off the screen or suspend the PC
 
-### Drivers e atualizações
+### Drivers and updates
 
-![Drivers: situação, versão instalada e versão mais nova](docs/imagens/simples-drivers.gif)
+![Drivers: status, installed version and newest version](docs/imagens/simples-drivers.gif)
 
-- Uma tela só de drivers: situação, versão instalada, data e versão mais nova que se conhece
-- Procura no Windows Update e, para placas GeForce, na própria NVIDIA
-- Botão para o site do fabricante. A BIOS aparece com a versão instalada, e o Lastro nunca a instala
-- 🧪 Instalar um driver do Windows Update pelo Lastro, um por vez, com ponto de restauração quando o Windows permite
-- 🧪 Instalar o driver GeForce pelo Lastro: baixa do site da NVIDIA e só abre se a assinatura dela estiver certa
-- Programas com versão nova, pelo catálogo oficial do winget: atualizar um, todos ou ignorar
-- Lista do que foi atualizado, com a versão anterior
+- One screen just for drivers: status, installed version, date and the newest known version
+- Searches Windows Update and, for GeForce cards, NVIDIA itself
+- Button to the manufacturer's site. The BIOS appears with its installed version, and Lastro never installs it
+- 🧪 Install a Windows Update driver from Lastro, one at a time, with a restore point when Windows allows it
+- 🧪 Install the GeForce driver from Lastro: it downloads from NVIDIA's site and only opens if NVIDIA's signature is correct
+- Programs with a new version, from the official winget catalogue: update one, update all or ignore
+- List of what was updated, with the previous version
 
-Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quando não dá para saber a versão mais nova, a tela diz onde procurou. A atualização de um programa foi testada de verdade; a instalação de drivers ainda não.
+Nothing updates by itself, not even Lastro: it tells you, and you decide. When the newest version cannot be known, the screen says where it looked. Updating a program was tested for real; installing drivers was not yet.
 
 <details>
-<summary>Mais telas de atualizações</summary>
+<summary>More update screens</summary>
 
 | | |
 | --- | --- |
-| **Programas com versão nova**<br>![Programas com versão nova](docs/imagens/simples-atualizar.gif) | |
+| **Programs with a new version**<br>![Programs with a new version](docs/imagens/simples-atualizar.gif) | |
 
 </details>
 
-### Energia
+### Energy
 
-![Energia medida e custo](docs/imagens/energia.gif)
+![Measured energy and cost](docs/imagens/energia.gif)
 
-- Consumo medido do processador e da placa de vídeo, que não é o do PC inteiro
-- Custo na conta de luz, com o seu preço do kWh
-- Estimativa do PC inteiro, se você informar o resto do consumo
+- Measured consumption of the processor and graphics card, which is not that of the whole PC
+- Cost on the electricity bill, with your price per kWh
+- Estimate for the whole PC, if you enter the rest of the consumption
 
 ### Internet
 
-![Internet ao vivo: velocidade de agora e quem usou](docs/imagens/internet-simples.gif)
+![Live internet: current speed and who used it](docs/imagens/internet-simples.gif)
 
-- Velocidade de agora, baixando e enviando
-- Quanto cada programa usou, com histórico
-- 🧪 Bloquear a internet de um programa, pelo Firewall do Windows, e liberar em um clique
-- 🧪 Aviso quando um programa usa a internet pela primeira vez: opcional, desligado de fábrica
-- Domínios com que cada programa falou: opcional, desligado de fábrica e guardado só no PC
+- Current speed, download and upload
+- How much each program used, with history
+- 🧪 Block a program's internet access through the Windows Firewall, and unblock it in one click
+- 🧪 Alert when a program uses the internet for the first time: optional, off by default
+- Domains each program talked to: optional, off by default and stored only on the PC
 
 <details>
-<summary>Mais telas de internet</summary>
+<summary>More internet screens</summary>
 
 | | |
 | --- | --- |
-| **Tráfego por aplicativo**<br>![Tráfego por aplicativo](docs/imagens/rede.gif) | **Bloquear um programa**<br>![Bloquear um programa](docs/imagens/simples-bloquear.gif) |
-| **Destinos, opcional**<br>![Destinos, opcional](docs/imagens/rede-destinos.gif) | |
+| **Traffic per app**<br>![Traffic per app](docs/imagens/rede.gif) | **Blocking a program**<br>![Blocking a program](docs/imagens/simples-bloquear.gif) |
+| **Destinations, optional**<br>![Destinations, optional](docs/imagens/rede-destinos.gif) | |
 
 </details>
 
-### Programas e uso
+### Programs and usage
 
-![Programas: os mais usados e os que mais exigiram do PC](docs/imagens/simples-programas.gif)
+![Programs: the most used and the ones that demanded the most from the PC](docs/imagens/simples-programas.gif)
 
-- Tempo com cada programa na frente
-- Quanto cada um exigiu de processador, placa de vídeo, memória e disco
-- Tempo de PC ligado, em uso e sem ninguém
-- Mapa de uso por hora e linha do tempo do dia
+- Time with each program in front
+- How much each one demanded from processor, graphics card, memory and disk
+- Time with the PC on, in use, and with nobody there
+- Usage map by hour and timeline of the day
 
 <details>
-<summary>Mais telas de uso</summary>
+<summary>More usage screens</summary>
 
 | | |
 | --- | --- |
-| **Detalhe de cada aplicativo**<br>![Detalhe de cada aplicativo](docs/imagens/aplicativos.gif) | **Uso por hora e linha do tempo**<br>![Uso por hora e linha do tempo](docs/imagens/atividade.gif) |
+| **Details of each app**<br>![Details of each app](docs/imagens/aplicativos.gif) | **Usage by hour and timeline**<br>![Usage by hour and timeline](docs/imagens/atividade.gif) |
 
 </details>
 
-### Jogos
+### Games
 
-![Comparação de duas medições de um jogo](docs/imagens/jogos-comparar.gif)
+![Comparison of two measurements of a game](docs/imagens/jogos-comparar.gif)
 
-- Lista de partidas, com duração, temperatura e potência
-- 🧪 Quadros por segundo (FPS), 1 % mais baixo e engasgos
-- 🧪 Números por cima do jogo, com 23 itens para escolher, sem injetar nada nele
-- 🧪 Medição de um trecho e comparação de antes e depois
-- 🧪 Texto entregue a um programa de sobreposição que você já use, para tela cheia exclusiva
+- List of sessions, with duration, temperature and power
+- 🧪 Frames per second (FPS), 1% lows and stutters
+- 🧪 Numbers on top of the game, with 23 items to choose from, without injecting anything into it
+- 🧪 Measuring a section and comparing before and after
+- 🧪 Text handed to an overlay program you already use, for exclusive full screen
 
 <details>
-<summary>Mais telas de jogos</summary>
+<summary>More game screens</summary>
 
 | | |
 | --- | --- |
-| **Partidas**<br>![Partidas](docs/imagens/jogos.gif) | **Ajustes dos números por cima do jogo**<br>![Ajustes dos números por cima do jogo](docs/imagens/sobreposicao.gif) |
+| **Sessions**<br>![Sessions](docs/imagens/jogos.gif) | **Settings of the numbers on top of the game**<br>![Settings of the numbers on top of the game](docs/imagens/sobreposicao.gif) |
 
 </details>
 
-### Histórico e problemas
+### History and problems
 
-![Histórico: resumo do período e problemas registrados](docs/imagens/simples-historico.gif)
+![History: summary of the period and recorded problems](docs/imagens/simples-historico.gif)
 
-- Desligamentos inesperados, travamentos e erros do Windows
-- O que acontecia no PC antes e depois de cada problema, sem afirmar a causa
-- Cada vez que o PC ficou ligado e como terminou
-- Atualizações, drivers e peças que mudaram
-- Relatório do período e dia a dia, para copiar ou salvar em planilha (CSV)
-- Falta de leitura aparece como falta, nunca como zero
+- Unexpected shutdowns, freezes and Windows errors
+- What was happening on the PC before and after each problem, without claiming the cause
+- Each time the PC was on and how it ended
+- Updates, drivers and parts that changed
+- Report for the period and day by day, to copy or save as a spreadsheet (CSV)
+- A missing reading appears as missing, never as zero
 
 <details>
-<summary>Mais telas de histórico</summary>
+<summary>More history screens</summary>
 
 | | |
 | --- | --- |
-| **Antes e depois de um problema**<br>![Antes e depois de um problema](docs/imagens/saude.gif) | **Cada vez que o PC ficou ligado**<br>![Cada vez que o PC ficou ligado](docs/imagens/sessoes.gif) |
-| **Relatório do período**<br>![Relatório do período](docs/imagens/relatorios.gif) | |
+| **Before and after a problem**<br>![Before and after a problem](docs/imagens/saude.gif) | **Each time the PC was on**<br>![Each time the PC was on](docs/imagens/sessoes.gif) |
+| **Report for the period**<br>![Report for the period](docs/imagens/relatorios.gif) | |
 
 </details>
 
-### Avisos e ícone ao lado do relógio
+### Alerts and the icon next to the clock
 
-![Escolha dos avisos e do ícone](docs/imagens/config-avisos.gif)
+![Choosing the alerts and the icon](docs/imagens/config-avisos.gif)
 
-- Peça quente, ventoinha parada, disco enchendo, disco com a saúde pior, PC que desligou sozinho e gravação parada
-- Temperaturas em ícones ao lado do relógio
-- Pausar a gravação por 1 hora
-- 🧪 Fechar o Lastro por completo, com o botão direito no ícone. As ventoinhas voltam antes para o controle da placa, e ele volta inteiro quando você o abre ou entra no Windows
-- 🧪 Aviso de versão nova do Lastro, com atualização em um clique
-- 🧪 Trocar o perfil das ventoinhas ou devolvê-las ao automático pelo ícone
+- Hot part, stopped fan, disk filling up, disk health getting worse, PC that shut down by itself, and recording stopped
+- Temperatures in icons next to the clock
+- Pause recording for 1 hour
+- 🧪 Close Lastro completely with a right click on the icon. The fans go back to the board's control first, and everything returns when you open it or sign in to Windows
+- 🧪 Alert for a new version of Lastro, with a one-click update
+- 🧪 Switch the fan profile, or return the fans to automatic, from the icon
 
-### Aparência e facilidade
+### Appearance and ease of use
 
-![Início no tema claro](docs/imagens/simples-inicio-claro.gif)
+![Home in the light theme](docs/imagens/simples-inicio-claro.gif)
 
-- Modo simples, com dez telas, e modo completo, com tudo no menu
-- Busca no topo: escreva "barulho" ou "disco cheio" e chegue à tela certa
-- Fundo vivo no Início, Maré ou Aurora, na cor das luzes ou da temperatura, com chave para desligar o movimento
-- Letra e gráficos que crescem com a janela
-- Gráficos suaves e ao vivo, com uma cor fixa para cada área, sem esconder picos nem falhas de leitura
-- Tema claro, escuro ou igual ao do Windows
-- Celsius ou Fahrenheit
+- Simple mode, with ten screens, and full mode, with everything in the menu
+- Search at the top: type "barulho" (noise) or "disco cheio" (disk full) and get to the right screen
+- Live background on the home screen, Tide or Aurora, in the colour of the lights or of the temperature, with a switch to turn the motion off
+- Text and charts that grow with the window
+- Smooth, live charts, with a fixed colour for each area, without hiding spikes or missing readings
+- Light theme, dark theme or the same as Windows
+- Celsius or Fahrenheit
 
 <details>
-<summary>Mais telas de aparência</summary>
+<summary>More appearance screens</summary>
 
 | | |
 | --- | --- |
-| **Configurações principais**<br>![Configurações principais](docs/imagens/simples-configuracoes.gif) | **Painel do modo completo**<br>![Painel do modo completo](docs/imagens/painel.gif) |
-| **Painel no tema claro**<br>![Painel no tema claro](docs/imagens/painel-claro.gif) | **Configurações do modo completo**<br>![Configurações do modo completo](docs/imagens/config-geral.gif) |
+| **Main settings**<br>![Main settings](docs/imagens/simples-configuracoes.gif) | **Full mode dashboard**<br>![Full mode dashboard](docs/imagens/painel.gif) |
+| **Dashboard in the light theme**<br>![Dashboard in the light theme](docs/imagens/painel-claro.gif) | **Full mode settings**<br>![Full mode settings](docs/imagens/config-geral.gif) |
 
 </details>
 
-### Seus dados
+### Your data
 
-![Prazos e cópias de segurança](docs/imagens/config-dados.gif)
+![Retention and backups](docs/imagens/config-dados.gif)
 
-- Tudo fica no PC: sem conta, sem nuvem e sem envio
-- Limite de espaço e prazo, com previsão de quanto vai ocupar
-- Cópia de segurança automática, conferida antes de trocar a antiga
+- Everything stays on the PC: no account, no cloud and no uploads
+- Space limit and retention period, with an estimate of how much it will take
+- Automatic backup, checked before it replaces the old one
 
 <details>
-<summary>Mais telas de dados</summary>
+<summary>More data screens</summary>
 
 | | |
 | --- | --- |
-| **O que o Lastro grava**<br>![O que o Lastro grava](docs/imagens/config-gravacao.gif) | **Preço da energia**<br>![Preço da energia](docs/imagens/config-energia.gif) |
+| **What Lastro records**<br>![What Lastro records](docs/imagens/config-gravacao.gif) | **Energy price**<br>![Energy price](docs/imagens/config-energia.gif) |
 
 </details>
 
-### Automação
+### Automation
 
-![Sobre, com o relatório de compatibilidade para copiar](docs/imagens/config-sobre.gif)
+![About, with the compatibility report to copy](docs/imagens/config-sobre.gif)
 
-- Comandos no terminal para ver leituras, trocar de perfil e controlar a janela
-- Consultas em JSON ou CSV, só leitura
-- 🧪 Relatório de compatibilidade sem dados pessoais, para contar como foi no seu PC
-- Servidor MCP local e só leitura, para um assistente de IA consultar os dados
+- Terminal commands to see readings, switch profiles and control the window
+- Queries in JSON or CSV, read-only
+- 🧪 Compatibility report without personal data, to say how it went on your PC
+- Local, read-only MCP server, so an AI assistant can query the data
 
-## O que vem por aí
+## What is coming
 
-**Nada desta lista existe ainda.** São planos, sem data, e a ordem pode mudar.
+**Nothing on this list exists yet.** These are plans, without dates, and the order may change.
 
-| Área | O que está planejado |
+| Area | What is planned |
 | --- | --- |
-| **Mais placas-mãe** | Ventoinhas, tensões e luzes em outros modelos, um de cada vez e com prova em cada um |
-| **Histórico das tensões** | Guardar e comparar, como nas temperaturas |
+| **More motherboards** | Fans, voltages and lights on other models, one at a time and proven on each |
+| **Voltage history** | Store and compare, as with temperatures |
 
-E falta terminar o que está marcado com 🧪, começando pelas ventoinhas no dia a dia.
+What is marked with 🧪 also has to be finished, starting with day-to-day fan control.
 
-## Limites
+## Limits
 
-- O instalador e os programas ainda não têm assinatura digital, por isso o aviso do Windows ao abrir.
-- O comando das ventoinhas da placa-mãe só é liberado na MSI MAG B650 TOMAHAWK WIFI (MS-7D75), com chip NCT6687D. Em outra placa, o Lastro não lê nem comanda essas ventoinhas.
-- A temperatura do processador e as ventoinhas da placa-mãe dependem do driver [PawnIO](https://pawnio.eu). O instalador oferece baixá-lo do endereço oficial, e você pode recusar. Sem ele, o resto funciona.
-- Com o Windows inteiro congelado, a última velocidade fica até reiniciar.
-- Com outro programa de ventoinhas conhecido aberto, o Lastro não comanda as dele.
+- The installer and the programs do not have a digital signature yet, which is why Windows shows the warning.
+- Motherboard fan control is only enabled on the MSI MAG B650 TOMAHAWK WIFI (MS-7D75), with the NCT6687D chip. On any other board, Lastro neither reads nor controls those fans.
+- Processor temperature and motherboard fans depend on the [PawnIO](https://pawnio.eu) driver. The installer offers to download it from the official address, and you can refuse. Without it, the rest works.
+- If Windows freezes completely, the last speed stays until you restart.
+- While another known fan program is open, Lastro does not control that program's fans.
 
-Controlar ventoinhas pode superaquecer o PC. Use por sua conta e risco.
+Controlling fans can overheat the PC. Use it at your own risk.
 
-## Colaborar
+## Contributing
 
-Você pode testar, contar um problema, pedir uma ideia ou mandar código, inclusive com a ajuda de uma IA. Comece por [CONTRIBUTING.md](CONTRIBUTING.md). Ali também estão as regras de segurança das ventoinhas, que valem para todo mundo.
+You can test, report a problem, suggest an idea or send code, including with the help of an AI. Start with [CONTRIBUTING.md](CONTRIBUTING.md) (in Portuguese). It also has the fan safety rules, which apply to everyone.
 
-## Compilar
+## Building
 
-Windows 11 de 64 bits e SDK do .NET 10. O componente de sensores usa NativeAOT e precisa das ferramentas de C++ do Visual Studio.
+You need 64-bit Windows 11 and the .NET 10 SDK. The sensor component uses NativeAOT and needs the Visual Studio C++ tools.
 
 ```powershell
 dotnet build Lastro.sln
@@ -398,24 +404,24 @@ dotnet test
 .\instalador\preparar.ps1 -Instalador
 ```
 
-O último comando monta o pacote em `.local/entrega-<versão>` e o instalador ao lado.
+The last command builds the package in `.local/entrega-<version>` and the installer next to it.
 
-## Por dentro
+## Inside the project
 
-| Assunto | Onde |
+| Subject | Where |
 | --- | --- |
-| Processos e projetos | [plan-v2/ARCHITECTURE.md](plan-v2/ARCHITECTURE.md) |
-| Permissões e segurança | [plan-v2/SECURITY_MODEL.md](plan-v2/SECURITY_MODEL.md) |
-| O que cada número significa | [plan-v2/METRICS_CATALOG.md](plan-v2/METRICS_CATALOG.md) |
-| Desenho da interface | [docs/DESENHO-2.0.md](docs/DESENHO-2.0.md) |
-| Decisões | [plan-v2/DECISION_LOG.md](plan-v2/DECISION_LOG.md) |
+| Processes and projects | [plan-v2/ARCHITECTURE.md](plan-v2/ARCHITECTURE.md) |
+| Permissions and security | [plan-v2/SECURITY_MODEL.md](plan-v2/SECURITY_MODEL.md) |
+| What each number means | [plan-v2/METRICS_CATALOG.md](plan-v2/METRICS_CATALOG.md) |
+| Interface design | [docs/DESENHO-2.0.md](docs/DESENHO-2.0.md) |
+| Decisions | [plan-v2/DECISION_LOG.md](plan-v2/DECISION_LOG.md) |
 
-Alguns documentos citam planos, pranchas e relatórios antigos que não fazem parte deste repositório.
+These documents are in Portuguese. Some of them mention older plans, drawings and reports that are not part of this repository.
 
-## Créditos
+## Credits
 
-O Lastro inclui módulos do [PawnIO](https://github.com/namazso/PawnIO.Modules) (LGPL 2.1) e o [PresentMon](https://github.com/GameTechDev/PresentMon) (MIT). A lista completa está em [third_party/licencas/LEIA-ME.txt](third_party/licencas/LEIA-ME.txt).
+Lastro includes modules from [PawnIO](https://github.com/namazso/PawnIO.Modules) (LGPL 2.1) and [PresentMon](https://github.com/GameTechDev/PresentMon) (MIT). The full list is in [third_party/licencas/LEIA-ME.txt](third_party/licencas/LEIA-ME.txt).
 
-## Licença
+## Licence
 
-[Apache 2.0](LICENSE). Você pode usar, copiar, mudar e distribuir, desde que mantenha a licença e os créditos do arquivo [NOTICE](NOTICE). Os componentes de terceiros seguem as próprias licenças.
+[Apache 2.0](LICENSE). You can use, copy, change and distribute it, as long as you keep the licence and the credits in the [NOTICE](NOTICE) file. Third-party components follow their own licences.
