@@ -100,6 +100,7 @@ speak(root.lang === 'en' ? 'en' : 'pt-BR'); still(Mare.paused || was === '1');
 fetch('https://api.github.com/repos/murilaiooo/lastro/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(r => {
   const exe = r.assets.find(a => /^Instalar-Lastro-[\d.]+\.exe$/.test(a.name)); if (!exe) return;
   if (exe.browser_download_url.startsWith('https://github.com/murilaiooo/lastro/releases/download/')) $$('[data-dl]').forEach(a => a.href = exe.browser_download_url);
+  $$('[data-mb]').forEach(b => b.textContent = Math.round(exe.size / 1048576));
   $$('[data-v]').forEach(b => b.textContent = r.tag_name.replace(/^v/, ''));
 }).catch(() => {});
 }
