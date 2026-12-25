@@ -14,7 +14,7 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 
 ## Baixar e instalar
 
-**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.8.3.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
+**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.8.4.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
 
 ![O instalador: explica cada permissão, instala e avisa quando está pronto](docs/imagens/instalador.gif)
 
@@ -33,7 +33,7 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 Abra o Terminal na pasta do arquivo e compare o resultado com o que está no `.sha256` da mesma página:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.8.3.exe
+Get-FileHash .\Instalar-Lastro-2.8.4.exe
 ```
 
 </details>
@@ -72,7 +72,7 @@ Get-FileHash .\Instalar-Lastro-2.8.3.exe
 
 </details>
 
-## Estado da 2.8.3
+## Estado da 2.8.4
 
 As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. Ligando o PC do zero, o serviço abriu em 18 segundos e as ventoinhas entraram nas curvas em cerca de 24, numa medição só. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -95,7 +95,7 @@ Peça que o Lastro não conhece nunca recebe comando: quem cuida dela continua s
 
 ## Tudo o que ele faz
 
-Vale para a versão 2.8.3. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
+Vale para a versão 2.8.4. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
 
 **Vá direto para:** [Instalar](#baixar-e-instalar) · [Notebook](#em-notebook) · [Ventoinhas](#ventoinhas) · [Temperaturas](#temperaturas) · [Peças e discos](#peças-e-discos) · [Drivers e atualizações](#drivers-e-atualizações) · [Energia](#energia) · [Internet](#internet) · [Programas e uso](#programas-e-uso) · [Jogos](#jogos) · [Histórico](#histórico-e-problemas) · [Avisos](#avisos-e-ícone-ao-lado-do-relógio) · [Aparência](#aparência-e-facilidade) · [Dados](#seus-dados) · [Automação](#automação) · [**O que vem por aí**](#o-que-vem-por-aí)
 
@@ -210,7 +210,7 @@ Funciona na MSI MAG B650 TOMAHAWK WIFI. A placa aceitou e confirmou os efeitos t
 - Uma tela só de drivers: situação, versão instalada, data e versão mais nova que se conhece
 - Procura no Windows Update e, para placas GeForce, na própria NVIDIA
 - Botão para o site do fabricante. A BIOS aparece com a versão instalada, e o Lastro nunca a instala
-- 🧪 Instalar um driver do Windows Update pelo Lastro, um por vez, com ponto de restauração quando o Windows permite
+- 🧪 Instalar drivers do Windows Update pelo Lastro, um ou todos em fila, com barra de andamento e ponto de restauração quando o Windows permite
 - 🧪 Instalar o driver GeForce pelo Lastro: baixa do site da NVIDIA e só abre se a assinatura dela estiver certa
 - Programas com versão nova, pelo catálogo oficial do winget: atualizar um, todos ou ignorar
 - Lista do que foi atualizado, com a versão anterior

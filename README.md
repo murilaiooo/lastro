@@ -16,7 +16,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 
 ## Download and install
 
-**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.8.3.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
+**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.8.4.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
 
 ![The installer: it explains each permission, installs, and says when it is ready](docs/imagens/en/instalador.gif)
 
@@ -35,7 +35,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 Open Terminal in the file's folder and compare the result with the `.sha256` file on the same page:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.8.3.exe
+Get-FileHash .\Instalar-Lastro-2.8.4.exe
 ```
 
 </details>
@@ -74,7 +74,7 @@ Get-FileHash .\Instalar-Lastro-2.8.3.exe
 
 </details>
 
-## State of 2.8.3
+## State of 2.8.4
 
 Fan control was proven with the installed program: six real fans obeyed, and returned to the firmware when the program was killed on purpose. **Do not replace your fan control with it yet**: sleep, hibernation and several days of use are still missing. From a cold start, the service opened in 18 seconds and the fans followed their curves in about 24, in a single measurement. The numbers are in [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -97,7 +97,7 @@ A part Lastro does not know never receives commands: the board itself keeps look
 
 ## Everything it does
 
-This applies to version 2.8.3. The 🧪 sign marks what is ready but **still has to be proven in real use**.
+This applies to version 2.8.4. The 🧪 sign marks what is ready but **still has to be proven in real use**.
 
 **Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and drives](#parts-and-drives) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
 
@@ -212,7 +212,7 @@ It works on the MSI MAG B650 TOMAHAWK WIFI. The board accepted and confirmed the
 - One screen just for drivers: status, installed version, date and the newest known version
 - Searches Windows Update and, for GeForce cards, NVIDIA itself
 - Button to the manufacturer's site. The BIOS appears with its installed version, and Lastro never installs it
-- 🧪 Install a Windows Update driver from Lastro, one at a time, with a restore point when Windows allows it
+- 🧪 Install Windows Update drivers from Lastro, one or all of them in line, with a progress bar and a restore point when Windows allows it
 - 🧪 Install the GeForce driver from Lastro: it downloads from NVIDIA's site and only opens if NVIDIA's signature is correct
 - Programs with a new version, from the official winget catalog: update one, update all or ignore
 - List of what was updated, with the previous version

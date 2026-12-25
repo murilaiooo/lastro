@@ -799,7 +799,7 @@ internal sealed class MainWindow : Window
             foreach (var (s, i) in Short.Select((s, i) => (s, i))) if (only is null || only.Contains(s.Name)) { Go(s.Pages[0]); await Shot($"s{i + 1}-{s.Name.ToLowerInvariant()}", s.Pages[0] is "Ventoinhas" or "Temperaturas" ? 6000 : 2500); }
             if (only?.Contains("Drivers") == true)
             {
-                void Press(string t) => Find<Button>(_page!, b => b.IsVisible && b.IsEnabled && b.Content as string == Lang.Show(t))?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                void Press(string t) => Find<Button>(_page!, b => b.IsVisible && b.IsEnabled && (b.Content as string == t || b.Content as string == Lang.Show(t)))?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
                 Go("Drivers"); await Task.Delay(1500); Press("Procurar versões novas"); await Shot("s19-drivers-1-procurando", 900); await Task.Delay(2500); Press("Atualizar todos"); await Shot("s19-drivers-2-pergunta", 500);
                 Press("Instalar agora"); await Shot("s19-drivers-3-instalando", 3600); await Shot("s19-drivers-4-pronto", 9000);
             }
