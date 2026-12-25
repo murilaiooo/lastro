@@ -8,7 +8,7 @@ const store = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const seas = new Map();
 for (const el of $$('.scene')) {
   const back = $(':scope>.back', el), front = $(':scope>.front', el), boat = $('.boat', el), big = el.matches('.hero,.end');
-  seas.set(el, new Mare.Sea(el, { back, front, boat, tint: JSON.parse(el.dataset.tint), depth: el.matches('.tide') ? .66 : el.matches('.end') ? .72 : big ? .58 : .5, use: el.matches('.sea') ? .06 : .12, seed: seas.size * 3 }));
+  seas.set(el, new Mare.Sea(el, { back, front, boat, floats: el === $('.hero'), sink: el.matches('.end') ? -58 : 24, tint: JSON.parse(el.dataset.tint), depth: el.matches('.tide') ? .66 : el.matches('.end') ? .72 : big ? .58 : .5, use: el.matches('.sea') ? .06 : .12, seed: seas.size * 3 }));
 }
 for (const el of $$('.band')) new Mare.Sea(el, { back: $('.back', el), tint: JSON.parse(el.dataset.tint), depth: 1, use: .2, seed: Math.random() * 40 });
 $$('[data-mark]').forEach(c => Mare.mark(c, +c.dataset.mark));
@@ -48,7 +48,7 @@ $('[data-group=cor]').addEventListener('click', e => { const b = e.target.closes
 $('[data-group=fundo]').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; press(b, e.currentTarget); const s = seas.get(tide); s.aurora = b.dataset.fundo === 'aurora'; tide.classList.toggle('au', s.aurora); s.im = null; s.g.width = s.aurora ? 224 : 96; s.g.height = s.aurora ? 64 : 28; Mare.wake(); });
 
 // ---------- As telas ----------
-const near = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v.near = e.isIntersecting; if (v.near) load(v); }), { rootMargin: '600px' });
+const near = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v.near = e.isIntersecting; if (v.near) load(v); }), { rootMargin: '1400px' });
 const play = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v.shown = e.intersectionRatio > .3; run(v); }), { threshold: [0, .31] });
 function load(v) { const s = file(v.dataset.shot, 'mp4'); if (v.getAttribute('src') !== s) { v.poster = file(v.dataset.shot, 'webp'); v.src = s; run(v); } }
 function run(v) { if (v.shown && !Mare.paused) { if (v.src) v.play().catch(() => {}); } else v.pause(); }
@@ -58,7 +58,6 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-pick]'); if (!b) return;
   const area = b.closest('[data-area]'), v = $('.win video', area), o = $('.open', area); press(b, b.parentElement);
   v.dataset.shot = o.dataset.shot = b.dataset.pick; $('.sr', o).textContent = say('Ampliar: ', 'Enlarge: ') + $(`span[lang=${root.lang}]`, b).textContent; load(v);
-  const s = seas.get($('.scene', area)); if (s && !Mare.paused) { s.spin += 9; s.push(.5, 7); }
 });
 
 // ---------- Ampliar ----------

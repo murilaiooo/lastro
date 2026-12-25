@@ -6,9 +6,9 @@ const Mare = (() => {
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
   class Sea {
-    /** el: a cena. back e front: telas atrás e na frente da janela. */
-    constructor(el, { back, front, tint, depth = .8, use = .12, seed = 0, boat, aurora = false, veil = false }) {
-      Object.assign(this, { el, back, front, depth, seed, boat, aurora, veil });
+    /** el: a cena. back e front: telas atrás e na frente da janela. Só a janela da abertura flutua (floats): nas outras, o balanço enjoa. */
+    constructor(el, { back, front, tint, depth = .8, use = .12, seed = 0, boat, floats = false, sink = 24, aurora = false }) {
+      Object.assign(this, { el, back, front, depth, seed, boat, floats, sink, aurora });
       this.ink = tint.map(c => [...c]); this.to = tint.map(c => [...c]);
       this.cpu = this.gpu = this.goal = use; this.phase = 7 + seed;
       this.up = new Float32Array(N); this.v = new Float32Array(N);        // superfície que responde ao mouse
@@ -30,6 +30,7 @@ const Mare = (() => {
     size() {
       const r = this.el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5) * fine;
       this.w = r.width; this.h = this.el.offsetHeight;
+      const b = this.boat; if (b) this.line = b.offsetTop + b.offsetHeight - this.sink;
       for (const c of [this.back, this.front]) if (c) { c.width = Math.round(this.w * d); c.height = Math.round(this.h * d); c.getContext('2d').setTransform(d, 0, 0, d, 0, 0); }
     }
     color(tint) { this.to = tint.map(c => [...c]); wake(); }
@@ -39,13 +40,19 @@ const Mare = (() => {
       wake();
     }
     /** A janela entra na água torta e o lastro a endireita. */
-    launch() { if (this.boat && !paused) { this.tilt = -5; this.spin = 0; this.lift = -26; this.push(.6, 9); } }
+    launch() { if (this.floats && !paused) { this.tilt = -2.4; this.spin = 0; this.lift = -18; this.push(.6, 5); } }
     box() { const H = this.h * this.depth; return [H, this.h - H]; }
+    /** Altura média e tamanho de cada onda. Com janela, a água fica sempre na borda de baixo dela. */
+    rest(k) {
+      const back = 1 - k / 5, use = k % 2 ? this.gpu : this.cpu;
+      if (this.boat) return [this.line + [-16, -10, -4, 0, 24, 50][k] - 24 * use, (13 + 12 * back + 20 * use) * clamp(this.w / 1300, .55, 1.15)];
+      const [H, top] = this.box();
+      return [top + H * (.94 - .273 * back - .3 * use), H * (.045 + .05 * back + .07 * use) * Math.min(1, 620 / H)];
+    }
     y(k, u) {
-      const [H, top] = this.box(), back = 1 - k / 5, use = k % 2 ? this.gpu : this.cpu, p = this.phase;
-      const level = H * (.94 - .273 * back - .3 * use), tall = H * (.045 + .05 * back + .07 * use) * Math.min(1, 620 / H);
+      const [level, tall] = this.rest(k), p = this.phase;
       const j = clamp(u, 0, 1) * (N - 1), a = Math.floor(j), b = Math.min(N - 1, a + 1), wet = this.up[a] + (this.up[b] - this.up[a]) * (j - a);
-      return top + level + tall * (Math.sin(u * (4.2 + k * .7) + p * (.55 + .12 * k) + k * 1.7) + .45 * Math.sin(u * (9.5 - k * .6) - p * (.4 + .06 * k) + k)) + wet * (.35 + .13 * k);
+      return level + tall * (Math.sin(u * (4.2 + k * .7) + p * (.55 + .12 * k) + k * 1.7) + .45 * Math.sin(u * (9.5 - k * .6) - p * (.4 + .06 * k) + k)) + wet * (.35 + .13 * k);
     }
     step(dt) {
       const ease = 1 - Math.exp(-dt / .7);
@@ -57,10 +64,10 @@ const Mare = (() => {
         for (let i = 0; i < N; i++) { const l = up[i ? i - 1 : 0], r = up[i < N - 1 ? i + 1 : i]; v[i] = (v[i] + (l + r - 2 * up[i]) * .16 - up[i] * .006) * .984; }
         for (let i = 0; i < N; i++) up[i] = clamp(up[i] + v[i] * .5, -46, 46);
       }
-      if (this.boat) {
+      if (this.floats) {
         const b = this.boat, half = b.offsetWidth / 2 / this.w, mid = (b.offsetLeft + b.offsetWidth / 2) / this.w;
-        const l = this.y(4, mid - half * .8), r = this.y(4, mid + half * .8), m = this.y(4, mid), [H, top] = this.box();
-        const want = clamp(Math.atan2(r - l, b.offsetWidth * .8) * 57.3 * .45, -2.6, 2.6), rest = clamp((m - top - H * (.88 - .3 * this.cpu)) * .4, -16, 16);
+        const l = this.y(4, mid - half * .8), r = this.y(4, mid + half * .8), m = this.y(4, mid);
+        const want = clamp(Math.atan2(r - l, b.offsetWidth * .8) * 57.3 * .35, -1.4, 1.4), rest = clamp((m - this.rest(4)[0]) * .4, -14, 14);
         this.spin += ((want - this.tilt) * 9 - this.spin * 3.2) * dt; this.tilt += this.spin * dt;
         this.fall += ((rest - this.lift) * 11 - this.fall * 2.6) * dt; this.lift += this.fall * dt;
         b.style.transform = `translate3d(0,${this.lift.toFixed(2)}px,0) rotate(${this.tilt.toFixed(3)}deg)`;
