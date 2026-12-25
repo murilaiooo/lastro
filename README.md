@@ -405,6 +405,13 @@ What is marked with 🧪 also has to be finished, starting with day-to-day fan c
 
 Controlling fans can overheat the PC. Use it at your own risk.
 
+## Code signing policy
+
+Releases are not code signed yet. The project is preparing an application to the free signing program for open source of the [SignPath Foundation](https://signpath.org). Until it is approved, check the file with the published `.sha256`.
+
+- Author, reviewer and approver: [murilaiooo](https://github.com/murilaiooo). Code from other people is reviewed before it goes in, and every release is approved by hand.
+- Privacy: [privacy policy](docs/PRIVACY.md), with every case in which Lastro uses the internet.
+
 ## Contributing
 
 You can test, report a problem, suggest an idea or send code, including with the help of an AI. Start with [CONTRIBUTING.md](CONTRIBUTING.md) (in Portuguese). It also has the fan safety rules, which apply to everyone.

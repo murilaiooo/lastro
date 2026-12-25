@@ -403,6 +403,13 @@ E falta terminar o que está marcado com 🧪, começando pelas ventoinhas no di
 
 Controlar ventoinhas pode superaquecer o PC. Use por sua conta e risco.
 
+## Política de assinatura de código
+
+As versões ainda não têm assinatura digital. O projeto está preparando a inscrição no programa gratuito de assinatura para código aberto da [SignPath Foundation](https://signpath.org). Até a aprovação, confira o arquivo pelo `.sha256` publicado.
+
+- Autor, revisor e aprovador: [murilaiooo](https://github.com/murilaiooo). Código de outras pessoas é revisado antes de entrar, e cada versão é aprovada à mão.
+- Privacidade: [política de privacidade](docs/PRIVACIDADE.md), com todos os casos em que o Lastro usa a internet.
+
 ## Colaborar
 
 Você pode testar, contar um problema, pedir uma ideia ou mandar código, inclusive com a ajuda de uma IA. Comece por [CONTRIBUTING.md](CONTRIBUTING.md). Ali também estão as regras de segurança das ventoinhas, que valem para todo mundo.
