@@ -1,3 +1,7 @@
+<p align="center"><img src="docs/images/banner.pt-BR.png" alt="Banner do Lastro: curvas de temperatura ao longo do tempo ao lado do nome do projeto" width="100%"></p>
+
+<p align="center"><a href="README.md">English</a> · <b>Português</b></p>
+
 # Lastro
 
 Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. Ao abrir e de hora em hora ele pergunta a esta página se saiu versão nova, e dá para desligar. Fora isso, a internet só é usada quando você clica para procurar ou instalar alguma coisa.
