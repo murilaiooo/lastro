@@ -2,6 +2,8 @@
 
 <p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
 
+<p align="center"><a href="https://murilaiooo.github.io/lastro/#en"><b>See the Lastro website</b></a></p>
+
 # Lastro
 
 Hardware monitor and history for Windows 11 PCs. It records temperatures, fans, energy, network and program usage, and it can control the fans. The data stays on the PC. When it opens, and once an hour, it asks this page whether there is a new version, and you can turn that off. Apart from that, it only uses the internet when you click to look for or install something.

@@ -2,6 +2,8 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Português</b></p>
 
+<p align="center"><a href="https://murilaiooo.github.io/lastro/#pt"><b>Conheça o site do Lastro</b></a></p>
+
 # Lastro
 
 Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil e em inglês. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. Ao abrir e de hora em hora ele pergunta a esta página se saiu versão nova, e dá para desligar. Fora isso, a internet só é usada quando você clica para procurar ou instalar alguma coisa.
