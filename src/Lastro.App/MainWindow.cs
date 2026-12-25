@@ -122,14 +122,7 @@ internal sealed class MainWindow : Window
         _root = new() { Margin = _root.Margin };
         Content = _root;
 
-        // Marca de calado: a escala pintada no casco, com a linha d'água
-        var mark = new Grid { Width = 15, Height = 14, Margin = new(16, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
-        foreach (var (w, top, ink) in new[] { (15.0, 0.0, "Ink"), (8.0, 4.0, "Ink"), (15.0, 8.0, "Acc"), (8.0, 12.0, "Ink") })
-        {
-            var r = new Border { Width = w, Height = 2, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new(0, top, 0, 0) };
-            r.SetResourceReference(Border.BackgroundProperty, ink);
-            mark.Children.Add(r);
-        }
+        var mark = new Emblem(18) { Margin = new(16, 0, 9, 0), VerticalAlignment = VerticalAlignment.Center };
         var name = Ui.Text("Lastro", 16, margin: new(0, 0, 20, 0)); name.VerticalAlignment = VerticalAlignment.Center;
         var bar = new DockPanel { Height = 40, LastChildFill = false };
         Button Caption(string glyph, string n, Action a)

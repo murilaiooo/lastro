@@ -14,7 +14,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 
 ## Download and install
 
-**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.8.0.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
+**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.8.1.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
 
 ![The installer: it explains each permission, installs, and says when it is ready](docs/imagens/en/instalador.gif)
 
@@ -31,7 +31,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 Open Terminal in the file's folder and compare the result with the `.sha256` file on the same page:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.8.0.exe
+Get-FileHash .\Instalar-Lastro-2.8.1.exe
 ```
 
 </details>
@@ -70,7 +70,7 @@ Get-FileHash .\Instalar-Lastro-2.8.0.exe
 
 </details>
 
-## State of 2.8.0
+## State of 2.8.1
 
 Fan control was proven with the installed program: six real fans obeyed, and returned to the firmware when the program was killed on purpose. **Do not replace your fan control with it yet**: sleep, hibernation and several days of use are still missing. From a cold start, the service opened in 18 seconds and the fans followed their curves in about 24, in a single measurement. The numbers are in [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -93,7 +93,7 @@ A part Lastro does not know never receives commands: the board itself keeps look
 
 ## Everything it does
 
-This applies to version 2.8.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
+This applies to version 2.8.1. The 🧪 sign marks what is ready but **still has to be proven in real use**.
 
 **Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and drives](#parts-and-drives) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
 

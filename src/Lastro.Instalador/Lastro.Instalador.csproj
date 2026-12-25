@@ -10,6 +10,7 @@
     <Reference Include="System.IO.Compression" />
     <Resource Include="..\assets\lastro.ico" Link="lastro.ico" />
     <Compile Include="..\Lastro.Contracts\Lang.cs" Link="Lang.cs" />
+    <Compile Include="..\Lastro.App\Brand.cs" Link="Brand.cs" />
     <EmbeddedResource Include="..\Lastro.Contracts\en.tsv" LogicalName="en.tsv" />
   </ItemGroup>
   <!-- Com o pacote dentro é o instalador que a pessoa baixa. Sem ele é o desinstalador que fica no PC -->

@@ -4,6 +4,24 @@ using System.Windows.Media;
 
 namespace Lastro.Instalador;
 
+/// <summary>A marca, com a maré se mexendo no ritmo da do app. Com animações desligadas no Windows, fica parada.</summary>
+internal sealed class Emblem : FrameworkElement
+{
+    private static readonly Brush Light = new SolidColorBrush(Color.FromRgb(0xF2, 0xF4, 0xF3));
+    private TimeSpan _start, _last; private double _t; private readonly bool _still = !SystemParameters.ClientAreaAnimation;
+    public Emblem(double tall)
+    {
+        Height = tall; Width = tall * Brand.Wide / Brand.Tall; IsHitTestVisible = false; if (_still) return;
+        Loaded += (_, _) => CompositionTarget.Rendering += Move; Unloaded += (_, _) => CompositionTarget.Rendering -= Move;
+    }
+    private void Move(object? s, EventArgs e)
+    {
+        var now = ((RenderingEventArgs)e).RenderingTime; if (_start == default) _start = now; if ((now - _last).TotalSeconds < .03) return;
+        _last = now; _t = (now - _start).TotalSeconds; InvalidateVisual();
+    }
+    protected override void OnRender(DrawingContext d) => Brand.Draw(d, Height / Brand.Tall, Light, true, _t);
+}
+
 /// <summary>A água do Lastro. Sobe conforme a instalação anda. Com animações desligadas no Windows, fica parada.</summary>
 internal sealed class Sea : FrameworkElement
 {

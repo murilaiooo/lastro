@@ -107,6 +107,13 @@ internal sealed class Sky : Moving
     }
 }
 
+/// <summary>A marca na barra de cima, com a maré se mexendo. Para junto com as outras animações.</summary>
+internal sealed class Emblem : Moving
+{
+    public Emblem(double tall) : base(15) { (Height, Width) = (tall, tall * Brand.Wide / Brand.Tall); IsHitTestVisible = false; }
+    protected override void OnRender(DrawingContext d) => Brand.Draw(d, Height / Brand.Tall, (Brush)FindResource("Ink"), Theme.Dark, T);
+}
+
 /// <summary>A mesma água do Início, mais baixa e na cor da área, atrás do título de cada tela. É só vetor, sem imagem recalculada.</summary>
 internal sealed class Crest : Moving
 {

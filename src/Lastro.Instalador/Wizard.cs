@@ -190,13 +190,7 @@ internal sealed class Wizard : Window
     private static StackPanel Row(params UIElement[] all) { var s = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 18, 0, 0) }; foreach (var x in all) s.Children.Add(x); return s; }
     private static TextBlock Text(string s, double size, Brush ink, double top = 0, bool bold = false) =>
         new() { Text = Lang.Show(s), FontSize = size, Foreground = ink, Margin = new Thickness(0, top, 0, 0), TextWrapping = TextWrapping.Wrap, FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal, FontFamily = new FontFamily(size >= 28 ? "Segoe UI Variable Display, Segoe UI" : "Segoe UI Variable Text, Segoe UI"), MaxWidth = 768, HorizontalAlignment = HorizontalAlignment.Left };
-    /// <summary>As quatro linhas da marca, as mesmas do app.</summary>
-    private static UIElement Mark()
-    {
-        var c = new Canvas { Width = 60, Height = 56, HorizontalAlignment = HorizontalAlignment.Left };
-        foreach (var (w, top, ink) in new[] { (60.0, 0.0, Ink), (32.0, 16.0, Ink), (60.0, 32.0, Accent), (32.0, 48.0, Ink) }) { var r = new Rectangle { Width = w, Height = 8, RadiusX = 2, RadiusY = 2, Fill = ink }; Canvas.SetTop(r, top); c.Children.Add(r); }
-        return c;
-    }
+    private static UIElement Mark() => new Emblem(64) { HorizontalAlignment = HorizontalAlignment.Left };
     private static UIElement Item(string glyph, string title, string note, UIElement right)
     {
         var g = new DockPanel(); var i = new TextBlock { Text = glyph, FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 20, Foreground = Accent, Width = 38, VerticalAlignment = VerticalAlignment.Center };
