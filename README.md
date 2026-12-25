@@ -48,7 +48,7 @@ Get-FileHash .\Instalar-Lastro-2.8.0.exe
 | Read the parts as administrator | Several temperatures only answer that way | No |
 | Start with Windows | The icon next to the clock, with the alerts | Yes, in Windows, under Startup apps |
 | [PawnIO](https://pawnio.eu) driver | Reading the processor temperature. It is by another author, free, and downloaded from their official address | Yes |
-| Look after the fans | Only on parts already verified, and nothing changes until you choose a mode | Yes |
+| Be able to take care of the fans | Only on parts already verified, and nothing changes until you choose a mode | Yes |
 
 ## On a laptop
 
@@ -80,7 +80,7 @@ Lastro was made and proven on **a single PC**: Ryzen 9000, GeForce RTX 5060, MSI
 
 | Feature | Proven | Should work, not proven | Not yet |
 | --- | --- | --- | --- |
-| Usage, programs, internet, history, disks | The PC above | Any PC with 64-bit Windows 11 | Windows 10 and ARM have not been tried |
+| Usage, programs, internet, history, drives | The PC above | Any PC with 64-bit Windows 11 | Windows 10 and ARM have not been tried |
 | Processor temperature | Ryzen 9000 | Ryzen and Threadripper from nearby families; Intel with a package sensor | Older AMD |
 | Processor power | Ryzen 9000 | Where Windows exposes the energy counter | |
 | Graphics card temperature, power and fans | GeForce RTX 5060 | Other GeForce cards | Radeon and Intel: usage and, where Windows reports it, temperature. No power or fans |
@@ -95,7 +95,7 @@ A part Lastro does not know never receives commands: the board itself keeps look
 
 This applies to version 2.8.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
 
-**Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and disks](#parts-and-disks) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
+**Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and drives](#parts-and-drives) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
 
 ### Fans
 
@@ -128,7 +128,7 @@ Control passed on six real fans, with failures caused on purpose ([result](docs/
 
 ![Live temperatures: one word and one chart for each part](docs/imagens/en/temperaturas-simples.gif)
 
-- Processor, graphics card, motherboard, SSD and hard disk, depending on what each part reports
+- Processor, graphics card, motherboard, SSD and hard drive, depending on what each part reports
 - One word for each part: normal, hot or very hot
 - Live chart and history, with minimum, average and maximum
 - Comparison with another period, or together with power, usage and fans
@@ -144,26 +144,26 @@ Control passed on six real fans, with failures caused on purpose ([result](docs/
 
 </details>
 
-### Parts and disks
+### Parts and drives
 
-![Parts: the details of each one and the health of the disks](docs/imagens/en/simples-pecas.gif)
+![Parts: the details of each one and the health of the drives](docs/imagens/en/simples-pecas.gif)
 
 - Processor, graphics card and memory usage, with history
 - Processor and graphics card clock speed, and the usage of each core
 - Free space, and who read and wrote the most in each period
 - Details of the processor, graphics card, memory modules and motherboard
-- Health of every disk, NVMe and SATA, with a simple grade: good, attention or bad
+- Health of every drive, NVMe and SATA, with a simple grade: good, attention or bad
 - List of parts, BIOS and drivers, with what changed
 - 🧪 Voltages measured by the motherboard, live: 12 V, 5 V, 3.3 V, processor and memory. No history, and only on the verified board
 
 <details>
-<summary>More screens of parts and disks</summary>
+<summary>More screens of parts and drives</summary>
 
 | | |
 | --- | --- |
 | **Summary**<br>![Summary](docs/imagens/en/hardware.gif) | **Processor**<br>![Processor](docs/imagens/en/hardware-processador.gif) |
 | **Graphics card**<br>![Graphics card](docs/imagens/en/hardware-video.gif) | **Memory**<br>![Memory](docs/imagens/en/hardware-memoria.gif) |
-| **Disks**<br>![Disks](docs/imagens/en/hardware-discos.gif) | **Disk space and health**<br>![Disk space and health](docs/imagens/en/armazenamento.gif) |
+| **Drives**<br>![Drives](docs/imagens/en/hardware-discos.gif) | **Drive space and health**<br>![Drive space and health](docs/imagens/en/armazenamento.gif) |
 
 </details>
 
@@ -257,7 +257,7 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 ![Programs: the most used and the ones that demanded the most from the PC](docs/imagens/en/simples-programas.gif)
 
 - Time with each program in front
-- How much each one demanded from processor, graphics card, memory and disk
+- How much each one demanded from processor, graphics card, memory and drive
 - Time with the PC on, in use, and with nobody there
 - Usage map by hour and timeline of the day
 
@@ -324,7 +324,7 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ![Choosing the alerts and the icon](docs/imagens/en/config-avisos.gif)
 
-- Hot part, stopped fan, disk filling up, disk health getting worse, PC that shut down by itself, and recording stopped
+- Hot part, stopped fan, drive filling up, drive health getting worse, PC that shut down by itself, and recording stopped
 - Temperatures in icons next to the clock
 - Pause recording for 1 hour
 - 🧪 Close Lastro completely with a right click on the icon. The fans go back to the board's control first, and everything returns when you open it or sign in to Windows

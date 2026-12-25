@@ -46,7 +46,7 @@ Get-FileHash .\Instalar-Lastro-2.8.0.exe
 | Ler as peças como administrador | Várias temperaturas só respondem assim | Não |
 | Abrir junto com o Windows | O ícone ao lado do relógio, com os avisos | Sim, no Windows, em Aplicativos de inicialização |
 | Driver [PawnIO](https://pawnio.eu) | Ler a temperatura do processador. É de outro autor, gratuito, e baixado do endereço oficial dele | Sim |
-| Cuidar das ventoinhas | Só em peças já conferidas, e nada muda até você escolher um modo | Sim |
+| Poder cuidar das ventoinhas | Só em peças já conferidas, e nada muda até você escolher um modo | Sim |
 
 ## Em notebook
 

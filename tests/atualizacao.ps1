@@ -17,6 +17,11 @@ function Versao { ([Diagnostics.FileVersionInfo]::GetVersionInfo("$programa\Last
 function Espera([scriptblock]$O, [int]$Ate) { $r = [Diagnostics.Stopwatch]::StartNew(); while ($r.Elapsed.TotalSeconds -lt $Ate) { if (& $O) { return [math]::Round($r.Elapsed.TotalSeconds, 1) }; Start-Sleep -Milliseconds 250 }; $null }
 $de = [regex]::Match((Split-Path $Velha -Leaf), '\d+\.\d+\.\d+').Value; $para = [regex]::Match((Split-Path $Nova -Leaf), '\d+\.\d+\.\d+').Value
 
+# O Lastro abre no idioma do Windows. O teste procura cada texto no idioma que devia estar na tela
+$ingles = [Globalization.CultureInfo]::InstalledUICulture.TwoLetterISOLanguageName -ne 'pt' -and [Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName -ne 'pt'
+$fecha, $procura, $emDia, $atualiza = if ($ingles) { 'Close Lastro completely', "Version $de. Check for updates", 'You already have the newest version.', "Update Lastro to $para*" } else { 'Fechar o Lastro por completo', "Versão $de. Procurar atualização", 'Você já tem a versão mais nova.', "Atualizar o Lastro para $para*" }
+Write-Host "Textos em $(if ($ingles) { 'inglês' } else { 'português' })"
+
 # Página de versões de mentira, só neste PC
 $site = Join-Path ([IO.Path]::GetTempPath()) "lastro-site-$([guid]::NewGuid().ToString('N'))"; $aviso = "$site\latest\download\atualizacao.txt"
 New-Item -ItemType Directory "$site\latest\download", "$site\download\v$para" | Out-Null
@@ -51,7 +56,7 @@ $h = [W.U]::FindWindowW('LastroAgente', 'Lastro')
 # Botão direito no ícone, última linha do menu, Sim
 [W.U]::PostMessageW($h, 32769, [IntPtr]::Zero, [IntPtr]0x205) | Out-Null; Start-Sleep 2
 [Windows.Forms.SendKeys]::SendWait('{UP}{ENTER}'); Start-Sleep 2
-$pergunta = [W.U]::FindWindowW('#32770', 'Fechar o Lastro por completo')
+$pergunta = [W.U]::FindWindowW('#32770', $fecha)
 Confere ($pergunta -ne [IntPtr]::Zero) 'o menu pergunta antes de fechar'
 if ($pergunta -ne [IntPtr]::Zero) { [W.U]::PostMessageW($pergunta, 0x111, [IntPtr]6, [IntPtr]::Zero) | Out-Null }
 $t = Espera { -not (Aberto 'Lastro*') } 60
@@ -75,12 +80,12 @@ function Acha([string]$Parte) {
 function Clica([string]$Parte) { $e = Acha $Parte; if ($e) { $e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke() }; [bool]$e }
 
 Write-Host 'Avisos falsos'
-Confere (Clica "Versão $de. Procurar atualização") 'a barra de cima mostra a versão e procura'
-Confere ($null -ne (Espera { Acha 'Você já tem a versão mais nova.' } 5)) 'e responde que está em dia'
+Confere (Clica $procura) 'a barra de cima mostra a versão e procura'
+Confere ($null -ne (Espera { Acha $emDia } 5)) 'e responde que está em dia'
 Confere ((Pede '--versao-nova').Texto -like '*é a mais nova*') 'sem aviso na página, nada muda'
 Publica $bom.Replace("versao: $para", 'versao: 99.0.0'); Confere ((Pede '--versao-nova').Codigo -eq 3) 'aviso mudado depois de assinado é recusado'
 Publica $bom; Confere ((Pede '--versao-nova').Texto -like "*$para dispon*") "a $para aparece"
-Clica "Versão $de. Procurar atualização" | Out-Null; Confere ($null -ne (Espera { Acha "Atualizar o Lastro para $para*" } 15)) 'o botão da barra vira Atualizar'
+Clica $procura | Out-Null; Confere ($null -ne (Espera { Acha $atualiza } 15)) 'o botão da barra vira Atualizar'
 $b = [IO.File]::ReadAllBytes($Nova); $b[$b.Length / 2] = $b[$b.Length / 2] -bxor 1; [IO.File]::WriteAllBytes($destino, $b)
 Confere ((Pede '--instalar-versao' 180).Codigo -eq 1 -and (Versao) -eq $de) 'instalador com um byte trocado é recusado'
 Confere (-not (Test-Path "$env:LOCALAPPDATA\Lastro\versao-nova")) 'e apagado'
@@ -103,7 +108,7 @@ Confere ((Versao) -eq $de -and $null -ne $t) "a $de voltou sozinha e está grava
 Write-Host 'Atualização que dá certo'
 Get-Process Lastro -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Process $exe; Start-Sleep 5
 # Desta vez pelo botão da barra
-Confere ($null -ne (Espera { Acha "Atualizar o Lastro para $para*" } 30) -and (Clica "Atualizar o Lastro para $para*")) 'clicou em Atualizar na barra'
+Confere ($null -ne (Espera { Acha $atualiza } 30) -and (Clica $atualiza)) 'clicou em Atualizar na barra'
 $abriu = Espera { Instalando } 60; $t = Espera { -not (Instalando) } 180; Conta
 Confere ($null -ne $abriu -and $null -ne $t) "a janela da instalação abriu e fechou sozinha, em $t s"
 Confere ((Versao) -eq $para) "a $para está no lugar"
