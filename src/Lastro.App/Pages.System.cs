@@ -8,7 +8,7 @@ namespace Lastro.App;
 internal sealed class HardwarePage : Page
 {
     private static readonly string[] Views = ["Geral", "Processador", "Placa de vídeo", "Memória", "Discos", "Este PC"];
-    private static readonly double Ram = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1073741824.0;
+    internal static double Ram => Machine.Sample ? Machine.Laptop ? 16 : 32 : GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1073741824.0;
     private readonly ContentControl _top = new() { Focusable = false }, _low = new() { Focusable = false };
     private readonly Dictionary<string, ChartBlock> _charts = [];
     private readonly StackPanel _side = new(), _tabs;

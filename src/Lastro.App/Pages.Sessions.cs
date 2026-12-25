@@ -163,7 +163,7 @@ internal sealed partial class SessionsPage : Page
             Add("1 % baixo", g.Low1Fps is { } l1 ? $"{l1:0} FPS" : "poucos quadros");
             Add("0,1 % baixo", g.Low01Fps is { } l01 ? $"{l01:0} FPS" : "poucos quadros");
             Add("Engasgos", g.Stutters switch { null => "ritmo irregular, sem contagem", 0 => "nenhum", { } n => n.ToString(Time.Pt) }, g.Stutters > 0 ? "Warn" : "Ink2");
-            if (PresentMode(g.PresentMode) is { } pm) Add("Como chegou à tela", pm);
+            if (PresentMode(g.PresentMode) is { } pm) Add("Apresentação", pm);
         }
         Add("Energia, CPU + GPU", Time.Kwh(g.Kwh));
         Add("Custo estimado", View.Cost(g.Kwh));

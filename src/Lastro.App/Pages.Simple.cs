@@ -239,7 +239,7 @@ internal sealed class StartPage : SimplePage
             _cards[name] = (value, sub, b, chart); strip.Children.Add(b);
         }
         static string Mb(double v) => $"{View.Speed(v)} MB/s"; static string Mbps(double v) => $"{View.Speed(v)} Mbps";
-        Row("Memória", new("Memória em uso nos últimos 10 minutos", "AMem", v => Time.N(v, 1) + " GB", 56) { Max = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1073741824.0 }, "AMem", () => W.Go("Aplicativos"));
+        Row("Memória", new("Memória em uso nos últimos 10 minutos", "AMem", v => Time.N(v, 1) + " GB", 56) { Max = HardwarePage.Ram }, "AMem", () => W.Go("Aplicativos"));
         Row("Disco", new("Leitura e gravação nos últimos 10 minutos", "ADisk", Mb, 56) { Least = 5 }, "ADisk", () => W.Go("Armazenamento"));
         Row("Internet", new("Internet nos últimos 10 minutos", "ANet", Mbps, 56) { Least = 2, Ink2 = "ANet2", NameA = "Baixando ", NameB = "enviando " }, "ANet", () => W.Go("Rede"));
         Row("Energia", new("Potência do processador e da placa de vídeo no período", "APower", v => Time.N(v) + " W", 56) { Least = 50 }, "APower", () => W.Go("Energia"));
