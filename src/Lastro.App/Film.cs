@@ -141,7 +141,7 @@ internal static class Film
             case "escreve":
                 if (Seen<TextBox>(root).FirstOrDefault(x => x is { IsEnabled: true, IsReadOnly: false }) is not { } box) return false;
                 await Walk(box, root, .5); _press = 1; box.Focus(); box.Text = "";
-                foreach (var letter in arg) { box.Text += letter; await Task.Delay(170); }
+                foreach (var letter in Lang.English ? arg.Replace(',', '.') : arg) { box.Text += letter; await Task.Delay(170); }
                 return true;
             case "ponto":
                 if (Seen<CurveBoard>(root).FirstOrDefault(b => b is { Bare: false, Fixed: false }) is not { } curve) return false;

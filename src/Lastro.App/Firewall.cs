@@ -13,7 +13,7 @@ internal sealed record Blocked(string Path);
 internal static class Firewall
 {
     public const string Group = "Lastro";
-    private static readonly List<Blocked> Pretend = [new(@"C:\Exemplo\jogo-exemplo.exe")];
+    private static readonly List<Blocked> Pretend = [new(Lastro.Contracts.Lang.English ? @"C:\Example\example-game.exe" : @"C:\Exemplo\jogo-exemplo.exe")];
 
     public static List<Blocked>? Read()
     {

@@ -360,7 +360,7 @@ internal sealed class RulesHome : SimplePage
         _new.Children.Clear(); _list.Children.Clear();
         string[] names = [Keep, .. plans.Length > 1 ? plans.Select(p => p.Name) : []];
         // Só o nome do arquivo de quem está com janela aberta. O título nunca é lido
-        string[] open = Machine.Sample ? ["editor-exemplo.exe", "jogo-exemplo.exe"] : [.. Process.GetProcesses().Select(p => { using (p) try { return p.MainWindowHandle != 0 ? p.ProcessName + ".exe" : ""; } catch (InvalidOperationException) { return ""; } }).Where(x => PlanRules.Valid(x) && !x.StartsWith("Lastro", StringComparison.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase).Except(rules.Select(r => r.Exe), StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase)];
+        string[] open = Machine.Sample ? Lang.English ? ["example-editor.exe", "example-game.exe"] : ["editor-exemplo.exe", "jogo-exemplo.exe"] : [.. Process.GetProcesses().Select(p => { using (p) try { return p.MainWindowHandle != 0 ? p.ProcessName + ".exe" : ""; } catch (InvalidOperationException) { return ""; } }).Where(x => PlanRules.Valid(x) && !x.StartsWith("Lastro", StringComparison.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase).Except(rules.Select(r => r.Exe), StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase)];
         if (open.Length > 0)
         {
             if (_exe is null || !open.Contains(_exe)) _exe = open[0]; if (!names.Contains(_plan)) _plan = Keep;
@@ -415,7 +415,7 @@ internal sealed class BlockHome : SimplePage
     private async void Draw()
     {
         var l = await Task.Run(Firewall.Read);
-        string[] open = Machine.Sample ? [@"C:\Exemplo\editor-exemplo.exe"] : await Task.Run(() => Process.GetProcesses().Select(p => { using (p) try { return p.MainModule?.FileName ?? ""; } catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { return ""; } }).Where(Firewall.Allowed).Distinct(StringComparer.OrdinalIgnoreCase).ToArray());
+        string[] open = Machine.Sample ? [Lang.English ? @"C:\Example\example-editor.exe" : @"C:\Exemplo\editor-exemplo.exe"] : await Task.Run(() => Process.GetProcesses().Select(p => { using (p) try { return p.MainModule?.FileName ?? ""; } catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { return ""; } }).Where(Firewall.Allowed).Distinct(StringComparer.OrdinalIgnoreCase).ToArray());
         _list.Children.Clear(); _new.Children.Clear();
         if (l is null) { _list.Children.Add(Soft("O Firewall do Windows não respondeu.", 14)); return; }
         _list.Children.Add(Title("Bloqueados"));

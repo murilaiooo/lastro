@@ -225,7 +225,7 @@ internal sealed partial class NetworkPage : Page
         if (_part == "Destinos") { _tabs.Visibility = Visibility.Visible; _head.Visibility = Visibility.Collapsed; _search.Visibility = _foot.Visibility = Visibility.Visible; _allApps.Visibility = Visibility.Collapsed; Dests(v); return; }
         if (apps) Apps(v, n); else Parts(v);
     }
-    private static TextBlock Short(string name) { var t = Ui.Text("Só " + name, margin: new(0, 0, 10, 0)); t.MaxWidth = 220; return t; }
+    private static TextBlock Short(string name) { var t = Ui.Text(Lang.Show("Só") + " " + name, margin: new(0, 0, 10, 0)); t.MaxWidth = 220; return t; }
 
     private void Apps(View v, NetAppsReply n)
     {

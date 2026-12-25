@@ -32,7 +32,7 @@ internal static class Compat
     /// <summary>O texto inteiro à vista, com os dois botões.</summary>
     public static FrameworkElement Part(MainWindow w)
     {
-        var box = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 200, MaxHeight = 320, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Text = "Lendo as peças", Margin = new(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Stretch }; AutomationProperties.SetName(box, "Relatório de compatibilidade");
+        var box = new TextBox { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 200, MaxHeight = 320, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Text = Lang.Show("Lendo as peças"), Margin = new(0, 12, 0, 0), HorizontalAlignment = HorizontalAlignment.Stretch }; AutomationProperties.SetName(box, "Relatório de compatibilidade");
         var said = Ui.Text("", 13.5, ink: "Acc"); (said.VerticalAlignment, said.Margin) = (VerticalAlignment.Center, new(12, 0, 0, 0)); AutomationProperties.SetLiveSetting(said, AutomationLiveSetting.Polite);
         var copy = Ui.Button("Copiar", () => { try { Clipboard.SetText(box.Text); said.Text = "Copiado"; } catch (System.Runtime.InteropServices.COMException) { said.Text = "Outro programa está usando a área de transferência. Tente de novo"; } }, "Copiar o relatório de compatibilidade"); copy.IsEnabled = false;
         var open = Ui.Button("Contar no GitHub", () => { try { Process.Start(new ProcessStartInfo(Issues) { UseShellExecute = true })?.Dispose(); } catch (System.ComponentModel.Win32Exception) { said.Text = "O navegador não abriu"; } }, "Abrir a página do projeto no navegador"); open.Margin = new(8, 0, 0, 0);

@@ -338,13 +338,13 @@ internal sealed partial class Editor : Grid
             s.Children.Add(Line("Pode parar", "Abaixo da velocidade de parada, desliga de vez", Ui.Switch("Esta ventoinha pode parar", c.AllowZero, on => Put(ChannelOf(d) with { AllowZero = on }, true))));
             if (c.AllowZero) s.Children.Add(Line("Para abaixo de, volta com", "O empurrão faz a ventoinha sair do zero", Parts.Number("Para abaixo de", c.StopPct, 0, 100, "%", v => Put(ChannelOf(d) with { StopPct = v })), Parts.Number("Empurrão para voltar a girar", c.StartPct, 0, 100, "%", v => Put(ChannelOf(d) with { StartPct = v }))));
         }
-        var bands = new TextBox { Width = 170, Text = string.Join("; ", (c.Avoid ?? []).Select(b => $"{b.From:0.#} a {b.To:0.#}")) }; AutomationProperties.SetName(bands, "Faixas de velocidade a evitar");
+        var bands = new TextBox { Width = 170, Text = string.Join("; ", (c.Avoid ?? []).Select(b => b.From.ToString("0.#", Time.Pt) + (Lang.English ? " to " : " a ") + b.To.ToString("0.#", Time.Pt))) }; AutomationProperties.SetName(bands, "Faixas de velocidade a evitar");
         void Read()
         {
             var l = new List<Band>();
             foreach (var part in bands.Text.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
             {
-                var x = part.Split(" a ", StringSplitOptions.TrimEntries);
+                var x = part.Split([" a ", " to "], StringSplitOptions.TrimEntries);
                 if (x.Length != 2 || !double.TryParse(x[0], System.Globalization.NumberStyles.Float, Time.Pt, out var a) || !double.TryParse(x[1], System.Globalization.NumberStyles.Float, Time.Pt, out var b)) { bands.SetResourceReference(Control.ForegroundProperty, "Crit"); return; }
                 l.Add(new(a, b));
             }
@@ -427,9 +427,9 @@ internal sealed partial class Editor : Grid
     private void Piece(StackPanel s, Node n)
     {
         T Of<T>() where T : Node => (T)P.Nodes.First(x => x.Id == n.Id);
-        var name = new TextBox { Width = 260, Text = n.Name, MaxLength = 60 }; AutomationProperties.SetName(name, "Nome");
-        name.LostKeyboardFocus += (_, _) => { if (name.Text.Trim() is { Length: > 0 } t && P.Nodes.FirstOrDefault(x => x.Id == n.Id) is { } x && t != x.Name) Put(x with { Name = t }, true); };
-        name.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; if (name.Text.Trim() is { Length: > 0 } t) Put(Of<Node>() with { Name = t }, true); } };
+        var shown = Lang.Show(n.Name); var name = new TextBox { Width = 260, Text = shown, MaxLength = 60 }; AutomationProperties.SetName(name, "Nome");
+        name.LostKeyboardFocus += (_, _) => { if (name.Text.Trim() is { Length: > 0 } t && P.Nodes.FirstOrDefault(x => x.Id == n.Id) is { } x && t != x.Name && t != shown) Put(x with { Name = t }, true); };
+        name.KeyDown += (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; if (name.Text.Trim() is { Length: > 0 } t && t != shown) Put(Of<Node>() with { Name = t }, true); } };
         var users = Users(n.Id);
         var copy = Ui.Button("Duplicar", () => Add(Of<Node>() with { Id = Draft.NewId(), Name = Free(n.Name) })); var del = Ui.Button("Apagar", () => { _at = null; Set(P with { Nodes = [.. P.Nodes.Where(x => x.Id != n.Id)] }); });
         (del.IsEnabled, del.ToolTip, del.Margin) = (users.Length == 0, users.Length == 0 ? null : "Em uso por " + string.Join(", ", users), new(6, 0, 0, 0)); ToolTipService.SetShowOnDisabled(del, true);

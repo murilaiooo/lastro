@@ -156,9 +156,9 @@ sealed class Sim(Store s)
             {
                 if (!last) s.Add(Boot, Engine.Flush());
                 if (d == 12) Ev(Offset + 3_600_000, "driver", 0, ("device", "Placa de vídeo de exemplo"), ("version", "100.25"));
-                if (d is 20 or 9 or 2) Ev(Offset + 7_200_000, "update", 0, ("title", "Atualização cumulativa de exemplo"));
+                if (d is 20 or 9 or 2) Ev(Offset + 7_200_000, "update", 0, ("title", English ? "Example cumulative update" : "Atualização cumulativa de exemplo"));
                 if (d == 7) Ev(Offset + 34_000_000, "app_hang", 1, ("app", "editor-exemplo.exe"), ("version", "4.2"));
-                if (d == 3) { Ev(Offset + 45_000_000, "gpu_reset", 1, ("driver", "driver-exemplo")); Ev(Offset + 47_000_000, "gpu_reset", 1, ("driver", "driver-exemplo")); }
+                if (d == 3) { Ev(Offset + 45_000_000, "gpu_reset", 1, ("driver", English ? "example-driver" : "driver-exemplo")); Ev(Offset + 47_000_000, "gpu_reset", 1, ("driver", English ? "example-driver" : "driver-exemplo")); }
                 if (!last && !crash) { Ev(stop - 4000, "stop_request", 0, ("type", "desligar")); Ev(stop, "shutdown", 0); }
                 var free = new[] { 412.0 - (days - d) * 1.1, 903 - (days - d) * 2.4, 2210 - (days - d) * 6.5 }; var tot = new[] { 999.0, 1999, 3999 };
                 for (var i = 0; i < 3; i++) s.AddVolume(_vol[i], Store.LocalDate(Offset + 40_000_000), (long)(free[i] * 1e9), (long)(tot[i] * 1e9));
@@ -174,7 +174,7 @@ sealed class Sim(Store s)
             {
                 var at = _end - (long)((2 + i * 6) * 86_400_000L); var fps = 142 - i * 13.0; var l = Enumerable.Range(0, 120).Select(x => (float)(1000 / fps * (.93 + .14 * Noise(x * 91 + i)))).ToArray();
                 s.SaveBench(new(0, _a["Jogo de corrida"], "Jogo de corrida", at, at + 60_000, new(FrameMath.Method, (int)(fps * 60), 60_000, fps, fps * .74, fps * .58, 1000 / fps * .98, 1000 / (fps * .74), 28 + i * 5, 2 + i * 3, 41 + i * 30, 0, "Hardware: Independent Flip"),
-                    203 - i * 4, 71 - i, 132 - i * 3, 66 + i * 2, 96, 41, l, i == 0 ? "Depois do driver novo" : i == 2 ? "Antes do driver novo" : null), PcTime.Key(Boot, 1000), PcTime.Key(Boot, 61_000), _epoch);
+                    203 - i * 4, 71 - i, 132 - i * 3, 66 + i * 2, 96, 41, l, i == 0 ? (English ? "After the new driver" : "Depois do driver novo") : i == 2 ? (English ? "Before the new driver" : "Antes do driver novo") : null), PcTime.Key(Boot, 1000), PcTime.Key(Boot, 61_000), _epoch);
             }
         });
     }

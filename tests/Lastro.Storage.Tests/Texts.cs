@@ -31,9 +31,16 @@ internal static class Texts
                 }
                 else if (n is InterpolatedStringExpressionSyntax t && !InSum(n)) { var i = 0; Add(Template(t, ref i), n); }
                 else if (n is LiteralExpressionSyntax l && l.IsKind(SyntaxKind.StringLiteralExpression) && !InSum(n)) Add(l.Token.ValueText, n);
+                // Palavra solta dentro de uma frase: "Perfil 1: vazio"
+                if (n is LiteralExpressionSyntax w && w.IsKind(SyntaxKind.StringLiteralExpression) && InSentence(w) && Regex.IsMatch(w.Token.ValueText.Trim(), @"^\p{Ll}{3,}( \p{Ll}+)*$") && !found.ContainsKey(w.Token.ValueText.Trim())) found[w.Token.ValueText.Trim()] = $"{parts[^1]}:{n.GetLocation().GetLineSpan().StartLinePosition.Line + 1}";
             }
         }
         return found;
+    }
+    private static bool InSentence(SyntaxNode n)
+    {
+        for (var p = n.Parent; p is ConditionalExpressionSyntax or ParenthesizedExpressionSyntax or SwitchExpressionSyntax or SwitchExpressionArmSyntax || p.IsKind(SyntaxKind.CoalesceExpression) || p.IsKind(SyntaxKind.AddExpression) || p is InterpolationSyntax; p = p.Parent) if (p is InterpolationSyntax || p.IsKind(SyntaxKind.AddExpression)) return true;
+        return false;
     }
     private static bool IsText(ExpressionSyntax e) => e is InterpolatedStringExpressionSyntax || e.IsKind(SyntaxKind.StringLiteralExpression);
     private static bool InSum(SyntaxNode n) => n.Parent is BinaryExpressionSyntax b && b.IsKind(SyntaxKind.AddExpression);
@@ -52,7 +59,7 @@ internal static class Texts
     private static bool Visible(string s)
     {
         var t = Regex.Replace(s, @"\{\d+\}", "");
-        return Regex.IsMatch(t, @"\p{L}{2,}") && (Regex.IsMatch(t, @"[À-ú]|^\p{Lu}\p{Ll}+|\p{L}[.,:]? +\p{L}") || Regex.IsMatch(s, @"\{\d+\} \p{Ll}{1,}|\p{Ll}{2,} \{\d+\}"))
+        return Regex.IsMatch(t, @"\p{L}{2,}") && (Regex.IsMatch(t, @"[À-ú]|^\p{Lu}\p{Ll}+|\p{L}[.,:]? +\p{L}") || Regex.IsMatch(s, @"\{\d+\} \p{Ll}{1,}|\p{Ll}{2,} \{\d+\}|^\d[\d.,]*(?: %)? \p{Ll}{3,}"))
             && !Regex.IsMatch(t, @"^\$ErrorAction|\b(SELECT|INSERT|UPDATE|DELETE|CREATE|PRAGMA|WHERE|FROM|ORDER BY|JOIN|COALESCE)\b|\\\\|://|^[A-Z]:\\|SYSTEM\\|SOFTWARE\\|^--|=""|<\w+>");
     }
 }

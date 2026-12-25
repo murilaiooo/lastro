@@ -23,6 +23,28 @@ public sealed class LangTests
     [InlineData("42 %", "42%")]
     [InlineData("Falhou: Manifesto inválido.", "Failed: Invalid manifest.")]
     [InlineData("Hoje.", "Today.")]
+    [InlineData("Processador 42 °C, placa de vídeo 47 °C · há 2 min", "Processor 42 °C, graphics card 47 °C · 2 min ago")]
+    [InlineData("Baixando 73.0 Mbps, enviando 0.7 Mbps · agora", "Downloading 73.0 Mbps, uploading 0.7 Mbps · now")]
+    [InlineData("Placa de vídeo  59 °C", "Graphics card  59 °C")]
+    [InlineData("Perfil 1: vazio", "Profile 1: empty")]
+    [InlineData("78 %. Dura cerca de 4 h 59, segundo o Windows", "78%. Lasts about 4 h 59, according to Windows")]
+    [InlineData("Upload  0.37 Mbps  pico 0.58", "Upload  0.37 Mbps  peak 0.58")]
+    [InlineData("Fri, Dec 25, 07:28 a 08:27", "Fri, Dec 25, 07:28 to 08:27")]
+    [InlineData("Dec 3 a Dec 10", "Dec 3 to Dec 10")]
+    [InlineData("91 eventos · Últimos 30 dias", "91 events · Last 30 days")]
+    [InlineData("1 evento · Hoje", "1 event · Today")]
+    [InlineData("374.0 GB livres de 999.0 GB · +33.6 GB em uso desde 24/11", "374.0 GB free of 999.0 GB · +33.6 GB in use since 11/24")]
+    [InlineData("placa de vídeo: 2 de 2 com leitura", "graphics card: 2 of 2 with readings")]
+    [InlineData("Direto, sem o compositor (Hardware: Independent Flip)", "Direct, without the compositor (Hardware: Independent Flip)")]
+    [InlineData("até 9 ms", "up to 9 ms")]
+    [InlineData("Tctl/Tdie  41 °C  máx. 44", "Tctl/Tdie  41 °C  max. 44")]
+    [InlineData("Núcleo  40 °C  máx. 43", "Core  40 °C  max. 43")]
+    [InlineData("Últimas 24 horas  53 W", "Last 24 hours  53 W")]
+    [InlineData("Gráfico · agora 38 % · usada por Processador", "Graph · now 38% · used by Processor")]
+    [InlineData("2,00 TB. Nenhum setor com defeito. 18,300 horas ligado.", "2,00 TB. No bad sectors. 18,300 hours on.")]
+    [InlineData("No Windows Update", "On Windows Update")]
+    [InlineData("Mostrar 2 ocultas", "Show 2 hidden")]
+    [InlineData("0 s de uso · 00:50", "0 s of usage · 00:50")]
     [InlineData("jogo-exemplo.exe", "jogo-exemplo.exe")]
     [InlineData("Player de música", "Player de música")]
     [InlineData("", "")]
@@ -52,6 +74,6 @@ public sealed class LangTests
         var have = Have;
         var miss = Texts.All().Where(t => !have.Contains(System.Text.RegularExpressions.Regex.Replace(t.Key, @"\{(\d+)\|.*?\}", "{$1}").Replace("\n", "\\n").Replace("\t", "\\t"))).ToArray();
         if (Environment.GetEnvironmentVariable("LASTRO_TEXTOS") is { Length: > 0 } to) File.WriteAllLines(to, miss.Select(m => m.Value + "\t" + m.Key.Replace("\n", "\\n").Replace("\t", "\\t")));
-        Assert.True(miss.Length == 0, $"{miss.Length} textos sem inglês em en.tsv. Primeiros:\n" + string.Join("\n", miss.Take(10).Select(m => m.Value + "  " + m.Key)));
+        Assert.True(miss.Length == 0, $"{miss.Length} textos sem inglês em en.tsv. Primeiros:\n" + string.Join("\n", miss.Take(60).Select(m => m.Value + "  " + m.Key)));
     }
 }

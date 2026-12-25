@@ -48,17 +48,46 @@
 -NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand {0}	
 -i {0} -pl {1}	
 . No mesmo tempo a placa mediu {0}	. In the same time the adapter measured {0}
+0,1 % baixo	0.1% low
+1 % baixo	1% low
+1 ano	1 year
 1 aviso do Windows	1 Windows warning
 1 coisa para você ver	1 thing for you to see
+1 dia	1 day
 1 dia gravado. Escolha um período maior para comparar dias.	1 day recorded. Choose a longer period to compare days.
 1 driver tem versão nova	1 driver has a new version
+1 incidente	1 incident
+1 min	1 min
 1 peça está com problema no driver	1 part has a driver problem
 1 problema registrado	1 problem recorded
 1 programa tem versão nova	1 program has a new version
+1 ventoinha	1 fan
 1. Você manda procurar	1. You start the check
+10 % livres	10% free
+10 anos	10 years
+10 min	10 min
+14 dias	14 days
+15 % livres	15% free
+15 min	15 min
+180 dias	180 days
+2 anos	2 years
+2 min	2 min
 2. Aparece a lista	2. The list appears
+20 % livres	20% free
 200 W (de fábrica 200 W, aceita de 100 W a 220 W)	200 W (factory 200 W, accepts 100 W to 220 W)
+3 anos	3 years
+3 dias	3 days
+3 min	3 min
 3. Você escolhe	3. You choose
+30 dias	30 days
+30 min	30 min
+5 % livres	5% free
+5 anos	5 years
+5 min	5 min
+6 meses	6 months
+60 dias	60 days
+7 dias	7 days
+90 dias	90 days
 @erro|A instalação fechou antes de começar. Um antivírus pode ter impedido.	
 @erro|A instalação parou no meio. Abra o instalador de novo para completar.	
 @erro|O Windows não abriu a instalação.	
@@ -177,7 +206,7 @@ Abrir	Open
 Abrir a página do projeto no navegador	Open the project page in the browser
 Abrir assistente	Open the assistant
 Abrir em	Open on
-Abrir junto com o Windows	Open along with Windows
+Abrir junto com o Windows	Start with Windows
 Abrir o Gerenciador de Dispositivos do Windows	Open Windows Device Manager
 Abrir o Lastro	Open Lastro
 Abrir o ícone	Open the icon
@@ -209,7 +238,7 @@ Adicionar em {0}	Add to {0}
 Advanced Micro	
 Advanced Micro Devices	
 Agora	Now
-Agora no disco	On disk now
+Agora no disco	On the drive now
 Agora {0} %, neste modo {1} %	Now {0}%, in this mode {1}%
 Agora {0} {1}, {2} {3}	Now {0} {1}, {2} {3}
 Agora: leitura ao vivo. Histórico: período ou trecho selecionado; os resumos podem incluir dados nas bordas do intervalo.	Now: live reading. History: selected period or range; summaries may include data at the edges of the range.
@@ -249,6 +278,7 @@ Ano anterior	Previous year
 Anotação	Note
 Anotação da medição	Measurement note
 Anotação: {0}	Note: {0}
+Antes do driver novo	Before the new driver
 Antes e depois do evento	Before and after the event
 Antes, o Lastro pede ao Windows um ponto de restauração, se não houver um das últimas 24 horas.	Before that, Lastro asks Windows for a restore point if there is none from the last 24 hours.
 Antes, volte as ventoinhas ao automático: o Lastro está no comando das da placa de vídeo.	First, return the fans to automatic: Lastro is in control of the graphics card's fans.
@@ -344,6 +374,7 @@ Atualizar o Lastro para {0}. A sua versão é a {1}	Update Lastro to {0}. Your v
 Atualizar programas	Update programs
 Atualizar todos	Update all
 Atualizar {0}	Update {0}
+Atualização cumulativa de exemplo	Example cumulative update
 Atualização instalada	Update installed
 Atualize o inventário ou remova as associações indisponíveis.	Refresh the inventory or remove the unavailable pairings.
 Até	To
@@ -444,7 +475,7 @@ Calibrar	Calibrate
 Calibrar ventoinha	Calibrate fan
 Calibration	
 Calibração	Calibration
-Calibração cancelada: {0}	Calibration cancelled: {0}
+Calibração cancelada: {0}	Calibration canceled: {0}
 Calibração concluída	Calibration complete
 Calibração pronta	Calibration done
 Calor nos últimos 10 minutos	Heat over the last 10 minutes
@@ -453,10 +484,10 @@ Caminho inválido no manifesto.	Invalid path in the manifest.
 Caminho inválido no pacote.	Invalid path in the package.
 Canal local: {0}	Local channel: {0}
 Canal: {0}	Channel: {0}
-Cancelado	Cancelled
-Cancelado.	Cancelled.
-Cancelado. Nada foi instalado	Cancelled. Nothing was installed
-Cancelado. Nada mudou	Cancelled. Nothing changed
+Cancelado	Canceled
+Cancelado.	Canceled.
+Cancelado. Nada foi instalado	Canceled. Nothing was installed
+Cancelado. Nada mudou	Canceled. Nothing changed
 Cancelando	Cancelling
 Cancelar	Cancel
 Cancelar a calibração	Cancel calibration
@@ -515,7 +546,7 @@ Command
 CommandMode	
 Como a conta de luz é calculada	How the electricity bill is calculated
 Como a placa faz	As the board does it
-Como chegou à tela	How it reached the screen
+Como chegou à tela	Presentation
 Como ele funciona	How it works
 Como foi	How it went
 Como foi, {0}	How it went, {0}
@@ -684,6 +715,7 @@ Depois de fechado por completo, o componente de sensores pode levar um minuto pa
 Depois deste tempo, conta como ninguém usando. Vale daqui em diante	After this time, it counts as nobody using it. Applies from now on
 Depois disso ficam as horas e os dias. A lista de partidas de jogo usa estes minutos	After that, hours and days remain. The list of game sessions uses these minutes
 Depois disso, o mais antigo sai sozinho. Há também um teto de espaço, cerca de 10 MB	After that, the oldest goes away on its own. There is also a space cap of about 10 MB
+Depois do driver novo	After the new driver
 Descartar mudanças	Discard changes
 Description	
 Desempenho	Performance
@@ -785,6 +817,7 @@ Duas piscadas e uma pausa	Two blinks and a pause
 Duelo	Duel
 Duplicar	Duplicate
 Dura cerca de {0}	Lasts about {0}
+Dura cerca de {0}, segundo o Windows	Lasts about {0}, according to Windows
 Durante	For
 Duração	Duration
 Duração da medição	Measurement duration
@@ -891,7 +924,7 @@ Espaço e saúde	Space and health
 Espaço nos discos	Drive space
 Espaço para avisar	Space for the alert
 Espaço previsto por tempo guardado	Expected space by time kept
-Espaço térmico	Thermal space
+Espaço térmico	Temperature storage
 Espera antes de trocar	Wait before switching
 Espera entre passos	Wait between steps
 Esperando as leituras	Waiting for the readings
@@ -1109,6 +1142,7 @@ Guardar o resumo por minuto por	Keep the per-minute summary for
 Guardar os minutos por aplicativo por	Keep the minutes per app for
 Guardar por	Keep for
 HD Exemplo 2 TB	Example HDD 2 TB
+HD de exemplo 4 TB	Example HDD 4 TB
 HD de exemplo {0} TB	Example HDD {0} TB
 HD de exemplo {0} TB, {1}	Example HDD {0} TB, {1}
 Habilitar etapas de medição nesta sessão do assistente	Enable measurement steps in this assistant session
@@ -1130,7 +1164,7 @@ Histórico copiado e conferido em {0}	History copied and checked in {0}
 Histórico de destinos	Destination history
 Histórico de destinos apagado.	Destination history deleted.
 Histórico de destinos desligado	Destination history is off
-Histórico em disco	History on disk
+Histórico em disco	History on the drive
 Histórico pausado: o limite de espaço foi atingido	History paused: the space limit was reached
 Hoje	Today
 Hora a hora	Hour by hour
@@ -1532,6 +1566,8 @@ Mostrar também os drivers que vêm com o Windows	Also show the drivers that com
 Mostrar todos	Show all
 Mostrar todos os efeitos	Show all effects
 Mostrar tudo sempre	Always show everything
+Mostrar {0} oculta	Show {0} hidden
+Mostrar {0} ocultas	Show {0} hidden
 Mostrar {0} {1}	Show {0} {1}
 Motivo desconhecido.	Unknown reason.
 Mouse	
@@ -1549,7 +1585,7 @@ MsMpEng
 Muda com o uso	Changes with usage
 Muda só o desenho. Em sequência são as que a luz percorre uma depois da outra; as que acendem juntas contam uma vez.	Changes only the drawing. In sequence means the light goes through one after the other; fans that light up together count once.
 Mudança	Change
-Mudança cancelada	Change cancelled
+Mudança cancelada	Change canceled
 Mudanças no sistema	System changes
 Mudanças não salvas	Unsaved changes
 Mudar	Change
@@ -1663,6 +1699,7 @@ Neste ritmo, {0} no mês	At this pace, {0} for the month
 Net	
 NickName	
 Ninguém usa ainda	Not used yet
+No Windows Update	On Windows Update
 No Windows Update\n{0}	On Windows Update\n{0}
 No arquivo	In the file
 No gráfico	In the chart
@@ -2633,6 +2670,7 @@ SystemTime
 SystemUsesLightTheme	
 São leituras do sensor da placa-mãe, atualizadas a cada 10 segundos. Servem para acompanhar mudanças, não para medir com precisão. O Lastro só lê, nunca altera tensão.	These are readings from the motherboard sensor, updated every 10 seconds. They are good for following changes, not for precise measurement. Lastro only reads voltages and never changes them.
 Série com tamanho errado.	Series with the wrong size.
+Só	Only
 Só a primeira metade	First half only
 Só a segunda metade	Second half only
 Só avisos	Warnings only
@@ -3020,8 +3058,11 @@ a temperatura está abaixo do limiar	the temperature is below the threshold
 a temperatura fica em Temperaturas	the temperature is in Temperatures
 access denied	
 aceita comando	accepts commands
+agora	now
 agora {0}	now {0}
 apagou de vez	it switched off suddenly
+app	
+arraste	
 arraste {0}	drag {0}
 atenção	attention
 atualizar lastro versao sobre	update lastro version about
@@ -3034,7 +3075,11 @@ aviso alerta notificacao avisar	alert warning notification notify
 barra tarefas relogio bateria mouse teclado fone controle sem fio bluetooth temperatura	taskbar clock battery mouse keyboard headset headphones controller wireless bluetooth temperature
 barulho ruido silencio silencioso alto ventoinha fan cooler quieto	noise noisy silence silent quiet loud fan cooler
 bloquear internet firewall programa impedir	block internet firewall program prevent
+breve	a moment
 calor quente esquentando frio refrigerar gelado ventoinha fan cooler	heat hot heating overheating cold cool fan cooler
+campo	field
+campos	fields
+clara	
 começa e para	starts and stops
 compilação #	build #
 controlador conhecido	known controller
@@ -3057,15 +3102,26 @@ ddd, HH:mm
 ddd, d MMM	
 ddd, d MMM, HH:mm	
 ddd, d MMM, HH:mm:ss	
+desligado	off
+desligado ou suspenso por	off or suspended for
 desligado ou suspenso por {0}	off or suspended for {0}
+dev	
 disco cheio espaco armazenamento hd ssd guardar lotado	disk drive full space storage hdd ssd
 disco saude defeito hd ssd smart estragando peca	disk drive health defect hdd ssd smart failing
+dos núcleos	of the cores
 driver atualizar nvidia amd video som rede bluetooth versao	driver update nvidia amd video sound network bluetooth version
 em uso	in use
+enviando	uploading
+equilibrado	balanced
 erro ao guardar ou ler dados	error storing or reading data
 erros ao guardar ou ler dados	errors storing or reading data
+escura	
 está aberto	is open
+evento	event
+eventos	events
+falhou	failed
 faltou luz	the power went out
+fixa	
 fixa em {0} %	fixed at {0}%
 fixa {0}	fixed {0}
 for($i=0;$i -lt 300;$i++){try{Remove-Item -LiteralPath '{0}' -Recurse -Force -ErrorAction Stop;break}catch{Start-Sleep 2}}	
@@ -3082,10 +3138,14 @@ leitura de rede por aplicativo	per-app network reading
 leitura dos nomes de destino	reading of destination names
 lento travando pesado devagar programa processador cpu uso memoria ram	slow lag laggy freezing heavy program processor cpu usage memory ram
 ligado, uso desconhecido	on, usage unknown
+limitada pela temperatura por	limited by temperature for
 limitada pela temperatura por {0}	limited by temperature for {0}
 limite de #	limit of #
+livres	free
+local	
 luz energia conta custo gasto watts kwh dinheiro preco	electricity energy bill cost usage watts kwh money price
 luz luzes led rgb cor colorido efeito brilho apagar argb	light lights led rgb color color effect brightness turn off argb
+manual	manual
 mede {0} s	measures {0} s
 medição	measurement
 medições	measurements
@@ -3100,6 +3160,7 @@ média {0} GB	average {0} GB
 média {0} W	average {0} W
 mínima	minimum
 módulo {0}	module {0}
+ninguém usa ainda	not used yet
 no gráfico	shown
 no limite de potência por {0}	at the power limit for {0}
 no período	in the period
@@ -3117,17 +3178,26 @@ o começo é anterior ao Lastro	the start is from before Lastro
 o firmware não confirmou a devolução	the firmware did not confirm the hand-back
 o mesmo	the same
 o sensor {0}	the {0} sensor
+oculta	hidden
+ocultas	hidden
 outro programa	another program
 outro programa de ajuste da placa de vídeo	another graphics card tuning program
 outro programa de ventoinhas	another fan program
 overlay jogo fps numeros tela contador	overlay game fps numbers screen counter
+para	to
+para baixo	down
+para cima	up
 para {0}	to {0}
+parada	stopped
+partida	session
 partida ligada em {0}	start turned on at {0}
 partida {0}	start {0}
+partidas	sessions
 peca modelo configuracao processador placa memoria ram qual hardware bios	part model specs processor card memory ram which hardware bios
 pedi {0} % e a peça mostra {1} %. Outro programa pode estar no comando. O Lastro saiu	I asked for {0}% and the part shows {1}%. Another program may be in control. Lastro stepped out
 pelo Lastro	by Lastro
 pelo firmware	by the firmware
+pico	peak
 placa de vídeo	graphics card
 placa de vídeo 	graphics card 
 placa-mãe e outros	motherboard and others
@@ -3138,6 +3208,7 @@ regra prioridade nucleo plano energia desempenho programa jogo	rule priority cor
 reinicialização	restart
 ritmo irregular, sem contagem	uneven pace, not counted
 rotação	rotation
+ruim	bad
 sc.exe {0} falhou com código {1}	sc.exe {0} failed with code {1}
 secure system	
 seguindo a curva	following the curve
@@ -3145,6 +3216,7 @@ sem controlador conhecido	no known controller
 sem data	no date
 sem informação	no information
 sem leitura	no reading
+sem leitura por	no readings for
 sem leitura por {0}	no readings for {0}
 sem limite	no limit
 sem medidor de rotação	no tachometer
@@ -3157,6 +3229,7 @@ setor trocado por reserva	sector replaced by a spare
 setores esperando conferência	sectors waiting for a check
 setores que não puderam ser lidos	sectors that could not be read
 setores trocados por reserva	sectors replaced by spares
+silencioso	quiet
 sumiu. O comando parou	disappeared. Control stopped
 só calcula quando está em uso	only calculated while in use
 só leitura ({0})	read-only ({0})
@@ -3166,9 +3239,13 @@ tempo uso horas quanto usei atividade	time use hours how long used activity
 travou e foi desligado	it froze and was turned off
 travou e você desligou	it froze and you turned it off
 travou travamento erro tela azul desligou reiniciou sozinho problema aviso	froze freeze crash error blue screen shut down restarted by itself problem warning
+usada por {0}	used by {0}
+vazio	empty
 ventoinhas	fans
 versão desconhecida	unknown version
 versão {0}	version {0}
+vez	time
+vezes	times
 voltou a girar	is spinning again
 vídeo {0}	graphics {0}
 yyyy-MM-dd HH:mm:ss	
@@ -3229,6 +3306,8 @@ yyyy-MM-dd HH:mm:ss
 {0} está quase cheio: restam {1}	{0} is almost full: {1} left
 {0} está sem internet.	{0} has no internet.
 {0} está {1} % mais lento	{0} is {1}% slower
+{0} evento	{0} event
+{0} eventos	{0} {0|event|events}
 {0} falhas de comunicação desde novo, em geral do cabo	{0} communication errors since new, usually from the cable
 {0} fechou com erro	{0} closed with an error
 {0} fechou com erro {1} vezes nesta semana	{0} closed with an error {1} times this week
@@ -3236,6 +3315,7 @@ yyyy-MM-dd HH:mm:ss
 {0} foi quem mais usou a internet	{0} used the internet the most
 {0} gravados na vida	{0} written in its lifetime
 {0} horas ligado	{0} hours on
+{0} horas ligado.	{0} hours on.
 {0} incidentes	{0} incidents
 {0} intervalos com uso, {1} com registro, de seis intervalos de dez minutos	{0} intervals with use, {1} with records, out of six ten-minute intervals
 {0} kB	
@@ -3243,6 +3323,7 @@ yyyy-MM-dd HH:mm:ss
 {0} ligado.	{0} is on.
 {0} livres	{0} free
 {0} livres de {1}{2}	{0} free of {1}{2}
+{0} meses	{0} months
 {0} min	
 {0} ms	
 {0} muito quente: {1}	{0} very hot: {1}
@@ -3274,7 +3355,9 @@ yyyy-MM-dd HH:mm:ss
 {0} só começa a valer na próxima instalação completa do Lastro. Já dá para deixar pronto.	{0} only starts working after the next full Lastro installation. You can already set it up.
 {0} usou a internet pela primeira vez.	{0} used the internet for the first time.
 {0} ventoinhas	{0} {0|fan|fans}
+{0} vez o mesmo tipo	{0} time, same kind
 {0} vezes em {1}	{0} times in {1}
+{0} vezes o mesmo tipo	{0} times, same kind
 {0} vieram de trechos sem leitura, pela diferença do contador.	{0} came from stretches without readings, from the counter difference.
 {0} voltou a ter internet.	{0} has internet again.
 {0} vídeo {1}	{0} graphics {1}
@@ -3298,6 +3381,7 @@ yyyy-MM-dd HH:mm:ss
 {0}, fonte {1}	{0}, source {1}
 {0}, processador e placa de vídeo	{0}, processor and graphics card
 {0}, rotação nos últimos 10 minutos	{0}, rotation over the last 10 minutes
+{0}, segundo o Windows	{0}, according to Windows
 {0}, sem limite	{0}, no limit
 {0}, só do processador	{0}, processor only
 {0}, temperatura nos últimos 10 minutos	{0}, temperature over the last 10 minutes
@@ -3326,6 +3410,7 @@ yyyy-MM-dd HH:mm:ss
 {0}UserData	
 {0}\n\nA mudança vale daqui a 24 horas. Até lá dá para cancelar. O que for apagado não volta, a não ser por uma cópia de segurança.	{0}\n\nThe change takes effect in 24 hours. Until then you can cancel it. What is deleted cannot be recovered, except from a backup.
 {0}\n\nO que for apagado não volta, a não ser por uma cópia de segurança.	{0}\n\nWhat is deleted cannot be recovered, except from a backup.
+{0}{1} em uso desde {2}/{3}	{0}{1} in use since {3}/{2}
 {0}{1}: {2} baixados e {3} enviados no total.	{0}{1}: {2} downloaded and {3} uploaded in total.
 {0}{1}\n\nAbra o perfil em Ventoinhas para corrigir.	{0}{1}\n\nOpen the profile in Fans to fix it.
 {0}º número	Number {0}

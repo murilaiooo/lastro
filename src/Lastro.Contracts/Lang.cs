@@ -29,13 +29,18 @@ public static class Lang
         /// <summary>Só palavras de ligação em volta: serve para "10 GB de 32 GB", nunca para "SSD de alguma marca".</summary>
         public readonly bool Loose = parts.SelectMany(p => p.Split(' ', ',', '.', ':', '·')).Where(w => w.Any(char.IsLetter)).All(w => Array.IndexOf(Links, w) >= 0);
         private static readonly string[] Links = ["de", "do", "da", "e", "a", "em", "entre", "desde", "fonte", "vídeo", "para", "por", "Por", "só", "Só", "mais", "Mais", "GB", "bits", "ms", "s", "min", "W"];
+        public readonly bool Dotted = parts.Any(p => p.IndexOf('·') >= 0);
         public Regex? Rule;
     }
     private static Dictionary<string, string> _exact = new(StringComparer.Ordinal);
     private static Pattern[] _patterns = [];
+    /// <summary>Palavras que já têm modelo próprio com o número: "partida {0}", "Mais {0}".</summary>
+    private static HashSet<string> _led = [];
     private static readonly Dictionary<string, string> Done = new(StringComparer.Ordinal);
     private static readonly Regex Hole = new(@"\{(\d+)(?:!|\|([^|}]*)\|([^}]*))?\}", RegexOptions.CultureInvariant);
 
+    /// <summary>De uma hora ou data a outra: "Dec 24, 19:25 a 22:18".</summary>
+    private static readonly Regex Range = new(@"(\d\d:\d\d(?::\d\d)?|\p{Lu}[a-z]{2} \d{1,2}(?:, \d{4})?) a (?=\p{Lu}[a-z]{2},? |\d\d:\d\d)", RegexOptions.CultureInvariant);
     private static readonly Regex Percent = new(@"(\d) %", RegexOptions.CultureInvariant);
 
     /// <param name="choice">"pt", "en" ou "" para seguir o Windows.</param>
@@ -68,6 +73,7 @@ public static class Lang
             if (Hole.IsMatch(pt)) patterns.Add(new(en, Hole.Split(pt).Where((_, i) => i % 2 == 0).ToArray())); else exact[pt] = en;
         }
         _patterns = [.. patterns.OrderByDescending(p => p.Weight).ThenByDescending(p => p.Anchor.Length)];
+        _led = [.. patterns.Where(p => p.Parts.Length == 2 && p.Parts[1].Length == 0 && p.Parts[0].EndsWith(" ", StringComparison.Ordinal)).Select(p => p.Parts[0].TrimEnd())];
         _exact = exact;
     }
     private static string Open(string s) => s.Replace("\\n", "\n").Replace("\\t", "\t");
@@ -79,7 +85,7 @@ public static class Lang
         lock (Done)
         {
             if (Done.TryGetValue(text, out var ready)) return ready;
-            var all = Percent.Replace(Find(text, 0) ?? text, "$1%");
+            var all = Range.Replace(Percent.Replace(Find(text, 0) ?? text, "$1%"), "$1 to ");
             if (Done.Count > 4000) Done.Clear();
             return Done[text] = all;
         }
@@ -88,6 +94,9 @@ public static class Lang
     private static string Turn(string s) => (char.IsUpper(s[0]) ? char.ToLowerInvariant(s[0]) : char.ToUpperInvariant(s[0])) + s.Substring(1);
     /// <summary>Começa como um número, com sinal ou não.</summary>
     private static bool Counts(string s) => s.TrimStart(' ', '<', '−', '-', '+', '≈').FirstOrDefault() is >= '0' and <= '9';
+    private static readonly Regex Named = new(@"^(\p{L}[\p{L}\d .-]*?)( +[−-]?\d[\d.,]*(?: ?(?:%|°C|°F|[A-Za-z]{1,4}(?:/s)?))?)$", RegexOptions.CultureInvariant);
+    private static string? Label(string text) => Named.Match(text) is { Success: true } n && n.Groups[1].Length > 3 && !_led.Contains(n.Groups[1].Value) && Known(n.Groups[1].Value) is { } label ? label + n.Groups[2].Value : null;
+    private static string? Known(string word) => _exact.TryGetValue(word, out var e) ? e : _exact.TryGetValue(Turn(word), out var o) ? Turn(o) : null;
     private static string? Find(string text, int depth)
     {
         if (_exact.TryGetValue(text, out var e)) return e;
@@ -100,6 +109,17 @@ public static class Lang
         if (text.EndsWith("→", StringComparison.Ordinal)) return Find(text.TrimEnd('→', ' '), depth) is { } link ? link + "  →" : null;
         if (text.EndsWith(".", StringComparison.Ordinal) && _exact.TryGetValue(text.TrimEnd('.'), out var bare)) return bare + ".";
         if (depth > 5) return null;
+        // "placa de vídeo: 2 de 2 com leitura": o nome sai inteiro antes de o resto procurar o seu modelo
+        if (text.IndexOf(": ", StringComparison.Ordinal) is > 0 and var colon && text.IndexOf(": ", colon + 2, StringComparison.Ordinal) < 0 && Known(text.Substring(0, colon)) is { } head && Find(text.Substring(colon + 2), depth + 1) is { } tail) return head + ": " + tail;
+        // "Direto, sem o compositor (Hardware: Independent Flip)"
+        if (text.EndsWith(")", StringComparison.Ordinal) && text.IndexOf(" (", StringComparison.Ordinal) is > 0 and var open && Known(text.Substring(0, open)) is { } before) return before + " (" + (Find(text.Substring(open + 2, text.Length - open - 3), depth + 1) ?? text.Substring(open + 2, text.Length - open - 3)) + ")";
+        // A legenda do ponto: "Núcleo  40 °C  máx. 43"
+        if (text.IndexOf("  ", StringComparison.Ordinal) > 0 && text.Split(["  "], StringSplitOptions.None).Select(x => (Was: x, Is: Label(x) ?? Known(x))).ToArray() is { Length: > 2 } three && text.IndexOf('·') < 0 && three.Any(x => x.Is is not null)) return string.Join("  ", three.Select(x => x.Is ?? x.Was));
+        // "Placa de vídeo 47 °C", "Baixando 73 Mbps": um nome conhecido e o número dele
+        if (Label(text) is { } one) return one;
+        // A dica do gráfico com duas linhas: "Processador 42 °C, placa de vídeo 47 °C · há 2 min"
+        var dot = text.IndexOf(" · ", StringComparison.Ordinal); var pair = (dot < 0 ? text : text.Substring(0, dot)).Split([", "], StringSplitOptions.None).Select(Label).ToArray();
+        if (pair.Length > 1 && pair.All(x => x is not null)) return string.Join(", ", pair) + (dot < 0 ? "" : " · " + (Find(text.Substring(dot + 3), depth + 1) ?? text.Substring(dot + 3)));
         foreach (var p in _patterns)
         {
             if (p.Anchor.Length > text.Length || text.IndexOf(p.Anchor, StringComparison.Ordinal) < 0) continue;
@@ -107,7 +127,8 @@ public static class Lang
             var m = p.Rule.Match(text);
             if (!m.Success) continue;
             var got = m.Groups.Cast<Group>().Skip(1).Select(g => g.Value).ToArray();
-            if (p.Loose ? !got.All(g => g.Trim() is { Length: 0 } || Counts(g) || Find(g, depth + 1) is not null) : p.Weight < 6 && !got.Any(g => g.Any(char.IsDigit))) continue;
+            if (!p.Dotted && got.Any(g => g.IndexOf(" · ", StringComparison.Ordinal) >= 0)) continue; // cada lado do ponto é um texto
+            if (p.Loose ? got.Any(g => g.IndexOf(". ", StringComparison.Ordinal) >= 0) || !got.All(g => g.Trim() is { Length: 0 } || Counts(g) || Find(g, depth + 1) is not null) : p.Weight < 6 && !got.Any(g => g.Any(char.IsDigit))) continue;
             return Hole.Replace(p.English, h =>
             {
                 var v = got[int.Parse(h.Groups[1].Value, CultureInfo.InvariantCulture)];

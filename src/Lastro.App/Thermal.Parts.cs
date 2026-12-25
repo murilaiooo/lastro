@@ -61,10 +61,10 @@ internal static class Parts
     /// <summary>Campo com nome em cima, num balão perto do botão. Enter confirma, Esc desiste.</summary>
     public static void Prompt(UIElement at, string label, string value, string action, Action<string> apply, int max = 60)
     {
-        var t = new TextBox { Width = 260, Text = value, MaxLength = max };
+        var shown = Lang.Show(value); var t = new TextBox { Width = 260, Text = shown, MaxLength = max };
         AutomationProperties.SetName(t, label);
         var pop = new Popup { PlacementTarget = at, Placement = PlacementMode.Bottom, VerticalOffset = 6, StaysOpen = false, AllowsTransparency = true };
-        void Go() { pop.IsOpen = false; apply(t.Text.Trim()); }
+        void Go() { pop.IsOpen = false; apply(t.Text.Trim() is var typed && typed == shown ? value : typed); }
         var go = Ui.Button(action, Go); go.Margin = new(10, 0, 0, 0); go.SetResourceReference(FrameworkElement.StyleProperty, "Main");
         var box = new Border { Padding = new(14), CornerRadius = new(6), BorderThickness = new(1), Child = Ui.Stack(Ui.Text(label, 12, true, "Ink2", new(0, 0, 0, 4)), Ui.Across(t, go)) };
         box.SetResourceReference(Border.BackgroundProperty, "Plot"); box.SetResourceReference(Border.BorderBrushProperty, "Ctl");
@@ -79,7 +79,7 @@ internal static class Parts
     public static FrameworkElement Number(string label, double value, double min, double max, string unit, Action<double> set, int digits = 0, double width = 72)
     {
         var format = digits == 0 ? "0" : "0." + new string('#', digits);
-        var t = new TextBox { Width = width, Text = value.ToString(format, Time.Pt), TextAlignment = TextAlignment.Right, ToolTip = $"{label} de {min.ToString(format, Time.Pt)} a {max.ToString(format, Time.Pt)}{(unit.Length > 0 ? " " + unit : "")}" };
+        var t = new TextBox { Width = width, Text = value.ToString(format, Time.Pt), TextAlignment = TextAlignment.Right, ToolTip = $"{Lang.Show(label)}{(Lang.English ? ", from" : " de")} {min.ToString(format, Time.Pt)} {(Lang.English ? "to" : "a")} {max.ToString(format, Time.Pt)}{(unit.Length > 0 ? " " + unit : "")}" };
         AutomationProperties.SetName(t, label);
         AutomationProperties.SetHelpText(t, (string)t.ToolTip);
         void Read()
