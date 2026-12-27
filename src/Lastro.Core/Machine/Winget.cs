@@ -87,6 +87,7 @@ public static partial class Winget
         0x8A15002B => (false, "O winget não encontrou uma atualização que sirva neste PC"),
         0x8A150011 => (false, "O arquivo baixado não confere com o catálogo. Nada foi instalado"),
         0x8A150101 or 0x8A150102 or 0x8A150103 => (false, "O programa está aberto, ou outra instalação está em andamento. Feche e tente de novo"),
+        0x8A150006 => (false, "O instalador do programa parou no meio. Pode ser que ele esteja aberto: feche e tente de novo"),
         0x8A150105 => (false, "Falta espaço no disco"),
         0x8A150107 => (false, "Sem internet"),
         0x8A15010C or 1602 or 1223 or 0x800704C7 => (false, "Cancelado. Nada foi instalado"),

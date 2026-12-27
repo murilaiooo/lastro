@@ -1996,6 +1996,7 @@ O histórico começa em {0}.	The history starts on {0}.
 O histórico continua em {0}	The history stays in {0}
 O histórico de temperaturas parou: o limite foi atingido.	The temperature history stopped: the limit was reached.
 O histórico não está em {0}. Nada foi mudado, para não começar um histórico vazio.	The history is not in {0}. Nothing was changed, so as not to start an empty history.
+O instalador do programa parou no meio. Pode ser que ele esteja aberto: feche e tente de novo	The program's installer stopped partway. It may be open: close it and try again
 O instalador terminou com o código {0}, e a versão continua {1}. Reinicie o PC e confira	The installer finished with code {0}, and the version is still {1}. Restart the PC and check
 O inventário mudou	The inventory changed
 O limite está tomado por trechos protegidos.	The limit is taken up by protected ranges.

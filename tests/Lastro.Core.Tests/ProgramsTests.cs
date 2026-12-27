@@ -56,4 +56,6 @@ public class ProgramsTests
         Assert.Equal("1.2.3.0", Programs.PackageVersion("Ex.App_1.2.3.0_x64__abc")); Assert.Null(Programs.PackageVersion("Ex.App_abc")); Assert.Null(Programs.PackageVersion(null));
         Assert.True(Programs.Component("Microsoft Visual C++ 2015")); Assert.False(Programs.Component("Microsoft Edge"));
     }
+    [Fact]
+    public void Instalador_que_desiste_diz_o_que_fazer() { var (ok, text) = Winget.Outcome(unchecked((int)0x8A150006)); Assert.False(ok); Assert.Contains("feche e tente de novo", text); }
 }
