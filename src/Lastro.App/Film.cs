@@ -28,7 +28,7 @@ internal static class Film
         new("simples-drivers", "Drivers", "espera:800;clica:Procurar;espera:1800;rola:240;espera:900"),
         new("internet-simples", "Rede", "espera:900;passa;rola:240;espera:900"),
         new("simples-programas", "Aplicativos", "espera:900;rola:260;espera:1000;rola:-260;espera:500"),
-        new("simples-atualizar", "Atualizar programas", "espera:700;clica:Procurar;espera:1800;rola:160;espera:700"),
+        new("simples-atualizar", "Programas instalados", "espera:700;clica:Procurar versões novas;espera:2600;clica:Atualizar todos;espera:900;clica:Atualizar agora;espera:7500"),
         new("simples-regras", "Energia por programa", "espera:700;menu:Prioridade|Maior;espera:900;menu:Núcleos|Só a primeira metade;espera:1300"),
         new("simples-bloquear", "Bloquear internet", "espera:900;clica:Avisar quando;espera:1200;clica:Avisar quando;espera:900"),
         new("simples-historico", "Relatórios", "espera:900;passa;rola:260;espera:900"),

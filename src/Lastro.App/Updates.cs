@@ -23,6 +23,8 @@ internal static class Updates
     public static UpdateMemory Memory { get; private set; } = Load();
     public static IReadOnlyList<ProgramUpdate>? Programs { get; private set; }
     public static IReadOnlyList<DriverOffer>? Drivers { get; private set; }
+    /// <summary>O que está instalado e o catálogo conhece. Sem isto não dá para dizer "Em dia".</summary>
+    public static IReadOnlyList<CatalogProgram>? Catalog { get; private set; }
     public static int Unread { get; private set; }
     /// <summary>Versão mais nova da placa NVIDIA, dita pela própria NVIDIA. Nulo quando ela não respondeu ou não há placa dela.</summary>
     public static LatestDriver? Card { get; private set; }
@@ -42,13 +44,16 @@ internal static class Updates
     /// <summary>Programa em instalação. Um por vez.</summary>
     public static string? Installing { get; private set; }
 
+    /// <summary>A captura de telas aperta os botões sozinha. Com os dados de verdade, ela nunca pode instalar nada.</summary>
+    private static readonly bool Rehearsal = !Machine.Sample && Environment.GetCommandLineArgs().Contains("--captura");
+
     public static async Task Look(bool terms = false)
     {
-        if (Looking || Installing is not null || _running) return;
-        Looking = true; foreach (var p in Programs ?? []) State.Remove(p.Id); Changed?.Invoke();
+        if (Looking || Installing is not null || _running || ProgramsRunning) return;
+        Looking = true; _programRound.Clear(); foreach (var p in Programs ?? []) State.Remove(p.Id); Changed?.Invoke();
         try
         {
-            if (Machine.Sample) { (Programs, When) = (Samples.Programs, DateTime.Now); return; }
+            if (Machine.Sample) { await Task.Delay(1200); (Programs, Catalog, When) = (Samples.Programs, Samples.Catalog, DateTime.Now); return; }
             await LookPrograms(terms);
             When = DateTime.Now;
         }
@@ -57,7 +62,7 @@ internal static class Updates
 
     public static async Task LookForDrivers()
     {
-        if (LookingDrivers || Installing is not null || _running) return;
+        if (LookingDrivers || Installing is not null || _running || ProgramsRunning) return;
         (LookingDrivers, LookStarted, CardAnswered, WindowsAnswered) = (true, DateTime.Now, false, false); _round.Clear(); Restart = false;
         foreach (var k in (Drivers ?? []).Select(d => d.Offer.UpdateId).Append(CardKey)) State.Remove(k);
         Changed?.Invoke();
@@ -113,6 +118,7 @@ internal static class Updates
     /// <summary>Põe na fila e começa. Clicar em outro driver durante a instalação só o deixa para depois.</summary>
     public static void Enqueue(IEnumerable<DriverOffer> offers, bool card)
     {
+        if (ProgramsRunning || Rehearsal) return;
         if (!_running) { _round.Clear(); Restart = false; }
         void Add(string k) { _round.Remove(k); _round.Add(k); State[k] = ("Na fila", "Ink2"); }
         foreach (var o in offers)
@@ -247,16 +253,19 @@ internal static class Updates
 
     private static async Task LookPrograms(bool terms)
     {
-        (NeedsTerms, ProgramsWhy) = (false, null);
+        (NeedsTerms, ProgramsWhy, Catalog) = (false, null, null);
         try
         {
             string[] a = ["upgrade", "--source", "winget", "--include-unknown", "--disable-interactivity"];
+            string[] b = ["list", "--source", "winget", "--disable-interactivity"];
+            // Um depois do outro: o primeiro pode baixar o catálogo novo, e os dois respondem sobre o mesmo
             var (code, text) = await Run(terms ? [.. a, "--accept-source-agreements"] : a, 180);
             if (code == Winget.SourceTerms) { (NeedsTerms, Programs) = (true, null); return; }
             var r = Winget.Read(text);
             // Sem nada para atualizar, o winget não desenha tabela: uma frase curta ou um código próprio. Texto que não deu para entender nunca vira "em dia"
             if (r is null && (code is unchecked((int)0x8A15002B) or unchecked((int)0x8A150014) || code == 0 && text.Split('\n').Count(l => l.Trim().Length > 0) <= 2)) r = new([], 0);
             if (r is null) { (Programs, ProgramsWhy) = (null, code == 0 ? "Não deu para entender a resposta do winget" : $"O winget não respondeu. Código {unchecked((uint)code):X}"); return; }
+            var (known, table) = await Run(b, 120); Catalog = known == 0 ? Winget.ReadCatalog(table) : null;
             (Programs, Unread) = ([.. r.Items.Where(x => Winget.Refused(x.Id, x.Name) is null)], r.Unread);
         }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { (Programs, ProgramsWhy) = (null, "O winget não está neste PC. Ele vem no Instalador de Aplicativo, da Microsoft Store"); }
@@ -288,31 +297,66 @@ internal static class Updates
         catch (Exception e) when (e is System.Runtime.InteropServices.COMException or InvalidOperationException or Microsoft.CSharp.RuntimeBinder.RuntimeBinderException) { (Drivers, DriversWhy) = (null, $"O Windows Update não respondeu. Código {e.HResult:X}"); }
     }
 
-    /// <summary>Atualiza um programa. O Windows pede o Sim de administrador quando o instalador precisa.</summary>
+    // Fila de programas ----------------------------------------------------------------------
+    private static readonly List<(ProgramUpdate Program, bool Terms)> _programs = []; private static readonly List<string> _programRound = [];
+    public static bool ProgramsRunning { get; private set; }
+    public static bool Queued(string id) => _programs.Exists(x => x.Program.Id == id);
+    /// <summary>Desta leva: quantos são, quantos terminaram e quantos deram certo.</summary>
+    public static (int Total, int Over, int Good) ProgramRound => (_programRound.Count, _programRound.Count(k => !Queued(k) && Over(k)), _programRound.Count(k => State.TryGetValue(k, out var s) && s.Ink == "Acc"));
+
+    /// <summary>Põe na fila e começa. Um por vez, porque o Windows só aceita um instalador por vez.</summary>
     /// <param name="terms">A pessoa leu e aceitou os termos deste programa.</param>
-    public static async Task<bool> Install(ProgramUpdate p, bool terms = false)
+    public static void Enqueue(IEnumerable<ProgramUpdate> programs, bool terms = false)
     {
-        if (Installing is not null || _running || !Winget.ValidId(p.Id) || Winget.Refused(p.Id, p.Name) is not null) return false;
-        Installing = p.Id; Percent[p.Id] = null; State[p.Id] = ("Baixando e instalando. O Windows pode pedir o seu Sim", "Ink2"); Changed?.Invoke();
+        if (Rehearsal || _running || Looking || LookingDrivers || Installing is not null && !ProgramsRunning) return;
+        if (!ProgramsRunning) _programRound.Clear();
+        foreach (var p in programs)
+        {
+            if (Queued(p.Id) || Installing == p.Id || !Winget.ValidId(p.Id) || Winget.Refused(p.Id, p.Name) is not null || State.TryGetValue(p.Id, out var was) && was.Ink == "Acc") continue;
+            _programRound.Remove(p.Id); _programRound.Add(p.Id); _programs.Add((p, terms)); State[p.Id] = ("Na fila", "Ink2");
+        }
+        Changed?.Invoke(); if (!ProgramsRunning && _programs.Count > 0) _ = WorkPrograms();
+    }
+    /// <summary>Tira da fila. O que já está instalando termina: parar um instalador no meio pode estragar o programa.</summary>
+    public static void Unqueue(string? id = null)
+    {
+        foreach (var (p, _) in _programs.Where(x => id is null || x.Program.Id == id).ToArray()) { _programs.RemoveAll(x => x.Program.Id == p.Id); _programRound.Remove(p.Id); State.Remove(p.Id); }
+        Changed?.Invoke();
+    }
+    private static async Task WorkPrograms()
+    {
+        ProgramsRunning = true;
+        try { while (_programs.Count > 0) { var (p, terms) = _programs[0]; _programs.RemoveAt(0); await Install(p, terms); } }
+        finally { ProgramsRunning = false; Changed?.Invoke(); }
+    }
+
+    /// <summary>Atualiza um programa. O Windows pede o Sim de administrador quando o instalador precisa.</summary>
+    private static async Task Install(ProgramUpdate p, bool terms)
+    {
+        void Tell(string text, int? pct) { State[p.Id] = (text, "Ink2"); Percent[p.Id] = pct; Moved?.Invoke(); }
+        Installing = p.Id; Tell("Preparando", null); Changed?.Invoke();
         var (ok, text) = (false, "");
         try
         {
-            if (Machine.Sample) { await Task.Delay(1500); (ok, text) = (true, "Atualizado"); }
+            if (Machine.Sample) { for (var i = 0; i <= 100; i += 10) { Tell($"Baixando, {i} %", i); await Task.Delay(120); } Tell(Putting, null); await Task.Delay(900); (ok, text) = (true, "Atualizado"); }
             else
             {
                 string[] a = ["upgrade", "--id", p.Id, "--exact", "--source", "winget", "--version", p.Available, "--silent", "--disable-interactivity"];
                 if (p.Installed is null) a = [.. a, "--include-unknown"];
-                var (code, _) = await Run(terms ? [.. a, "--accept-package-agreements"] : a, 1800);
+                var last = -1; var ui = SynchronizationContext.Current;
+                // O winget conta os megabytes baixados. Da instalação ele não diz quanto falta, então a barra só mostra que está trabalhando
+                void Line(string l) { if (Winget.Downloaded(l) is { } n && n != last) { last = n; ui?.Post(_ => { if (Installing == p.Id) if (n < 100) Tell($"Baixando, {n} %", n); else Tell(Putting, null); }, null); } }
+                var (code, _) = await Run(terms ? [.. a, "--accept-package-agreements"] : a, 1800, Line);
                 (ok, text) = code == Winget.PackageTerms ? (false, Terms) : Winget.Outcome(code);
             }
         }
-        catch (System.ComponentModel.Win32Exception) { text = "O winget não está neste PC"; }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { text = "O winget não está neste PC"; }
         catch (TimeoutException) { text = "Passou de 30 minutos. A instalação pode continuar por conta própria"; }
         Installing = null; Percent.Remove(p.Id); State[p.Id] = (text, ok ? "Acc" : "Warn");
         if (!Machine.Sample) Save(Memory with { Done = [new(DateTime.Now, p.Id, p.Name, p.Installed, p.Available, ok, text), .. Memory.Done.Take(199)] });
         Changed?.Invoke();
-        return ok;
     }
+    private const string Putting = "Instalando. O Windows pode pedir o seu Sim";
     public const string Terms = "Este programa pede que você aceite os termos dele";
 
     public static void Ignore(string id, bool on) { Save(Memory with { Ignored = on ? [.. Memory.Ignored.Append(id).Distinct()] : [.. Memory.Ignored.Where(x => x != id)] }); Changed?.Invoke(); }
@@ -331,16 +375,27 @@ internal static class Updates
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
-    private static async Task<(int Code, string Text)> Run(string[] args, int seconds)
+    private static async Task<(int Code, string Text)> Run(string[] args, int seconds, Action<string>? line = null)
     {
         var s = new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\WindowsApps\winget.exe"))
             { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true, StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8 };
         foreach (var a in args) s.ArgumentList.Add(a);
         using var p = Process.Start(s) ?? throw new FileNotFoundException("winget");
         p.StandardInput.Close();
-        var o = p.StandardOutput.ReadToEndAsync(); var e = p.StandardError.ReadToEndAsync();
+        var o = line is null ? p.StandardOutput.ReadToEndAsync() : Follow(p.StandardOutput, line); var e = p.StandardError.ReadToEndAsync();
         await p.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(seconds));
         await e;
         return (p.ExitCode, await o);
+    }
+    /// <summary>O winget reescreve a mesma linha com \r para mostrar o andamento.</summary>
+    private static async Task<string> Follow(StreamReader r, Action<string> line)
+    {
+        var (all, now, buf) = (new StringBuilder(), new StringBuilder(), new char[512]);
+        while (await r.ReadAsync(buf.AsMemory()).ConfigureAwait(false) is > 0 and var n)
+        {
+            if (all.Length < 1 << 20) all.Append(buf, 0, n);
+            for (var i = 0; i < n; i++) if (buf[i] is '\r' or '\n') { line(now.ToString()); now.Clear(); } else if (now.Length < 4096) now.Append(buf[i]);
+        }
+        return all.ToString();
     }
 }

@@ -60,6 +60,7 @@
 1 min	1 min
 1 peça está com problema no driver	1 part has a driver problem
 1 problema registrado	1 problem recorded
+1 programa instalado	1 program installed
 1 programa tem versão nova	1 program has a new version
 1 ventoinha	1 fan
 1. Você manda procurar	1. You start the check
@@ -184,6 +185,7 @@ A ventoinha não voltou a girar	The fan did not spin again
 A ventoinha parou a {0} %, e ela não pode parar	The fan stopped at {0}%, and it is not allowed to stop
 A versão anterior está inteira em {0}	The previous version is intact in {0}
 A versão anterior foi salva. As mudanças recentes continuam no rascunho.	The previous version was saved. Recent changes are still in the draft.
+A versão de cada um e atualizar	Each one's version, and updating
 A versão instalada já é mais nova	The installed version is already newer
 A versão {0} de {1} será apagada. Não dá para desfazer.	Version {0} of {1} will be deleted. This cannot be undone.
 A versão {0} está disponível. Se algo der errado, a de agora volta sozinha.	Version {0} is available. If something goes wrong, the current one comes back on its own.
@@ -275,6 +277,7 @@ Além delas, fica uma por mês, dos últimos 6 meses	Besides those, one per mont
 Amarelo	Yellow
 Ampliar	Zoom in
 Andamento dos drivers	Driver progress
+Andamento dos programas	Program progress
 Anel de cores	Color ring
 Ano anterior	Previous year
 Anotação	Note
@@ -368,10 +371,14 @@ Atualizado. Reinicie o PC para terminar	Updated. Restart the PC to finish
 Atualizados agora	Updated just now
 Atualizando o driver	Updating the driver
 Atualizando o inventário…	Refreshing the inventory…
+Atualizando o programa	Updating the program
 Atualizando para a {0}	Updating to {0}
 Atualizando {0} de {1} drivers	Updating driver {0} of {1}
+Atualizando {0} de {1} programas	Updating {0} of {1} programs
 Atualizando…	Refreshing…
 Atualizar	Update
+Atualizar 1 programa?	Update 1 program?
+Atualizar agora	Update now
 Atualizar drivers	Update drivers
 Atualizar inventário	Refresh inventory
 Atualizar o Lastro	Update Lastro
@@ -379,7 +386,9 @@ Atualizar o Lastro para {0}. A sua versão é a {1}	Update Lastro to {0}. Your v
 Atualizar programas	Update programs
 Atualizar todos	Update all
 Atualizar todos os drivers que têm versão nova	Update every driver that has a new version
+Atualizar todos os programas que têm versão nova	Update every program that has a new version
 Atualizar {0}	Update {0}
+Atualizar {0} programas, um depois do outro?	Update {0} programs, one after another?
 Atualização cumulativa de exemplo	Example cumulative update
 Atualização instalada	Update installed
 Atualize o inventário ou remova as associações indisponíveis.	Refresh the inventory or remove the unavailable pairings.
@@ -462,6 +471,7 @@ Busca	Search
 Buscar	Search
 Buscar aplicativo	Search for an app
 Buscar domínio ou aplicativo	Search for a domain or app
+Buscar programa	Search programs
 Buscar sensor	Search for a sensor
 Buscar uma tela ou ajuste (Ctrl+K)	Search for a screen or setting (Ctrl+K)
 CPU, média	CPU, average
@@ -794,6 +804,8 @@ Discos SATA	SATA drives
 Discos saudáveis.	Drives are healthy.
 Dispensar	Dismiss
 Display	
+DisplayIcon	
+DisplayName	
 DisplayVersion	
 DisplayedTime	
 Disponível	Available
@@ -926,7 +938,9 @@ Esconder as ocultas	Hide the hidden ones
 Esconder até o Lastro abrir de novo	Hide until Lastro opens again
 Esconder de gravações	Hide from recordings
 Esconder ocultos ({0})	Hide hidden ({0})
+Esconder os componentes	Hide components
 Escreva com as suas palavras: barulho, disco cheio, conta de luz	Use your own words: noise, full drive, electricity bill
+Escritório Exemplo	Example Office
 Escuro	Dark
 Espaço	Space
 Espaço e saúde	Space and health
@@ -980,6 +994,7 @@ Estimativa provisória: só {0} dias ligados medidos até agora, com {1} sensore
 Está a {0}, há 1 minuto em {1} ou mais.	It is at {0}, and has been at {1} or more for 1 minute.
 Está bom assim. Se quiser mudar, escolha um modo abaixo.	It is fine like this. If you want to change it, choose a mode below.
 Está parado. O Lastro não acorda o disco só para olhar	It is asleep. Lastro does not wake the drive just to look
+Estúdio Exemplo	Example Studio
 Etapa opcional. Faça a medição com o PC em repouso. O gravador guarda o resultado quando a coleta termina com sucesso.	Optional step. Measure with the PC idle. The recorder stores the result when the collection finishes successfully.
 Etapa {0} de {1} · {2}	Step {0} of {1} · {2}
 EventID={0}	
@@ -989,9 +1004,12 @@ Evita que o alerta abra e feche sem parar	Keeps the alert from opening and closi
 Excluir	Delete
 Excluir perfil	Delete profile
 Exclusiva	Exclusive
+Exemplo Livre	Example Open Source
 Exemplo do que mudou nesta versão	Example of what changed in this version
 Exemplo.Editor	
+Exemplo.Musica	
 Exemplo.Navegador	
+Exemplo.Planilhas	
 Exemplo.Zip	
 Exportar	Export
 ExpressVPN.SystemService.exe	
@@ -1067,6 +1085,7 @@ Fontes	Sources
 Fora da barra de tarefas	Removed from the taskbar
 Fora da faixa que a placa aceita	Outside the range the card accepts
 Fora do PC	Not in the PC
+Fora do catálogo	Not in the catalog
 Fora do histórico de destinos	Left out of the destination history
 Fora do histórico: {0}.	Left out of the history: {0}.
 Fora do limite da peça ou controle desconhecido	Outside the part's limit or unknown control
@@ -1080,6 +1099,7 @@ Frente, no meio	Front, middle
 Funcionando	Working
 Funcionar em segundo plano	Run in the background
 Funcionou no seu PC?	Did it work on your PC?
+Fundação Exemplo	Example Foundation
 Fundo	Background
 Fundo do Início	Home background
 Fundo do overlay	Overlay background
@@ -1202,6 +1222,7 @@ Idioma	Language
 Idle	
 IdleFanSpeed	
 IdleTemperature	
+Ignorado	Ignored
 Ignorar	Ignore
 IgnoreHysteresisAtLimits	
 Igual	Same
@@ -1210,6 +1231,7 @@ Importado	Imported
 Importar	Import
 Importar de um arquivo…	Import from a file…
 Impressora	Printer
+Impressora Exemplo	Example Printer
 Inclui sensores que estão fora do PC	Includes sensors that are not in this PC
 Indicador de benchmark	Benchmark indicator
 Indisponível	Unavailable
@@ -1225,9 +1247,11 @@ Ink2
 Instabilidade medida	Measured instability
 Instalada	Installed
 Instalado	Installed
+Instalados por último	Installed most recently
 Instalando	Installing
 Instalando o driver PawnIO, do endereço oficial dele	Installing the PawnIO driver, from its official address
 Instalando. A tela pode piscar por alguns minutos	Installing. The screen may blink for a few minutes
+Instalando. O Windows pode pedir o seu Sim	Installing. Windows may ask for your Yes
 Instalar	Install
 Instalar 1 driver?	Install 1 driver?
 Instalar agora	Install now
@@ -1237,6 +1261,7 @@ Instalar o driver {0} da NVIDIA?	Install NVIDIA driver {0}?
 Instalar {0} drivers, um depois do outro?	Install {0} drivers, one after the other?
 Instalar {0}?	Install {0}?
 Instalar-Lastro-{0}.exe	
+InstallDate	
 Instruções	Instructions
 Inteiro de histograma inválido.	Invalid histogram integer.
 Intel	
@@ -1259,7 +1284,9 @@ Janela medida de {0}.	Measured window of {0}.
 Janelas do Windows	Windows windows
 Jogado	Played
 Jogo	Game
+Jogo de Corrida	Racing Game
 Jogos	Games
+Jogos Exemplo	Example Games
 Jogos em tela cheia exclusiva	Games in exclusive full screen
 Jogos na frente	Games in front
 Juntando leituras para a média	Gathering readings for the average
@@ -1529,6 +1556,15 @@ Meu uso	My usage
 Meus jogos	My games
 Micro-Star	
 Microsoft	
+Microsoft .NET	
+Microsoft ASP.NET	
+Microsoft Corporation	
+Microsoft Edge WebView2	
+Microsoft Store	
+Microsoft Update Health	
+Microsoft Visual C++	
+Microsoft Visual C++ 2015-2022 (x64)	
+Microsoft Windows Desktop Runtime	
 Microsoft-Windows-Kernel-General	
 Microsoft-Windows-Kernel-Power	
 Microsoft-Windows-UserPnp	
@@ -1568,6 +1604,8 @@ Mostrar	Show
 Mostrar de novo o programa ignorado	Show the ignored program again
 Mostrar de novo os {0} ignorados	Show the {0} ignored ones again
 Mostrar junto, embaixo	Show together, below
+Mostrar mais 1 componente	Show 1 more component
+Mostrar mais {0} componentes	Show {0} more components
 Mostrar menos	Show less
 Mostrar na barra de tarefas	Show on the taskbar
 Mostrar o período anterior junto	Show the previous period alongside
@@ -1687,8 +1725,10 @@ Nenhum par personalizado escolhido. Os pares já informados pelos componentes co
 Nenhum pente de memória com sensor respondeu	No memory module with a sensor responded
 Nenhum perfil guardado. Crie um novo ou importe de outro programa	No saved profiles. Create one or import from another program
 Nenhum problema registrado	No problems recorded
+Nenhum programa com esse nome.	No program with that name.
 Nenhum programa com leitura neste período.	No program with readings in this period.
 Nenhum programa ficou 1 minuto na frente neste período.	No program was in front for 1 minute in this period.
+Nenhum programa foi atualizado	No program was updated
 Nenhum programa para atualizar	No programs to update
 Nenhum sensor com "{0}".	No sensor with "{0}".
 Nenhum sensor respondeu	No sensor responded
@@ -1736,6 +1776,7 @@ Nomes dados por você	Names you gave
 Normal	
 Nos 30 dias antes	In the 30 days before
 Not Specified	
+Notas Rápidas	Quick Notes
 Notebook	Laptop
 Notebook N-14	Laptop N-14
 Notebook: as ventoinhas ficam com o fabricante.	Laptop: the fans stay with the manufacturer.
@@ -1755,10 +1796,12 @@ Não atribuído: {0} vistos sem saber de qual programa	Unassigned: {0} seen with
 Não atualizou	Not updated
 Não atualizou. Código {0}	Did not update. Code {0}
 Não avisar	Do not alert
+Não avisar mais sobre {0}	Stop telling me about {0}
 Não deu certo	That did not work
 Não deu para baixar. Nada mudou	Could not download. Nothing changed
 Não deu para baixar. Nada mudou. Código {0}	Could not download. Nothing changed. Code {0}
 Não deu para começar. Nada mudou	Could not start. Nothing changed
+Não deu para conferir	Could not check
 Não deu para desfazer tudo: {0}	Could not undo everything: {0}
 Não deu para entender a resposta do winget	Could not understand winget's reply
 Não deu para gravar a preferência no seu perfil	Could not save the preference in your profile
@@ -1865,6 +1908,7 @@ O Windows não deixou abrir a instalação. Nada mudou.	Windows did not allow th
 O Windows não deixou abrir o medidor de quadros	Windows did not allow the frame meter to open
 O Windows não deixou o roteiro de instalação rodar (código {0}). Em PC de empresa ou escola, a política pode impedir.	Windows did not let the installation script run (code {0}). On a work or school PC, policy may block it.
 O Windows não disse como terminou. Procure de novo para conferir	Windows did not say how it ended. Search again to check
+O Windows não informou nenhum programa.	Windows did not report any program.
 O Windows não informou o clock da CPU	Windows did not report the CPU clock
 O Windows não registrou a causa	Windows did not record the cause
 O Windows não respondeu	Windows did not respond
@@ -1998,6 +2042,7 @@ O programa está aberto, ou outra instalação está em andamento. Feche e tente
 O programa fechou sozinho. O módulo diz onde o erro aconteceu: se é um arquivo do próprio programa, o problema costuma ser dele; se é do Windows ou de um driver (nvwgf2umx, igd, amdxx), vale olhar o driver.	The program closed on its own. The module says where the error happened: if it is a file from the program itself, the problem is usually there; if it is from Windows or a driver (nvwgf2umx, igd, amdxx), the driver is worth a look.
 O programa ficou sem responder e foi fechado. Às vezes é o próprio programa; às vezes é um disco lento ou a memória cheia naquele momento.	The program stopped responding and was closed. Sometimes it is the program itself; sometimes it is a slow drive or full memory at that moment.
 O programa não está mais nesta pasta. Se ele se atualizou, bloqueie de novo	The program is no longer in this folder. If it updated itself, block it again
+O programa não foi atualizado	The program was not updated
 O próprio PC cuida delas	The PC itself takes care of them
 O próprio PC está cuidando das ventoinhas	The PC itself is taking care of the fans
 O próprio disco avisa que pode falhar. Copie os seus arquivos agora	The drive itself warns that it may fail. Copy your files now
@@ -2008,6 +2053,7 @@ O que decide a velocidade de {0}	What decides the speed of {0}
 O que entrou e saiu	What came in and went out
 O que esteve na frente	What was in front
 O que está deixando o PC lento	What is slowing the PC down
+O que está fora do catálogo do winget se atualiza pelo próprio programa ou pelo site de quem fez. Os da Microsoft Store se atualizam por ela.	Programs that are not in the winget catalog update on their own or from their maker's website. Microsoft Store apps update through the Store.
 O que está protegido não cabe. O menor limite possível agora é {0} MB.	What is protected does not fit. The smallest possible limit now is {0} MB.
 O que fazer quando encher	What to do when it fills up
 O que havia antes voltou a rodar.	The previous version is running again.
@@ -2057,6 +2103,7 @@ O winget não encontrou uma atualização que sirva neste PC	winget did not find
 O winget não está neste PC	winget is not on this PC
 O winget não está neste PC. Ele vem no Instalador de Aplicativo, da Microsoft Store	winget is not on this PC. It comes with App Installer, from the Microsoft Store
 O winget não respondeu. Código {0}	winget did not respond. Code {0}
+O winget vê uma versão nova, mas não oferece para este PC	winget sees a new version but does not offer it for this PC
 O {0} abriu	{0} opened
 O {0} cuida delas	{0} takes care of them
 O {0} está aberto	{0} is open
@@ -2091,6 +2138,7 @@ Opções avançadas	Advanced options
 Opções avançadas: {0}	Advanced options: {0}
 Opções de {0}	Options for {0}
 Opções do perfil	Profile options
+Ordem	Order
 Ordenar por	Sort by
 Organizar	Arrange
 Organizar os sensores de temperatura	Arrange the temperature sensors
@@ -2159,16 +2207,19 @@ Paradas	Stopped
 Parado.	Stopped.
 Parando o Lastro. As ventoinhas voltam para a placa	Stopping Lastro. The fans go back to the motherboard
 Parar de guardar	Stop storing
+Parar depois deste	Stop after this one
 Pareamento	Pairing
 Pareamento concluído	Pairing completed
 Parecem jogos	These look like games
 ParentID	
+ParentKeyName	
 Parte	Share
 Parte da CPU usada	Share of CPU used
 Parte da janela que precisa ter leitura para a média valer	Share of the window that must have readings for the average to count
 Parte da tela	Part of the screen
 Parte do trabalho do processador	Share of the processor's work
 Parte dos apps	Share of apps
+Partes que outros programas instalam, como o Visual C++ e o .NET	Parts that other programs install, such as Visual C++ and .NET
 Partida depois de um desligamento inesperado	Start after an unexpected shutdown
 Partidas	Sessions
 Partidas e desempenho	Sessions and performance
@@ -2200,7 +2251,9 @@ Pedido de reinício	Restart requested
 Pedido desconhecido	Unknown request
 Pedido feito. As ventoinhas estão voltando ao automático do PC.	Request sent. The fans are going back to the PC's automatic control.
 Pedido {0}: {1}	Request {0}: {1}
+Pela Microsoft Store	Through the Microsoft Store
 Pelo Firewall do Windows	With Windows Firewall
+Pelo botão no topo do Lastro	With the button at the top of Lastro
 Pelo compositor do Windows	Through the Windows compositor
 Pelo compositor, com cópia	Through the compositor, with a copy
 Pelo sensor da placa-mãe	From the motherboard sensor
@@ -2277,11 +2330,13 @@ Placa-mãe {0} {1} fora da lista conferida. As ventoinhas dela não são lidas n
 Placa-mãe, qualquer sensor	Motherboard, any sensor
 Placa-mãe: {0}	Motherboard: {0}
 Planetas da placa	Board planets
+Planilhas Exemplo	Example Sheets
 Plano de energia	Power plan
 Plano {0}	{0} plan
 Plot	
 Pode desligar	Can be turned off
 Pode parar	Can stop
+Pode usar o PC e trocar de tela, mas não feche o Lastro nem desligue agora.	You can use the PC and switch screens, but do not close Lastro or shut down now.
 Poder cuidar das ventoinhas	Be able to take care of the fans
 Points	
 Ponto apagado	Point deleted
@@ -2307,6 +2362,7 @@ Por cento de todos os núcleos	Percent of all cores
 Por enquanto o Lastro só mostra os números. {0}.	For now Lastro only shows the numbers. {0}.
 Por enquanto, só leitura.	Read-only for now.
 Por exemplo: driver novo, DLSS ligado	For example: new driver, DLSS on
+Por nome	By name
 Por ser uma janela por cima do jogo, ele pode tirar o jogo do modo de tela direta em placas sem camadas de hardware. A linha "Como chega à tela" mostra se isso aconteceu.	Because it is a window over the game, it may take the game out of direct display mode on cards without hardware layers. The "How it reaches the screen" line shows whether that happened.
 Por {0}	By {0}
 Por {0} o ícone da bandeja esteve fechado, e não dá para saber se havia alguém usando.	For {0} the tray icon was closed, so there is no way to know whether someone was using the PC.
@@ -2390,20 +2446,25 @@ Procurar usa a internet. Nada é instalado sem você clicar.	Checking uses the i
 Procurar versão nova sozinho	Look for a new version automatically
 Procurar versões novas	Look for new versions
 Procurar versões novas no Windows Update e na NVIDIA	Look for new versions on Windows Update and NVIDIA
+Procurar versões novas no catálogo do winget	Look for new versions in the winget catalog
 Procure de novo antes de instalar	Search again before installing
 Procurei às {0} no Windows Update{1}. Os fabricantes podem ter versões que não estão lá.	Checked at {0} on Windows Update{1}. Manufacturers may have versions that are not there.
 Procurei às {0} no catálogo oficial do winget, da Microsoft. Programas de fora dele não aparecem.{1}	Checked at {0} in winget's official catalog, from Microsoft. Programs outside it do not appear.{1}
+Procurei às {0} no catálogo oficial do winget, da Microsoft.{1}	Checked at {0} in Microsoft's official winget catalog.{1}
 Procurou em {0}	Checked on {0}
 Progman	
 Programa	Program
 Programa aberto agora	Program open now
+Programa atualizado	Program updated
 Programas	Programs
 Programas abertos enquanto o ícone da bandeja estava fechado, ou que ele não conseguiu nomear.	Programs opened while the tray icon was closed, or that it could not name.
+Programas instalados	Installed programs
 Programas que mais exigem	Most demanding programs
 Programas que prometem atualizar todos os drivers ficam de fora	Programs that promise to update every driver are left out
 Programas sem internet	Programs without internet
 Pronto	Done
 Pronto, voltar ao desenho	Done, back to the design
+Pronto.	Done.
 Pronto. A placa aceitou o teto de {0} MHz.	Done. The card accepted the {0} MHz cap.
 Pronto. A placa confirmou {0} W.	Done. The card confirmed {0} W.
 Pronto. A placa confirmou. Vale até o PC desligar.	Done. The board confirmed it. It lasts until the PC turns off.
@@ -2422,6 +2483,7 @@ Proteção	Protection
 ProtonVPN.WireGuardService.exe	
 Provável	Likely
 Prévia, ainda não aplicada	Preview, not applied yet
+Publisher	
 Pulsa, trocando de cor	Pulses, changing color
 Pulso de cor	Color pulse
 Pôr do sol neon	Neon sunset
@@ -2442,6 +2504,7 @@ Quando o {0} fechar, as ventoinhas já voltam ao automático do PC.	When {0} clo
 Quando passa 1 minuto nesta temperatura ou acima. No máximo um aviso a cada 30 minutos	After 1 minute at this temperature or above. At most one alert every 30 minutes
 Quando você usou o PC	When you used the PC
 Quanto cada programa baixa e envia. Lê o tamanho do tráfego e o processo, nunca o conteúdo. Nenhum endereço é guardado	How much each program downloads and uploads. It reads the traffic size and the process, never the content. No address is stored
+Quanto cada um usou	How much each one used
 Quanto guardar	How much to keep
 Quanto maior, mais devagar reage	The larger it is, the slower it reacts
 Quanto mais forte a cor, maior a parte da hora com alguém usando. Contorno vazio é hora sem registro.	The stronger the color, the larger the part of the hour with someone using it. An empty outline is an hour with no record.
@@ -2560,6 +2623,7 @@ Salvar anotação	Save note
 Salvar as curvas do gráfico em CSV	Save the chart curves as CSV
 Salvar em CSV	Save as CSV
 Salve o que estiver fazendo. A tela, o som ou a internet podem piscar, e pode ser preciso reiniciar. O Windows vai pedir o seu Sim. {0} Ao instalar, você aceita os termos do fabricante.	Save what you are doing. The screen, sound or internet may blink, and a restart may be needed. Windows will ask for your Yes. {0} By installing, you accept the manufacturer's terms.
+Salve o seu trabalho e feche esses programas antes. O Windows pode pedir o seu Sim em alguns. O winget não volta sozinho para a versão anterior.	Save your work and close these programs first. Windows may ask for your Yes for some of them. winget does not go back to the previous version by itself.
 Salvo	Saved
 Salvo como rascunho, com pendências	Saved as a draft, with things to fix
 Salvo em {0}	Saved to {0}
@@ -2670,6 +2734,7 @@ Sessões	Sessions
 Setas esquerda e direita mudam a hora. Setas para cima e para baixo mudam o dia.	Left and right arrows change the hour. Up and down arrows change the day.
 Setas movem o ponto. Ctrl dá precisão. Shift fixa um eixo ao arrastar. Page Up e Page Down trocam de ponto. 	Arrows move the point. Ctrl gives precision. Shift locks an axis while dragging. Page Up and Page Down switch points. 
 Seus dados ficam neste PC. O Lastro não tem conta e não envia o que mede. Ao abrir e de hora em hora ele pergunta à página dele no GitHub se saiu versão nova, e você pode desligar isso ao lado. Fora isso, só usa a internet quando você clica para procurar ou instalar atualizações: pergunta à Microsoft pelos programas e drivers, e à NVIDIA pelo modelo da placa.	Your data stays on this PC. Lastro has no account and does not send what it measures. When it opens and once an hour, it asks its GitHub page whether there is a new version, and you can turn that off beside this text. Other than that, it only uses the internet when you click to look for or install updates: it asks Microsoft about programs and drivers, and NVIDIA about the card model.
+Shell.Application	
 Shell_TrayWnd	
 Silenciado	Muted
 Silenciado por 1 hora	Muted for 1 hour
@@ -2707,6 +2772,8 @@ Suspenso por {0}	Suspended for {0}
 Suspensão	Sleep
 Switch	
 System	
+System.AppUserModel.PackageFullName	
+SystemComponent	
 SystemTime	
 SystemUsesLightTheme	
 São leituras do sensor da placa-mãe, atualizadas a cada 10 segundos. Servem para acompanhar mudanças, não para medir com precisão. O Lastro só lê, nunca altera tensão.	These are readings from the motherboard sensor, updated every 10 seconds. They are good for following changes, not for precise measurement. Lastro only reads voltages and never changes them.
@@ -2797,6 +2864,7 @@ Tempos inválidos no bloco térmico.	Invalid times in the thermal block.
 Tensão, segundo a BIOS	Voltage (BIOS)
 Tensões da placa-mãe	Motherboard voltages
 Tentar de novo	Try again
+Terminar o programa de agora e não atualizar os outros	Finish the current program and leave the others
 Testar	Test
 Testar e medir	Test and measure
 Testar uma velocidade	Test a speed
@@ -2815,8 +2883,11 @@ Tirando os programas, o serviço e a tarefa	Removing the programs, the service a
 Tirar a fonte {0}	Remove source {0}
 Tirar da bandeja	Remove from tray
 Tirar da barra de tarefas	Remove from the taskbar
+Tirar da fila	Remove from line
+Tirar da fila: {0}	Remove from line: {0}
 Tirar do gráfico	Remove from chart
 Tirar dos favoritos	Remove from favorites
+Tocador de Música	Music Player
 Toda mudança vale na hora. Não precisa salvar.	Every change applies right away. There is no need to save.
 Toda semana	Every week
 Todas as luzes desligadas	All lights off
@@ -2860,6 +2931,7 @@ Tudo o que o Windows registrou	Everything Windows recorded
 Tudo pronto	All set
 Térmica	Thermal
 Térmica, volta perdida: {0}	Thermal, lost cycle: {0}
+Têm versão nova	New version available
 Um aviso por dia para cada disco	One alert a day for each drive
 Um disco de fogo gira na frente e puxa as estrelas de trás	A disc of fire spins in front and pulls in the stars from behind
 Um disco estiver enchendo	A drive is filling up
@@ -3007,6 +3079,7 @@ Ver no fabricante	See at the manufacturer
 Ver nos gráficos	See in the charts
 Ver o que foi	See what it was
 Ver o que mudou	See what changed
+Ver programas instalados	See installed programs
 Ver programas para atualizar	See programs to update
 Ver temperaturas	See temperatures
 Ver tudo	See all
@@ -3015,6 +3088,7 @@ Verde	Green
 Vermelho	Red
 Version	
 Versão	Version
+Versão desconhecida	Unknown version
 Versão do Lastro	Lastro version
 Versão do Windows	Windows version
 Versão do arquivo	File version
@@ -3046,6 +3120,8 @@ Volta da suspensão	Woke from sleep
 Volta perdida: {0}	Lost cycle: {0}
 Voltar	Back
 Voltar a acompanhar. Nada foi perdido	Go back to live. Nothing was lost
+Voltar a avisar	Tell me again
+Voltar a avisar sobre {0}	Tell me again about {0}
 Voltar a gravar	Resume recording
 Voltar a mostrar o tráfego todo da placa	Show all adapter traffic again
 Voltar a registrar	Record again
@@ -3059,6 +3135,7 @@ Voltar para todas as ventoinhas	Back to all fans
 Voltar à tela simples (Esc)	Back to the simple view (Esc)
 Voltar às luzes de antes do Lastro	Go back to the lights from before Lastro
 Volte ao pareamento para escolher um medidor.	Go back to pairing to choose a tachometer.
+Vulkan Run Time	
 Várias temperaturas só respondem assim. Uma parte pequena e separada faz isso.	Several temperatures only respond this way. A small, separate part does it.
 Vêm com o Lastro: módulos do PawnIO (LGPL 2.1), PresentMon da Intel (MIT) e SQLite (domínio público), com Microsoft.Data.Sqlite (MIT) e SQLitePCLRaw (Apache 2.0). As licenças ficam em C:\Program Files\Lastro\licencas.	Included with Lastro: PawnIO modules (LGPL 2.1), Intel's PresentMon (MIT) and SQLite (public domain), with Microsoft.Data.Sqlite (MIT) and SQLitePCLRaw (Apache 2.0). The licenses are in C:\Program Files\Lastro\licencas.
 Vídeo	Graphics
@@ -3074,6 +3151,8 @@ Windows
 Windows 11	
 Windows Defender	
 Windows Error Reporting	
+Windows SDK	
+Windows Software Development Kit	
 Windows e serviços	Windows and services
 Windows {0} {1}, compilação {2}.{3}	Windows {0} {1}, build {2}.{3}
 Windows.Devices.Bluetooth.Advertisement.BluetoothLEAdvertisementWatcher	
@@ -3107,6 +3186,7 @@ arraste
 arraste {0}	drag {0}
 atenção	attention
 atualizar lastro versao sobre	update lastro version about
+atualizar programa programas instalado instalados versao nova update winget lista	update upgrade program programs installed app apps new version winget list software
 atualizar programa versao nova update	update program new version upgrade
 até 2.600 MHz, memória 10.500 MHz	up to 2,600 MHz, memory 10,500 MHz
 até agora	so far
@@ -3333,6 +3413,7 @@ yyyy-MM-dd HH:mm:ss
 {0} de {1} drivers atualizados	{0} of {1} drivers updated
 {0} de {1} em uso{2}	{0} of {1} in use{2}
 {0} de {1} peças do arquivo não existem neste PC.	{0} of {1} parts in the file do not exist in this PC.
+{0} de {1} programas atualizados	{0} of {1} programs updated
 {0} de {1} · {2}	{0} of {1} · {2}
 {0} deixa de aparecer com nome a partir de agora.\n\nApagar também o histórico dele? O que for apagado não volta.	{0} will no longer appear by name from now on.\n\nDelete its history too? What is deleted cannot be recovered.
 {0} deixa de entrar no histórico de destinos, e o que já havia dele é apagado. Volta em Configurações, Gravação.	{0} stops being added to the destination history, and what was already there is deleted. Bring it back in Settings, Recording.
@@ -3390,6 +3471,8 @@ yyyy-MM-dd HH:mm:ss
 {0} precisa de atenção	{0} needs attention
 {0} problemas registrados	{0} problems recorded
 {0} processadores lógicos	{0} logical processors
+{0} programas atualizados	{0} programs updated
+{0} programas instalados	{0} programs installed
 {0} programas têm versão nova	{0} programs have a new version
 {0} programas usaram a internet pela primeira vez: {1}{2}.	{0} programs used the internet for the first time: {1}{2}.
 {0} px	
@@ -3464,6 +3547,7 @@ yyyy-MM-dd HH:mm:ss
 {0}º número	Number {0}
 {0}º número do Resumo	Number {0} of the Summary
 Âmbar	Amber
+É a mais nova	It is the newest
 É jogo	It is a game
 Ícone	Icon
 Ícone da bandeja	Tray icon

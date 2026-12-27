@@ -199,4 +199,11 @@ internal static class Samples
     ];
     public static readonly OfferedDriver[] Offers = [new("exemplo", "Realtek - Net - 11.30", "Realtek", "Rede Exemplo 2.5 GbE", new(2026, 10, 2), @"PCI\EXEMPLO"), new("exemplo-2", "Realtek - MEDIA - 6.0.9900.1", "Realtek", "Som Exemplo", new(2026, 9, 18), ""), new("exemplo-3", "AMD - System - 1.2.0.130", "AMD", "Controlador do chipset", new(2026, 8, 21), "")];
     public static readonly ProgramUpdate[] Programs = [new("Editor de Exemplo", "Exemplo.Editor", "4.1.0", "4.2.1"), new("Navegador Exemplo", "Exemplo.Navegador", "140.0", "142.0"), new("Compactador Exemplo", "Exemplo.Zip", "24.8", "25.1")];
+    public static readonly List<InstalledProgram> Have =
+    [
+        new("Editor de Exemplo", "Estúdio Exemplo", "4.1.0", new(2026, 8, 3), false, null), new("Navegador Exemplo", "Fundação Exemplo", "140.0", new(2026, 10, 19), false, null), new("Compactador Exemplo", "Exemplo Livre", "24.8", new(2025, 12, 2), false, null),
+        new("Tocador de Música", "Estúdio Exemplo", "3.6", new(2026, 5, 11), false, null), new("Planilhas Exemplo", "Escritório Exemplo", "26.2", new(2026, 11, 28), false, null), new("Jogo de Corrida", "Jogos Exemplo", "1.14", new(2026, 12, 6), false, null),
+        new("Notas Rápidas", "Microsoft Store", "11.2.0.0", null, true, null), new("Impressora Exemplo", "Marca Exemplo", "7.0.3", new(2024, 9, 15), false, null), new("Microsoft Visual C++ 2015-2022 (x64)", "Microsoft Corporation", "14.40", new(2025, 12, 2), false, null),
+    ];
+    public static readonly CatalogProgram[] Catalog = [new("Tocador de Música", "Exemplo.Musica", "3.6", null), new("Planilhas Exemplo", "Exemplo.Planilhas", "26.2", null)];
 }

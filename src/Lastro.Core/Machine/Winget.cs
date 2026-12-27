@@ -13,25 +13,50 @@ public static partial class Winget
     /// <returns>Nulo quando a saída não tem o formato esperado. Lista vazia só com a tabela ou o código certos.</returns>
     public static UpdateList? Read(string text)
     {
-        var lines = text.Split('\n').Select(l => l.TrimEnd('\r') is var x && x.LastIndexOf('\r') is >= 0 and var i ? x[(i + 1)..] : x).ToArray();
-        var items = new List<ProgramUpdate>(); var unread = 0; var found = false;
+        var items = new List<ProgramUpdate>(); var unread = 0;
+        // Com uma fonte só, o winget tira a última coluna
+        if (!Table(text, 4, 5, c =>
+        {
+            if (c is null || !Id().IsMatch(c[1]) || c[3].Length == 0 || c[3].Contains('…') || c.Length == 5 && c[4] != "winget") unread++;
+            else items.Add(new(c[0].TrimEnd('…'), c[1], Known(c[2]), c[3]));
+        })) return null;
+        return new([.. items.DistinctBy(x => x.Id)], unread);
+    }
+
+    /// <summary>Lê "winget list" de uma fonte só: o que está instalado e o catálogo conhece. A coluna da versão nova só existe quando há alguma.</summary>
+    public static IReadOnlyList<CatalogProgram>? ReadCatalog(string text)
+    {
+        var items = new List<CatalogProgram>();
+        return Table(text, 3, 4, c => { if (c is not null && c[1].Length > 0 && !c[1].Contains('…')) items.Add(new(c[0].TrimEnd('…'), c[1], Known(c[2]), c.Length > 3 && c[3].Length > 0 ? c[3] : null)); }) ? items : null;
+    }
+    private static string? Known(string v) => v.Any(char.IsAsciiDigit) ? v : null;
+
+    /// <summary>Entrega cada linha em colunas. Nulo é a linha que não respeita as colunas do cabeçalho.</summary>
+    private static bool Table(string text, int least, int most, Action<string[]?> row)
+    {
+        var lines = text.Split('\n').Select(l => l.TrimEnd('\r') is var x && x.LastIndexOf('\r') is >= 0 and var i ? x[(i + 1)..] : x).ToArray(); var found = false;
         for (var i = 1; i < lines.Length; i++)
         {
             if (!Dashes().IsMatch(lines[i].Trim())) continue;
-            var at = Word().Matches(lines[i - 1]).Select(m => m.Index).ToArray();
-            if (at.Length is not (4 or 5)) continue; // com uma fonte só, o winget tira a última coluna
-            var last = at.Length - 1;
-            found = true;
-            for (i++; i < lines.Length && lines[i].Length > at[last]; i++)
+            var at = Word().Matches(lines[i - 1]).Select(m => m.Index).ToArray(); if (at.Length < least || at.Length > most) continue;
+            // Na lista de atualizações, linha curta é a frase do fim. Na de instalados, a última coluna pode estar vazia
+            var (last, need) = (at.Length - 1, least == 3 ? at[2] : at[^1]); found = true;
+            for (i++; i < lines.Length && lines[i].Length > need; i++)
             {
                 var l = lines[i];
-                if (Enumerable.Range(1, last).Any(k => l[at[k] - 1] != ' ')) { unread++; continue; }
-                string C(int k) => l[at[k]..(k < last ? at[k + 1] : l.Length)].Trim();
-                if (!Id().IsMatch(C(1)) || C(3).Length == 0 || C(3).Contains('…') || last == 4 && C(4) != "winget") { unread++; continue; }
-                items.Add(new(C(0).TrimEnd('…'), C(1), C(2).Any(char.IsAsciiDigit) ? C(2) : null, C(3)));
+                row(Enumerable.Range(1, last).Any(k => l.Length > at[k] && l[at[k] - 1] != ' ') ? null : [.. Enumerable.Range(0, last + 1).Select(k => l.Length <= at[k] ? "" : l[at[k]..(k < last ? Math.Min(at[k + 1], l.Length) : l.Length)].Trim())]);
             }
         }
-        return found ? new([.. items.DistinctBy(x => x.Id)], unread) : null;
+        return found;
+    }
+
+    /// <summary>Quanto já baixou, de 0 a 100, numa linha como "███▒ 12.5 MB / 80.0 MB". Nulo quando a linha não diz isso.</summary>
+    public static int? Downloaded(string line)
+    {
+        if (Bytes().Match(line) is not { Success: true } m) return null;
+        static double N(string v, string u) => double.Parse(v.Replace(',', '.'), System.Globalization.CultureInfo.InvariantCulture) * (u switch { "KB" => 1024, "MB" => 1 << 20, "GB" => 1 << 30, _ => 1 });
+        var (have, all) = (N(m.Groups[1].Value, m.Groups[2].Value), N(m.Groups[3].Value, m.Groups[4].Value));
+        return all > 0 && have <= all ? (int)(have * 100 / all) : null;
     }
 
     public static bool ValidId(string id) => Id().IsMatch(id);
@@ -71,6 +96,7 @@ public static partial class Winget
     };
 
     [GeneratedRegex(@"^-{20,}$")] private static partial Regex Dashes();
+    [GeneratedRegex(@"(\d+(?:[.,]\d+)?) (B|KB|MB|GB) / +(\d+(?:[.,]\d+)?) (B|KB|MB|GB)")] private static partial Regex Bytes();
     [GeneratedRegex(@"\S+")] private static partial Regex Word();
     [GeneratedRegex(@"^[A-Za-z0-9][\w+\-]*(\.[\w+\-]+)+$")] private static partial Regex Id();
     [GeneratedRegex(@"firmware|uefi|\bbios\b", RegexOptions.IgnoreCase)] private static partial Regex Firmware();

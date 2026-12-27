@@ -17,14 +17,14 @@ internal sealed class MainWindow : Window
     /// <summary>Os assuntos. Cada um guarda as telas que respondem à mesma pergunta.</summary>
     private static readonly (string Name, string[] Pages)[] Sections =
     [
-        ("Painel", ["Visão geral"]), ("Refrigeração", ["Ventoinhas", "Temperaturas"]), ("Desempenho", ["Hardware", "Peças", "Energia", "Armazenamento"]), ("Luzes", ["Luzes"]), ("Rede", ["Rede", "Bloquear internet"]), ("Drivers", ["Drivers", "Atualizar programas", "Energia por programa"]),
+        ("Painel", ["Visão geral"]), ("Refrigeração", ["Ventoinhas", "Temperaturas"]), ("Desempenho", ["Hardware", "Peças", "Energia", "Armazenamento"]), ("Luzes", ["Luzes"]), ("Rede", ["Rede", "Bloquear internet"]), ("Drivers", ["Drivers"]), ("Programas", ["Programas instalados", "Energia por programa"]),
         ("Uso", ["Aplicativos", "Atividade", "Sessões", "Jogos"]), ("Histórico", ["Saúde do sistema", "Relatórios"]), ("Configurações", ["Configurações"]),
     ];
     private static readonly string[] Places = [.. Sections.SelectMany(s => s.Pages)];
     /// <summary>Menu do modo simples: uma tela por assunto, com nome que qualquer pessoa entende. As outras abrem pelos links e por Opções avançadas.</summary>
     private static readonly (string Name, string[] Pages)[] Short =
     [
-        ("Início", ["Visão geral"]), ("Ventoinhas", ["Ventoinhas"]), ("Temperaturas", ["Temperaturas"]), ("Peças", ["Peças"]), ("Luzes", ["Luzes"]), ("Drivers", ["Drivers"]), ("Internet", ["Rede", "Bloquear internet"]), ("Programas", ["Aplicativos", "Atualizar programas", "Energia por programa"]), ("Histórico", ["Relatórios"]), ("Configurações", ["Configurações"]),
+        ("Início", ["Visão geral"]), ("Ventoinhas", ["Ventoinhas"]), ("Temperaturas", ["Temperaturas"]), ("Peças", ["Peças"]), ("Luzes", ["Luzes"]), ("Drivers", ["Drivers"]), ("Internet", ["Rede", "Bloquear internet"]), ("Programas", ["Programas instalados", "Aplicativos", "Energia por programa"]), ("Histórico", ["Relatórios"]), ("Configurações", ["Configurações"]),
     ];
     private static (string Name, string[] Pages)[] Menu => Mode.Full ? Sections : Short;
     /// <summary>No modo simples, a tela completa está aberta por cima da simples.</summary>
@@ -58,7 +58,7 @@ internal sealed class MainWindow : Window
     private Period? _whole;
     private FrameworkElement _periodBox = new();
 
-    private string _at = PageNames.Contains(UserPrefs.Now.StartPage) ? UserPrefs.Now.StartPage : "Visão geral";
+    private string _at = PageNames.Contains(UserPrefs.Now.StartPage) ? UserPrefs.Now.StartPage : UserPrefs.Now.StartPage == "Atualizar programas" ? "Programas instalados" : "Visão geral"; // o nome antigo, até a 2.8.4
     public static IEnumerable<string> PageNames => Places;
     private Page? _page;
     private View? _view;
@@ -346,7 +346,7 @@ internal sealed class MainWindow : Window
         _last[section] = name;
         Subs(name);
         if (_nav.TryGetValue(section, out var here)) here.IsChecked = true; else foreach (var r in _nav.Values) r.IsChecked = false;
-        _periodBox.Visibility = name is "Configurações" or "Peças" or "Drivers" or "Atualizar programas" or "Energia por programa" or "Bloquear internet" or "Luzes" || Plain && name is ("Visão geral" or "Ventoinhas") ? Visibility.Collapsed : Visibility.Visible;
+        _periodBox.Visibility = name is "Configurações" or "Peças" or "Drivers" or "Programas instalados" or "Energia por programa" or "Bloquear internet" or "Luzes" || Plain && name is ("Visão geral" or "Ventoinhas") ? Visibility.Collapsed : Visibility.Visible;
         _compare.Visibility = !Plain && name is "Visão geral" or "Energia" or "Temperaturas" ? Visibility.Visible : Visibility.Collapsed; // só onde há comparação
         if (tab is not null) p.Tab(tab);
         var other = !ReferenceEquals(_scroll.Content, p); _scroll.Content = p;
@@ -803,7 +803,13 @@ internal sealed class MainWindow : Window
                 Go("Drivers"); await Task.Delay(1500); Press("Procurar versões novas"); await Shot("s19-drivers-1-procurando", 900); await Task.Delay(2500); Press("Atualizar todos"); await Shot("s19-drivers-2-pergunta", 500);
                 Press("Instalar agora"); await Shot("s19-drivers-3-instalando", 3600); await Shot("s19-drivers-4-pronto", 9000);
             }
-            if (only is null || only.Contains("Atualizar programas")) { Go("Atualizar programas"); await Shot("s12-atualizar-programas"); }
+            if (only?.Contains("Programas") == true)
+            {
+                void Press(string t) => Find<Button>(_page!, b => b.IsVisible && b.IsEnabled && (b.Content as string == t || b.Content as string == Lang.Show(t)))?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                Go("Programas instalados"); Press("Procurar versões novas"); await Shot("s12-programas-1-procurando", 500); await Task.Delay(1500); await Shot("s12-programas-2-lista", 500); Press("Atualizar todos"); await Shot("s12-programas-3-pergunta", 500);
+                Press("Atualizar agora"); await Shot("s12-programas-4-instalando", 800); await Shot("s12-programas-5-pronto", 8000);
+            }
+            if (only is null || only.Contains("Aplicativos")) { Go("Aplicativos"); await Shot("s12-aplicativos"); }
             if (only is null || only.Contains("Energia por programa")) { Go("Energia por programa"); await Shot("s13-energia-por-programa"); }
             foreach (var (page, file) in new[] { ("Bloquear internet", "s14-bloquear"), ("Luzes", "s15-luzes") }) if (only is null || only.Contains(page)) { Go(page); await Shot(file); }
             if (only?.Contains("Luzes") == true) { _page!.Tab("Avançado"); await Shot("s16-luzes-avancado"); _page!.Tab("Cor fixa"); await Shot("s16b-luzes-cor"); }

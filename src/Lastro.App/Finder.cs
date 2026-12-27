@@ -27,7 +27,7 @@ internal static class Finder
         new("Peças do PC", "Modelo do processador, placa, memória e placa-mãe", "peca modelo configuracao processador placa memoria ram qual hardware bios", "Peças"),
         new("Potência da placa de vídeo", "Menos calor, com um pouco menos de desempenho", "potencia limite watts placa video gpu undervolt velocidade", "Peças"),
         new("Atualizar drivers", "Vídeo, rede, som e chipset", "driver atualizar nvidia amd video som rede bluetooth versao", "Drivers"),
-        new("Atualizar programas", "O que tem versão nova", "atualizar programa versao nova update", "Atualizar programas"),
+        new("Programas instalados", "A versão de cada um e atualizar", "atualizar programa programas instalado instalados versao nova update winget lista", "Programas instalados"),
         new("Quem usou a internet", "Total por programa e velocidade de agora", "internet rede wifi velocidade download consumo dados lenta", "Rede"),
         new("Bloquear a internet de um programa", "Pelo Firewall do Windows", "bloquear internet firewall programa impedir", "Bloquear internet"),
         new("Regras por programa", "Energia, prioridade e núcleos ao abrir", "regra prioridade nucleo plano energia desempenho programa jogo", "Energia por programa"),

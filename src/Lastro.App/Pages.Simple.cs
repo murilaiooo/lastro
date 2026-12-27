@@ -795,7 +795,7 @@ internal sealed class AppsHome : SimplePage
     public AppsHome(MainWindow w) : base(w)
     {
         _blind.Margin = new(0, 14, 0, 0);
-        var up = Ui.Button("Ver programas para atualizar", () => W.Go("Atualizar programas")); var plan = Ui.Button("Regras por programa", () => W.Go("Energia por programa")); plan.Margin = new(10, 0, 0, 0); var line = Ui.Across(up, plan); line.Margin = new(0, 14, 0, 0); Body.Children.Add(Band(27, ["ACpu", "ATime"], _title, _sub, line)); Body.Children.Add(_blind);
+        var up = Ui.Button("Ver programas instalados", () => W.Go("Programas instalados")); var plan = Ui.Button("Regras por programa", () => W.Go("Energia por programa")); plan.Margin = new(10, 0, 0, 0); var line = Ui.Across(up, plan); line.Margin = new(0, 14, 0, 0); Body.Children.Add(Band(27, ["ACpu", "ATime"], _title, _sub, line)); Body.Children.Add(_blind);
         var both = Ui.Columns((1, Ui.Stack(Ui.Text("Os que você mais usou", 17), _timeSub, new FrameworkElement { Height = 10 }, _time)), (0, Ui.VRule(28, 28)), (1, Ui.Stack(Ui.Text("Os que mais exigiram do PC", 17), _workSub, new FrameworkElement { Height = 10 }, _work)));
         var when = Ui.Columns((1, Ui.Stack(Area("Quando você usou o PC", "ATime", 17), _useSub, _use)), (0, new FrameworkElement { Width = 57 }), (1, Ui.Stack(Area("Quanto o processador trabalhou", "ACpu", 17), _cpuSub, _cpu)));
         _use.Margin = _cpu.Margin = new(0, 8, 0, 0); when.Margin = new(0, 24, 0, 28);
