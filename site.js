@@ -60,6 +60,18 @@ document.addEventListener('click', e => {
   v.dataset.shot = o.dataset.shot = b.dataset.pick; $('.sr', o).textContent = say('Ampliar: ', 'Enlarge: ') + $(`span[lang=${root.lang}]`, b).textContent; load(v);
 });
 
+// ---------- O vídeo de apresentação ----------
+// Só baixa depois do clique. Em tela estreita entra a versão vertical.
+const film = $('[data-film]'), playit = $('.playit'), tall = matchMedia('(max-width: 640px)');
+function reel() {
+  const f = `video/lastro${tall.matches ? '-vertical' : ''}${en() ? '-en' : ''}`; if (film.dataset.f === f) return;
+  film.dataset.f = f; film.pause(); film.removeAttribute('src'); film.controls = false; film.poster = f + '.webp'; film.load(); playit.hidden = false;
+  film.setAttribute('aria-label', say('Vídeo de apresentação do Lastro', 'Lastro presentation video'));
+}
+playit.addEventListener('click', () => { film.src = film.dataset.f + '.mp4'; film.controls = true; playit.hidden = true; film.play().catch(() => {}); film.focus(); });
+// Girar o celular com o vídeo aberto não o recomeça
+tall.addEventListener('change', () => { if (!film.src) reel(); });
+
 // ---------- Ampliar ----------
 const zoom = $('#zoom'), zv = $('video', zoom); let list = [], at = 0;
 function show(i) { at = (i + list.length) % list.length; const s = list[at]; zv.poster = file(s.f, 'webp'); zv.src = file(s.f, 'mp4'); $('p', zoom).textContent = `${s.name()} · ${at + 1}/${list.length}`; if (!Mare.paused) zv.play().catch(() => {}); }
@@ -86,7 +98,7 @@ const TITLE = { 'pt-BR': 'Lastro para Windows 11', en: 'Lastro for Windows 11' }
 function speak(l) {
   root.lang = l; document.title = TITLE[l]; $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   imgs.forEach(i => i.src = file(i.dataset.shot, 'webp')); videos.forEach(v => { if (v.near || v.src) load(v); });
-  homes.forEach(h => h.tick('only')); drag();
+  homes.forEach(h => h.tick('only')); drag(); reel();
 }
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => { store('lastro-lingua', b.dataset.lang); speak(b.dataset.lang); seas.get(hero).push(.5, 10); }));
 
@@ -95,6 +107,7 @@ const pause = $('.pause'), still = p => { pause.setAttribute('aria-pressed', p);
 pause.addEventListener('click', () => { still(!Mare.paused); store('lastro-parado', Mare.paused ? '1' : ''); });
 let was = ''; try { was = localStorage.getItem('lastro-parado'); } catch {}
 speak(root.lang === 'en' ? 'en' : 'pt-BR'); still(Mare.paused || was === '1');
+if (/^#video-(pt|en)$/.test(location.hash)) $('#video').scrollIntoView({ behavior: 'instant' });
 
 // ---------- Versão mais nova: o botão passa a baixar direto. Sem resposta, ele abre a página da última versão. ----------
 fetch('https://api.github.com/repos/murilaiooo/lastro/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(r => {
