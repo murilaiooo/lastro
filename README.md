@@ -4,6 +4,8 @@
 
 <p align="center"><a href="https://murilaiooo.github.io/lastro/#en"><b>See the Lastro website</b></a></p>
 
+<p align="center"><a href="https://murilaiooo.github.io/lastro/#video-en"><img src="docs/imagens/en/video.webp" alt="Lastro presentation video: the tide changes color, the fans speed up and the lights switch designs" width="800"></a><br><a href="https://murilaiooo.github.io/lastro/#video-en"><b>Watch the 72-second video, with sound</b></a></p>
+
 # Lastro
 
 Hardware monitor and history for Windows 11 PCs. It records temperatures, fans, energy, network and program usage, and it can control the fans. The data stays on the PC. When it opens, and once an hour, it asks this page whether there is a new version, and you can turn that off. Apart from that, it only uses the internet when you click to look for or install something.

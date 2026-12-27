@@ -4,6 +4,8 @@
 
 <p align="center"><a href="https://murilaiooo.github.io/lastro/#pt"><b>Conheça o site do Lastro</b></a></p>
 
+<p align="center"><a href="https://murilaiooo.github.io/lastro/#video-pt"><img src="docs/imagens/video.webp" alt="Vídeo de apresentação do Lastro: a maré muda de cor, as ventoinhas aceleram e as luzes trocam de desenho" width="800"></a><br><a href="https://murilaiooo.github.io/lastro/#video-pt"><b>Assista ao vídeo de 72 segundos, com som</b></a></p>
+
 # Lastro
 
 Monitor e histórico de hardware para PCs com Windows 11, em português do Brasil e em inglês. Grava temperaturas, ventoinhas, energia, rede e uso dos programas, e pode comandar as ventoinhas. Os dados ficam no próprio PC. Ao abrir e de hora em hora ele pergunta a esta página se saiu versão nova, e dá para desligar. Fora isso, a internet só é usada quando você clica para procurar ou instalar alguma coisa.
