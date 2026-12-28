@@ -79,7 +79,7 @@ internal static class Startup
 /// <summary>Aplicativos que vieram com o Windows e estão nesta conta. Remover vale só para ela, sem administrador.</summary>
 internal static class Bundled
 {
-    private const string Repo = @"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages";
+    internal const string Repo = @"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages";
     private static readonly HashSet<string> Pretend = ["Clipchamp.Clipchamp", "Microsoft.BingNews", "Microsoft.BingWeather", "Microsoft.Copilot", "Microsoft.MicrosoftSolitaireCollection", "Microsoft.WindowsFeedbackHub", "Microsoft.OutlookForWindows", "Microsoft.WindowsMaps"];
     /// <summary>Removidos por aqui desde que o Lastro abriu, para oferecer a volta.</summary>
     public static readonly Dictionary<string, string> Gone = [];

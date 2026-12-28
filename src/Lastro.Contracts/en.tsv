@@ -107,6 +107,7 @@
 @passo|1|Abrindo o pacote	
 A Microsoft não usa esses dados para sugerir produtos	Microsoft doesn't use that data to suggest products
 A Microsoft não usa o jeito como você usa o PC para oferecer produtos	Microsoft does not use how you use the PC to offer products
+A Microsoft pode usar o jeito como você usa o PC para oferecer produtos	Microsoft can use how you use the PC to offer you products
 A NVIDIA já respondeu. Falta o Windows Update.	NVIDIA has answered. Still waiting for Windows Update.
 A NVIDIA respondeu com um arquivo estranho. Nada mudou	NVIDIA replied with an unexpected file. Nothing changed
 A NVML devolveu o código {0}	NVML returned code {0}
@@ -117,6 +118,7 @@ A batida sai viva da frente e chega escura atrás	The beat leaves the front brig
 A busca do Iniciar deixa de responder com a internet	Start search stops answering from the web
 A busca do Iniciar não responde mais com a internet	Start search no longer answers with the internet
 A busca mostra programas e arquivos, sem resultados da internet	Search shows programs and files, with no web results
+A busca também traz resultados da internet	Search also shows results from the internet
 A cabeça queima branca, a cauda esfria e ele salta de uma ventoinha para a outra	The head burns white, the tail cools and it jumps from one fan to the next
 A cada 15 dias	Every 15 days
 A cada {0} dias	Every {0} days
@@ -145,6 +147,8 @@ A instalação não abriu. Nada mudou.	The installation did not open. Nothing ch
 A instalação não terminou	The installation did not finish
 A instalação parou no meio. Abra o instalador de novo para completar.	The installation stopped midway. Open the installer again to finish.
 A internet caiu no meio. Nada mudou	The internet dropped midway. Nothing changed
+A janela de arquivos começa pelos arquivos recentes	The file window starts with your recent files
+A janela de arquivos começa pelos discos	The file window starts with your drives
 A janela vai de 2 a 600 s.	The window goes from 2 to 600 s.
 A leitura de rede por aplicativo parou, código {0}	Per-app network reading stopped, code {0}
 A leitura do controlador não confirmou o estado	The controller reading did not confirm the state
@@ -169,6 +173,8 @@ A memória reservada chegou a {0} GB. Ela inclui o que os programas pediram e ai
 A menor	The lowest
 A nota usa o que o próprio disco informa. Um disco pode falhar sem avisar: mantenha cópia do que é importante.	The rating uses what the drive itself reports. A drive can fail without warning: keep a copy of what matters.
 A opção aparece ao clicar com o botão direito nele	The option appears when you right-click it
+A opção aparece ao clicar com o botão direito no programa	The option shows up when you right-click the app
+A opção não aparece ali	The option does not show up there
 A partir de	Starting at
 A pasta do sensor não é uma pasta local disponível	The sensor folder is not an available local folder
 A pasta do sensor precisa ser local	The sensor folder must be local
@@ -195,6 +201,7 @@ A revisão ainda precisa ser aprovada na tela.	The revision still needs to be ap
 A rotação oscilou fora da faixa estável	The rotation swung outside the stable range
 A rotação pedida vira velocidade pela calibração. Cria uma cópia da curva na outra unidade	The requested rotation becomes a speed through calibration. Creates a copy of the curve in the other unit
 A seta anda sempre o mesmo tanto que a sua mão	The pointer always moves as much as your hand does
+A seta corre mais quando você mexe rápido	The pointer speeds up when you move fast
 A sua voz não vai para os serviços da Microsoft	Your voice isn't sent to Microsoft services
 A temperatura de emergência vai de 40 a 110 °C.	The emergency temperature goes from 40 to 110 °C.
 A temperatura de repouso tem de ser menor que a de carga.	The idle temperature must be lower than the load temperature.
@@ -293,6 +300,7 @@ Aguardando leitura	Waiting for a reading
 Aguardando o inventário do gravador. É possível continuar em observação.	Waiting for the recorder's inventory. You can keep going in watch-only mode.
 Aguarde a confirmação de devolução.	Wait for the hand-back confirmation.
 Aguarde a medição antes de atualizar os sensores.	Wait for the measurement before refreshing the sensors.
+Ainda está instalado. Se a janela dele continua aberta, termine por lá	Still installed. If its window is still open, finish there
 Ainda não está no comando	Not in control yet
 Ainda não leu	Not read yet
 Ainda não procurei	Not checked yet
@@ -376,6 +384,7 @@ Apagou de vez	It switched off suddenly
 Aparece por cima do jogo enquanto o Lastro mede os quadros, sem entrar no jogo. Atalho: {0}, também no meio da partida	Appears over the game while Lastro measures the frames, without entering the game. Shortcut: {0}, even in the middle of a session
 Aparece sozinho quando um jogo abre. {0} liga e desliga na hora.	Shows by itself when a game opens. {0} turns it on and off right away.
 Aparece sozinho quando um jogo abre. {0} liga e desliga, também no meio da partida	Shows by itself when a game opens. {0} turns it on and off, even in the middle of a match
+Aparelho	Device
 Aparelho Bluetooth	Bluetooth device
 Aparelho Logitech	Logitech device
 Aparelhos Bluetooth, controles do Xbox, fones da Apple e aparelhos sem fio da Logitech	Bluetooth devices, Xbox controllers, Apple headphones and Logitech wireless devices
@@ -383,6 +392,8 @@ Aparência	Appearance
 Aparência dos números	Look of the numbers
 Aparência dos números por cima do jogo	Look of the numbers over the game
 Aparência e abertura	Appearance and startup
+Apertar Shift 5 vezes abre uma janela do Windows	Pressing Shift 5 times opens a Windows message
+Apertar Shift várias vezes não abre nada no meio do jogo	Pressing Shift many times opens nothing in the middle of the game
 Apertar Shift várias vezes não atrapalha	Pressing Shift many times does not get in the way
 Aperte cada botão e gire as alavancas. O que funciona acende no desenho.	Press each button and spin the sticks. What works lights up in the drawing.
 Aperte {0} com o jogo aberto. O resultado fica em Jogos, Medições	Press {0} with the game open. The result is in Games, Measurements
@@ -404,6 +415,7 @@ ApplicationFrameWindow
 AppsUseLightTheme	
 Apresentação	Presentation
 Apresentação do Windows	Introduction to Windows
+Aquela tela azul ao ligar o PC não aparece mais	That blue screen when you turn on the PC no longer shows up
 Aquela tela azul que aparece de vez em quando ao ligar	That blue screen that shows up now and then at startup
 Aquela tela azul que volta de tempos em tempos	That blue screen that comes back every so often
 Arco-íris	Rainbow
@@ -426,11 +438,16 @@ As curvas formam um círculo: uma depende da outra.	The curves form a loop: one 
 As duas últimas partidas tiveram {0} FPS de média; antes, a mediana era {1}.{2}	The last two sessions averaged {0} FPS; before, the median was {1}.{2}
 As faixas medidas substituirão as faixas anotadas neste rascunho.	The measured ranges will replace the ranges noted in this draft.
 As fotos que ele já guardou são apagadas e não voltam	The photos it already saved are deleted and do not come back
+As janelas de arquivos não mostram ofertas	File windows show no offers
+As janelas de arquivos podem mostrar ofertas	File windows may show offers
+As janelas deixam ver um pouco do fundo	Windows let a bit of the background through
+As janelas ficam lisas. Pode ajudar PCs mais simples	Windows become solid. It can help simpler PCs
 As leituras disponíveis aparecem em Temperaturas. As ventoinhas que estavam no automático continuam no automático.	Available readings are in Temperatures. Fans that were on automatic stay on automatic.
 As leituras disponíveis aparecem em Temperaturas. O firmware continua decidindo a velocidade nas ventoinhas que já estavam sob controle dele.	The available readings are in Temperatures. The firmware keeps deciding the speed of the fans that were already under its control.
 As leituras, depois os resumos	Readings first, then summaries
 As luzes se empilham	The lights stack up
 As mudanças em {0} ainda não foram salvas e serão perdidas.	The changes to {0} have not been saved and will be lost.
+As ofertas somem dali	The offers disappear from there
 As peças do seu PC	The parts of your PC
 As sugestões de palavras ficam piores	Word suggestions get worse
 As temperaturas param de ser guardadas. A proteção e as curvas continuam	Temperatures stop being stored. Protection and curves keep working
@@ -546,8 +563,14 @@ Bloco de núcleos {0}	Core block {0}
 Bloco fora do limite.	Block out of range.
 Bloqueados	Blocked
 Bloquear	Block
+Bloquear a gravação automática dos jogos	Block automatic game recording
 Bloquear a internet de um programa	Block a program's internet
+Bloquear a janela do Shift	Block the Shift message
+Bloquear a lista do que você abriu	Block the list of what you opened
+Bloquear avisos de dicas e ofertas	Block notifications with tips and offers
+Bloquear fotos automáticas da sua tela	Block automatic pictures of your screen
 Bloquear internet	Block internet
+Bloquear perguntas sobre o que você achou	Block questions about what you think
 Bloquear um programa	Block a program
 Bluetooth	
 Boas-vindas ao Lastro	Welcome to Lastro
@@ -570,6 +593,7 @@ Busca do Iniciar só no seu PC	Start search only on your PC
 Buscar	Search
 Buscar aplicativo	Search for an app
 Buscar domínio ou aplicativo	Search for a domain or app
+Buscar no Iniciar só o que está no seu PC	Search only your PC from Start
 Buscar programa	Search programs
 Buscar sensor	Search for a sensor
 Buscar uma tela ou ajuste (Ctrl+K)	Search for a screen or setting (Ctrl+K)
@@ -851,6 +875,7 @@ De	From
 De 0 a 100 % da capacidade. {0}	From 0 to 100% of the capacity. {0}
 De 0 a 100 %.	From 0 to 100%.
 De olho	Watching
+De vez em quando uma tela azul aparece ao ligar o PC	Now and then a blue screen shows up when you turn on the PC
 De {0} para {1}	From {0} to {1}
 De {0}, em todos os discos	Of {0}, across all drives
 Deadband	
@@ -859,6 +884,7 @@ Default string
 Deixar o PC mais frio	Make the PC cooler
 Deixar o PC mais silencioso	Make the PC quieter
 Deixar o Windows mais limpo	Make Windows cleaner
+Deixar só a foto na tela de bloqueio	Keep only the picture on the lock screen
 Deixe do seu jeito	Make it yours
 Deixe o Windows mais leve e sem propaganda	Make Windows lighter and free of ads
 Dell	
@@ -870,6 +896,7 @@ Depois	Later
 Depois de 1 minuto nesta temperatura	After 1 minute at this temperature
 Depois de 30 minutos sem gravar	After 30 minutes without recording
 Depois de fechado por completo, o componente de sensores pode levar um minuto para voltar: {0}	After a full exit, the sensor component may take a minute to come back: {0}
+Depois de uma atualização, aparece uma tela de novidades	After an update, a what's new screen shows up
 Depois de uma atualização, o Windows abre direto	After an update, Windows opens straight away
 Depois deste tempo, conta como ninguém usando. Vale daqui em diante	After this time, it counts as nobody using it. Applies from now on
 Depois disso ficam as horas e os dias. A lista de partidas de jogo usa estes minutos	After that, hours and days remain. The list of game sessions uses these minutes
@@ -891,9 +918,15 @@ Desfazer tudo	Undo all
 Desfazer tudo que o Lastro ajustou no Windows	Undo everything Lastro tweaked in Windows
 Desfazer uma atualização	Undo an update
 Desfazer {0} ajustes?	Undo {0} tweaks?
+Desinstalado	Uninstalled
+Desinstalado. Termina quando você reiniciar o PC	Uninstalled. It finishes when you restart the PC
 Desinstalando	Uninstalling
 Desinstalar	Uninstall
+Desinstalar agora	Uninstall now
+Desinstalar agora: {0}	Uninstall now: {0}
 Desinstalar o Lastro	Uninstall Lastro
+Desinstalar {0}?	Uninstall {0}?
+Desinstalar: {0}	Uninstall: {0}
 Desktop Window Manager	
 Desliga o Recall, que só existe em alguns PCs	Turns off Recall, which only exists on some PCs
 Desliga o atalho das teclas de aderência, que tira você do jogo	Turns off the Sticky Keys shortcut, which pulls you out of the game
@@ -1026,11 +1059,14 @@ Ela pode mostrar o jogo mais liso do que está mostrando agora.	It can show the 
 Ele	It
 Ele descobre sozinho as peças que você tem. Tudo fica guardado só neste PC, sem conta e sem anúncio.	It finds the parts you have on its own. Everything is stored only on this PC, with no account and no ads.
 Ele não lê o título das janelas, o que você digita, endereços da internet nem nomes de arquivos. De cada programa, guarda o nome e quanto ele usou. O domínio de destino (exemplo.com.br, nunca a página) só é guardado se você ligar o histórico de destinos em Gravação.	It does not read window titles, what you type, internet addresses or file names. For each program, it stores the name and how much it used. The destination domain (example.com, never the page) is only stored if you turn on the destination history in Recording.
+Ele sai do PC em seguida. Se o Windows pedir, clique em Sim.	It leaves the PC right away. If Windows asks, click Yes.
+Ele sai do PC na hora. O que estiver guardado dentro dele é apagado e não volta.	It leaves the PC right away. Anything stored inside it is deleted and does not come back.
 Em GHz	In GHz
 Em MHz	In MHz
 Em RPM	In RPM
 Em alguns PCs, mostrar números por cima do jogo custa um pouco de desempenho. Na dúvida, desligue e compare.	On some PCs, showing numbers over the game costs a little performance. When in doubt, turn it off and compare.
 Em alguns monitores o brilho pode oscilar	On some monitors the brightness may flicker
+Em alguns, o Windows pode escrever que a opção é gerenciada pela organização. É só o Lastro, e desligar a chave aqui tira o aviso.	For some of them, Windows may say the option is managed by your organization. That is just Lastro, and turning the switch off here removes the message.
 Em alguns, o Windows pode escrever que a opção é gerenciada pela organização. É só o Lastro, e desligar aqui tira o aviso.	On some, Windows may say the option is managed by your organization. It is only Lastro, and turning it off here removes the message.
 Em atividade	Active
 Em carga	Under load
@@ -1132,8 +1168,10 @@ Escolhido. O ícone do Lastro assume as luzes em alguns segundos.	Chosen. The La
 Esconder as ocultas	Hide the hidden ones
 Esconder até o Lastro abrir de novo	Hide until Lastro opens again
 Esconder de gravações	Hide from recordings
+Esconder o botão Visão de Tarefas	Hide the Task View button
 Esconder ocultos ({0})	Hide hidden ({0})
 Esconder os componentes	Hide components
+Esconder os seus idiomas dos sites	Hide your languages from websites
 Escreva com as suas palavras: barulho, disco cheio, conta de luz	Use your own words: noise, full drive, electricity bill
 Escritório Exemplo	Example Office
 Escuro	Dark
@@ -1156,6 +1194,7 @@ Esquerda	Left
 Esquerda {0} %, direita {1} %. {2}	Left {0} %, right {1} %. {2}
 Esse período ainda não chegou	That period has not happened yet
 Essencial	Essential
+Esses jogos funcionam do jeito antigo	Those games run the old way
 Esta peça não confirmou que pode parar.	This part has not confirmed that it can stop.
 Esta semana	This week
 Esta tela volta sozinha quando o gravador responder.	This screen comes back on its own when the recorder responds.
@@ -1190,6 +1229,7 @@ Este processador Intel não informa a temperatura do conjunto	This Intel process
 Este programa foi preso nesta versão	This program was pinned to this version
 Este programa não pode ser bloqueado por aqui	This program cannot be blocked here
 Este programa pede que você aceite os termos dele	This program asks you to accept its terms
+EstimatedSize	EstimatedSize
 Estimativa inicial para {0} sensores, antes de medir este PC. Fica mais certa depois de um dia ligado.	Initial estimate for {0} sensors, before measuring this PC. It gets more accurate after a day of use.
 Estimativa pela gravação deste PC, em {0} dias ligados, com {1} sensores.	Estimate from this PC's recording, over {0} days on, with {1} sensors.
 Estimativa provisória: só {0} dias ligados medidos até agora, com {1} sensores.	Provisional estimate: only {0} days on measured so far, with {1} sensors.
@@ -1228,6 +1268,7 @@ Exemplo dos números por cima do jogo	Example of the numbers over the game
 Exemplo.Editor	
 Exemplo.Musica	
 Exemplo.Navegador	
+Exemplo.Notas_11.2.0.0_x64__0000000000000	Exemplo.Notas_11.2.0.0_x64__0000000000000
 Exemplo.Planilhas	
 Exemplo.Zip	
 Exibir	View
@@ -1318,6 +1359,7 @@ Folga grande	Large drift
 Folga para acabar	Margin to end
 Folga para o alerta acabar	Margin for the alert to end
 Folga pequena	Small drift
+Fone	Headset
 Fonte	Font
 Fonte do overlay	Overlay font
 Fontes	Sources
@@ -1485,6 +1527,10 @@ Igual	Same
 Igual ao do Windows	Same as Windows
 Imagem do jogo sem cortes	Game picture without tearing
 ImmersiveColorSet	ImmersiveColorSet
+Impedir a sua voz de ir para a internet	Keep your voice off the internet
+Impedir anúncios de seguir você	Stop ads from following you
+Impedir instalações sem você pedir	Stop installs you did not ask for
+Impedir o Windows de aprender o que você digita	Stop Windows from learning what you type
 Importado	Imported
 Importar	Import
 Importar de um arquivo…	Import from a file…
@@ -1522,6 +1568,7 @@ Instalar {0} drivers, um depois do outro?	Install {0} drivers, one after the oth
 Instalar {0}?	Install {0}?
 Instalar-Lastro-{0}.exe	
 InstallDate	
+InstallLocation	InstallLocation
 Instruções	Instructions
 Inteiro de histograma inválido.	Invalid histogram integer.
 Intel	
@@ -1550,6 +1597,7 @@ Jogo de Corrida	Racing Game
 Jogos	Games
 Jogos Exemplo	Example Games
 Jogos antigos em janela ou sem borda respondem mais rápido	Older games in a window or borderless respond faster
+Jogos antigos que não ocupam a tela toda respondem melhor	Older games that do not fill the screen respond better
 Jogos com mais força	More power for games
 Jogos de cartas, com anúncios	Card games, with ads
 Jogos dos últimos 30 dias	Games from the last 30 days
@@ -1742,6 +1790,7 @@ Main
 Maior	Higher
 Maior · 	Highest · 
 Maior · {0}	Highest · {0}
+Maiores primeiro	Largest first
 Maiores trechos	Busiest times
 Mais	More
 Mais CPU nos 2 min finais: {0}	Most CPU in the final 2 min: {0}
@@ -1891,6 +1940,7 @@ Microsoft.549981C3F5F10	Microsoft.549981C3F5F10
 Microsoft.BingNews	Microsoft.BingNews
 Microsoft.BingWeather	Microsoft.BingWeather
 Microsoft.Copilot	Microsoft.Copilot
+Microsoft.DesktopAppInstaller	Microsoft.DesktopAppInstaller
 Microsoft.DotNet.	
 Microsoft.GamingApp	Microsoft.GamingApp
 Microsoft.GetHelp	Microsoft.GetHelp
@@ -1900,23 +1950,31 @@ Microsoft.MicrosoftOfficeHub	Microsoft.MicrosoftOfficeHub
 Microsoft.MicrosoftSolitaireCollection	Microsoft.MicrosoftSolitaireCollection
 Microsoft.MicrosoftStickyNotes	Microsoft.MicrosoftStickyNotes
 Microsoft.MixedReality.Portal	Microsoft.MixedReality.Portal
+Microsoft.NET.	Microsoft.NET.
 Microsoft.OutlookForWindows	Microsoft.OutlookForWindows
 Microsoft.People	Microsoft.People
 Microsoft.PowerAutomateDesktop	Microsoft.PowerAutomateDesktop
+Microsoft.SecHealthUI	Microsoft.SecHealthUI
 Microsoft.SkypeApp	Microsoft.SkypeApp
+Microsoft.StorePurchaseApp	Microsoft.StorePurchaseApp
 Microsoft.Todos	Microsoft.Todos
+Microsoft.UI.Xaml	Microsoft.UI.Xaml
 Microsoft.Update.Session	
+Microsoft.VCLibs	Microsoft.VCLibs
 Microsoft.Windows.DevHome	Microsoft.Windows.DevHome
 Microsoft.WindowsAlarms	Microsoft.WindowsAlarms
+Microsoft.WindowsAppRuntime	Microsoft.WindowsAppRuntime
 Microsoft.WindowsCamera	Microsoft.WindowsCamera
 Microsoft.WindowsFeedbackHub	Microsoft.WindowsFeedbackHub
 Microsoft.WindowsMaps	Microsoft.WindowsMaps
 Microsoft.WindowsSoundRecorder	Microsoft.WindowsSoundRecorder
+Microsoft.WindowsStore	Microsoft.WindowsStore
 Microsoft.YourPhone	Microsoft.YourPhone
 Microsoft.ZuneMusic	Microsoft.ZuneMusic
 Microsoft.ZuneVideo	Microsoft.ZuneVideo
 MicrosoftCorporationII.MicrosoftFamily	MicrosoftCorporationII.MicrosoftFamily
 MicrosoftCorporationII.QuickAssist	MicrosoftCorporationII.QuickAssist
+MicrosoftWindows.	MicrosoftWindows.
 Microsoft\WindowsApps\winget.exe	
 Microsoft® Windows	
 Milissegundos	Milliseconds
@@ -2049,6 +2107,7 @@ Nada ainda	Nothing yet
 Nada com "{0}" neste intervalo.	Nothing with "{0}" in this range.
 Nada com esse nome. Tente uma palavra só, como calor ou internet.	Nothing with that name. Try a single word, like heat or internet.
 Nada encontrado	Nothing found
+Nada escrito por cima da foto	Nothing written over the picture
 Nada foi apagado	Nothing was deleted
 Nada foi removido	Nothing was removed
 Nada fora do normal neste período.	Nothing out of the ordinary in this period.
@@ -2136,6 +2195,7 @@ No instante	At that moment
 No máximo que ela aceita	At the most it can do
 No máximo um aviso por dia	At most one alert a day
 No patamar máximo a rotação é baixa demais. Confira o pareamento	At the top step the rotation is too low. Check the pairing
+NoRemove	NoRemove
 Nome	Name
 Nome de arquivo reservado	Reserved file name
 Nome desta ventoinha. Vazio volta ao original	Name for this fan. Empty goes back to the original
@@ -2221,8 +2281,10 @@ Não há faixa segura para calibrar	There is no safe range to calibrate
 Não há patamar seguro ou tacômetro para comparar	There is no safe step or tachometer to compare
 Não há versão guardada para repor.	There is no saved version to restore.
 Não identificado	Not identified
+Não informado	Not reported
 Não mostrar mais {0}	Stop showing {0}
 Não mudar	Do not change
+Não mudou: {0}.	No change: {0}.
 Não observado	Not observed
 Não registrar destinos	Do not record destinations
 Não registrar {0}	Do not record {0}
@@ -2280,6 +2342,7 @@ O Lastro só mostra a rotação.	Lastro only shows the rotation.
 O Lastro usa este componente. Pode ser preciso reiniciar o PC	Lastro uses this component. The PC may need to restart
 O PC agora	The PC right now
 O PC desligar sem aviso	The PC shuts down without warning
+O PC dá mais atenção ao jogo aberto	The PC gives more attention to the open game
 O PC dá mais atenção ao jogo aberto do que ao resto	The PC pays more attention to the open game than to the rest
 O PC já está otimizado	The PC is already optimized
 O PC parou sem desligar normalmente mais de uma vez. Em cada um, Saúde do sistema mostra os números de antes da queda.	The PC stopped without shutting down normally more than once. For each one, System health shows the numbers from before the crash.
@@ -2290,6 +2353,8 @@ O PC quase não foi usado	The PC was barely used
 O PC se dedica ao jogo aberto	The PC focuses on the open game
 O PawnIO recusou o módulo {0}	PawnIO refused the {0} module
 O PresentMon não mandou as colunas de processo e tempo de quadro.	PresentMon did not send the process and frame time columns.
+O Recall fica desligado. Ele só existe em alguns PCs	Recall stays off. It only exists on some PCs
+O Recall pode funcionar nos PCs que têm	Recall can run on PCs that have it
 O Windows Update demorou demais. Tente de novo	Windows Update took too long. Try again
 O Windows Update já respondeu. Falta a NVIDIA.	Windows Update has answered. Still waiting for NVIDIA.
 O Windows Update não identificou este driver	Windows Update did not identify this driver
@@ -2301,17 +2366,25 @@ O Windows deixa de usar a sua internet para isso. As suas atualizações continu
 O Windows deste PC só abre programas com assinatura digital reconhecida, e o Lastro ainda não tem uma. Nada foi instalado e nada mudou. Não desligue a proteção por causa do Lastro.	Windows on this PC only opens programs with a recognized digital signature, and Lastro does not have one yet. Nothing was installed and nothing changed. Do not turn off the protection because of Lastro.
 O Windows dá prioridade ao jogo que está aberto	Windows gives priority to the game you have open
 O Windows envia dados sobre o seu PC. Aqui fica só o obrigatório	Windows sends data about your PC. Here only the required part stays
+O Windows envia só os dados obrigatórios sobre o seu PC	Windows sends only the required data about your PC
 O Windows envia à Microsoft o mínimo que esta edição permite	Windows sends Microsoft the minimum this edition allows
+O Windows escreve dicas por cima da foto	Windows writes tips over the picture
 O Windows está instalando outra coisa. Espere terminar e tente de novo	Windows is installing something else. Wait for it to finish and try again
+O Windows está instalando outra coisa. Tente daqui a pouco	Windows is installing something else. Try again in a moment
+O Windows guarda palavras para dar sugestões melhores	Windows keeps words to give better suggestions
 O Windows guardou um relatório de travamento de hardware ou driver sem desligar o PC. Os códigos 141 e 117 são da placa de vídeo; o 1a8 é de dispositivo que demorou a voltar da suspensão.	Windows saved a hardware or driver crash report without shutting down the PC. Codes 141 and 117 are from the graphics card; 1a8 is a device that took too long to come back from sleep.
 O Windows já está otimizado	Windows is already optimized
 O Windows já tem um driver igual ou melhor e manteve o seu	Windows already has an equal or better driver and kept yours
+O Windows manda a sua voz para a Microsoft quando você dita um texto	Windows sends your voice to Microsoft when you dictate text
+O Windows manda sugestões nas notificações	Windows sends suggestions as notifications
+O Windows mostra ofertas ali dentro	Windows shows offers in there
 O Windows não abriu a instalação.	Windows did not open the installation.
 O Windows não aceitou a mudança	Windows didn't accept the change
 O Windows não anota nem envia o que você fez no PC	Windows does not record or send what you did on the PC
 O Windows não autorizou a leitura de rede por aplicativo para esta conta	Windows did not authorize per-app network reading for this account
 O Windows não autorizou a medição de quadros para esta conta	Windows did not authorize frame measurement for this account
 O Windows não baixa jogos e programas que você não pediu	Windows doesn't download games and programs you didn't ask for
+O Windows não conseguiu desinstalar	Windows could not uninstall it
 O Windows não conseguiu gravar o despejo de memória	Windows could not write the memory dump
 O Windows não conseguiu instalar	Windows could not install it
 O Windows não conseguiu instalar e manteve o driver anterior	Windows could not install it and kept the previous driver
@@ -2321,6 +2394,7 @@ O Windows não deixou abrir o medidor de quadros	Windows did not allow the frame
 O Windows não deixou o roteiro de instalação rodar (código {0}). Em PC de empresa ou escola, a política pode impedir.	Windows did not let the installation script run (code {0}). On a work or school PC, policy may block it.
 O Windows não deixou remover: {0}.	Windows wouldn't remove: {0}.
 O Windows não disse como terminou. Procure de novo para conferir	Windows did not say how it ended. Search again to check
+O Windows não grava suas partidas sozinho, e sobra mais força para o jogo	Windows does not record your games by itself, leaving more power for the game
 O Windows não guarda as palavras que você escreve	Windows does not keep the words you type
 O Windows não guarda fotos da sua tela. Só alguns PCs têm esse recurso	Windows doesn't keep pictures of your screen. Only some PCs have this feature
 O Windows não guarda nem envia o que você abriu	Windows doesn't store or send what you opened
@@ -2328,7 +2402,11 @@ O Windows não guarda palavras e escrita para as sugestões	Windows doesn't stor
 O Windows não informou	Windows didn't say
 O Windows não informou nenhum programa.	Windows did not report any program.
 O Windows não informou o clock da CPU	Windows did not report the CPU clock
+O Windows não instala jogos e aplicativos por conta própria	Windows does not install games and apps on its own
+O Windows não manda atualizações a outros PCs. As suas continuam chegando	Windows does not send updates to other PCs. Yours keep coming
 O Windows não manda o que você fala para a Microsoft	Windows does not send what you say to Microsoft
+O Windows não manda sugestões nas notificações	Windows does not send suggestions as notifications
+O Windows não pede a sua opinião	Windows does not ask for your opinion
 O Windows não registrou a causa	Windows did not record the cause
 O Windows não respondeu	Windows did not respond
 O Windows não respondeu à procura. Código {0}	Windows did not answer the search. Code {0}
@@ -2337,10 +2415,16 @@ O Windows para de mandar sugestões nas notificações	Windows stops sending sug
 O Windows para de oferecer coisas e interromper você	Windows stops offering things and interrupting you
 O Windows para de pedir a sua opinião	Windows stops asking for your opinion
 O Windows para de perguntar o que você achou	Windows stops asking what you think
+O Windows pede a sua opinião de vez em quando	Windows asks for your opinion now and then
+O Windows pode anotar e enviar o que você fez no PC	Windows may record and send what you did on the PC
+O Windows pode enviar mais dados sobre o seu PC	Windows may send more data about your PC
+O Windows pode gravar suas partidas o tempo todo	Windows may record your games all the time
 O Windows pode gravar suas partidas o tempo todo. Sem isso, sobra mais força para o jogo	Windows can record your matches all the time. Without that, more power is left for the game
+O Windows pode instalar jogos e aplicativos por conta própria	Windows may install games and apps on its own
 O Windows recusou a leitura de rede por aplicativo: {0} ({1})	Windows refused the per-app network reading: {0} ({1})
 O Windows reiniciou o driver de vídeo porque a placa parou de responder por alguns segundos. Costuma vir do driver, de overclock ou subtensão, de temperatura ou da energia que chega à placa. Vários seguidos apontam para a placa ou o driver, não para um jogo só.	Windows restarted the graphics driver because the card stopped responding for a few seconds. It usually comes from the driver, overclocking or undervolting, temperature, or the power reaching the card. Several in a row point to the card or the driver, not to a single game.
 O Windows reiniciou o driver porque a placa parou de responder. Veja em Saúde do sistema o que estava na frente e a temperatura em cada vez.	Windows restarted the driver because the card stopped responding. In System health, see what was in front and the temperature each time.
+O Windows usa a sua internet para mandar atualizações a outros PCs	Windows uses your internet to send updates to other PCs
 O Windows usa a sua internet para mandar atualizações a outros PCs. As suas continuam chegando	Windows uses your internet to send updates to other PCs. Yours keep arriving
 O Windows vai pedir o seu Sim duas vezes: uma para os do Windows Update e outra para o da NVIDIA.	Windows will ask for your Yes twice: once for the Windows Update ones and once for the NVIDIA one.
 O Windows vai pedir o seu Sim uma vez.	Windows will ask for your Yes once.
@@ -2371,9 +2455,11 @@ O atalho Windows + Tab continua funcionando	The Windows + Tab shortcut still wor
 O banco está corrompido: {0}	The database is corrupted: {0}
 O banco é da versão {0}. Atualize o Lastro.	The database is from version {0}. Update Lastro.
 O bloqueio é do Firewall do Windows e vale mesmo com o Lastro fechado. Um clique desfaz.	The block is done by Windows Firewall and works even with Lastro closed. One click undoes it.
+O botão aparece na barra de tarefas	The button shows on the taskbar
 O botão liga 1 ajuste. A lista está logo abaixo.	The button turns on 1 tweak. The list is right below.
 O botão liga {0} ajustes de uma vez. A lista está logo abaixo.	The button turns on {0} tweaks at once. The list is right below.
 O botão liga: {0}.	The button turns on: {0}.
+O botão some. O atalho Windows + Tab continua funcionando	The button disappears. The Windows + Tab shortcut keeps working
 O catálogo é da Microsoft. Os termos estão em aka.ms/microsoft-store-terms-of-transaction.	The catalog is Microsoft's. The terms are at aka.ms/microsoft-store-terms-of-transaction.
 O chip da placa-mãe não respondeu	The motherboard chip did not respond
 O chip de ventoinhas desta placa não é um NCT6687D	This board's fan chip is not an NCT6687D
@@ -2388,6 +2474,7 @@ O controlador de luz respondeu de um jeito desconhecido. Nada mudou	The light co
 O controle copiado não está sob comando	The followed fan is not being controlled
 O controle copiado não existe neste PC.	The followed control does not exist in this PC.
 O controle copiado: {0}	The followed control: {0}
+O controle das ventoinhas do Lastro para de funcionar sem ele	Lastro's fan control stops working without it
 O controle das ventoinhas usa este programa. Antes, volte as ventoinhas ao automático	Fan control uses this program. First, return the fans to automatic
 O controle de ventoinhas ainda não foi autorizado neste PC	Fan control has not been authorized on this PC yet
 O controle dos pais para de funcionar neste PC	Parental controls stop working on this PC
@@ -2395,6 +2482,8 @@ O controle não existe neste PC.	The control does not exist in this PC.
 O da placa de vídeo fica para depois: antes, volte as ventoinhas dela ao automático. 	The graphics card driver stays for later: first, set its fans back to automatic. 
 O desenho das letras	The style of the letters
 O desenho segue o que foi filmado em um PC de verdade com esta placa, no devagar. O Piscar duplo e parte das outras velocidades são aproximados.	The drawing follows what was filmed on a real PC with this board, on slow. Double blink and some of the other speeds are approximate.
+O desinstalador dele abre em outra janela. Siga os passos por lá.	Its uninstaller opens in another window. Follow the steps there.
+O desinstalador dele não abriu	Its uninstaller did not open
 O detalhe de 2 em 2 segundos com mais de {0} dias será apagado.	The 2-second detail older than {0} days will be deleted.
 O disco está quase cheio. O detalhe novo não é guardado até haver espaço.	The drive is almost full. New detail is not stored until there is space.
 O disco não entregou a página de saúde	The drive did not provide its health page
@@ -2414,6 +2503,7 @@ O empréstimo expirou	The loan expired
 O empurrão faz a ventoinha sair do zero	The kick gets the fan moving from zero
 O endereço do chip mudou entre duas leituras	The chip address changed between two readings
 O estado de agora fica guardado, e Desfazer tudo volta a ele.{0}	The current state is saved, and Undo all brings it back.{0}
+O final do nome fica escondido	The end of the name stays hidden
 O firmware manda	The firmware is in charge
 O gravador ainda não respondeu.	The recorder has not responded yet.
 O gravador está encerrando.	The recorder is shutting down.
@@ -2438,6 +2528,7 @@ O histórico não está em {0}. Nada foi mudado, para não começar um históric
 O instalador do programa parou no meio. Pode ser que ele esteja aberto: feche e tente de novo	The program's installer stopped partway. It may be open: close it and try again
 O instalador terminou com o código {0}, e a versão continua {1}. Reinicie o PC e confira	The installer finished with code {0}, and the version is still {1}. Restart the PC and check
 O inventário mudou	The inventory changed
+O jogo divide a força do PC com o resto	The game shares the PC's power with everything else
 O limite está tomado por trechos protegidos.	The limit is taken up by protected ranges.
 O limite foi atingido e faltam blocos elegíveis. As leituras pararam de entrar, os resumos continuam	The limit was reached and there are no eligible blocks. Readings stopped being added, summaries continue
 O limite menor passou a valer, 24 h depois do pedido	The smaller limit took effect, 24 h after the request
@@ -2446,18 +2537,27 @@ O medidor de quadros foi alterado e não vai rodar	The frame meter was modified 
 O medidor de quadros não está na pasta do Lastro	The frame meter is not in the Lastro folder
 O medidor de quadros parou (código {0})	The frame meter stopped (code {0})
 O medidor de rotação não respondeu	The tachometer did not respond
+O menu Iniciar não sugere dicas nem aplicativos	The Start menu suggests no tips or apps
+O menu Iniciar sugere dicas e aplicativos	The Start menu suggests tips and apps
+O menu fica no canto, como era antes do Windows 11	The menu sits in the corner, as it did before Windows 11
+O menu fica no meio da barra de tarefas	The menu sits in the middle of the taskbar
 O mesmo controle aparece duas vezes.	The same control appears twice.
 O modo firmware ainda não foi confirmado.	Firmware mode has not been confirmed yet.
 O modo não foi ligado. As ventoinhas continuam como estavam.	The mode was not turned on. The fans stay as they were.
+O monitor acompanha a velocidade do jogo, se ele aceitar	The monitor follows the game's speed, if it supports that
 O monitor acompanha a velocidade do jogo. Só funciona em monitores que aceitam	The monitor follows the speed of the game. Only works on monitors that support it
 O monitor acompanha os quadros do jogo. Só vale em monitor que aceita	The monitor follows the game's frames. Only works on monitors that support it
+O monitor segue a velocidade dele	The monitor keeps its own speed
 O monitoramento do chip da placa-mãe está desligado	Monitoring on the motherboard chip is off
 O monitoramento está desligado no chip	Monitoring is off on the chip
 O motivo está ao lado de cada um.	The reason is next to each one.
 O mouse muda de jeito, e pode levar uns dias para acostumar	The mouse feels different, and it may take a few days to get used to
 O navegador não abriu	The browser did not open
+O nome mostra o final, como .pdf e .exe. Ajuda a reconhecer um arquivo falso	The name shows its ending, such as .pdf and .exe. It helps you spot a fake file
 O notebook não informa	The laptop does not report it
+O painel de notícias e clima aparece ali	The news and weather panel shows there
 O painel de notícias e clima deixa de abrir	The news and weather board no longer opens
+O painel de notícias e clima some	The news and weather panel disappears
 O painel está vazio. Use Organizar para escolher o que ele mostra.	The dashboard is empty. Use Arrange to choose what it shows.
 O pedido expirou antes de ser executado.	The request expired before it was carried out.
 O pedido falhou	The request failed
@@ -2487,6 +2587,7 @@ O programa de luzes do fabricante está aberto e também manda nelas. Vale a úl
 O programa está aberto, ou outra instalação está em andamento. Feche e tente de novo	The program is open, or another installation is in progress. Close it and try again
 O programa fechou sozinho. O módulo diz onde o erro aconteceu: se é um arquivo do próprio programa, o problema costuma ser dele; se é do Windows ou de um driver (nvwgf2umx, igd, amdxx), vale olhar o driver.	The program closed on its own. The module says where the error happened: if it is a file from the program itself, the problem is usually there; if it is from Windows or a driver (nvwgf2umx, igd, amdxx), the driver is worth a look.
 O programa ficou sem responder e foi fechado. Às vezes é o próprio programa; às vezes é um disco lento ou a memória cheia naquele momento.	The program stopped responding and was closed. Sometimes it is the program itself; sometimes it is a slow drive or full memory at that moment.
+O programa não disse o tamanho ao Windows, e a pasta dele não dá para medir	The program did not tell Windows its size, and its folder cannot be measured
 O programa não está mais nesta pasta. Se ele se atualizou, bloqueie de novo	The program is no longer in this folder. If it updated itself, block it again
 O programa não foi atualizado	The program was not updated
 O próprio PC cuida delas	The PC itself takes care of them
@@ -2517,6 +2618,7 @@ O que o Lastro mostra e avisa	What Lastro shows and tells you
 O que o Lastro precisa	What Lastro needs
 O que o Windows registrou	What Windows recorded
 O que o botão Otimizar faz	What the Optimize button does
+O que o botão Otimizar liga	What the Optimize button turns on
 O que o ícone mostra ao lado do relógio	What the icon shows next to the clock
 O que pede atenção e os últimos eventos	What needs attention and the latest events
 O que sai primeiro	What goes first
@@ -2615,7 +2717,9 @@ Os ajustes recomendados estão todos ligados. Pode concluir.	All the recommended
 Os alertas de Temperaturas, na aba Alertas. Um aviso por acontecimento	The alerts from Temperatures, on the Alerts tab. One notification per event
 Os aplicativos deixam de receber um código que identifica você	Apps stop receiving a code that identifies you
 Os aplicativos não juntam o que você faz para mostrar anúncios	Apps don't put together what you do to show ads
+Os aplicativos não recebem o código que identifica você	Apps do not get the code that identifies you
 Os aplicativos somam {0}, sem cabeçalhos{1}	The apps add up to {0}, without headers{1}
+Os aplicativos usam um código que identifica você	Apps use a code that identifies you
 Os avisos aparecem como notificação do Windows.	Alerts show up as Windows notifications.
 Os da Microsoft Store ficam só na lista do próprio Windows.	Microsoft Store apps are only in Windows' own list.
 Os desenhos passam de uma ventoinha para a outra. Diga onde ficam as suas para tudo sair no lugar certo.	The designs move from one fan to the next. Say where yours are so everything ends up in the right place.
@@ -2634,6 +2738,7 @@ Os que vêm com o Windows e podem sair já não estão aqui.	The ones that come 
 Os recados que não estão na sua conta da Microsoft se perdem	Notes that aren't in your Microsoft account are lost
 Os resumos precisam durar pelo menos tanto quanto as leituras	Summaries must last at least as long as the readings
 Os seus alarmes param de tocar	Your alarms stop ringing
+Os sites veem os idiomas que você usa	Websites see the languages you use
 Os solucionadores de problemas do Windows precisam dele	Windows troubleshooters need it
 Os trechos protegidos não cabem nesse limite. O menor que funciona agora é {0}.	The protected ranges do not fit in that limit. The smallest that works now is {0}.
 Otimizar	Optimize
@@ -2658,6 +2763,7 @@ Outro programa já comanda esta ventoinha	Another program already controls this 
 Outro programa trocou a porta do barramento da memória	Another program changed the memory bus port
 Outro tamanho…	Another size…
 Outros	Others
+Outros programas podem precisar deste componente para abrir	Other programs may need this component to open
 Outros {0} aplicativos	Other {0} apps
 Overlay	
 Overlay de jogo	Game overlay
@@ -2671,6 +2777,7 @@ PCIe {0}.0, {1} vias	PCIe {0}.0, {1} lanes
 Paciência	Solitaire
 Package	
 Padrão	Default
+Padrão do Windows	Windows default
 Padrão, sem medidor	Default, no tachometer
 Painel	Dashboard
 Painel de jogos	Games panel
@@ -2736,6 +2843,7 @@ Pausar	Pause
 Pausar a tela. A gravação continua	Pause the screen. Recording continues
 Pausar deixa uma lacuna marcada no histórico	Pausing leaves a marked gap in the history
 Pausar por 1 h	Pause for 1 h
+PawnIO	PawnIO
 Pedido de cancelamento recebido	Cancellation request received
 Pedido de desligamento	Shutdown requested
 Pedido de devolução concluído	Fans handed back
@@ -2998,6 +3106,7 @@ Pronto. Tudo pode ser desfeito na aba Otimizar.	Done. Everything can be undone i
 Propaganda e interrupções	Ads and interruptions
 Proporcional	Proportional
 Proportional	
+Proteger seus dados das ofertas	Keep your data out of offers
 Proteger trecho	Protect range
 Proteja até 7 dias por vez.	Protect up to 7 days at a time.
 Proteção	Protection
@@ -3007,6 +3116,8 @@ Prévia, ainda não aplicada	Preview, not applied yet
 PublishUserActivities	PublishUserActivities
 Publisher	
 Pular a configuração	Skip setup
+Pular a tela de novidades	Skip the what's new screen
+Pular o pedido para terminar de configurar o PC	Skip the request to finish setting up the PC
 Pular. Tudo pode ser mudado depois em Configurações	Skip. Everything can be changed later in Settings
 Pulsa, trocando de cor	Pulses, changing color
 Pulso de cor	Color pulse
@@ -3285,6 +3396,7 @@ Sem notícias na barra de tarefas	No news on the taskbar
 Sem o Recall	No Recall
 Sem o aviso para terminar de configurar o PC	No reminder to finish setting up the PC
 Sem o botão Visão de Tarefas	No Task View button
+Sem o driver, uma peça do PC pode parar de funcionar direito	Without the driver, a part of the PC may stop working properly
 Sem o painel de widgets	No widgets board
 Sem ofertas a partir dos dados de diagnóstico	No offers based on diagnostic data
 Sem pausa	No pause
@@ -3335,6 +3447,7 @@ Shell_TrayWnd
 Shift cinco vezes não abre nada	Pressing Shift five times opens nothing
 ShowSyncProviderNotifications	ShowSyncProviderNotifications
 ShowTaskViewButton	ShowTaskViewButton
+Siga os passos na janela que abriu	Follow the steps in the window that opened
 Silenciado	Muted
 Silenciado por 1 hora	Muted for 1 hour
 Silenciar por 1 h	Mute for 1 h
@@ -3396,8 +3509,12 @@ Suspenso por {0}	Suspended for {0}
 Suspensão	Sleep
 SwapEffectUpgradeEnable	SwapEffectUpgradeEnable
 Switch	
+SwitchOff	SwitchOff
+SwitchOn	SwitchOn
+SwitchWide	SwitchWide
 System	
 System.AppUserModel.PackageFullName	
+System.AppUserModel.PackageInstallPath	System.AppUserModel.PackageInstallPath
 SystemComponent	
 SystemTime	
 SystemUsesLightTheme	
@@ -3440,6 +3557,7 @@ TaskbarEndTask	TaskbarEndTask
 Taxa de atualização variável	Variable refresh rate
 Tctl	
 Tctl/Tdie	
+Teclado	Keyboard
 Tela	Screen
 Tela ao abrir	Screen on opening
 Tela azul	Blue screen
@@ -3539,6 +3657,11 @@ Tira propaganda, coleta de dados e trabalho à toa. É opcional, e volta ao que 
 Tiram propaganda, coleta de dados e trabalho à toa. Antivírus, firewall e atualizações ficam como estão.	They remove ads, data collection and needless work. Antivirus, firewall and updates stay as they are.
 Tirando os programas, o serviço e a tarefa	Removing the programs, the service and the task
 Tirar a fonte {0}	Remove source {0}
+Tirar a propaganda das Configurações do Windows	Remove ads from Windows Settings
+Tirar a propaganda das pastas	Remove ads from folders
+Tirar a propaganda do menu Iniciar	Remove ads from the Start menu
+Tirar a transparência das janelas	Remove window transparency
+Tirar as notícias da barra de tarefas	Remove news from the taskbar
 Tirar da bandeja	Remove from tray
 Tirar da barra de tarefas	Remove from the taskbar
 Tirar da fila	Remove from line
@@ -3622,6 +3745,7 @@ Um serviço do Windows grava o histórico, mesmo com a janela fechada.	A Windows
 Um termômetro que sobe de baixo para cima	A thermometer that rises from the bottom up
 Um teto menor deixa a placa mais fria e silenciosa, com menos desempenho. Vai de {0} a {1} MHz e some ao reiniciar o PC. Passar da velocidade de fábrica (overclock) o Lastro não faz.	A lower cap makes the card cooler and quieter, with less performance. It goes from {0} to {1} MHz and goes away when the PC restarts. Lastro does not go past the factory speed (overclocking).
 Um ícone perto do relógio. Dá para desligar no Windows, em Aplicativos de inicialização.	An icon near the clock. You can turn it off in Windows, under Startup apps.
+Uma chave para cada ajuste, com o que acontece ligado e desligado	One switch for each tweak, with what happens when it is on and off
 Uma cor só, parada	A single color, still
 Uma curva sem nome ficou de fora.	A curve with no name was left out.
 Uma devolução não foi confirmada.	A hand-back was not confirmed.
@@ -3632,6 +3756,7 @@ Uma regra deste PC impede a instalação	A rule on this PC prevents the installa
 Uma ventoinha ou temperatura sair do normal	A fan or temperature is out of the ordinary
 Unidade de temperatura	Temperature unit
 Unidades de cálculo	Compute units
+UninstallString	UninstallString
 Unknown	Unknown
 Up	
 Upload	
@@ -3644,6 +3769,7 @@ Usa uma curva que não existe.	It uses a curve that does not exist.
 Usada por {0}	Used by {0}
 Usando a bateria	On battery
 Usar	Use
+Usar a sua internet só para você	Keep your internet to yourself
 Usar esta configuração	Use this configuration
 Usar este modo	Use this mode
 Usar o medidor informado pela peça	Use the tachometer reported by the part
@@ -3681,6 +3807,7 @@ Uso, velocidade, temperatura e histórico de cada peça.	Usage, speed, temperatu
 Usou {0} % da vida útil prevista	Used {0}% of its expected lifespan
 VACUUM INTO $f	
 Vaga-lumes	Fireflies
+Vai ligar	Will turn on
 Vaivém	Back and forth
 Vale daqui a 24 horas	Takes effect in 24 hours
 Vale fechar o que estiver pesado e conferir se as ventoinhas estão girando.	Consider closing anything heavy and checking that the fans are spinning.
@@ -3793,10 +3920,12 @@ Vigia: {0}	Watchdog: {0}
 Vincular ao Celular	Phone Link
 Visualizador 3D	3D Viewer
 Visão geral	Overview
+Você cancelou. Continua instalado	You canceled. Still installed
 Você já tem a versão mais nova.	You already have the newest version.
 Você marca os que vieram com o PC e nunca usou, e o Lastro remove	You pick the ones that came with the PC and you never used, and Lastro removes them
 Você não aceitou o aviso do Windows	You did not accept the Windows prompt
 Você não deu o Sim do Windows	You didn't click Yes in Windows
+Você não deu o Sim do Windows. Continua instalado	You did not say Yes to Windows. Still installed
 Você pode escolher outro modo quando quiser.	You can choose another mode whenever you want.
 Você pode montar e salvar tudo aqui. Para o Lastro assumir, feche o outro programa e clique em Ativar.	You can build and save everything here. For Lastro to take over, close the other program and click Activate.
 Você usou o PC por {0}	You used the PC for {0}

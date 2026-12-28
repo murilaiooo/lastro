@@ -136,15 +136,17 @@
   </Style>
 
   <Style x:Key="Switch" TargetType="ToggleButton">
-    <Setter Property="Width" Value="42"/><Setter Property="Height" Value="28"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+    <Setter Property="Height" Value="28"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton">
-      <Grid Background="Transparent">
-        <Border x:Name="T" Height="20" CornerRadius="10" Background="{DynamicResource Plot}" BorderBrush="{DynamicResource Ctl}" BorderThickness="1"/>
-        <Ellipse x:Name="K" Width="12" Height="12" Margin="4,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource Ctl}"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
+      <Grid Background="Transparent"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions>
+        <!-- O estado escrito vem junto em toda chave do app -->
+        <TextBlock x:Name="W" Text="{DynamicResource SwitchOff}" MinWidth="{DynamicResource SwitchWide}" Margin="0,0,10,0" TextAlignment="Right" VerticalAlignment="Center" FontFamily="{StaticResource Body}" FontSize="13" Foreground="{DynamicResource Ink2}"/>
+        <Border x:Name="T" Grid.Column="1" Height="20" CornerRadius="10" Background="{DynamicResource Plot}" BorderBrush="{DynamicResource Ctl}" BorderThickness="1"/>
+        <Ellipse x:Name="K" Grid.Column="1" Width="12" Height="12" Margin="4,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource Ctl}"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
       </Grid>
       <ControlTemplate.Triggers>
         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
-        <Trigger Property="IsChecked" Value="True"><Setter TargetName="T" Property="Background" Value="{DynamicResource Pri}"/><Setter TargetName="T" Property="BorderBrush" Value="{DynamicResource Pri}"/><Setter TargetName="K" Property="Fill" Value="{DynamicResource Plot}"/><Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="K" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="22" Duration="0:0:0.14"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions><Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="K" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="0" Duration="0:0:0.14"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+        <Trigger Property="IsChecked" Value="True"><Setter TargetName="W" Property="Text" Value="{DynamicResource SwitchOn}"/><Setter TargetName="W" Property="Foreground" Value="{DynamicResource Acc}"/><Setter TargetName="T" Property="Background" Value="{DynamicResource Acc}"/><Setter TargetName="T" Property="BorderBrush" Value="{DynamicResource Acc}"/><Setter TargetName="K" Property="Fill" Value="{DynamicResource Plot}"/><Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="K" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="22" Duration="0:0:0.14"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions><Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="K" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="0" Duration="0:0:0.14"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
         <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".4"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate></Setter.Value></Setter>

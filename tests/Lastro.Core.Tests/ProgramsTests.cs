@@ -18,6 +18,31 @@ public class ProgramsTests
         Assert.Equal((Fresh.Unsure, Fresh.Self, Fresh.Ignored, Fresh.New), (Of(l, "Firme"), Of(l, "Lastro"), Of(l, "Calado"), Of(l, "So No Winget")));
         Assert.Contains("firmware", l.Single(r => r.Program.Name == "Firme").Why); Assert.Equal(8, l.Count);
     }
+    [Theory]
+    [InlineData("\"C:\\Pasta Um\\sair.exe\" /a \"b c\"", "C:\\Pasta Um\\sair.exe", "/a \"b c\"")]
+    [InlineData("C:\\Pasta Um\\sair.exe /S", "C:\\Pasta Um\\sair.exe", "/S")]
+    [InlineData("C:\\Pasta\\sair.exe", "C:\\Pasta\\sair.exe", "")]
+    [InlineData("MsiExec.exe /I{12345678-ABCD-abcd-1234-1234567890AB}", "msiexec.exe", "/x {12345678-ABCD-abcd-1234-1234567890AB} /qb /norestart")]
+    [InlineData("\"C:\\Windows\\System32\\msiexec.exe\" /X {12345678-ABCD-abcd-1234-1234567890AB}", "msiexec.exe", "/x {12345678-ABCD-abcd-1234-1234567890AB} /qb /norestart")]
+    public void Comando_de_desinstalar_e_separado(string s, string file, string args) { var r = Programs.Remover(s)!.Value; Assert.Equal((file, args), (r.File, r.Args)); }
+    [Theory]
+    [InlineData(null)] [InlineData("")] [InlineData("sair.exe")] [InlineData("\\\\fora\\pasta\\sair.exe")] [InlineData("\"C:\\sem fim.exe")] [InlineData("C:\\a\\..\\b.exe")] [InlineData("MsiExec.exe /X{torto}")] [InlineData("https://exemplo/sair.exe")]
+    public void Comando_estranho_nao_abre_nada(string? s) => Assert.Null(Programs.Remover(s));
+    [Fact]
+    public void So_nome_exato_de_pacote_passa()
+    {
+        Assert.True(Programs.Package("Exemplo.Notas_11.2.0.0_x64__0123456789abc") && Programs.Package("Exemplo.Notas_1.0.0.0_neutral_~_0123456789abc"));
+        foreach (var bad in new[] { "Exemplo.Notas", "Exemplo'; calc_1.0.0.0_x64__0123456789abc", "Exemplo.Notas_1.0.0.0_x64__0123456789abc'", "Exemplo.Notas_1.0_x64__0123456789abc" }) Assert.False(Programs.Package(bad));
+        Assert.True(Programs.Needed("Microsoft.WindowsStore_1.0.0.0_x64__8wekyb3d8bbwe") && Programs.Needed("Microsoft.DesktopAppInstaller_1.0.0.0_x64__8wekyb3d8bbwe") && !Programs.Needed("Exemplo.Notas_1.0.0.0_x64__0123456789abc"));
+    }
+    [Fact]
+    public void So_mede_pasta_de_um_programa_so()
+    {
+        string[] system = ["C:\\Windows", "C:\\Program Files"]; InstalledProgram F(string n, string? f) => P(n) with { Folder = f };
+        var a = F("A", "C:\\Program Files\\A\\"); var b = F("B", "D:\\Tudo"); var c = F("C", "D:\\Tudo\\C"); InstalledProgram[] all = [a, b, c];
+        Assert.Equal("C:\\Program Files\\A", Programs.Measurable(a, all, system)); Assert.Null(Programs.Measurable(b, all, system)); Assert.Equal("D:\\Tudo\\C", Programs.Measurable(c, all, system));
+        foreach (var f in new[] { null, "", "C:\\", "D:\\", "C:\\Program Files", "\\\\fora\\x", "relativa" }) Assert.Null(Programs.Measurable(F("X", f), [], system));
+    }
     [Fact]
     public void Sem_resposta_do_catalogo_ninguem_esta_em_dia()
     {

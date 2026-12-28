@@ -48,6 +48,12 @@ public class TaskbarTests
     [Theory] [InlineData(0, "0,0")] [InlineData(99.94, "99,9")] [InlineData(99.96, "100")] [InlineData(940.6, "941")] [InlineData(25000, "9999")]
     public void Velocidade_cabe_sempre_em_quatro_sinais(double v, string s) => Assert.Equal(s, TaskbarText.Speed(v));
     [Fact] public void O_anel_da_internet_vai_de_vazio_a_cheio() { Assert.Equal((0, 1), (TaskbarText.Fill(0), TaskbarText.Fill(5000))); Assert.InRange(TaskbarText.Fill(30), .45, .55); }
+    [Fact] public void Internet_primeiro_e_todos_com_a_palavra_embaixo()
+    {
+        var l = new LiveReply(0, null, 40, null, 1, 2, null, null, null, 0, null);
+        var i = TaskbarText.Items(new UserPrefs(), l, null, [new("a", "Mouse", "mouse", 77, null, true)]);
+        Assert.Equal(["baixa", "envia"], i.Take(2).Select(x => x.Kind)); Assert.Equal("Mouse", i[^1].Unit); Assert.All(i, x => Assert.NotEmpty(x.Unit));
+    }
     [Fact] public void Sem_gravador_nao_inventa_temperatura() => Assert.Empty(TaskbarText.Items(new UserPrefs(), null, null, []));
     [Fact] public void Idade_aparece_so_quando_importa()
     {

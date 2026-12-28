@@ -218,7 +218,7 @@ public class MinuteEngineTests
     [Fact]
     public void Colunas_sao_as_do_esquema()
     {
-        var dir = AppContext.BaseDirectory;
+        var dir = Environment.GetEnvironmentVariable("LASTRO_RAIZ") ?? AppContext.BaseDirectory; // a saída da compilação pode estar em outro disco
         while (!File.Exists(Path.Combine(dir, "Lastro.sln"))) dir = Path.GetDirectoryName(dir)!;
         var sql = File.ReadAllText(Path.Combine(dir, "plan-v2", "schema", "schema_v1.sql"));
         var body = Regex.Match(sql, @"CREATE TABLE host_min\((.*?)\n  CHECK", RegexOptions.Singleline).Groups[1].Value;

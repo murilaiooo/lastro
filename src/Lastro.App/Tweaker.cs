@@ -36,34 +36,44 @@ internal static class Tweaker
     private static string? Say(object? o) => o switch { null => null, int i => unchecked((uint)i).ToString(System.Globalization.CultureInfo.InvariantCulture), string s => s, _ => "?" };
     public static bool On(Tweak t) => Tweaks.On(t, Read);
     public static Tweak[] Left() => Tweaks.Left(Read);
-    /// <summary>Os que o Lastro ligou e continuam ligados: são os que "Desfazer tudo" leva.</summary>
-    public static Tweak[] Mine() => [.. Tweaks.All.Where(t => _past.ContainsKey(t.Id) && On(t))];
+    /// <summary>Os que o Lastro ligou ou desligou e continuam assim: são os que "Desfazer tudo" leva.</summary>
+    public static Tweak[] Mine() => [.. Tweaks.All.Where(t => _past.TryGetValue(t.Id, out var p) && On(t) != Tweaks.Was(t, p))];
+    /// <summary>Por que a última mudança de cada ajuste não pegou. Aparece ao lado da chave.</summary>
+    public static readonly Dictionary<string, string> Refused = [];
 
-    public static Task<TweakResult> TurnOn(Tweak[] which) => Change(which, true);
-    public static Task<TweakResult> TurnOff(Tweak[] which) => Change(which, false);
+    public static Task<TweakResult> TurnOn(Tweak[] which) => Change([.. which.Select(t => (t, true))]);
+    public static Task<TweakResult> TurnOff(Tweak[] which) => Change([.. which.Select(t => (t, false))]);
+    /// <summary>Cada um volta ao que era, seja ligado ou desligado.</summary>
+    public static Task<TweakResult> Undo() => Change([.. Mine().Select(t => (t, !On(t)))]);
 
-    private static async Task<TweakResult> Change(Tweak[] which, bool on)
+    private static async Task<TweakResult> Change((Tweak T, bool On)[] which)
     {
         if (Working || which.Length == 0) return new(0, []);
-        if (Rehearsal) return new(0, [.. which.Select(t => t.Name)], "Isto é só um ensaio");
+        if (Rehearsal) return new(0, [.. which.Select(x => x.T.Name)], "Isto é só um ensaio");
         Working = true; Changed?.Invoke();
         try
         {
-            var todo = which.Where(t => On(t) != on).ToArray(); string? why = null;
-            var work = todo.Select(t => (T: t, W: on ? Tweaks.TurnOn(t, Read) : Tweaks.TurnOff(t, _past.GetValueOrDefault(t.Id), Read))).ToArray();
-            if (Machine.Sample) { foreach (var w in work.SelectMany(x => x.W)) { if (w.To is null) Pretend.Remove((w.Value.Key, w.Value.Part ?? w.Value.Name)); else Pretend[(w.Value.Key, w.Value.Part ?? w.Value.Name)] = w.To; } await Task.Delay(700); }
+            var todo = which.Where(x => On(x.T) != x.On).ToArray(); string? why = null; foreach (var x in which) Refused.Remove(x.T.Id);
+            // Voltar ao que era usa a lembrança. Sair do que era cria uma
+            bool Back((Tweak T, bool On) x) => _past.TryGetValue(x.T.Id, out var p) && Tweaks.Was(x.T, p) == x.On;
+            var back = todo.Where(Back).Select(x => x.T.Id).ToHashSet();
+            var work = todo.Select(x => (x.T, W: !x.On ? Tweaks.TurnOff(x.T, _past.GetValueOrDefault(x.T.Id), Read) : back.Contains(x.T.Id) ? Tweaks.TurnBack(x.T, _past[x.T.Id], Read) : Tweaks.TurnOn(x.T, Read))).ToArray();
             // O valor antigo vai para o disco antes de qualquer mudança. Sem conseguir guardar, nada muda
-            if (on) { var next = new Dictionary<string, TweakPast>(_past); foreach (var t in todo) next[t.Id] = Tweaks.Remember(t, Read, DateTime.Now); if (!Machine.Sample && !Save(next)) return new(0, [.. todo.Select(t => t.Name)], "Não deu para guardar o estado de antes. Nada mudou"); _past = next; }
-            if (!Machine.Sample)
+            var next = new Dictionary<string, TweakPast>(_past); foreach (var (t, _) in todo) if (!back.Contains(t.Id)) next[t.Id] = Tweaks.Remember(t, Read, DateTime.Now);
+            if (!Machine.Sample && !Save(next)) { why = "Não deu para guardar o estado de antes. Nada mudou"; foreach (var (t, _) in todo) Refused[t.Id] = why; return new(0, [.. todo.Select(x => x.T.Name)], why); }
+            _past = next;
+            if (Machine.Sample) { foreach (var w in work.SelectMany(x => x.W)) { if (w.To is null) Pretend.Remove((w.Value.Key, w.Value.Part ?? w.Value.Name)); else Pretend[(w.Value.Key, w.Value.Part ?? w.Value.Name)] = w.To; } await Task.Delay(700); }
+            else
             {
                 // Cada ajuste vai inteiro por um caminho só: nunca metade aqui e metade lá
                 await Task.Run(() => { foreach (var w in work.Where(x => !x.T.Admin).SelectMany(x => x.W)) { try { Write(Registry.CurrentUser, w); } catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { } } });
                 if (work.Where(x => x.T.Admin && x.W.Length > 0).ToArray() is { Length: > 0 } high) why = await Elevated(Tweaks.Ask(high));
                 await Task.Run(Tell);
             }
-            var bad = todo.Where(t => On(t) != on).ToArray();
+            var bad = todo.Where(x => On(x.T) != x.On).Select(x => x.T).ToArray();
+            foreach (var t in bad) Refused[t.Id] = (t.Admin ? why : null) ?? "O Windows não aceitou a mudança";
             // O que não pegou não vira lembrança, e o que voltou não precisa mais dela
-            foreach (var t in todo) if (_past.TryGetValue(t.Id, out var was) && (on ? bad.Contains(t) && t.Values.Select(Read).SequenceEqual(was.Was) : !bad.Contains(t))) _past.Remove(t.Id);
+            foreach (var (t, _) in todo) if (_past.TryGetValue(t.Id, out var was) && (back.Contains(t.Id) ? !bad.Contains(t) : bad.Contains(t) && t.Values.Select(Read).SequenceEqual(was.Was))) _past.Remove(t.Id);
             if (!Machine.Sample) Save(_past);
             return new(todo.Length - bad.Length, [.. bad.Select(t => t.Name)], bad.Length > 0 ? why : null);
         }

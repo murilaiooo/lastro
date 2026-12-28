@@ -51,14 +51,14 @@ internal sealed class GamesHome : SimplePage
         Dial(_screen, "Tela", "ATime", now == 0 ? "–" : $"{now} Hz", now == 0 ? "O Windows não informou" : slow ? $"Aceita até {best} Hz. Quanto mais, mais liso fica o jogo" : "No máximo que ela aceita", slow ? "Warn" : "Ink2", now == 0 ? null : (double)now / best,
             slow ? Ui.Button($"Mudar para {best} Hz", () => StartupHome.Open("ms-settings:display-advanced"), "Abrir os ajustes de tela do Windows para trocar os Hz") : null);
         _power.Visibility = Screen.HasBattery ? Visibility.Visible : Visibility.Collapsed; if (Screen.HasBattery) Dial(_power, "Energia", "APower", battery ? "Na bateria" : "Na tomada", battery ? "Ligue na tomada para jogar melhor" : "Com toda a força", battery ? "Warn" : "Ink2", null);
-        _tweaks.Children.Clear(); _tweaks.Children.Add(Title("Ajustes para jogos")); _tweaks.Children.Add(Ui.Rule()); foreach (var t in Tweaks.All.Where(t => t.Group == Tweaks.Games)) _tweaks.Children.Add(OptimizeHome.Row(t, busy, One, "No botão Preparar"));
+        _tweaks.Children.Clear(); _tweaks.Children.Add(Title("Ajustes para jogos")); _tweaks.Children.Add(Ui.Rule()); foreach (var t in Tweaks.All.Where(t => t.Group == Tweaks.Games)) _tweaks.Children.Add(OptimizeHome.Row(t, busy, One));
     }
     public override void Live(LiveReply? l)
     {
         var (word, ink) = l?.GpuAsleep == true ? ("Descansando até o jogo abrir", "Ink2") : Lastro.Core.Thermal.ComfortScale.Of(Lastro.Core.Thermal.Part.Gpu, l?.GpuC) switch { Lastro.Core.Thermal.Comfort.Normal => ("Temperatura boa", "Ink2"), Lastro.Core.Thermal.Comfort.Hot => ("Está quente", "Warn"), Lastro.Core.Thermal.Comfort.VeryHot => ("Está quente demais", "Crit"), _ => ("Sem leitura agora", "Ink2") };
         Dial(_heat, "Placa de vídeo", "AGpu", l?.GpuC is { } c ? Say.C(c) : "–", word, ink, l?.GpuC is { } t ? (t - 20) / 80 : null);
     }
-    private async void One(Tweak t, bool on) { _said = null; var r = on ? await Tweaker.TurnOn([t]) : await Tweaker.TurnOff([t]); if (r.Failed.Length > 0) _said = ("Nada mudou", (r.Why ?? "O Windows não aceitou a mudança") + "."); Draw(); }
+    private async void One(Tweak t, bool on) { _said = null; var r = on ? await Tweaker.TurnOn([t]) : await Tweaker.TurnOff([t]); if (r.Failed.Length == 0 && t.Later) _said = (on ? "Ajuste feito" : "Ajuste desfeito", "Vale quando você ligar o PC de novo."); Draw(); }
 
     private static readonly (string Name, string What, string[] Items)[] Sets = [("Só o FPS", "Um número só: quantas imagens por segundo o jogo mostra", ["fps"]), ("Essencial", "FPS, temperaturas e quanto o PC está trabalhando", OverlayPrefs.DefaultItems), ("Tudo", "Todos os números que o Lastro mede", OverlayPrefs.AllItems)];
     private void Save(Func<OverlayPrefs, OverlayPrefs> f) { UserPrefs.Save(UserPrefs.Now with { Overlay = f(UserPrefs.Now.OverlayNow).Valid() }); Over(); }

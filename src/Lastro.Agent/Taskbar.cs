@@ -98,7 +98,7 @@ internal static unsafe partial class Program
         var dpi = GetDpiForWindow(bar); var k = Math.Max(96, dpi) / 96.0;
         var right = FindWindowExW(bar, 0, "TrayNotifyWnd", null) is var tray and not 0 && GetWindowRect(tray, out var tr) && tr.L > r.L ? tr.L : _taken.Length > 0 ? _taken.Max(t => t.R) : r.R;
         var ink = _ink ??= new();
-        // Sem lugar para tudo, sai do fim para o começo: as temperaturas ficam
+        // Sem lugar para tudo, sai do fim para o começo: as baterias primeiro
         int? x = null; var width = 0;
         while (items.Length > 0 && (x = TaskbarText.Spot(_taken, r.L, right, width = BarWidth(ink, items, k), (int)(4 * k))) is null) items = items[..^1];
         if (x is not { } left) { BarHide(); return; }
@@ -184,12 +184,13 @@ internal static unsafe partial class Program
     // Desenho -----------------------------------------------------------------------------------
     private static readonly string Glyphs = Environment.OSVersion.Version.Build >= 22000 ? "Segoe Fluent Icons" : "Segoe MDL2 Assets";
     private static string Mark(string kind) => kind switch { "cpu" => "\uE950", "gpu" => "\uF211", "baixa" => "\uE896", "envia" => "\uE898", "mouse" => "\uE962", "teclado" => "\uE765", "fone" => "\uE7F6", "controle" => "\uE7FC", _ => "\uE702" };
-    private const double Ring = 28, Near = 6, Apart = 12, Edge = 8, Letter = 13, Small = 10.5, Glyph = 14;
+    private const double Ring = 28, Near = 6, Apart = 12, Edge = 8, Letter = 13, Small = 10.5, Up = 6.5, Down = 7.5, Glyph = 14;
     private static readonly string Face = Environment.OSVersion.Version.Build >= 22000 ? "Segoe UI Variable Text" : "Segoe UI";
     private static int Px(double v, double k) => (int)Math.Round(v * k);
     private static int BarWidth(Surface s, BarItem[] items, double k) =>
-        2 * Px(Edge, k) + (items.Length - 1) * Px(Apart, k) + items.Sum(i => Px(Ring, k) + Px(Near, k) + TextWidth(s, i, k));
-    // A velocidade muda a cada 2 s: o lugar dela é sempre o do número mais largo, para os vizinhos não andarem
+        2 * Px(Edge, k) + (items.Length - 1) * Px(Apart, k) + items.Length * (Px(Ring, k) + Px(Near, k) + TextWidth(s, items, k));
+    // Todos têm a mesma largura, a do mais largo que pode aparecer: o espaço é igual entre eles e ninguém anda quando um número muda
+    private static int TextWidth(Surface s, BarItem[] items, double k) => (int)Math.Ceiling(Math.Max(s.SoftWidth("00,0", Letter * k, 500, Face), items.Max(i => Math.Max(s.SoftWidth(i.Unit, Small * k, 400, Face), s.SoftWidth(i.Text.EndsWith('%') ? "100%" : i.Text, Letter * k, 500, Face) + (i.Charging ? 2 * k + s.SoftWidth(Bolt, 11 * k, 400, Glyphs) : 0)))));
     private static int TextWidth(Surface s, BarItem i, double k) => i.Unit.Length > 0 ? (int)Math.Ceiling(Math.Max(s.SoftWidth("00,0", Letter * k, 500, Face), s.SoftWidth(i.Text, Letter * k, 500, Face)) + 3 * k + s.SoftWidth(i.Unit, Small * k, 400, Face)) : (int)Math.Ceiling(s.SoftWidth(i.Text, Letter * k, 500, Face) + (i.Charging ? 2 * k + s.SoftWidth(Bolt, 11 * k, 400, Glyphs) : 0));
     private const string Bolt = "\uE945";
 
@@ -200,7 +201,7 @@ internal static unsafe partial class Program
         s.Fill(0, 0, w, h, light ? 0xFFFFFFu : 0, 1); // quase invisível: sem isto o clique passaria entre as letras
         if (hover) s.FillRound(0, Px(4, k), w, h - 2 * Px(4, k), (float)(4 * k), light ? 0u : 0xFFFFFFu, (byte)(light ? 14 : 22));
         var (ink, quiet) = light ? (0x1B1D19u, 0x565A52u) : (0xFFFFFFu, 0xA8ABA2u);
-        var x = Px(Edge, k); var d = Px(Ring, k);
+        var x = Px(Edge, k); var d = Px(Ring, k); var wide = TextWidth(s, items, k); double up = h / 2.0 - Up * k, down = h / 2.0 + Down * k;
         foreach (var i in items)
         {
             var hue = i.Old ? quiet : BarColors.Of(i.Kind, i.Level, light); var r = (float)(d / 2.0 - 1.25 * k);
@@ -210,10 +211,10 @@ internal static unsafe partial class Program
             var mark = Mark(i.Kind); var mw = s.SoftWidth(mark, Glyph * k, 400, Glyphs);
             s.Soft(mark, Glyph * k, 400, Glyphs, x + (d - mw) / 2, h / 2.0, i.Old ? quiet : ink);
             x += d + Px(Near, k);
-            s.Soft(i.Text, Letter * k, 500, Face, x, h / 2.0, i.Old ? quiet : BarColors.Mix(ink, hue, BarColors.Urgent(i.Kind, i.Level)));
-            if (i.Unit.Length > 0) s.Soft(i.Unit, Small * k, 400, Face, x + s.SoftWidth(i.Text, Letter * k, 500, Face) + 3 * k, h / 2.0 + k, quiet);
-            if (i.Charging) s.Soft(Bolt, 11 * k, 400, Glyphs, x + s.SoftWidth(i.Text, Letter * k, 500, Face) + 2 * k, h / 2.0, light ? 0x1E8A45u : 0x52D07Au);
-            x += TextWidth(s, i, k) + Px(Apart, k);
+            s.Soft(i.Text, Letter * k, 500, Face, x, up, i.Old ? quiet : BarColors.Mix(ink, hue, BarColors.Urgent(i.Kind, i.Level)));
+            s.Soft(i.Unit, Small * k, 400, Face, x, down, quiet);
+            if (i.Charging) s.Soft(Bolt, 11 * k, 400, Glyphs, x + s.SoftWidth(i.Text, Letter * k, 500, Face) + 2 * k, up, light ? 0x1E8A45u : 0x52D07Au);
+            x += wide + Px(Apart, k);
         }
     }
 
@@ -250,9 +251,9 @@ internal static unsafe partial class Program
     /// <summary>--barra-amostra pasta: a barra desenhada em escuro e claro, com valores inventados, para revisar sem mexer na tela.</summary>
     private static void BarSample(string folder)
     {
-        BarItem[] items = [.. new[] { 34, 47, 60, 72, 82, 95 }.Select((t, i) => new BarItem(i % 2 == 0 ? "cpu" : "gpu", $"{t}°", (t - 20) / 80.0)), .. new[] { 100, 74, 48, 30, 15, 5 }.Select((p, i) => new BarItem(new[] { "mouse", "teclado", "fone", "controle" }[i % 4], $"{p}%", p / 100.0, i == 2))];
+        BarItem[] items = [.. new[] { 34, 47, 60, 72, 82, 95 }.Select((t, i) => new BarItem(i % 2 == 0 ? "cpu" : "gpu", $"{t}°", (t - 20) / 80.0, Unit: i % 2 == 0 ? "CPU" : "GPU")), .. new[] { 100, 74, 48, 30, 15, 5 }.Select((p, i) => new BarItem(new[] { "mouse", "teclado", "fone", "controle" }[i % 4], $"{p}%", p / 100.0, i == 2, Unit: TaskbarText.Word(new[] { "mouse", "teclado", "fone", "controle" }[i % 4])))];
         static BarItem Net(string kind, double v) => new(kind, TaskbarText.Speed(v), TaskbarText.Fill(v), Unit: "Mbps");
-        items = [.. items, Net("baixa", 0), Net("envia", 1.2), Net("baixa", 87.4), Net("envia", 940)];
+        items = [Net("baixa", 0), Net("envia", 1.2), Net("baixa", 87.4), Net("envia", 940), .. items];
         void Save(string name, BarItem[] what, double k, bool light, int width = 0)
         {
             using var s = new Surface(); int w = Math.Max(width, BarWidth(s, what, k)), h = Px(48, k);
@@ -266,7 +267,7 @@ internal static unsafe partial class Program
         for (var f = 0; f < 150; f++)
         {
             double u = (1 - Math.Cos(f / 150.0 * 2 * Math.PI)) / 2, cpu = 36 + 56 * u, gpu = 33 + 48 * u, mouse = 1 - .94 * u, buds = .9 - .62 * u;
-            Save($"quadro-{f:000}", [new("cpu", $"{cpu:0}°", (cpu - 20) / 80), new("gpu", $"{gpu:0}°", (gpu - 20) / 80), Net("baixa", 4 + 900 * u * u), Net("envia", 1 + 40 * u), new("mouse", $"{mouse * 100:0}%", mouse), new("fone", $"{Math.Round(buds * 10) * 10:0}%", buds), new("controle", "100%", 1)], 2, false, 1200);
+            Save($"quadro-{f:000}", [Net("baixa", 4 + 900 * u * u), Net("envia", 1 + 40 * u), new("cpu", $"{cpu:0}°", (cpu - 20) / 80, Unit: "CPU"), new("gpu", $"{gpu:0}°", (gpu - 20) / 80, Unit: "GPU"), new("mouse", $"{mouse * 100:0}%", mouse, Unit: "Mouse"), new("fone", $"{Math.Round(buds * 10) * 10:0}%", buds, Unit: TaskbarText.Word("fone")), new("controle", "100%", 1, Unit: TaskbarText.Word("controle"))], 2, false, 1200);
         }
     }
 

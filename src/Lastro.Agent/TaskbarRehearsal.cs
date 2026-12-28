@@ -9,7 +9,7 @@ internal static partial class Program
     /// <summary>--so-barra: só o mostrador, lendo do gravador sem mandar nada a ele. Com --inventado, valores de exemplo. Para ensaiar ao lado da versão instalada.</summary>
     private static void BarOnly(string[] args)
     {
-        if (args.Contains("--inventado")) _sample = [new("cpu", "42°", .28), new("gpu", "35°", .19), new("baixa", "87,4", TaskbarText.Fill(87.4), Unit: "Mbps"), new("envia", "3,1", TaskbarText.Fill(3.1), Unit: "Mbps"), new("mouse", "77%", .77), new("fone", "12%", .12)];
+        if (args.Contains("--inventado")) _sample = [new("baixa", "87,4", TaskbarText.Fill(87.4), Unit: "Mbps"), new("envia", "3,1", TaskbarText.Fill(3.1), Unit: "Mbps"), new("cpu", "42°", .28, Unit: "CPU"), new("gpu", "35°", .19, Unit: "GPU"), new("mouse", "77%", .77, Unit: "Mouse"), new("fone", "12%", .12, Unit: TaskbarText.Word("fone"))];
         _args = [.. args.Where(a => a is not ("--so-barra" or "--inventado"))]; _pipe = PipeClient.FromArgs(_args);
         SetProcessDpiAwarenessContext(-4);
         var module = GetModuleHandleW(null); var c = new WndClass { Proc = Marshal.GetFunctionPointerForDelegate(Proc), Instance = module, Name = "LastroSoBarra" }; RegisterClassW(ref c);

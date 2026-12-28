@@ -257,3 +257,9 @@ Resultados e correções em [AUDIT_REPORT.md](AUDIT_REPORT.md), seção "Segunda
 **28/12/2026, download e upload na barra de tarefas.** A pedido do dono. O mesmo anel das temperaturas, com escala logarítmica cheia em 1000 Mbps, porque a internet de casa vai de 1 a 1000. A largura do número é fixa, para os vizinhos não andarem.
 
 **28/12/2026, Jogos e Otimizar mais simples.** A pedido do dono. O botão Otimizar mostra antes do clique tudo o que vai ligar, com nomes que dizem o resultado e não o mecanismo. O painel de jogos virou números grandes e um desenho do que aparece no jogo; ajuste por ajuste, medição e regras ficam fechados em Avançado. "Firmware", "winget" e "overlay" saíram das telas: a ventoinha está "no automático". Os comandos de terminal não mudaram.
+
+**28/12/2026, um formato só para as chaves.** A pedido do dono. O nome diz a ação; embaixo, o que acontece "Ligado" e o que acontece "Desligado", com a linha de agora em destaque. Toda chave do aplicativo escreve o próprio estado ao lado. Três ajustes que o Windows já traz ligados não desligavam, porque "desligado" era o valor de fábrica; agora cada um tem o seu valor de desligado, e o valor de antes também é lembrado ao desligar. Se o Windows recusar, o motivo aparece na linha da chave.
+
+**28/12/2026, desinstalar pela aba Programas.** A pedido do dono. O Lastro abre o desinstalador do próprio programa, um por vez e depois de uma pergunta, e não apaga pasta nem registro de ninguém. "Desinstalado" só aparece quando o programa sai da lista do Windows. O desinstalador nunca é aberto de dentro da pasta do programa, senão o Windows não a deixa apagar. O tamanho é o que o programa informa; sem isso, é a soma da pasta dele; sem os dois, "Não informado".
+
+**28/12/2026, a ordem na barra de tarefas.** A pedido do dono. Internet primeiro, depois o resto. Todo item tem o número em cima e a unidade ou o nome embaixo, na mesma largura. Sem espaço, as baterias saem primeiro.

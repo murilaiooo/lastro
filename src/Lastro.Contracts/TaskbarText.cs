@@ -4,7 +4,7 @@ namespace Lastro.Contracts;
 
 /// <param name="Kind">cpu, gpu, baixa, envia, mouse, teclado, fone, controle ou outro.</param>
 /// <param name="Level">Quanto do anel acende, de 0 a 1: a carga da bateria, a temperatura entre 20 e 100 °C, ou a velocidade da internet.</param>
-/// <param name="Unit">Escrita menor, depois do número.</param>
+/// <param name="Unit">Escrita menor, embaixo do número: a unidade da velocidade, ou de quem é o número.</param>
 /// <param name="Old">O aparelho está dormindo: o número é de minutos atrás.</param>
 public sealed record BarItem(string Kind, string Text, double Level, bool Charging = false, bool Old = false, string Unit = "");
 
@@ -15,14 +15,17 @@ public static class TaskbarText
     public static BarItem[] Items(UserPrefs p, LiveReply? live, ThermalLive? heat, IEnumerable<WirelessBattery> batteries)
     {
         var l = new List<BarItem>();
+        // A internet vem primeiro. Todos têm o mesmo formato: o número em cima e a palavra embaixo
+        if (p.BarNet && live is not null) { l.Add(Net("baixa", live.RxMbit)); l.Add(Net("envia", live.TxMbit)); }
         if (p.BarCpu && OverlayText.HasCpu(heat)) l.Add(Heat("cpu", OverlayText.CpuC(heat), p.Fahrenheit));
         if (p.BarGpu && live is { GpuC: not null } or { GpuAsleep: true }) l.Add(Heat("gpu", live!.GpuAsleep ? null : live.GpuC, p.Fahrenheit));
-        if (p.BarNet && live is not null) { l.Add(Net("baixa", live.RxMbit)); l.Add(Net("envia", live.TxMbit)); }
-        if (p.BarBatteries) foreach (var b in batteries.Take(4)) l.Add(new(b.Kind, b.Text.Replace(" %", "%"), b.Percent is { } pct ? pct / 100.0 : b.Word switch { "vazia" => .05, "baixa" => .2, "média" => .6, "cheia" => 1, _ => 0 }, b.Charging, b.AgeMin >= 5));
+        if (p.BarBatteries) foreach (var b in batteries.Take(4)) l.Add(new(b.Kind, b.Text.Replace(" %", "%"), b.Percent is { } pct ? pct / 100.0 : b.Word switch { "vazia" => .05, "baixa" => .2, "média" => .6, "cheia" => 1, _ => 0 }, b.Charging, b.AgeMin >= 5, Word(b.Kind)));
         return [.. l];
     }
+    /// <summary>A palavra embaixo do número.</summary>
+    public static string Word(string kind) => Lang.Show(kind switch { "baixa" or "envia" => "Mbps", "cpu" => "CPU", "gpu" => "GPU", "mouse" => "Mouse", "teclado" => "Teclado", "fone" => "Fone", "controle" => "Controle", _ => "Aparelho" });
     private static BarItem Heat(string kind, double? c, bool f) =>
-        new(kind, c is { } v ? $"{Math.Round(TemperatureDisplay.ToDisplay(v, f)):0}°" : "–", c is { } t ? Math.Clamp((t - 20) / 80, 0, 1) : 0);
+        new(kind, c is { } v ? $"{Math.Round(TemperatureDisplay.ToDisplay(v, f)):0}°" : "–", c is { } t ? Math.Clamp((t - 20) / 80, 0, 1) : 0, Unit: Word(kind));
 
     private static BarItem Net(string kind, double? mbps) => new(kind, mbps is { } v ? Speed(v) : "–", mbps is { } m ? Fill(m) : 0, Unit: "Mbps");
     /// <summary>Uma casa até 100, nenhuma depois: o número nunca passa de quatro sinais, e a barra não muda de largura.</summary>

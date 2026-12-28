@@ -303,6 +303,7 @@ internal static class Ui
     public static System.Windows.Controls.Primitives.ToggleButton Switch(string label, bool on, Action<bool> set)
     {
         var t = new System.Windows.Controls.Primitives.ToggleButton { IsChecked = on };
+        (t.Resources["SwitchOn"], t.Resources["SwitchOff"], t.Resources["SwitchWide"]) = (Lang.Show("Ligado"), Lang.Show("Desligado"), Lang.English ? 24.0 : 62.0);
         t.SetResourceReference(FrameworkElement.StyleProperty, "Switch");
         AutomationProperties.SetName(t, label);
         t.Click += (_, _) => set(t.IsChecked == true);

@@ -10,7 +10,8 @@ $versao = ([xml](Get-Content -LiteralPath (Join-Path $raiz 'Directory.Build.prop
 if ($Numero) { $versao = $Numero }
 $comuns = @("-p:Version=$versao") + $(if ($Prova) { '-p:Prova=sim' })
 $destino = [IO.Path]::GetFullPath($(if ($Entrega) { $Entrega } else { Join-Path $raiz ".local\entrega-$versao" }))
-if (-not $destino.StartsWith("$raiz\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Escolha uma pasta de entrega dentro do projeto.' }
+# LASTRO_SAIDA: outra pasta que também vale, para montar no disco do PC quando o projeto está na rede
+if (-not ($raiz, $env:LASTRO_SAIDA | Where-Object { $_ -and $destino.StartsWith("$($_.TrimEnd('\'))\", [StringComparison]::OrdinalIgnoreCase) })) { throw 'Escolha uma pasta de entrega dentro do projeto.' }
 if (Test-Path -LiteralPath $destino) { throw "Já existe: $destino" }
 
 function Publish([string]$Projeto, [string]$Parte, [string[]]$Mais) {

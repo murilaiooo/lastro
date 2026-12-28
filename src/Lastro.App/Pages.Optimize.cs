@@ -18,7 +18,7 @@ internal sealed class OptimizeHome : SimplePage
         _back = Ui.Button("Desfazer tudo", Undo, "Volta o Windows ao que era antes de o Lastro mexer"); (_back.Height, _back.Padding, _back.Margin) = (38, new(18, 0, 18, 0), new(10, 0, 0, 0));
         var both = Ui.Across(_go, _back); (both.VerticalAlignment, both.Margin) = (VerticalAlignment.Center, new(16, 0, 0, 0)); DockPanel.SetDock(both, Dock.Right);
         AutomationProperties.SetLiveSetting(_title, AutomationLiveSetting.Polite); AutomationProperties.SetName(_flow, "Andamento dos ajustes");
-        foreach (var x in new UIElement[] { Band(83, ["Acc", "ANet"], new DockPanel { Children = { both, Ui.Stack(_title, _sub, _flow) } }), _ask, _what, Ways(), Fold("Escolher um por um", "Para quem quer decidir cada ajuste, ou ligar os que ficam fora do botão", _list) }) Body.Children.Add(x);
+        foreach (var x in new UIElement[] { Band(83, ["Acc", "ANet"], new DockPanel { Children = { both, Ui.Stack(_title, _sub, _flow) } }), _ask, _what, Ways(), Fold("Escolher um por um", "Uma chave para cada ajuste, com o que acontece ligado e desligado", _list) }) Body.Children.Add(x);
         Loaded += (_, _) => { Tweaker.Changed -= Changed; Tweaker.Changed += Changed; Draw(); }; Unloaded += (_, _) => { Tweaker.Changed -= Changed; _said = null; };
     }
     private void Changed() => Dispatcher.BeginInvoke(Draw);
@@ -48,12 +48,12 @@ internal sealed class OptimizeHome : SimplePage
             var s = Ui.Stack(new DockPanel { Children = { i, Ui.Stack(Ui.Text(name, 16, wrap: true), Soft(text, 2)) } }); s.Margin = new(0, 0, 28, 10); ((FrameworkElement)s.Children[0]).Margin = new(0, 0, 0, 8);
             foreach (var t in all)
             {
-                var on = Tweaker.On(t); var mark = Ui.Icon(on ? "\uE73E" : "\uE710", 11, on ? "Acc" : "Ink2"); (mark.Width, mark.Margin, mark.VerticalAlignment) = (22, new(0, 3, 0, 0), VerticalAlignment.Top); DockPanel.SetDock(mark, Dock.Left);
-                var line = new DockPanel { Margin = new(0, 4, 0, 4), ToolTip = t.Text, Children = { mark, Ui.Text(t.Name, 13.5, ink: on ? "Ink2" : "Ink", wrap: true) } }; AutomationProperties.SetItemStatus(line, on ? "Ligado" : "Falta ligar"); s.Children.Add(line);
+                var on = Tweaker.On(t); var mark = Ui.Text(on ? "Ligado" : "Vai ligar", 12.5, ink: on ? "Acc" : "Ink2", margin: new(12, 1, 0, 0)); mark.VerticalAlignment = VerticalAlignment.Top; DockPanel.SetDock(mark, Dock.Right);
+                var line = new DockPanel { Margin = new(0, 4, 0, 4), ToolTip = t.Text, Children = { mark, Ui.Text(t.Name, 13.5, wrap: true) } }; AutomationProperties.SetItemStatus(line, on ? "Ligado" : "Falta ligar"); s.Children.Add(line);
             }
             c.Children.Add(s);
         }
-        var left = Tweaker.Left().Length; _what.Children.Add(Title(left == 0 ? "O que já está ligado" : "O que o botão Otimizar faz")); _what.Children.Add(c);
+        var left = Tweaker.Left().Length; _what.Children.Add(Title(left == 0 ? "O que já está ligado" : "O que o botão Otimizar liga")); _what.Children.Add(c);
         var safe = Ui.Icon("\uEA18", 18, "Acc"); (safe.Margin, safe.VerticalAlignment) = (new(0, 0, 14, 0), VerticalAlignment.Center); DockPanel.SetDock(safe, Dock.Left);
         _what.Children.Add(new DockPanel { Margin = new(0, 8, 0, 0), Children = { safe, Soft("Seus arquivos, seus programas, o antivírus e as atualizações do Windows ficam como estão. Se não gostar, o botão Desfazer tudo volta ao que era.") } });
     }
@@ -78,7 +78,7 @@ internal sealed class OptimizeHome : SimplePage
     }
     private async void Run(Tweak[] which, bool on)
     {
-        _said = null; var r = on ? await Tweaker.TurnOn(which) : await Tweaker.TurnOff(which); var n = r.Done;
+        _said = null; var r = on ? await Tweaker.TurnOn(which) : await Tweaker.Undo(); var n = r.Done;
         var title = r.Failed.Length == 0 ? on ? n == 1 ? "1 ajuste feito" : $"{n} ajustes feitos" : n == 1 ? "1 ajuste desfeito" : $"{n} ajustes desfeitos" : n == 0 ? "Nada mudou" : on ? $"{n} de {which.Length} ajustes feitos" : $"{n} de {which.Length} ajustes desfeitos";
         var sub = r.Failed.Length == 0 ? on ? "Pronto, conferi um por um. Alguns só aparecem quando você ligar o PC de novo." : "Pronto. O Windows voltou ao que era." : (r.Why is { } y ? y + ". " : "") + (r.Failed.Length == 1 ? "Não deu para mudar 1. Ele está na lista abaixo." : $"Não deu para mudar {r.Failed.Length}. Eles estão na lista abaixo.");
         _said = (title, sub); Draw();
@@ -86,7 +86,7 @@ internal sealed class OptimizeHome : SimplePage
     private async void One(Tweak t, bool on)
     {
         _said = null; var r = on ? await Tweaker.TurnOn([t]) : await Tweaker.TurnOff([t]);
-        if (r.Failed.Length > 0) _said = ("Nada mudou", (r.Why ?? "O Windows não aceitou a mudança") + "."); else if (t.Later) _said = (on ? "Ajuste feito" : "Ajuste desfeito", "Vale quando você ligar o PC de novo."); Draw();
+        if (r.Failed.Length == 0 && t.Later) _said = (on ? "Ajuste feito" : "Ajuste desfeito", "Vale quando você ligar o PC de novo."); Draw();
     }
 
     private void Draw()
@@ -105,14 +105,24 @@ internal sealed class OptimizeHome : SimplePage
                 _list.Children.Add(Row(t, busy, One));
             }
         }
-        _list.Children.Add(Soft("Em alguns, o Windows pode escrever que a opção é gerenciada pela organização. É só o Lastro, e desligar aqui tira o aviso.", 16));
+        _list.Children.Add(Soft("Em alguns, o Windows pode escrever que a opção é gerenciada pela organização. É só o Lastro, e desligar a chave aqui tira o aviso.", 16));
     }
-    internal static FrameworkElement Row(Tweak t, bool busy, Action<Tweak, bool> set, string button = "No botão Otimizar")
+    /// <summary>Todo ajuste no mesmo formato: o nome, o que acontece ligado, o que acontece desligado, e a chave dizendo como está agora.</summary>
+    internal static FrameworkElement Row(Tweak t, bool busy, Action<Tweak, bool> set)
     {
-        var s = Ui.Switch(t.Name, Tweaker.On(t), x => set(t, x)); s.IsEnabled = !busy; AutomationProperties.SetHelpText(s, t.Cost is null ? t.Text : t.Text + ". " + t.Cost);
-        var parts = new List<UIElement>(); if (t.Easy) { var tag = Ui.Text(button, 12.5, ink: "Ink2", margin: new(0, 0, 14, 0)); tag.VerticalAlignment = VerticalAlignment.Center; parts.Add(tag); } parts.Add(s);
-        var line = SettingsPage.Line(t.Name, t.Text, [.. parts]); if (t.Cost is { } c && ((DockPanel)line.Children[0]).Children[1] is StackPanel words) words.Children.Add(Ui.Text(c, 12, ink: "Warn", margin: new(0, 2, 16, 0), wrap: true));
-        return line;
+        var on = Tweaker.On(t); var s = Ui.Switch(t.Name, on, x => set(t, x)); s.IsEnabled = !busy; s.VerticalAlignment = VerticalAlignment.Top; DockPanel.SetDock(s, Dock.Right);
+        AutomationProperties.SetHelpText(s, on ? t.Text : t.Off);
+        var name = Ui.Text(t.Name, 14.5, wrap: true); var words = Ui.Stack(name); words.Margin = new(0, 0, 24, 0);
+        foreach (var (state, text) in new[] { (true, t.Text), (false, t.Off) })
+        {
+            var now = state == on; var label = Ui.Text(state ? "Ligado" : "Desligado", 12.5, ink: now ? state ? "Acc" : "Ink" : "Ink2"); (label.Width, label.VerticalAlignment) = (74, VerticalAlignment.Top); DockPanel.SetDock(label, Dock.Left);
+            var says = Ui.Text(text, 12.5, ink: now ? "Ink" : "Ink2", wrap: true); var line = new DockPanel { Margin = new(0, 3, 0, 0), Children = { label } };
+            if (state == t.Usual) { says.Margin = new(0, 0, 10, 0); line.Children.Add(new WrapPanel { Children = { says, Ui.Text("Padrão do Windows", 12, ink: "Ink2", margin: new(0, .5, 0, 0)) } }); } else line.Children.Add(says);
+            words.Children.Add(line);
+        }
+        if (t.Cost is { } c) words.Children.Add(Ui.Text(c, 12.5, ink: "Warn", margin: new(74, 3, 0, 0), wrap: true));
+        if (Tweaker.Refused.GetValueOrDefault(t.Id) is { } why) { var no = Ui.Text("Não mudou: " + why + ".", 12.5, ink: "Crit", margin: new(0, 6, 0, 0), wrap: true); AutomationProperties.SetLiveSetting(no, AutomationLiveSetting.Assertive); words.Children.Add(no); }
+        return Ui.Stack(new DockPanel { Margin = new(0, 13, 0, 13), Children = { s, words } }, Ui.Rule());
     }
 }
 

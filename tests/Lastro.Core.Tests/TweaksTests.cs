@@ -26,13 +26,26 @@ public sealed class TweaksTests
     }
     [Fact] public void Desligar_sem_lembranca_vale_o_jeito_do_Windows()
     {
-        foreach (var t in Tweaks.All.Where(t => !t.Values.All(v => v.Good(null))))
+        foreach (var t in Tweaks.All)
         {
             var r = new Reg(); foreach (var v in t.Values) r.Has[v] = v.On;
             r.Do(Tweaks.TurnOff(t, null, r.Read)); Assert.False(Tweaks.On(t, r.Read), t.Id);
             Assert.DoesNotContain(r.Has.Keys, v => v.Policy); // política não fica para trás
         }
     }
+    /// <summary>O defeito da 2.10.0: três ajustes já vêm ligados no Windows, e "desligar" gravava ligado de novo.</summary>
+    [Fact] public void Toda_chave_desliga_e_volta_ao_valor_exato_de_antes()
+    {
+        foreach (var t in Tweaks.All)
+            foreach (var before in new Func<TweakValue, string?>[] { v => v.On, v => v.Also?[0] ?? v.On, v => v.Good(null) ? null : v.On })
+            {
+                var r = new Reg(); foreach (var v in t.Values) if (before(v) is { } s) r.Has[v] = s;
+                var copy = r.Has.ToDictionary(); Assert.True(Tweaks.On(t, r.Read), t.Id); var past = Tweaks.Remember(t, r.Read, DateTime.UnixEpoch); Assert.True(Tweaks.Was(t, past));
+                r.Do(Tweaks.TurnOff(t, past, r.Read)); Assert.False(Tweaks.On(t, r.Read), t.Id);
+                r.Do(Tweaks.TurnBack(t, past, r.Read)); Assert.Equal(copy, r.Has);
+            }
+    }
+    [Fact] public void Os_dois_estados_tem_frase_propria() => Assert.All(Tweaks.All, t => { Assert.NotEqual(t.Text, t.Off); Assert.True(t.Text.Length > 10 && t.Off.Length > 10, t.Id); });
     [Fact] public void O_que_outro_programa_mudou_depois_fica()
     {
         var t = T("em-configuracoes"); var r = new Reg(); var past = Tweaks.Remember(t, r.Read, DateTime.UnixEpoch);
