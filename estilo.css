@@ -153,7 +153,7 @@ dialog video{display:block;width:100%;height:auto;max-height:84vh;border-radius:
 @media(max-width:1000px){.nav nav{margin-inline:0 auto;visibility:hidden}.ctl{grid-template-columns:1fr}.ctl>div,.ctl input{grid-row:auto}.ctl>*{grid-column:1!important}}
 @media(max-width:820px){
 html{scroll-padding-top:0}.nav{position:relative;gap:6px}.nav nav{display:none}.lang{margin-left:auto}.lang button{min-width:44px;height:44px}.nav .small{display:none}.areas{top:0}.areas a{min-height:44px}
-.duo,.left .duo,.hero .duo,.pair,.twin,.openp,.soon,.cards,.end .duo{grid-template-columns:minmax(0,1fr)}.band{padding-bottom:120px}.band::after{background:linear-gradient(#090b0f 30%,transparent 74%)}.big dt{white-space:nowrap;font-size:clamp(12px,3.4vw,14px)}.left .boat{order:0}
+.duo,.left .duo,.hero .duo,.pair,.twin,.openp,.soon,.cards,.end .duo{grid-template-columns:minmax(0,1fr)}.band,.text .band{padding-bottom:170px}.band::after{background:linear-gradient(#090b0f 30%,transparent 74%)}.big dt{white-space:nowrap;font-size:clamp(12px,3.4vw,14px)}.left .boat{order:0}
 .hero .duo{gap:36px;padding-block:36px 110px;min-height:0}.hero .say{padding-bottom:0}.sea .duo{gap:30px;padding-block:56px 110px}.wide .boat{width:100%}
 .lid{pointer-events:none}.btns{width:100%}.btns .btn{flex:1 1 100%;justify-content:center}
 .big{grid-template-columns:1fr}.big dl{grid-area:2/1}.big dl{justify-content:space-between;gap:12px}.big dl div{min-width:0}.big dd{white-space:normal}.big dd:nth-of-type(1){white-space:nowrap}.big dl,.big .tell span{font-size:14px}

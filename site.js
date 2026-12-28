@@ -78,7 +78,7 @@ function show(i) { at = (i + list.length) % list.length; const s = list[at]; zv.
 function names() {
   list = [{ f: 'inicio', name: () => say('Início', 'Home') }];
   $$('[data-area]').forEach(a => { const t = $(`.areas a[href="#${a.id}"]`), area = () => t.innerText.trim(), th = $$('[data-pick]', a);
-    if (th.length) th.forEach(b => list.push({ f: b.dataset.pick, name: () => `${area()}: ${b.innerText.trim()}` })); else list.push({ f: $('.open', a).dataset.shot, name: area }); });
+    if (th.length) th.forEach(b => list.push({ f: b.dataset.pick, name: () => `${area()}: ${b.innerText.trim()}` })); else if ($('.open', a)) list.push({ f: $('.open', a).dataset.shot, name: area }); });
   list.push({ f: 'instalador', name: () => say('Instalador', 'Installer') });
 }
 document.addEventListener('click', e => { const o = e.target.closest('.open'); if (!o) return; names(); zoom.showModal(); show(Math.max(0, list.findIndex(s => s.f === o.dataset.shot))); });
