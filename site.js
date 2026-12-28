@@ -61,19 +61,16 @@ document.addEventListener('click', e => {
 });
 
 // ---------- O vídeo de apresentação ----------
-// Só baixa depois do clique. Em português é sempre o horizontal: 4K no computador, 1080p no celular.
-// Em inglês, tela estreita recebe a versão vertical.
-const film = $('[data-film]'), playit = $('.playit'), tall = matchMedia('(max-width: 640px)');
+// Só baixa depois do clique. Em português, 4K no computador e 1080p no celular. Em inglês, 1080p.
+const film = $('[data-film]'), playit = $('.playit');
 function reel() {
-  const f = en() ? `video/lastro${tall.matches ? '-vertical' : ''}-en` : `video/uma-linha-${Math.min(screen.width, screen.height) < 700 ? '1080p' : '4k'}`; if (film.dataset.f === f) return;
-  film.dataset.f = f; film.parentElement.classList.toggle('wide', !en()); film.pause(); film.removeAttribute('src'); film.controls = false; film.poster = en() ? f + '.webp' : 'video/uma-linha.webp'; film.load(); playit.hidden = false;
+  const f = en() ? 'video/one-line-1080p' : `video/uma-linha-${Math.min(screen.width, screen.height) < 700 ? '1080p' : '4k'}`; if (film.dataset.f === f) return;
+  film.dataset.f = f; film.pause(); film.removeAttribute('src'); film.controls = false; film.poster = en() ? 'video/one-line.webp' : 'video/uma-linha.webp'; film.load(); playit.hidden = false;
   film.setAttribute('aria-label', say('Vídeo de apresentação do Lastro', 'Lastro presentation video'));
 }
 playit.addEventListener('click', () => { film.src = film.dataset.f + '.mp4'; film.controls = true; playit.hidden = true; film.play().catch(() => {}); film.focus(); });
 // Aparelho que não toca 4K recebe o de 1080p
 film.addEventListener('error', () => { if (!film.src || !film.dataset.f.endsWith('-4k')) return; film.dataset.f = 'video/uma-linha-1080p'; film.src = film.dataset.f + '.mp4'; film.play().catch(() => {}); });
-// Girar o celular com o vídeo aberto não o recomeça
-tall.addEventListener('change', () => { if (!film.src) reel(); });
 
 // ---------- Ampliar ----------
 const zoom = $('#zoom'), zv = $('video', zoom); let list = [], at = 0;
