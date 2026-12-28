@@ -17,14 +17,14 @@ internal sealed class MainWindow : Window
     /// <summary>Os assuntos. Cada um guarda as telas que respondem à mesma pergunta.</summary>
     private static readonly (string Name, string[] Pages)[] Sections =
     [
-        ("Painel", ["Visão geral"]), ("Refrigeração", ["Ventoinhas", "Temperaturas"]), ("Desempenho", ["Hardware", "Peças", "Energia", "Armazenamento"]), ("Luzes", ["Luzes"]), ("Rede", ["Rede", "Bloquear internet"]), ("Drivers", ["Drivers"]), ("Programas", ["Programas instalados", "Energia por programa"]),
+        ("Painel", ["Visão geral"]), ("Refrigeração", ["Ventoinhas", "Temperaturas"]), ("Desempenho", ["Hardware", "Peças", "Energia", "Armazenamento"]), ("Luzes", ["Luzes"]), ("Rede", ["Rede", "Bloquear internet"]), ("Drivers", ["Drivers"]), ("Programas", ["Programas instalados", "Energia por programa"]), ("Otimizar", ["Otimizações", "Aplicativos do Windows", "Abrir com o Windows"]),
         ("Uso", ["Aplicativos", "Atividade", "Sessões", "Jogos"]), ("Histórico", ["Saúde do sistema", "Relatórios"]), ("Configurações", ["Configurações"]),
     ];
     private static readonly string[] Places = [.. Sections.SelectMany(s => s.Pages)];
     /// <summary>Menu do modo simples: uma tela por assunto, com nome que qualquer pessoa entende. As outras abrem pelos links e por Opções avançadas.</summary>
     private static readonly (string Name, string[] Pages)[] Short =
     [
-        ("Início", ["Visão geral"]), ("Ventoinhas", ["Ventoinhas"]), ("Temperaturas", ["Temperaturas"]), ("Peças", ["Peças"]), ("Luzes", ["Luzes"]), ("Drivers", ["Drivers"]), ("Internet", ["Rede", "Bloquear internet"]), ("Programas", ["Programas instalados", "Aplicativos", "Energia por programa"]), ("Histórico", ["Relatórios"]), ("Configurações", ["Configurações"]),
+        ("Início", ["Visão geral"]), ("Ventoinhas", ["Ventoinhas"]), ("Temperaturas", ["Temperaturas"]), ("Peças", ["Peças"]), ("Luzes", ["Luzes"]), ("Drivers", ["Drivers"]), ("Internet", ["Rede", "Bloquear internet"]), ("Programas", ["Programas instalados", "Aplicativos", "Energia por programa"]), ("Otimizar", ["Otimizações", "Aplicativos do Windows", "Abrir com o Windows"]), ("Histórico", ["Relatórios"]), ("Configurações", ["Configurações"]),
     ];
     private static (string Name, string[] Pages)[] Menu => Mode.Full ? Sections : Short;
     /// <summary>No modo simples, a tela completa está aberta por cima da simples.</summary>
@@ -85,6 +85,7 @@ internal sealed class MainWindow : Window
         if (Array.IndexOf(args, "--ocorrencia") is >= 0 and var i && i + 1 < args.Length && long.TryParse(args[i + 1], out var id)) { _openIncident = id; _at = "Saúde do sistema"; }
         if (Array.IndexOf(args, "--tela") is >= 0 and var t && t + 1 < args.Length && Places.Contains(args[t + 1])) _at = args[t + 1];
         else if (_openIncident is null && !Mode.Full && SectionOf(_at).Length == 0) _at = "Visão geral";
+        if (UserPrefs.Now.Setup == false && _openIncident is null && !args.Contains("--tela") && !args.Contains("--captura")) _at = SetupHome.Name_;
         Build();
         _tick.Tick += (_, _) => Tick();
         SizeChanged += (_, _) => { Size(); _compact(); };
@@ -334,7 +335,7 @@ internal sealed class MainWindow : Window
     /// <param name="deep">No modo simples, abre a tela completa. Uma parte só existe na completa, e tela fora do menu também.</param>
     public void Go(string name, string? tab = null, bool deep = false)
     {
-        deep = !Mode.Full && (deep || tab is not null || SectionOf(name).Length == 0);
+        deep = !Mode.Full && name != SetupHome.Name_ && (deep || tab is not null || SectionOf(name).Length == 0);
         if (_at != name || deep != _deep) _page?.Leaving();
         if (Plain && SectionOf(_at).Length > 0) _from = _at;
         (_at, _deep) = (name, deep);
@@ -346,7 +347,7 @@ internal sealed class MainWindow : Window
         _last[section] = name;
         Subs(name);
         if (_nav.TryGetValue(section, out var here)) here.IsChecked = true; else foreach (var r in _nav.Values) r.IsChecked = false;
-        _periodBox.Visibility = name is "Configurações" or "Peças" or "Drivers" or "Programas instalados" or "Energia por programa" or "Bloquear internet" or "Luzes" || Plain && name is ("Visão geral" or "Ventoinhas") ? Visibility.Collapsed : Visibility.Visible;
+        _periodBox.Visibility = name is "Configurações" or "Peças" or "Drivers" or "Programas instalados" or "Otimizações" or "Aplicativos do Windows" or "Abrir com o Windows" or "Configuração inicial" or "Energia por programa" or "Bloquear internet" or "Luzes" || Plain && name is ("Visão geral" or "Ventoinhas") ? Visibility.Collapsed : Visibility.Visible;
         _compare.Visibility = !Plain && name is "Visão geral" or "Energia" or "Temperaturas" ? Visibility.Visible : Visibility.Collapsed; // só onde há comparação
         if (tab is not null) p.Tab(tab);
         var other = !ReferenceEquals(_scroll.Content, p); _scroll.Content = p;
@@ -808,6 +809,15 @@ internal sealed class MainWindow : Window
                 void Press(string t) => Find<Button>(_page!, b => b.IsVisible && b.IsEnabled && (b.Content as string == t || b.Content as string == Lang.Show(t)))?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
                 Go("Programas instalados"); Press("Procurar versões novas"); await Shot("s12-programas-1-procurando", 500); await Task.Delay(1500); await Shot("s12-programas-2-lista", 500); Press("Atualizar todos"); await Shot("s12-programas-3-pergunta", 500);
                 Press("Atualizar agora"); await Shot("s12-programas-4-instalando", 800); await Shot("s12-programas-5-pronto", 8000);
+            }
+            if (only?.Contains("Otimizar") == true)
+            {
+                void Press(string t) => Find<Button>(_page!, b => b.IsVisible && b.IsEnabled && (b.Content as string == t || b.Content as string == Lang.Show(t)))?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                Go("Otimizações"); await Shot("s20-otimizar-1", 900); Press("Otimizar o PC"); await Shot("s20-otimizar-2-pergunta", 700); Press("Otimizar agora"); await Shot("s20-otimizar-3-andamento", 350); await Shot("s20-otimizar-4-pronto", 1500);
+                Press("Desfazer tudo"); await Task.Delay(400); Press("Desfazer agora"); await Shot("s20-otimizar-5-desfeito", 1800);
+                Go("Aplicativos do Windows"); await Task.Delay(900); foreach (var k in new[] { 1, 3 }) { var c = new List<CheckBox>(); void Walk(DependencyObject o) { if (o is CheckBox x) c.Add(x); for (var n = 0; n < VisualTreeHelper.GetChildrenCount(o); n++) Walk(VisualTreeHelper.GetChild(o, n)); } Walk(_page!); if (c.Count > k) { c[k].IsChecked = true; c[k].RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); } }
+                await Shot("s21-aplicativos-1", 500); Press("Remover os marcados"); await Shot("s21-aplicativos-2-pergunta", 500); Press("Remover agora"); await Shot("s21-aplicativos-3-pronto", 2500);
+                Go("Abrir com o Windows"); await Shot("s22-inicio", 1500); SetupHome.Again(this); for (var k = 1; k < 6; k++) { await Shot($"s23-inicial-{k}", 900); Press("Continuar"); }
             }
             if (only is null || only.Contains("Aplicativos")) { Go("Aplicativos"); await Shot("s12-aplicativos"); }
             if (only is null || only.Contains("Energia por programa")) { Go("Energia por programa"); await Shot("s13-energia-por-programa"); }

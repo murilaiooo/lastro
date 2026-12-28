@@ -9,7 +9,7 @@ namespace Lastro.App;
 /// <summary>Ventoinhas pelo terminal e por atalho. Um perfil só entra por aqui depois de ter sido ativado uma vez na tela, onde a pessoa viu o que ele faz.</summary>
 internal static class Command
 {
-    private static readonly string[] Words = ["--perfil", "--perfil-revisao", "--firmware", "--ventoinha", "--listar", "--sensores", "--estado", "--atualizar", "--compatibilidade", "--versao-nova", "--instalar-versao", "--fechar", "--ajuda", "--consulta", "--mcp"];
+    private static readonly string[] Words = ["--perfil", "--perfil-revisao", "--firmware", "--ventoinha", "--listar", "--sensores", "--estado", "--atualizar", "--compatibilidade", "--versao-nova", "--instalar-versao", "--fechar", "--ajuda", "--consulta", "--mcp", Tweaker.Word, TweakBench.Word];
     // As de baixo são para as provas das telas
     private static readonly string[] Window = ["--abrir", "--minimizar", "--fechar-ui", "--tela", "--ocorrencia", "--sem-bandeja", "--dev",
         "--captura", "--tamanho", "--claro", "--escuro", "--largo", "--grande", "--estreito", "--minimo", "--principais", "--rede", "--novas", "--termica", "--auditar", "--so", "--parte", "--fim", "--filme", "--roteiro", "--parado", "--procurar", "--importar", "--simples", "--completo"];
@@ -29,6 +29,8 @@ internal static class Command
 
     private static async Task<int> Do(string[] a, TextWriter o)
     {
+        if (a.Length == 2 && a[0] == TweakBench.Word) return await TweakBench.Run(a[1], o);
+        if (a.Length > 0 && a[0] == Tweaker.Word) return Tweaker.Serve(a[1..]);
         if (a.Contains("--mcp")) return await Mcp.Serve(a, Console.OpenStandardInput(), o);
         if (a.Contains("--consulta")) return await Consulta.Run(a, o);
         var parts = a.Where(x => x != "--dev").ToArray();

@@ -43,6 +43,11 @@ internal static class Finder
         new("Números na barra de tarefas", "Temperaturas e bateria dos aparelhos sem fio, ao lado do relógio", "barra tarefas relogio bateria mouse teclado fone controle sem fio bluetooth temperatura", "Configurações", "Avisos", true),
         new("Avisos", "Quando o Lastro deve chamar você", "aviso alerta notificacao avisar", "Configurações"),
         new("Cópia de segurança", "Do histórico do Lastro", "copia backup seguranca dados historico", "Configurações", "Dados e cópias", true),
+        new("Otimizar o PC", "Tirar propaganda, coleta de dados e trabalho à toa do Windows", "otimizar otimizacao rapido acelerar propaganda anuncio privacidade telemetria tweak ajuste windows debloat", "Otimizações"),
+        new("Remover aplicativos do Windows", "Os que vieram junto e você não usa", "remover desinstalar bloatware aplicativo sobra lixo cortana copilot teams", "Aplicativos do Windows"),
+        new("Programas que abrem com o Windows", "Desligar os que você não precisa", "inicializacao iniciar ligar abrir sozinho lento demora startup", "Abrir com o Windows"),
+        new("Limpar arquivos temporários", "E esvaziar a Lixeira", "limpar limpeza temporario lixeira espaco lixo", "Abrir com o Windows"),
+        new("Configuração inicial", "Os passos da primeira vez", "configuracao inicial primeira vez comecar assistente setup", SetupHome.Name_),
         new("Atualizar o Lastro", "Versão instalada e versão nova", "atualizar lastro versao sobre", "Configurações", "Sobre", true),
     ];
 

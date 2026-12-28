@@ -1,0 +1,161 @@
+using System.Diagnostics;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using Lastro.Contracts;
+using Lastro.Core.Machine;
+
+namespace Lastro.App;
+
+/// <summary>Ajustes do Windows: um botão para os seguros e um interruptor para cada um. Tudo volta ao que era.</summary>
+internal sealed class OptimizeHome : SimplePage
+{
+    private readonly TextBlock _title = Ui.Text("", 26), _sub = Soft("", 3); private readonly Button _go, _back; private readonly StackPanel _ask = new(), _list = new();
+    private readonly Flow _flow = new() { Margin = new(0, 12, 0, 0), Visibility = Visibility.Collapsed }; private static (string Title, string Sub)? _said;
+    public OptimizeHome(MainWindow w) : base(w)
+    {
+        _go = Ui.Button("Otimizar o PC", Ask, "Otimizar o PC com os ajustes recomendados", "Main"); (_go.Height, _go.Padding) = (38, new(18, 0, 18, 0));
+        _back = Ui.Button("Desfazer tudo", Undo, "Desfazer tudo que o Lastro ajustou no Windows"); (_back.Height, _back.Padding, _back.Margin) = (38, new(18, 0, 18, 0), new(10, 0, 0, 0));
+        var both = Ui.Across(_go, _back); (both.VerticalAlignment, both.Margin) = (VerticalAlignment.Center, new(16, 0, 0, 0)); DockPanel.SetDock(both, Dock.Right);
+        AutomationProperties.SetLiveSetting(_title, AutomationLiveSetting.Polite); AutomationProperties.SetName(_flow, "Andamento dos ajustes");
+        foreach (var x in new UIElement[] { Band(83, ["Acc", "ANet"], new DockPanel { Children = { both, Ui.Stack(_title, _sub, _flow) } }), _ask, Ways(), _list }) Body.Children.Add(x);
+        Loaded += (_, _) => { Tweaker.Changed -= Changed; Tweaker.Changed += Changed; Draw(); }; Unloaded += (_, _) => { Tweaker.Changed -= Changed; _said = null; };
+    }
+    private void Changed() => Dispatcher.BeginInvoke(Draw);
+    /// <summary>No modo simples o menu não mostra as outras telas do assunto: os caminhos ficam aqui.</summary>
+    private FrameworkElement Ways()
+    {
+        var apps = Ui.Button("Remover aplicativos do Windows", () => W.Go("Aplicativos do Windows")); var start = Ui.Button("O que abre com o Windows e limpeza", () => W.Go("Abrir com o Windows"));
+        foreach (var b in new[] { apps, start }) b.Margin = new(0, 18, 10, 0); return new WrapPanel { Children = { apps, start }, Visibility = Mode.Full ? Visibility.Collapsed : Visibility.Visible };
+    }
+
+    private void Ask()
+    {
+        var left = Tweaker.Left(); if (left.Length == 0) return;
+        Question(left.Length == 1 ? "Fazer 1 ajuste?" : $"Fazer {left.Length} ajustes?",
+            "O estado de agora fica guardado, e Desfazer tudo volta a ele." + (left.Any(t => t.Admin) ? " O Windows vai pedir o seu Sim uma vez." : ""), left, "Otimizar agora", () => Run(left, true));
+    }
+    private void Undo()
+    {
+        var mine = Tweaker.Mine(); if (mine.Length == 0) return;
+        Question(mine.Length == 1 ? "Desfazer 1 ajuste?" : $"Desfazer {mine.Length} ajustes?", "Cada um volta ao que era antes de o Lastro mudar." + (mine.Any(t => t.Admin) ? " O Windows vai pedir o seu Sim uma vez." : ""), mine, "Desfazer agora", () => Run(mine, false));
+    }
+    private void Question(string title, string text, Tweak[] which, string word, Action go)
+    {
+        _ask.Children.Clear(); var names = new WrapPanel { Margin = new(0, 10, 0, 0) };
+        foreach (var t in which) { var one = Ui.Across(Ui.Icon("\uE73E", 11, "Acc"), Ui.Text(t.Name, 13.5, margin: new(8, 0, 0, 0), wrap: true)); (one.Width, one.Margin) = (340, new(0, 3, 12, 3)); names.Children.Add(one); }
+        var yes = Ui.Button(word, () => { _ask.Children.Clear(); go(); }, style: "Main"); var no = Ui.Button("Cancelar", () => { _ask.Children.Clear(); _go.Focus(); }); no.Margin = new(10, 0, 0, 0); var line = Ui.Across(yes, no); line.Margin = new(0, 14, 0, 0);
+        _ask.Children.Add(Box(Ui.Stack(Ui.Text(title, 14.5), Soft(text, 4), names, line), new(0, 14, 0, 0))); yes.Focus();
+    }
+    private async void Run(Tweak[] which, bool on)
+    {
+        _said = null; var r = on ? await Tweaker.TurnOn(which) : await Tweaker.TurnOff(which); var n = r.Done;
+        var title = r.Failed.Length == 0 ? on ? n == 1 ? "1 ajuste feito" : $"{n} ajustes feitos" : n == 1 ? "1 ajuste desfeito" : $"{n} ajustes desfeitos" : n == 0 ? "Nada mudou" : on ? $"{n} de {which.Length} ajustes feitos" : $"{n} de {which.Length} ajustes desfeitos";
+        var sub = r.Failed.Length == 0 ? on ? "Pronto. Conferi cada um no Windows. Alguns só aparecem quando você entrar de novo." : "Pronto. O Windows voltou ao que era." : (r.Why is { } y ? y + ". " : "") + (r.Failed.Length == 1 ? "Não deu para mudar 1. Ele está na lista abaixo." : $"Não deu para mudar {r.Failed.Length}. Eles estão na lista abaixo.");
+        _said = (title, sub); Draw();
+    }
+    private async void One(Tweak t, bool on)
+    {
+        _said = null; var r = on ? await Tweaker.TurnOn([t]) : await Tweaker.TurnOff([t]);
+        if (r.Failed.Length > 0) _said = ("Nada mudou", (r.Why ?? "O Windows não aceitou a mudança") + "."); else if (t.Later) _said = (on ? "Ajuste feito" : "Ajuste desfeito", "Vale quando você entrar de novo no Windows."); Draw();
+    }
+
+    private void Draw()
+    {
+        var left = Tweaker.Left().Length; var mine = Tweaker.Mine().Length; var busy = Tweaker.Working;
+        (_title.Text, _sub.Text) = busy ? ("Ajustando o Windows", "Leva alguns segundos. Se o Windows pedir, clique em Sim.") : _said ?? (left == 0 ? ("O PC já está otimizado", "Os ajustes recomendados estão todos ligados.")
+            : (left == 1 ? "1 ajuste recomendado" : $"{left} ajustes recomendados", "Tiram propaganda, coleta de dados e trabalho à toa. Antivírus, firewall e atualizações ficam como estão."));
+        _flow.Visibility = busy ? Visibility.Visible : Visibility.Collapsed; _flow.Value = null; if (busy) _ask.Children.Clear();
+        (_go.Visibility, _go.IsEnabled) = (left > 0 ? Visibility.Visible : Visibility.Collapsed, !busy); (_back.Visibility, _back.IsEnabled) = (mine > 0 ? Visibility.Visible : Visibility.Collapsed, !busy);
+        _list.Children.Clear();
+        foreach (var g in Tweaks.Groups)
+        {
+            _list.Children.Add(Title(g)); _list.Children.Add(Ui.Rule());
+            foreach (var t in Tweaks.All.Where(t => t.Group == g))
+            {
+                var s = Ui.Switch(t.Name, Tweaker.On(t), x => One(t, x)); s.IsEnabled = !busy; AutomationProperties.SetHelpText(s, t.Cost is null ? t.Text : t.Text + ". " + t.Cost);
+                var parts = new List<UIElement>(); if (t.Easy) { var tag = Ui.Text("Recomendado", 12.5, ink: "Ink2", margin: new(0, 0, 14, 0)); tag.VerticalAlignment = VerticalAlignment.Center; parts.Add(tag); } parts.Add(s);
+                var line = SettingsPage.Line(t.Name, t.Text, [.. parts]); if (t.Cost is { } c && ((DockPanel)line.Children[0]).Children[1] is StackPanel words) words.Children.Add(Ui.Text(c, 12, ink: "Warn", margin: new(0, 2, 16, 0), wrap: true));
+                _list.Children.Add(line);
+            }
+        }
+        _list.Children.Add(Soft("Alguns ajustes usam uma regra do Windows feita para empresas. Nesses, o Windows pode dizer que a opção é gerenciada pela organização. É o Lastro, e desligar aqui tira o aviso.", 16));
+    }
+}
+
+/// <summary>Aplicativos que vêm com o Windows: a pessoa marca os que não usa.</summary>
+internal sealed class BundledHome : SimplePage
+{
+    private readonly TextBlock _title = Ui.Text("Lendo os aplicativos", 26), _sub = Soft("", 3); private readonly Button _go; private readonly StackPanel _ask = new(), _list = new(), _gone = new(); private readonly Flow _flow = new() { Margin = new(0, 12, 0, 0), Visibility = Visibility.Collapsed };
+    private readonly HashSet<string> _marked = []; private Dictionary<string, string>? _have; private bool _busy; private (string, string)? _said;
+    public BundledHome(MainWindow w) : base(w)
+    {
+        _go = Ui.Button("Remover os marcados", Ask, style: "Main"); (_go.Height, _go.Padding, _go.VerticalAlignment, _go.Margin) = (38, new(18, 0, 18, 0), VerticalAlignment.Center, new(16, 0, 0, 0)); DockPanel.SetDock(_go, Dock.Right);
+        AutomationProperties.SetLiveSetting(_title, AutomationLiveSetting.Polite); AutomationProperties.SetName(_flow, "Andamento da remoção");
+        foreach (var x in new UIElement[] { Band(89, ["ATime", "Acc"], new DockPanel { Children = { _go, Ui.Stack(_title, _sub, _flow) } }), _ask, _list, _gone }) Body.Children.Add(x);
+        Loaded += async (_, _) => { if (_busy) return; _have = await Task.Run(Bundled.List); Draw(); };
+    }
+    private BuiltIn[] Shown => [.. BuiltIns.All.Where(b => _have?.ContainsKey(b.Package) == true).OrderBy(b => Lang.Show(b.Name), StringComparer.CurrentCultureIgnoreCase)];
+    private void Ask()
+    {
+        _ask.Children.Clear(); var l = Shown.Where(b => _marked.Contains(b.Package)).ToArray(); if (l.Length == 0) return;
+        var yes = Ui.Button("Remover agora", () => { _ask.Children.Clear(); Run(l); }, style: "Main"); var no = Ui.Button("Cancelar", () => { _ask.Children.Clear(); _go.Focus(); }); no.Margin = new(10, 0, 0, 0); var line = Ui.Across(yes, no); line.Margin = new(0, 14, 0, 0);
+        var s = Ui.Stack(Ui.Text(l.Length == 1 ? "Remover 1 aplicativo?" : $"Remover {l.Length} aplicativos?", 14.5), Soft("O que estiver guardado dentro deles é apagado e não volta. O aplicativo em si pode ser instalado de novo pela Microsoft Store.", 4));
+        foreach (var b in l) { s.Children.Add(Ui.Text(b.Name, 13.5, margin: new(0, 8, 0, 0))); if (b.Cost is { } c) s.Children.Add(Ui.Text(c, 12.5, ink: "Warn", wrap: true)); } s.Children.Add(line);
+        _ask.Children.Add(Box(s, new(0, 14, 0, 0))); yes.Focus();
+    }
+    private async void Run(BuiltIn[] l)
+    {
+        (_busy, _said) = (true, null); Draw(); var bad = await Bundled.Remove(l, i => { _title.Text = l.Length == 1 ? "Removendo o aplicativo" : $"Removendo {i + 1} de {l.Length} aplicativos"; _flow.Value = l.Length > 1 ? i * 100 / l.Length : null; });
+        _have = await Task.Run(Bundled.List); foreach (var b in l) _marked.Remove(b.Package); _busy = false; var n = l.Length - bad.Length;
+        _said = (n == 0 ? "Nada foi removido" : n == 1 ? "1 aplicativo removido" : $"{n} aplicativos removidos", bad.Length == 0 ? "Pronto." : "O Windows não deixou remover: " + string.Join(", ", bad.Select(Lang.Show)) + "."); Draw();
+    }
+    private void Draw()
+    {
+        var l = Shown; var n = l.Count(b => _marked.Contains(b.Package)); (_go.IsEnabled, _go.Visibility) = (n > 0 && !_busy, l.Length > 0 ? Visibility.Visible : Visibility.Collapsed); _flow.Visibility = _busy ? Visibility.Visible : Visibility.Collapsed;
+        if (_busy) _sub.Text = "Não feche o Lastro nem desligue agora."; else (_title.Text, _sub.Text) = _said ?? (l.Length == 0 ? ("Nenhum aplicativo sobrando", "Os que vêm com o Windows e podem sair já não estão aqui.") : (l.Length == 1 ? "1 aplicativo veio com o Windows" : $"{l.Length} aplicativos vieram com o Windows", "Marque os que você não usa. Loja, fotos, calculadora e segurança não aparecem, porque fazem falta."));
+        _list.Children.Clear(); if (l.Length > 0) { _list.Children.Add(Title("Instalados nesta conta")); _list.Children.Add(Ui.Rule()); }
+        foreach (var b in l)
+        {
+            var box = new CheckBox { IsChecked = _marked.Contains(b.Package), VerticalAlignment = VerticalAlignment.Center, IsEnabled = !_busy }; AutomationProperties.SetName(box, "Marcar " + Lang.Show(b.Name)); box.Click += (_, _) => { if (box.IsChecked == true) _marked.Add(b.Package); else _marked.Remove(b.Package); _ask.Children.Clear(); _said = null; Draw(); };
+            _list.Children.Add(SettingsPage.Line(b.Name, b.Text, box));
+        }
+        _gone.Children.Clear(); if (Bundled.Gone.Count == 0) return; _gone.Children.Add(Title("Removidos agora")); _gone.Children.Add(Ui.Rule());
+        foreach (var (p, f) in Bundled.Gone) if (BuiltIns.Find(p) is { } b) _gone.Children.Add(SettingsPage.Line(b.Name, b.Text, Ui.Button("Instalar de novo", () => { if (!Machine.Sample) Bundled.Store(f); }, "Abrir na Microsoft Store: " + Lang.Show(b.Name))));
+    }
+}
+
+/// <summary>Programas que abrem junto com o Windows, e a limpeza de arquivos que sobram.</summary>
+internal sealed class StartupHome : SimplePage
+{
+    private readonly TextBlock _title = Ui.Text("Lendo os programas", 26), _sub = Soft("", 3), _note = Soft("", 10); private readonly StackPanel _list = new(), _room = new(); private List<StartupItem>? _all;
+    public StartupHome(MainWindow w) : base(w)
+    {
+        AutomationProperties.SetLiveSetting(_note, AutomationLiveSetting.Polite); var more = Ui.Button("Ver no Windows", () => Open("ms-settings:startupapps"), "Abrir os aplicativos de inicialização do Windows"); more.HorizontalAlignment = HorizontalAlignment.Left; more.Margin = new(0, 14, 0, 0);
+        foreach (var x in new UIElement[] { Band(97, ["ACpu", "Acc"], _title, _sub), _note, _list, Soft("Os da Microsoft Store ficam só na lista do próprio Windows.", 14), more, _room }) Body.Children.Add(x);
+        _note.Visibility = Visibility.Collapsed; Loaded += (_, _) => { Load(); Room(); };
+    }
+    internal static void Open(string uri) { if (Machine.Sample) return; try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true })?.Dispose(); } catch (System.ComponentModel.Win32Exception) { } }
+    private async void Load() { _all = await Task.Run(Startup.List); Draw(); }
+    private void Draw()
+    {
+        if (_all is null) return; var n = _all.Count(x => x.On); _title.Text = n == 0 ? "Nenhum programa abre com o Windows" : n == 1 ? "1 programa abre com o Windows" : $"{n} programas abrem com o Windows"; _sub.Text = "Quanto menos, mais rápido o PC fica pronto. Desligar não remove o programa: ele só deixa de abrir sozinho.";
+        _list.Children.Clear(); if (_all.Count > 0) { _list.Children.Add(Title("Abrem sozinhos")); _list.Children.Add(Ui.Rule()); }
+        foreach (var i in _all)
+        {
+            var s = Ui.Switch("Abrir com o Windows: " + i.Name, i.On, async on => { _list.IsEnabled = false; var why = await Startup.Set(i, on); _list.IsEnabled = true; _note.Text = why is null ? "" : why + "."; _note.Visibility = why is null ? Visibility.Collapsed : Visibility.Visible; Load(); });
+            _list.Children.Add(SettingsPage.Line(i.Name, (i.Maker is { Length: > 0 } m ? m + ". " : "") + (i.All ? "Vale para todas as contas, e o Windows pede o seu Sim" : "Só nesta conta"), s));
+        }
+    }
+    private async void Room(string? said = null)
+    {
+        var (temp, bin) = await Task.Run(() => (Cleaner.Temp(), Cleaner.Bin())); _room.Children.Clear(); _room.Children.Add(Title("Liberar espaço")); if (said is not null) _room.Children.Add(Ui.Text(said, 13.5, ink: "Acc", margin: new(0, 0, 0, 8))); _room.Children.Add(Ui.Rule());
+        Row("Arquivos temporários", "Sobras de instalações e programas, paradas há mais de um dia", temp, "Apagar", Cleaner.ClearTemp); Row("Lixeira", "O que você já apagou, em todos os discos", bin, "Esvaziar", Cleaner.ClearBin);
+        var more = Ui.Button("Mais limpeza no Windows", () => Open("ms-settings:storagesense"), "Abrir o Armazenamento do Windows"); (more.HorizontalAlignment, more.Margin) = (HorizontalAlignment.Left, new(0, 14, 0, 0)); _room.Children.Add(more);
+        void Row(string name, string text, (long Bytes, int Files) s, string word, Func<long> clear)
+        {
+            Button b = null!; var sure = false; b = Ui.Button(word, async () => { if (!sure) { sure = true; b.Content = "Apagar de vez"; b.SetResourceReference(StyleProperty, "Main"); return; } _room.IsEnabled = false; var got = await Task.Run(clear); _room.IsEnabled = true; Room(got > 0 ? $"{Time.Bytes(got)} liberados" : "Nada foi apagado"); }, $"{word}: {Lang.Show(name)}"); b.IsEnabled = s.Files > 0;
+            var size = Ui.Text(s.Files == 0 ? "Vazio" : Time.Bytes(s.Bytes), 14, margin: new(0, 0, 14, 0)); size.VerticalAlignment = VerticalAlignment.Center; _room.Children.Add(SettingsPage.Line(name, text, size, b));
+        }
+    }
+}

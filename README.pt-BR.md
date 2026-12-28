@@ -16,7 +16,7 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 
 ## Baixar e instalar
 
-**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.9.0.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
+**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.10.0.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
 
 ![O instalador: explica cada permissão, instala e avisa quando está pronto](docs/imagens/instalador.gif)
 
@@ -35,7 +35,7 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 Abra o Terminal na pasta do arquivo e compare o resultado com o que está no `.sha256` da mesma página:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.9.0.exe
+Get-FileHash .\Instalar-Lastro-2.10.0.exe
 ```
 
 </details>
@@ -74,7 +74,7 @@ Get-FileHash .\Instalar-Lastro-2.9.0.exe
 
 </details>
 
-## Estado da 2.9.0
+## Estado da 2.10.0
 
 As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. Ligando o PC do zero, o serviço abriu em 18 segundos e as ventoinhas entraram nas curvas em cerca de 24, numa medição só. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -97,9 +97,9 @@ Peça que o Lastro não conhece nunca recebe comando: quem cuida dela continua s
 
 ## Tudo o que ele faz
 
-Vale para a versão 2.9.0. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
+Vale para a versão 2.10.0. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
 
-**Vá direto para:** [Instalar](#baixar-e-instalar) · [Notebook](#em-notebook) · [Ventoinhas](#ventoinhas) · [Temperaturas](#temperaturas) · [Peças e discos](#peças-e-discos) · [Drivers e atualizações](#drivers-e-atualizações) · [Energia](#energia) · [Internet](#internet) · [Programas e uso](#programas-e-uso) · [Jogos](#jogos) · [Histórico](#histórico-e-problemas) · [Avisos](#avisos-e-ícone-ao-lado-do-relógio) · [Aparência](#aparência-e-facilidade) · [Dados](#seus-dados) · [Automação](#automação) · [**O que vem por aí**](#o-que-vem-por-aí)
+**Vá direto para:** [Instalar](#baixar-e-instalar) · [Notebook](#em-notebook) · [Ventoinhas](#ventoinhas) · [Temperaturas](#temperaturas) · [Peças e discos](#peças-e-discos) · [Drivers e atualizações](#drivers-e-atualizações) · [Energia](#energia) · [Internet](#internet) · [Programas e uso](#programas-e-uso) · [Otimizar o Windows](#otimizar-o-windows) · [Jogos](#jogos) · [Histórico](#histórico-e-problemas) · [Avisos](#avisos-e-ícone-ao-lado-do-relógio) · [Aparência](#aparência-e-facilidade) · [Dados](#seus-dados) · [Automação](#automação) · [**O que vem por aí**](#o-que-vem-por-aí)
 
 ### Ventoinhas
 
@@ -276,6 +276,15 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 </details>
 
+### Otimizar o Windows
+
+- **Um botão** faz os ajustes recomendados: tira propaganda, sugestões e coleta de dados. Mostra tudo antes de começar, e **Desfazer tudo** devolve cada valor ao que era
+- Um interruptor para cada ajuste, com o que você perde escrito embaixo quando há algo a perder
+- Remover aplicativos que vêm com o Windows, só os que você marcar
+- Escolher o que abre junto com o Windows
+- Apagar arquivos temporários e esvaziar a Lixeira, com o tamanho à vista antes
+- Antivírus, firewall e atualizações ficam como estão. A lista completa e o que fica de fora estão em [Otimizações](docs/OTIMIZACOES.md)
+
 ### Barra de tarefas
 
 ![Temperaturas e baterias na barra de tarefas, com a cor acompanhando o valor](docs/imagens/barra-de-tarefas.gif)
@@ -341,14 +350,15 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 ![Início no tema claro](docs/imagens/simples-inicio-claro.gif)
 
-- Modo simples, com dez telas, e modo completo, com tudo no menu
+- Modo simples, com onze telas, e modo completo, com tudo no menu
 - Busca no topo: escreva "barulho" ou "disco cheio" e chegue à tela certa
 - Fundo vivo no Início, Maré ou Aurora, na cor das luzes ou da temperatura, com chave para desligar o movimento
 - Letra e gráficos que crescem com a janela
 - Gráficos suaves e ao vivo, com uma cor fixa para cada área, sem esconder picos nem falhas de leitura
 - Tema claro, escuro ou igual ao do Windows
 - Celsius ou Fahrenheit
-- Português ou inglês, seguindo o Windows ou a sua escolha
+- Português ou inglês, sempre no idioma do Windows, ou fixo se você escolher
+- Configuração inicial em poucos passos na primeira vez, que dá para pular e refazer quando quiser
 
 <details>
 <summary>Mais telas de aparência</summary>
@@ -392,10 +402,6 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 | Área | O que está planejado |
 | --- | --- |
-| **[Configuração inicial](https://github.com/murilaiooo/lastro/issues/2)** | Um passo a passo curto na primeira abertura, para acertar as principais configurações |
-| **[Idioma automático](https://github.com/murilaiooo/lastro/issues/3)** | O Lastro sempre no idioma do Windows, mudando junto com ele |
-| **[Painel de otimizações](https://github.com/murilaiooo/lastro/issues/4)** | Um lugar só para ajustar o Windows e desativar os aplicativos e recursos desnecessários que já vêm com ele |
-| **[Otimizar o PC com um clique](https://github.com/murilaiooo/lastro/issues/5)** | Um botão que aplica os ajustes de uma vez. O conjunto de ajustes ainda está sendo planejado |
 | **[Painel só de jogos](https://github.com/murilaiooo/lastro/issues/6)** | Otimização de jogos, números por cima do jogo e controle de videogame, reunidos e ampliados num lugar só |
 | **Mais placas-mãe** | Ventoinhas, tensões e luzes em outros modelos, um de cada vez e com prova em cada um |
 | **Histórico das tensões** | Guardar e comparar, como nas temperaturas |

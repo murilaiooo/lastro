@@ -39,14 +39,14 @@ internal sealed class Wizard : Window
     private static SolidColorBrush B(int rgb, byte a = 255) { var b = new SolidColorBrush(Color.FromArgb(a, (byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb)); b.Freeze(); return b; }
     private static bool Pawn { get { using var k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\PawnIO"); return k is not null; } }
 
-    /// <summary>O idioma escolhido no Lastro. Quem já usava antes de haver escolha continua em português. Na primeira vez, o do Windows.</summary>
+    /// <summary>O idioma fixado no Lastro. Sem escolha, o do Windows.</summary>
     private static string Tongue()
     {
         if (Environment.GetEnvironmentVariable("LASTRO_IDIOMA") is { Length: > 0 } test) return test;
         try
         {
             var f = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Lastro", "tela.json");
-            if (File.Exists(f)) return System.Text.RegularExpressions.Regex.Match(File.ReadAllText(f), "\"Language\"\\s*:\\s*\"(\\w*)\"") is { Success: true } m ? m.Groups[1].Value : "pt";
+            if (File.Exists(f)) return System.Text.RegularExpressions.Regex.Match(File.ReadAllText(f), "\"Language\"\\s*:\\s*\"(\\w*)\"") is { Success: true } m ? m.Groups[1].Value : "";
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         return "";

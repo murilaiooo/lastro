@@ -70,7 +70,7 @@ internal static class Speech
         return changed;
     }
     public const string Auto = "Igual ao do Windows";
-    public static FrameworkElement Line(MainWindow w) => SettingsPage.Line("Idioma", "Language", Ui.Picker("Idioma", [Auto, "Português", "English"], () => UserPrefs.Now.Language switch { "en" => "English", "" => Auto, _ => "Português" }, t =>
+    public static FrameworkElement Line(MainWindow w) => SettingsPage.Line("Idioma", "Language", Ui.Picker("Idioma", [Auto, "Português", "English"], () => UserPrefs.Now.Language switch { "en" => "English", "pt" => "Português", _ => Auto }, t =>
     {
         UserPrefs.Save(UserPrefs.Now with { Language = t switch { "English" => "en", Auto => "", _ => "pt" } });
         w.Dispatcher.BeginInvoke(() => { if (Follow()) w.Retheme(); });

@@ -64,11 +64,13 @@ public sealed class LangTests
         Assert.Equal(["Também em inglês"], AppUpdate.Read(text, keys)!.News);
         Lang.Set(true); try { Assert.Equal(["Also in English"], AppUpdate.Read(text, keys)!.News); } finally { Lang.Set(false); }
     }
-    [Fact] public void Quem_ja_usava_continua_em_portugues()
+    [Theory]
+    [InlineData(null, "pt", false)] [InlineData(null, "en", true)] [InlineData("", "pt", false)] [InlineData("", "de", true)] [InlineData("pt", "en", false)] [InlineData("en", "pt", true)]
+    public void Idioma_segue_o_Windows_e_a_escolha_vale_mais(string? choice, string windows, bool english) => Assert.Equal(english, Lang.Wants(choice, windows));
+    [Fact] public void Quem_ja_usava_nao_ve_a_configuracao_inicial()
     {
-        Assert.Null(System.Text.Json.JsonSerializer.Deserialize<UserPrefs>("{\"Theme\":\"escuro\"}")!.Language);
-        Assert.Equal("", UserPrefs.First("US").Language);
-        Lang.Set(true); try { Assert.True(Lang.Follow(null)); Assert.False(Lang.English); } finally { Lang.Set(false); }
+        var old = System.Text.Json.JsonSerializer.Deserialize<UserPrefs>("{\"Theme\":\"escuro\"}")!; Assert.Null(old.Setup); Assert.Null(old.Language);
+        Assert.False(UserPrefs.First("US").Setup); Assert.Equal("", UserPrefs.First("US").Language);
     }
     [Fact] public void Todo_texto_do_codigo_tem_ingles()
     {

@@ -43,11 +43,15 @@ public static class Lang
     private static readonly Regex Range = new(@"(\d\d:\d\d(?::\d\d)?|\p{Lu}[a-z]{2} \d{1,2}(?:, \d{4})?) a (?=\p{Lu}[a-z]{2},? |\d\d:\d\d)", RegexOptions.CultureInvariant);
     private static readonly Regex Percent = new(@"(\d) %", RegexOptions.CultureInvariant);
 
-    /// <param name="choice">"pt", "en" ou "" para seguir o Windows.</param>
-    public static bool Wants(string? choice) => choice switch { "en" => true, "pt" => false, _ => CultureInfo.InstalledUICulture.TwoLetterISOLanguageName != "pt" && CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "pt" };
+    /// <param name="choice">"pt" ou "en" para fixar. Vazio ou nulo segue o Windows.</param>
+    public static bool Wants(string? choice) => Wants(choice, Shown);
+    public static bool Wants(string? choice, string windows) => choice switch { "en" => true, "pt" => false, _ => windows != "pt" };
+    /// <summary>O idioma em que o Windows aparece para esta pessoa agora. Só há português e inglês: qualquer outro vira inglês.</summary>
+    private static string Shown { get { try { return CultureInfo.GetCultureInfo(GetUserDefaultUILanguage()).TwoLetterISOLanguageName; } catch (Exception e) when (e is CultureNotFoundException or EntryPointNotFoundException or DllNotFoundException) { return CultureInfo.InstalledUICulture.TwoLetterISOLanguageName; } } }
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern ushort GetUserDefaultUILanguage();
 
     /// <returns>Verdadeiro se o idioma mudou.</returns>
-    public static bool Follow(string? choice) { var en = choice is not null && Wants(choice); if (en == English) return false; Set(en); return true; }
+    public static bool Follow(string? choice) { var en = Wants(choice); if (en == English) return false; Set(en); return true; }
 
     public static void Set(bool english)
     {

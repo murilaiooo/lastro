@@ -903,6 +903,7 @@ internal sealed class SettingsHome : SimplePage
                 SettingsPage.Line("O PC desligar sem aviso", "Pergunta o que você viu quando ele volta", Ui.Switch("Avisar de desligamento inesperado", p.CrashNotice, x => Save(UserPrefs.Now with { CrashNotice = x }))))),
             Ui.Stack(SettingsPage.Group("Mais ajustes", Way("Gravação", "O que é guardado, por quanto tempo e quanto ocupa"), Way("Dados e cópias", "Cópias de segurança e exportação"), Way("Energia e custo", "Como a conta de luz é calculada"), Way("Overlay", "Aparência dos números por cima do jogo"), Way("Sobre", "Versão, atualização do Lastro e ajuda")),
                 Pad(SettingsPage.Group("Modo do Lastro",
+                    SettingsPage.Line("Configuração inicial", "Os passos da primeira vez, com as escolhas de agora", Ui.Button("Abrir", () => SetupHome.Again(W), "Abrir a configuração inicial")),
                     SettingsPage.Line("Mostrar tudo sempre", "Troca este modo simples pelo menu completo, com todas as telas e gráficos. Dá para voltar em Configurações, Geral", Ui.Switch("Mostrar tudo sempre", false, x => W.Dispatcher.BeginInvoke(() => W.SetFull(x))))), 0, 26, 0, 0))];
         var g = new Grid(); foreach (var x in parts) g.Children.Add(x); g.SizeChanged += (_, e) => { if (e.WidthChanged) Fit(e.NewSize.Width); }; Fit(1000);
         // Três colunas na tela grande, duas na média, uma na estreita

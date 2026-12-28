@@ -18,7 +18,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 
 ## Download and install
 
-**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.9.0.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
+**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.10.0.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
 
 ![The installer: it explains each permission, installs, and says when it is ready](docs/imagens/en/instalador.gif)
 
@@ -37,7 +37,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 Open Terminal in the file's folder and compare the result with the `.sha256` file on the same page:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.9.0.exe
+Get-FileHash .\Instalar-Lastro-2.10.0.exe
 ```
 
 </details>
@@ -76,7 +76,7 @@ Get-FileHash .\Instalar-Lastro-2.9.0.exe
 
 </details>
 
-## State of 2.9.0
+## State of 2.10.0
 
 Fan control was proven with the installed program: six real fans obeyed, and returned to the firmware when the program was killed on purpose. **Do not replace your fan control with it yet**: sleep, hibernation and several days of use are still missing. From a cold start, the service opened in 18 seconds and the fans followed their curves in about 24, in a single measurement. The numbers are in [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -99,9 +99,9 @@ A part Lastro does not know never receives commands: the board itself keeps look
 
 ## Everything it does
 
-This applies to version 2.9.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
+This applies to version 2.10.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
 
-**Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and drives](#parts-and-drives) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
+**Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and drives](#parts-and-drives) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Optimize Windows](#optimize-windows) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
 
 ### Fans
 
@@ -278,6 +278,15 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 </details>
 
+### Optimize Windows
+
+- **One button** applies the recommended tweaks: it removes ads, suggestions and data collection. It shows everything before starting, and **Undo all** puts each value back to what it was
+- One switch for each tweak, with what you lose written below when there is something to lose
+- Remove apps that come with Windows, only the ones you select
+- Choose what opens with Windows
+- Delete temporary files and empty the Recycle Bin, with the size shown first
+- Antivirus, firewall and updates stay as they are. The full list and what is left out are in [Optimizations](docs/OTIMIZACOES.md) (in Portuguese)
+
 ### Taskbar
 
 ![Temperatures and batteries on the taskbar, with the color following the value](docs/imagens/barra-de-tarefas.gif)
@@ -343,14 +352,15 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ![Home in the light theme](docs/imagens/en/simples-inicio-claro.gif)
 
-- Simple mode, with ten screens, and full mode, with everything in the menu
+- Simple mode, with eleven screens, and full mode, with everything in the menu
 - Search at the top: type "noise" or "drive full" and get to the right screen
 - Live background on the home screen, Tide or Aurora, in the color of the lights or of the temperature, with a switch to turn the motion off
 - Text and charts that grow with the window
 - Smooth, live charts, with a fixed color for each area, without hiding spikes or missing readings
 - Light theme, dark theme or the same as Windows
 - Celsius or Fahrenheit
-- English or Portuguese, following Windows or your choice
+- English or Portuguese, always in the language of Windows, or fixed if you choose
+- A short first-run setup, which you can skip and repeat whenever you want
 
 <details>
 <summary>More appearance screens</summary>
@@ -394,10 +404,6 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 | Area | What is planned |
 | --- | --- |
-| **[Initial setup](https://github.com/murilaiooo/lastro/issues/2)** | A short step by step the first time it opens, to set the main options |
-| **[Automatic language](https://github.com/murilaiooo/lastro/issues/3)** | Lastro always in the language of Windows, changing along with it |
-| **[Optimization panel](https://github.com/murilaiooo/lastro/issues/4)** | One place to tune Windows and turn off the unnecessary apps and features it comes with |
-| **[Optimize the PC in one click](https://github.com/murilaiooo/lastro/issues/5)** | One button that applies the tweaks at once. The set of tweaks is still being planned |
 | **[Games-only panel](https://github.com/murilaiooo/lastro/issues/6)** | Game optimization, numbers on top of the game and the game controller, brought together and expanded in one place |
 | **More motherboards** | Fans, voltages and lights on other models, one at a time and proven on each |
 | **Voltage history** | Store and compare, as with temperatures |

@@ -264,6 +264,7 @@ internal sealed class SettingsPage : Page
                 body = Two(Group("Aparência e abertura",
                         Line("Mostrar tudo sempre", Mode.Full ? "Desligado, o Lastro volta ao modo simples, com o essencial na frente e o avançado à parte" : "Troca o modo simples pelo menu completo, com todas as telas", Ui.Switch("Mostrar tudo sempre", Mode.Full, x => W.Dispatcher.BeginInvoke(() => W.SetFull(x)))),
                         Speech.Line(W),
+                        Line("Configuração inicial", "Os passos da primeira vez, com as escolhas de agora", Ui.Button("Abrir", () => SetupHome.Again(W), "Abrir a configuração inicial")),
                         Line("Tema", "Sistema acompanha o Windows", Ui.Picker("Tema", ["Sistema", "Claro", "Escuro"], () => Cap(UserPrefs.Now.Theme), t => { Save(UserPrefs.Now with { Theme = t.ToLowerInvariant() }); W.Dispatcher.BeginInvoke(W.Retheme); })),
                         Line("Tamanho da tela", "Automático cresce junto com a janela", Grow.Picker()),
                         Line("Unidade de temperatura", "Na tela, nas notificações de GPU e nos ícones dos sensores",
