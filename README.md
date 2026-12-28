@@ -4,7 +4,7 @@
 
 <p align="center"><a href="https://murilaiooo.github.io/lastro/#en"><b>See the Lastro website</b></a></p>
 
-<p align="center"><a href="https://murilaiooo.github.io/lastro/#video-en"><img src="docs/imagens/en/video.webp" alt="Lastro presentation video: the tide changes color, the fans speed up and the lights switch designs" width="800"></a><br><a href="https://murilaiooo.github.io/lastro/#video-en"><b>Watch the 72-second video, with sound</b></a></p>
+<p align="center"><a href="https://murilaiooo.github.io/lastro/#video-en"><img src="docs/imagens/en/video.webp" alt="Lastro presentation video: a single line becomes the tide, the temperature chart, the lit fans and, at the end, the whole drawing" width="800"></a><br><a href="https://murilaiooo.github.io/lastro/#video-en"><b>Watch the video, with sound</b></a></p>
 
 # Lastro
 
