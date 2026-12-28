@@ -111,6 +111,6 @@ public sealed class PairingProbe(ControlDescriptor control, IControlWriter write
         try { if (writer.Release(control.Key)) return; }
         catch (Exception) { /* A recuperação do empréstimo pertence ao componente. */ }
         Result = null;
-        Error = (reason is null ? "" : reason + ". ") + "O firmware não confirmou a devolução";
+        Error = (reason is null ? "" : reason + ". ") + "A placa não confirmou a devolução";
     }
 }

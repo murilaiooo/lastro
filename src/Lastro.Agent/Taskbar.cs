@@ -5,7 +5,7 @@ using Lastro.Overlay;
 namespace Lastro.Agent;
 
 /// <summary>
-/// Temperaturas e baterias por cima da barra de tarefas, ao lado do relógio. É uma janela do próprio Lastro, pousada no vão livre:
+/// Temperaturas, internet e baterias por cima da barra de tarefas, ao lado do relógio. É uma janela do próprio Lastro, pousada no vão livre:
 /// não entra no Explorer, não vira filha da barra e não muda nada nela. Some com tela cheia, com a barra recolhida e quando não cabe.
 /// </summary>
 internal static unsafe partial class Program
@@ -61,6 +61,7 @@ internal static unsafe partial class Program
         if (_batteries.Length > 0) Item(m, 0x800, 0, null);
         Item(m, p.BarCpu ? 8 : 0, 1, "Temperatura do processador");
         Item(m, p.BarGpu ? 8 : 0, 2, "Temperatura da placa de vídeo");
+        Item(m, p.BarNet ? 8 : 0, 6, "Download e upload");
         Item(m, p.BarBatteries ? 8 : 0, 3, "Bateria dos aparelhos sem fio");
         Item(m, 0x800, 0, null);
         Item(m, 0, 4, "Abrir o Lastro");
@@ -69,7 +70,7 @@ internal static unsafe partial class Program
         var cmd = TrackPopupMenu(m, 0x100 | 0x20, at.X, at.Y, 0, _hwnd, 0);
         DestroyMenu(m);
         if (cmd == 4) { Open(null); return; }
-        var next = cmd switch { 1 => p with { BarCpu = !p.BarCpu }, 2 => p with { BarGpu = !p.BarGpu }, 3 => p with { BarBatteries = !p.BarBatteries }, 5 => p with { Bar = false }, _ => p };
+        var next = cmd switch { 1 => p with { BarCpu = !p.BarCpu }, 2 => p with { BarGpu = !p.BarGpu }, 3 => p with { BarBatteries = !p.BarBatteries }, 6 => p with { BarNet = !p.BarNet }, 5 => p with { Bar = false }, _ => p };
         if (next == p || !UserPrefs.Save(next)) return;
         BarTick(true);
         if (cmd == 5) { _go = "Configurações"; Tray(1, "Fora da barra de tarefas", "Para voltar, abra Configurações e ligue de novo."); }
@@ -182,13 +183,14 @@ internal static unsafe partial class Program
 
     // Desenho -----------------------------------------------------------------------------------
     private static readonly string Glyphs = Environment.OSVersion.Version.Build >= 22000 ? "Segoe Fluent Icons" : "Segoe MDL2 Assets";
-    private static string Mark(string kind) => kind switch { "cpu" => "\uE950", "gpu" => "\uF211", "mouse" => "\uE962", "teclado" => "\uE765", "fone" => "\uE7F6", "controle" => "\uE7FC", _ => "\uE702" };
-    private const double Ring = 28, Near = 6, Apart = 12, Edge = 8, Letter = 13, Glyph = 14;
+    private static string Mark(string kind) => kind switch { "cpu" => "\uE950", "gpu" => "\uF211", "baixa" => "\uE896", "envia" => "\uE898", "mouse" => "\uE962", "teclado" => "\uE765", "fone" => "\uE7F6", "controle" => "\uE7FC", _ => "\uE702" };
+    private const double Ring = 28, Near = 6, Apart = 12, Edge = 8, Letter = 13, Small = 10.5, Glyph = 14;
     private static readonly string Face = Environment.OSVersion.Version.Build >= 22000 ? "Segoe UI Variable Text" : "Segoe UI";
     private static int Px(double v, double k) => (int)Math.Round(v * k);
     private static int BarWidth(Surface s, BarItem[] items, double k) =>
         2 * Px(Edge, k) + (items.Length - 1) * Px(Apart, k) + items.Sum(i => Px(Ring, k) + Px(Near, k) + TextWidth(s, i, k));
-    private static int TextWidth(Surface s, BarItem i, double k) => (int)Math.Ceiling(s.SoftWidth(i.Text, Letter * k, 500, Face) + (i.Charging ? 2 * k + s.SoftWidth(Bolt, 11 * k, 400, Glyphs) : 0));
+    // A velocidade muda a cada 2 s: o lugar dela é sempre o do número mais largo, para os vizinhos não andarem
+    private static int TextWidth(Surface s, BarItem i, double k) => i.Unit.Length > 0 ? (int)Math.Ceiling(Math.Max(s.SoftWidth("00,0", Letter * k, 500, Face), s.SoftWidth(i.Text, Letter * k, 500, Face)) + 3 * k + s.SoftWidth(i.Unit, Small * k, 400, Face)) : (int)Math.Ceiling(s.SoftWidth(i.Text, Letter * k, 500, Face) + (i.Charging ? 2 * k + s.SoftWidth(Bolt, 11 * k, 400, Glyphs) : 0));
     private const string Bolt = "\uE945";
 
     /// <summary>Um anel por peça: o desenho diz de quem é, o quanto aceso diz como está, e o número confirma.</summary>
@@ -209,6 +211,7 @@ internal static unsafe partial class Program
             s.Soft(mark, Glyph * k, 400, Glyphs, x + (d - mw) / 2, h / 2.0, i.Old ? quiet : ink);
             x += d + Px(Near, k);
             s.Soft(i.Text, Letter * k, 500, Face, x, h / 2.0, i.Old ? quiet : BarColors.Mix(ink, hue, BarColors.Urgent(i.Kind, i.Level)));
+            if (i.Unit.Length > 0) s.Soft(i.Unit, Small * k, 400, Face, x + s.SoftWidth(i.Text, Letter * k, 500, Face) + 3 * k, h / 2.0 + k, quiet);
             if (i.Charging) s.Soft(Bolt, 11 * k, 400, Glyphs, x + s.SoftWidth(i.Text, Letter * k, 500, Face) + 2 * k, h / 2.0, light ? 0x1E8A45u : 0x52D07Au);
             x += TextWidth(s, i, k) + Px(Apart, k);
         }
@@ -248,6 +251,8 @@ internal static unsafe partial class Program
     private static void BarSample(string folder)
     {
         BarItem[] items = [.. new[] { 34, 47, 60, 72, 82, 95 }.Select((t, i) => new BarItem(i % 2 == 0 ? "cpu" : "gpu", $"{t}°", (t - 20) / 80.0)), .. new[] { 100, 74, 48, 30, 15, 5 }.Select((p, i) => new BarItem(new[] { "mouse", "teclado", "fone", "controle" }[i % 4], $"{p}%", p / 100.0, i == 2))];
+        static BarItem Net(string kind, double v) => new(kind, TaskbarText.Speed(v), TaskbarText.Fill(v), Unit: "Mbps");
+        items = [.. items, Net("baixa", 0), Net("envia", 1.2), Net("baixa", 87.4), Net("envia", 940)];
         void Save(string name, BarItem[] what, double k, bool light, int width = 0)
         {
             using var s = new Surface(); int w = Math.Max(width, BarWidth(s, what, k)), h = Px(48, k);
@@ -261,7 +266,7 @@ internal static unsafe partial class Program
         for (var f = 0; f < 150; f++)
         {
             double u = (1 - Math.Cos(f / 150.0 * 2 * Math.PI)) / 2, cpu = 36 + 56 * u, gpu = 33 + 48 * u, mouse = 1 - .94 * u, buds = .9 - .62 * u;
-            Save($"quadro-{f:000}", [new("cpu", $"{cpu:0}°", (cpu - 20) / 80), new("gpu", $"{gpu:0}°", (gpu - 20) / 80), new("mouse", $"{mouse * 100:0}%", mouse), new("fone", $"{Math.Round(buds * 10) * 10:0}%", buds), new("controle", "100%", 1)], 2, false, 760);
+            Save($"quadro-{f:000}", [new("cpu", $"{cpu:0}°", (cpu - 20) / 80), new("gpu", $"{gpu:0}°", (gpu - 20) / 80), Net("baixa", 4 + 900 * u * u), Net("envia", 1 + 40 * u), new("mouse", $"{mouse * 100:0}%", mouse), new("fone", $"{Math.Round(buds * 10) * 10:0}%", buds), new("controle", "100%", 1)], 2, false, 1200);
         }
     }
 

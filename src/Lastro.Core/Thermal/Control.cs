@@ -137,7 +137,7 @@ public sealed class ControlEngine(IControlWriter writer)
                 else if (c.State != ChannelState.Releasing) c.State = ChannelState.Armed;
                 c.Note = null;
             }
-            else { c.C = null; if (c.Ours || c.State == ChannelState.Armed) BeginRelease(c, "O perfil deixa este controle com o firmware"); }
+            else { c.C = null; if (c.Ours || c.State == ChannelState.Armed) BeginRelease(c, "O perfil deixa esta ventoinha no automático"); }
         }
         Say(null, "perfil", 0, $"Perfil {p.Name} ativado");
     }
@@ -199,7 +199,7 @@ public sealed class ControlEngine(IControlWriter writer)
             c.Shape.Reset();
             return;
         }
-        if (c.State != ChannelState.Releasing || c.RetryAt == 0) Say(c, "devolucao", 2, "o firmware não confirmou a devolução");
+        if (c.State != ChannelState.Releasing || c.RetryAt == 0) Say(c, "devolucao", 2, "a placa não confirmou a devolução");
         c.State = ChannelState.Releasing; c.RetryAt = _now + 2000; c.Asked = c.D.MaxPct;
         try { if (writer.Set(c.D.Key, c.D.MaxPct, LeaseMs) == WriteOutcome.Done) c.Written = c.D.MaxPct; } catch (Exception) { /* tenta de novo em 2 s */ }
     }
@@ -230,7 +230,7 @@ public sealed class ControlEngine(IControlWriter writer)
         if (_runner is null) { Nodes = []; foreach (var c in _chans.Values.Where(c => c.State == ChannelState.Manual)) Step(c, new(c.C!.ManualPct), Sensor, s, now); return; }
         Nodes = _runner.Run(now, Sensor, file, (ch, y) =>
         {
-            if (!_chans.TryGetValue(ch.Control, out var c) || c.C is null) return Value.None("O firmware manda");
+            if (!_chans.TryGetValue(ch.Control, out var c) || c.C is null) return Value.None("Está no automático");
             if (c.State == ChannelState.Manual) y = new(c.C.ManualPct);
             if (c.State == ChannelState.Armed)
             {
@@ -316,14 +316,14 @@ public sealed class ControlEngine(IControlWriter writer)
             // Segura o último comando por três leituras. Depois disso não adivinha: devolve
             if (c.StaleSince < 0) c.StaleSince = now;
             c.Note = y.Why ?? "Sem leitura";
-            if (now - c.StaleSince > StaleIntervals * 1000L * 2) { Fail(c, "sensor", (y.Why ?? "sem leitura") + ". Devolvido ao firmware"); return; }
+            if (now - c.StaleSince > StaleIntervals * 1000L * 2) { Fail(c, "sensor", (y.Why ?? "sem leitura") + ". Voltou ao automático"); return; }
             if (c.Asked is { } held) Write(c, held, now);
             return;
         }
         c.StaleSince = -1;
 
         var pct = c.Shape.Next(ch, c.D, y.V ?? 100, c.Cal, now, c.Emergency);
-        if (pct is not { } p) { Fail(c, "conta", "a curva em RPM precisa de calibração. Devolvido ao firmware"); return; }
+        if (pct is not { } p) { Fail(c, "conta", "a curva em RPM precisa de calibração. Voltou ao automático"); return; }
 
         // Parada inesperada: manda girar e o medidor diz zero
         var rpm = ch.Tachometer(c.D);
@@ -352,6 +352,6 @@ public sealed class ControlEngine(IControlWriter writer)
         WriteOutcome r;
         try { r = writer.Set(c.D.Key, pct, LeaseMs); } catch (Exception) { r = WriteOutcome.Failed; }
         if (r == WriteOutcome.Done) { if (c.Written is not { } old || Math.Abs(old - pct) >= 3) c.WroteSince = now; (c.Written, c.WroteAt, c.Fails) = (pct, now, 0); return; }
-        if (r == WriteOutcome.Rejected || ++c.Fails >= 3) Fail(c, "escrita", r == WriteOutcome.Rejected ? "o comando foi recusado. Devolvido ao firmware" : "a peça não aceitou o comando três vezes. Devolvido ao firmware");
+        if (r == WriteOutcome.Rejected || ++c.Fails >= 3) Fail(c, "escrita", r == WriteOutcome.Rejected ? "o comando foi recusado. Voltou ao automático" : "a peça não aceitou o comando três vezes. Voltou ao automático");
     }
 }

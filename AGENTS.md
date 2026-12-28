@@ -39,7 +39,7 @@ Pode sem perguntar: código, compilação, pacotes NuGet do projeto, testes, son
 5. Nenhuma frase afirma causa.
 6. Só o serviço abre o banco. A interface usa o pipe.
 7. `Lastro.Core` não referencia Windows, banco nem relógio do sistema.
-8. Nenhum driver, injeção, rede, título de janela, linha de comando ou endereço remoto gravado. Única exceção: domínio de destino, opcional e desligado por padrão (DECISION_LOG, 17/12/2026). Rede só para procurar e instalar atualizações, e só no clique da pessoa (DECISION_LOG, 23/12/2026). Única consulta sozinha: a de versão nova do Lastro, ao abrir e de hora em hora, com chave para desligar (DECISION_LOG, 24/12/2026).
+8. Nenhum driver, injeção, rede, título de janela, linha de comando ou endereço remoto gravado. Única exceção: domínio de destino, opcional e desligado por padrão (DECISION_LOG, 17/12/2026). Rede só para procurar e instalar atualizações, e só no clique da pessoa (DECISION_LOG, 23/12/2026). Consultas sozinhas, só duas: a de versão nova do Lastro, ao abrir e de hora em hora, com chave para desligar (DECISION_LOG, 24/12/2026). E a de versões novas de programas e drivers, uma vez por semana, com intervalo e chave nas Configurações: só procura e avisa, nunca instala nem aceita termos (DECISION_LOG, 28/12/2026).
 9. Nunca parar processo, serviço ou sessão ETW de outro programa.
 10. Fórmula nova é versão nova de método. A história não muda em silêncio.
 

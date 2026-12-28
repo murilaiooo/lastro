@@ -129,7 +129,7 @@ internal static partial class Program
         var p = Prefs();
         var on = !p.OverlayNow.On;
         UserPrefs.Save(p with { Overlay = p.OverlayNow with { On = on } });
-        _tip = on ? "Lastro: overlay ligado" : "Lastro: overlay desligado";
+        _tip = on ? "Lastro: números no jogo ligados" : "Lastro: números no jogo desligados";
         Tray(1);
     }
 
@@ -227,7 +227,7 @@ internal static partial class Program
         _pending = s.PendingIncident;
         if (prefs.DiskHealthNotice && !state.FullScreen && !state.Locked) await DiskNotice(now);
         if (prefs.NetNotice && !state.FullScreen && !state.Locked) await Newcomers(now);
-        if (!state.FullScreen && !state.Locked) await NewVersion(prefs, now);
+        if (!state.FullScreen && !state.Locked) { await NewVersion(prefs, now); News(prefs, now); }
         if (_paused) _tip = "Lastro: coleta pausada";
         if (prefs.CrashNotice && _pending is { } id && id != _notified && !state.FullScreen && !state.Locked && !AlreadyTold(id))
         {
@@ -247,6 +247,39 @@ internal static partial class Program
         if (AppUpdate.Pending() is not { } r || r.File == _versionTold) return;
         (_versionTold, _go) = (r.File, "Configurações");
         Tray(1, $"Lastro {r.Version} disponível", "Clique para abrir e atualizar.");
+    }
+
+    private static readonly long Began = Environment.TickCount64; private static long _lastNews; private static volatile bool _seeking, _found;
+    /// <summary>Programas e drivers, no intervalo das Configurações. Quem procura é o aplicativo, sem janela e sem pressa. Aqui só se decide a hora e se avisa, uma vez por procura. Nada é instalado.</summary>
+    private static void News(UserPrefs prefs, long now)
+    {
+        if (_found)
+        {
+            _found = false; if (Lookup.Notice(Lookup.Load().Latest().Count(Ignored())) is not var (text, place)) return;
+            _go = place; Tray(1, "Atualizações para o seu PC", text); return;
+        }
+        // Os primeiros minutos são do Windows e dos programas da pessoa. Antes da configuração inicial, ela ainda não viu a escolha
+        if (_seeking || _args.Contains("--dev") || prefs.Setup == false || now - Began < 10 * 60_000 || _lastNews != 0 && now - _lastNews < 10 * 60_000) return;
+        _lastNews = now; var exe = Path.Combine(AppContext.BaseDirectory, "Lastro.exe");
+        if (!Lookup.Due(prefs.LookEvery, Lookup.Load(), DateTime.UtcNow) || !File.Exists(exe)) return;
+        _seeking = true;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                using var p = Process.Start(new ProcessStartInfo(exe, Lookup.Word) { UseShellExecute = false, CreateNoWindow = true }); if (p is null) return;
+                try { p.PriorityClass = ProcessPriorityClass.BelowNormal; } catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+                try { await p.WaitForExitAsync().WaitAsync(TimeSpan.FromMinutes(12)); _found = p.ExitCode == 0; } catch (TimeoutException) { p.Kill(true); }
+            }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+            finally { _seeking = false; }
+        });
+    }
+    /// <summary>Os que a pessoa mandou ignorar na tela de programas.</summary>
+    private static string[] Ignored()
+    {
+        try { using var d = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(UserPrefs.File))!, "atualizacoes.json"))); return d.RootElement.TryGetProperty("Ignored", out var l) && l.ValueKind == System.Text.Json.JsonValueKind.Array ? [.. l.EnumerateArray().Select(x => x.GetString() ?? "")] : []; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException) { return []; }
     }
 
     private static long _lastNet;
@@ -358,7 +391,7 @@ internal static partial class Program
             }
             Item(m, 0x10, sub, "Perfil das ventoinhas");
         }
-        if (_heat?.Controls.Any(x => x.Mode is Lastro.Core.Thermal.ChannelState.Manual or Lastro.Core.Thermal.ChannelState.Curve or Lastro.Core.Thermal.ChannelState.Armed or Lastro.Core.Thermal.ChannelState.Fault) == true) Item(m, 0, 5, "Devolver as ventoinhas ao firmware");
+        if (_heat?.Controls.Any(x => x.Mode is Lastro.Core.Thermal.ChannelState.Manual or Lastro.Core.Thermal.ChannelState.Curve or Lastro.Core.Thermal.ChannelState.Armed or Lastro.Core.Thermal.ChannelState.Fault) == true) Item(m, 0, 5, "Devolver as ventoinhas ao automático");
         Item(m, _problem ? 3 : 0, 2, _paused ? "Voltar a gravar" : "Pausar por 1 h");
         Item(m, 0x800, 0, null);
         Item(m, 0, 3, "Fechar o Lastro por completo");

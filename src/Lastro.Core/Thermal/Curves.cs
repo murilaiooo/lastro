@@ -57,7 +57,7 @@ public sealed class CurveRunner(ThermalProfile profile)
         Value Get(string s) => o.TryGetValue(s, out var v) ? v : sensor(s);
         foreach (var id in _order)
         {
-            if (_channels.TryGetValue(id, out var ch)) { o[id] = apply(ch, ch.Mode switch { ChannelMode.Curve => Get(ch.Curve!), ChannelMode.Manual => new(ch.ManualPct), _ => Value.None("O firmware manda") }); continue; }
+            if (_channels.TryGetValue(id, out var ch)) { o[id] = apply(ch, ch.Mode switch { ChannelMode.Curve => Get(ch.Curve!), ChannelMode.Manual => new(ch.ManualPct), _ => Value.None("Está no automático") }); continue; }
             var n = _nodes[id];
             if (!_memory.TryGetValue(id, out var m)) _memory[id] = m = new();
             o[id] = n switch

@@ -112,6 +112,23 @@ internal abstract class SimplePage : Page
         box.Visibility = v.Sum.AgentLostMs >= 600_000 ? Visibility.Visible : Visibility.Collapsed;
         ((TextBlock)((DockPanel)box).Children[1]).Text = $"O ícone do Lastro ficou fechado por {Time.Ms(v.Sum.AgentLostMs)}. Nesse tempo faltam o seu uso e o nome dos programas.";
     }
+    private static readonly HashSet<string> Opened = [];
+    /// <summary>O avançado, fechado até a pessoa pedir. Lembra se ficou aberto enquanto o Lastro está aberto.</summary>
+    protected static StackPanel Fold(string name, string what, params UIElement[] inside)
+    {
+        var body = Ui.Stack(inside); var mark = Ui.Icon("\uE70D", 12); mark.Margin = new(16, 0, 4, 0); DockPanel.SetDock(mark, Dock.Right); var words = Ui.Stack(Ui.Text(name, 17), Soft(what, 2)); Button b = null!;
+        void Show() { var on = Opened.Contains(name); body.Visibility = on ? Visibility.Visible : Visibility.Collapsed; mark.Text = on ? "\uE70E" : "\uE70D"; AutomationProperties.SetItemStatus(b, on ? "Aberto" : "Fechado"); }
+        b = Ui.Button(new DockPanel { Children = { mark, words } }, () => { if (!Opened.Remove(name)) Opened.Add(name); Show(); }, style: "Bare"); AutomationProperties.SetName(b, name); AutomationProperties.SetHelpText(b, what);
+        (b.Height, b.Padding, b.Margin, b.HorizontalContentAlignment, b.HorizontalAlignment) = (double.NaN, new(12, 12, 12, 12), new(-12, 0, -12, 0), HorizontalAlignment.Stretch, HorizontalAlignment.Stretch); Show();
+        return new() { Margin = new(0, 26, 0, 0), Children = { Ui.Rule(), b, Ui.Rule(), body } };
+    }
+    /// <summary>Um caminho para outra tela, com uma frase que diz o que se faz lá.</summary>
+    protected static Button Way(string icon, string name, string what, Action go)
+    {
+        var i = Ui.Icon(icon, 22, "Acc"); i.Margin = new(2, 0, 16, 0); DockPanel.SetDock(i, Dock.Left); var to = Ui.Icon("\uE76C", 11); to.Margin = new(12, 0, 0, 0); DockPanel.SetDock(to, Dock.Right);
+        var b = Ui.Button(new DockPanel { Children = { i, to, Ui.Stack(Ui.Text(name, 14.5, wrap: true), Soft(what, 2)) } }, go); AutomationProperties.SetName(b, name); AutomationProperties.SetHelpText(b, what);
+        (b.Height, b.Padding, b.Margin, b.HorizontalContentAlignment, b.VerticalAlignment) = (double.NaN, new(16, 14, 16, 14), new(0, 0, 12, 12), HorizontalAlignment.Stretch, VerticalAlignment.Stretch); return b;
+    }
     protected static TextBlock Soft(string s, double top = 0) => Ui.Text(s, 13.5, ink: "Ink2", margin: new(0, top, 0, 0), wrap: true);
     /// <summary>Linha do fim da tela: o que é avançado, e o botão que leva lá.</summary>
     protected FrameworkElement More(string what, string page, string? tab = null)
@@ -891,7 +908,7 @@ internal sealed class SettingsHome : SimplePage
                 SettingsPage.Line("Desenhos em movimento", "Desligado, o Início e as Luzes ficam parados até o Lastro reabrir", Ui.Switch("Desenhos em movimento", Moving.On, Moving.Switch)),
                 SettingsPage.Line("Temperatura em", "", Ui.Picker("Unidade de temperatura", ["Celsius (°C)", "Fahrenheit (°F)"], () => UserPrefs.Now.Fahrenheit ? "Fahrenheit (°F)" : "Celsius (°C)", x => { Save(UserPrefs.Now with { Fahrenheit = x == "Fahrenheit (°F)" }); W.RefreshTemperatures(); Build(); })),
                 SettingsPage.Line("Números por cima do jogo", $"Mostra quadros por segundo e temperaturas. Liga e desliga com {OverlayPrefs.Hotkey}", Ui.Switch("Números por cima do jogo", p.OverlayNow.On, x => Save(UserPrefs.Now with { Overlay = UserPrefs.Now.OverlayNow with { On = x } }))),
-                SettingsPage.Line("Números na barra de tarefas", "Temperaturas e bateria dos aparelhos sem fio, ao lado do relógio", Ui.Switch("Números na barra de tarefas", p.Bar, x => Save(UserPrefs.Now with { Bar = x })))),
+                SettingsPage.Line("Números na barra de tarefas", "Temperaturas, internet e bateria dos aparelhos sem fio, ao lado do relógio", Ui.Switch("Números na barra de tarefas", p.Bar, x => Save(UserPrefs.Now with { Bar = x })))),
                 Pad(SettingsPage.Group("Conta de luz",
                     SettingsPage.Line("Moeda", "", Ui.Picker("Moeda", ["US$", "R$", "€", "£"], () => UserPrefs.Now.Currency, c => { Save(UserPrefs.Now with { Currency = c }); Build(); })),
                     SettingsPage.Line("Preço do kWh", $"Em {p.Currency}. Troque pelo valor da sua conta", Parts.Number("Preço do kWh", p.Tariff, 0, 99, "", v => Save(UserPrefs.Now with { Tariff = v }), 4, 90))), 0, 26, 0, 0)),
@@ -900,8 +917,9 @@ internal sealed class SettingsHome : SimplePage
                 SettingsPage.Line("Um disco piorar", "Quando a saúde dele passa a atenção ou ruim", Ui.Switch("Avisar quando um disco piorar", p.DiskHealthNotice, x => Save(UserPrefs.Now with { DiskHealthNotice = x }))),
                 SettingsPage.Line("Um disco estiver enchendo", "No máximo um aviso por dia", SettingsPage.Choice("Espaço para avisar", room, () => UserPrefs.Now.DiskAlertPct, x => $"{x} % livres", x => Save(UserPrefs.Now with { DiskAlertPct = x }))),
                 SettingsPage.Line("Uma ventoinha ou temperatura sair do normal", "", Ui.Switch("Avisar de ventoinha e temperatura", p.HeatNotice, x => Save(UserPrefs.Now with { HeatNotice = x }))),
-                SettingsPage.Line("O PC desligar sem aviso", "Pergunta o que você viu quando ele volta", Ui.Switch("Avisar de desligamento inesperado", p.CrashNotice, x => Save(UserPrefs.Now with { CrashNotice = x }))))),
-            Ui.Stack(SettingsPage.Group("Mais ajustes", Way("Gravação", "O que é guardado, por quanto tempo e quanto ocupa"), Way("Dados e cópias", "Cópias de segurança e exportação"), Way("Energia e custo", "Como a conta de luz é calculada"), Way("Overlay", "Aparência dos números por cima do jogo"), Way("Sobre", "Versão, atualização do Lastro e ajuda")),
+                SettingsPage.Line("O PC desligar sem aviso", "Pergunta o que você viu quando ele volta", Ui.Switch("Avisar de desligamento inesperado", p.CrashNotice, x => Save(UserPrefs.Now with { CrashNotice = x })))),
+                Pad(SettingsPage.Group("Procurar versões novas", SettingsPage.LookLine(Save)), 0, 26, 0, 0)),
+            Ui.Stack(SettingsPage.Group("Mais ajustes", Way("Gravação", "O que é guardado, por quanto tempo e quanto ocupa"), Way("Dados e cópias", "Cópias de segurança e exportação"), Way("Energia e custo", "Como a conta de luz é calculada"), Way("Números no jogo", "Aparência dos números por cima do jogo"), Way("Sobre", "Versão, atualização do Lastro e ajuda")),
                 Pad(SettingsPage.Group("Modo do Lastro",
                     SettingsPage.Line("Configuração inicial", "Os passos da primeira vez, com as escolhas de agora", Ui.Button("Abrir", () => SetupHome.Again(W), "Abrir a configuração inicial")),
                     SettingsPage.Line("Mostrar tudo sempre", "Troca este modo simples pelo menu completo, com todas as telas e gráficos. Dá para voltar em Configurações, Geral", Ui.Switch("Mostrar tudo sempre", false, x => W.Dispatcher.BeginInvoke(() => W.SetFull(x))))), 0, 26, 0, 0))];
@@ -915,7 +933,7 @@ internal sealed class SettingsHome : SimplePage
         _saved.Margin = new(0, 6, 0, 0); (_saved.Parent as Panel)?.Children.Remove(_saved); var band = Band(71, ["Acc", "ACpu", "AMem"], Ui.Text("Deixe do seu jeito", 26), Soft("Toda mudança vale na hora. Não precisa salvar.", 3), _saved); band.Margin = new(0, 0, 0, 22); Body.Children.Add(band); Body.Children.Add(g);
         FrameworkElement Way(string tab, string what)
         {
-            var arrow = Ui.Icon("\uE76C", 11); (arrow.VerticalAlignment, arrow.Margin) = (VerticalAlignment.Center, new(12, 0, 4, 0)); DockPanel.SetDock(arrow, Dock.Right); var name = tab == "Overlay" ? "Números no jogo" : tab;
+            var arrow = Ui.Icon("\uE76C", 11); (arrow.VerticalAlignment, arrow.Margin) = (VerticalAlignment.Center, new(12, 0, 4, 0)); DockPanel.SetDock(arrow, Dock.Right); var name = tab;
             var b = Ui.Button(new DockPanel { Children = { arrow, Ui.Stack(Ui.Text(name), SettingsPage.Note(what)) } }, () => W.Go("Configurações", tab, true), style: "Bare"); (b.Height, b.Padding, b.HorizontalContentAlignment) = (double.NaN, new(0, 11, 0, 11), HorizontalAlignment.Stretch); AutomationProperties.SetName(b, $"{name}. {what}");
             return Ui.Stack(b, Ui.Rule());
         }

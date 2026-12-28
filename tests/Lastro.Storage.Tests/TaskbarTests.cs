@@ -20,7 +20,7 @@ public class TaskbarTests
         var i = Assert.Single(TaskbarText.Items(new UserPrefs(), null, null, [new("a", "Mouse", "mouse", 77, null, true)]));
         Assert.Equal(("77%", .77, true), (i.Text, i.Level, i.Charging));
     }
-    [Theory] [InlineData("cpu", false)] [InlineData("cpu", true)] [InlineData("mouse", false)] [InlineData("mouse", true)]
+    [Theory] [InlineData("cpu", false)] [InlineData("cpu", true)] [InlineData("mouse", false)] [InlineData("mouse", true)] [InlineData("baixa", false)] [InlineData("baixa", true)] [InlineData("envia", false)] [InlineData("envia", true)]
     public void A_cor_nunca_da_salto(string kind, bool light)
     {
         for (var v = 0; v < 1000; v++)
@@ -37,6 +37,17 @@ public class TaskbarTests
         Assert.Equal((0, 1), (BarColors.Urgent("mouse", .5), BarColors.Urgent("mouse", .1)));
         Assert.Equal((0, 1), (BarColors.Urgent("gpu", .5), BarColors.Urgent("gpu", .9)));
     }
+    [Fact] public void Internet_aparece_com_o_gravador_e_sai_quando_desligada()
+    {
+        var l = new LiveReply(0, null, null, null, 87.44, null, null, null, null, 0, null);
+        var i = TaskbarText.Items(new UserPrefs(), l, null, []);
+        Assert.Equal(["baixa", "envia"], i.Select(x => x.Kind)); Assert.Equal(("87,4", "–"), (i[0].Text, i[1].Text)); Assert.All(i, x => Assert.Equal("Mbps", x.Unit));
+        Assert.Empty(TaskbarText.Items(new UserPrefs(BarNet: false), l, null, []));
+        Assert.Equal((0, 0), (BarColors.Urgent("baixa", 1), BarColors.Urgent("envia", 0)));
+    }
+    [Theory] [InlineData(0, "0,0")] [InlineData(99.94, "99,9")] [InlineData(99.96, "100")] [InlineData(940.6, "941")] [InlineData(25000, "9999")]
+    public void Velocidade_cabe_sempre_em_quatro_sinais(double v, string s) => Assert.Equal(s, TaskbarText.Speed(v));
+    [Fact] public void O_anel_da_internet_vai_de_vazio_a_cheio() { Assert.Equal((0, 1), (TaskbarText.Fill(0), TaskbarText.Fill(5000))); Assert.InRange(TaskbarText.Fill(30), .45, .55); }
     [Fact] public void Sem_gravador_nao_inventa_temperatura() => Assert.Empty(TaskbarText.Items(new UserPrefs(), null, null, []));
     [Fact] public void Idade_aparece_so_quando_importa()
     {

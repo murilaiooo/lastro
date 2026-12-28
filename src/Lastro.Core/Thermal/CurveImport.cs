@@ -110,7 +110,7 @@ public static class CurveImport
             var curve = Prop(c, "SelectedFanCurve") is { ValueKind: JsonValueKind.Object } sc && Text(sc, "Name") is { } cn ? CurveId(cn) : null;
             var on = Prop(c, "Enable") is { ValueKind: JsonValueKind.True };
             var manual = Prop(c, "ManualControl") is { ValueKind: JsonValueKind.True };
-            if (!on) notes.Add($"{name} estava desligado no outro programa: continua com o firmware.");
+            if (!on) notes.Add($"{name} estava desligado no outro programa: continua no automático.");
             var zero = d is { CanZero: true, Critical: false } && (Num(c, "MinimumPercent") ?? 0) <= 0 && (Num(c, "SelectedStop") ?? 0) > 0;
             var paired = Prop(c, "PairedFanSensor") is { ValueKind: JsonValueKind.Object } pf && Text(pf, "Identifier") is { } pid ? Match(pid, "", "rotação") : null;
             if (channels.Any(x => x.Control == ours)) continue;

@@ -72,7 +72,7 @@ internal sealed class ThermalSetup : Grid
             case 3: Calibration(); break;
             case 4: Review(); break;
             default:
-                Note("As leituras disponíveis aparecem em Temperaturas. O firmware continua decidindo a velocidade nas ventoinhas que já estavam sob controle dele.");
+                Note("As leituras disponíveis aparecem em Temperaturas. As ventoinhas que estavam no automático continuam no automático.");
                 _content.Children.Add(Action("Reabrir assistente", () => SetStep(0, fromKeyboard: true)));
                 break;
         }
@@ -100,7 +100,7 @@ internal sealed class ThermalSetup : Grid
     {
         var h = _page.Now;
         _content.Children.Add(Ui.Head("Escolha como usar"));
-        Note(h?.Control ?? (h is null ? "O gravador precisa responder para verificar conflitos e permissões." : "O gravador permite verificar os canais elegíveis que estão com o firmware."));
+        Note(h?.Control ?? (h is null ? "O gravador precisa responder para verificar conflitos e permissões." : "O gravador permite verificar as ventoinhas que estão no automático."));
         var eligible = h?.Controls.Any(_page.CanTest) == true;
         var check = new CheckBox { Content = "Habilitar etapas de medição nesta sessão do assistente", IsChecked = _allowTests && eligible, IsEnabled = eligible, Margin = new(0, 12, 0, 6) };
         check.SetResourceReference(Control.ForegroundProperty, "Ink");
@@ -108,7 +108,7 @@ internal sealed class ThermalSetup : Grid
         check.Unchecked += (_, _) => _allowTests = false;
         _content.Children.Add(check);
         Note("Mantenha a opção desmarcada para acompanhar temperaturas e rotação. Cada medição exige confirmação e depende da autorização do gravador.");
-        if (!eligible) Note("Medições indisponíveis. Você pode revisar os pares informados pelas peças e montar um perfil em modo firmware.", "Warn");
+        if (!eligible) Note("Medições indisponíveis. Você pode revisar os pares informados pelas peças e montar um perfil no automático.", "Warn");
     }
 
     private ControlRow? PickControl()
@@ -149,7 +149,7 @@ internal sealed class ThermalSetup : Grid
         var start = Action("Detectar medidor", () => Start(c, pair: true));
         start.IsEnabled = !HasOperation && _allowTests && _page.CanTest(c) && meters.Any(s => s.Source == c.Source);
         _content.Children.Add(start);
-        if (!start.IsEnabled && !HasOperation) Note("Para medir, confirme o modo de uso e deixe a ventoinha sob gestão do firmware.", "Ink2");
+        if (!start.IsEnabled && !HasOperation) Note("Para medir, confirme o modo de uso e deixe a ventoinha no automático.", "Ink2");
     }
 
     private void Calibration()
@@ -215,7 +215,7 @@ internal sealed class ThermalSetup : Grid
     {
         if (HasOperation || !_allowTests || !_page.CanTest(c)) return;
         var title = pair ? "Detectar medidor de rotação" : "Calibrar ventoinha";
-        if (!Parts.Sure(_window, title, $"{Say.Control(c)} receberá comandos temporários. Deixe o PC em repouso e acompanhe a medição.\n\nSe a leitura falhar ou a temperatura subir, o gravador encerra a medição e solicita a devolução ao firmware.")) return;
+        if (!Parts.Sure(_window, title, $"{Say.Control(c)} receberá comandos temporários. Deixe o PC em repouso e acompanhe a medição.\n\nSe a leitura falhar ou a temperatura subir, o gravador encerra a medição e devolve as ventoinhas ao automático.")) return;
         _job = c.Key; _pairing = pair; _last = null; _accepted = false;
         var meter = Meter(c);
         var accepted = false;

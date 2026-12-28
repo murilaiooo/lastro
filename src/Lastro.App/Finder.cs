@@ -35,7 +35,7 @@ internal static class Finder
         new("Meus jogos", "Partidas, quadros por segundo e temperaturas", "jogo fps quadros partida desempenho game", "Partidas", Deep: true),
         new("Painel de jogos", "O que falta acertar, ajustes, números por cima do jogo e controle", "jogo jogar game gamer fps hz monitor otimizar", "Painel de jogos"),
         new("Testar o controle de videogame", "Botões, alavancas, gatilhos, folga e vibração", "controle joystick gamepad xbox playstation dualsense analogico drift folga botao vibracao", "Controle de videogame"),
-        new("Números por cima do jogo", "Ligar, desligar e escolher o que aparece", "overlay jogo fps numeros tela contador", "Configurações", "Overlay", true),
+        new("Números por cima do jogo", "Ligar, desligar e escolher o que aparece", "overlay jogo fps numeros tela contador", "Configurações", "Números no jogo", true),
         new("Quanto tempo usei o PC", "Hora a hora", "tempo uso horas quanto usei atividade", "Atividade", Deep: true),
         new("Travamentos e avisos", "O que o Windows registrou", "travou travamento erro tela azul desligou reiniciou sozinho problema aviso", "Saúde do sistema", Deep: true),
         new("Histórico", "Resumo do período", "historico passado resumo relatorio dia semana mes", "Relatórios"),

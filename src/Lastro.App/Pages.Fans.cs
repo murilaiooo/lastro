@@ -300,7 +300,7 @@ internal sealed class FansPage : Page
         var ours = t!.Channels.Where(x => x.Mode != ChannelMode.Firmware).ToArray();
         var l = string.Join("\n", ours.Take(12).Select(x => $"•  {(Row(x.Control) is { } r ? Say.Control(r) : x.Control)}: {(x.Mode == ChannelMode.Manual ? $"fixa em {x.ManualPct:0} %" : $"curva {t.Nodes.FirstOrDefault(n => n.Id == x.Curve)?.Name}")}"));
         // Quem já está no comando só troca a curva: sem pergunta de novo
-        if (_h?.Profile is null && !Parts.Sure(W, $"Ativar {name}", ours.Length == 0 ? "Este perfil deixa todas as ventoinhas com o firmware." : $"O Lastro passa a comandar:\n\n{l}\n\nAs outras continuam no automático. Se uma leitura falhar ou esquentar demais, a ventoinha vai a 100 % ou volta ao firmware.")) return false;
+        if (_h?.Profile is null && !Parts.Sure(W, $"Ativar {name}", ours.Length == 0 ? "Este perfil deixa todas as ventoinhas no automático." : $"O Lastro passa a comandar:\n\n{l}\n\nAs outras continuam no automático. Se uma leitura falhar ou esquentar demais, a ventoinha vai a 100 % ou volta ao automático.")) return false;
         if (!await W.Ask(p => p.AskAsync<bool>(Op.ProfileActivate, new RevisionRequest(revision)))) return false;
         Told($"{name} ativado");
         if (_v is { } v) Show(v);

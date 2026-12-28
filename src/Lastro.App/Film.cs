@@ -30,7 +30,7 @@ internal static class Film
         new("simples-programas", "Aplicativos", "espera:900;rola:260;espera:1000;rola:-260;espera:500"),
         new("simples-atualizar", "Programas instalados", "espera:700;clica:Procurar versões novas;espera:2600;clica:Atualizar todos;espera:900;clica:Atualizar agora;espera:7500"),
         new("simples-otimizar", "Otimizações", "espera:900;clica:Otimizar o PC;espera:1800;clica:Otimizar agora;espera:2600;rola:300;espera:1200"),
-        new("simples-jogos", "Painel de jogos", "espera:900;rola:320;espera:700;menu:O que mostrar|Tudo;espera:900;rola:360;espera:1200"),
+        new("simples-jogos", "Painel de jogos", "espera:900;rola:320;espera:700;menu:Canto dos números|Inferior direito;espera:900;rola:360;espera:1200"),
         new("simples-controle", "Controle de videogame", "espera:3600;clica:Medir a folga;espera:5200"),
         new("simples-configuracao-inicial", "Configuração inicial", "espera:1000;clica:Continuar;espera:1400;clica:Continuar;espera:1400;clica:Continuar;espera:1600"),
         new("simples-regras", "Energia por programa", "espera:700;menu:Prioridade|Maior;espera:900;menu:Núcleos|Só a primeira metade;espera:1300"),
@@ -70,7 +70,7 @@ internal static class Film
         new("config-energia", "Configurações", "espera:700;escreve:0,95;espera:1300", "Energia e custo", true),
         new("config-gravacao", "Configurações", "espera:700;clica:GPU por;espera:900;clica:GPU por;espera:900", "Gravação", true),
         new("config-avisos", "Configurações", "espera:700;menu:Espaço para avisar|15 % livres;espera:900;clica:Avisar quando um disco;espera:900;clica:Avisar quando um disco;espera:700", "Avisos", true),
-        new("sobreposicao", "Configurações", "espera:700;menu:Canto do overlay|Superior direito;espera:700;menu:Cor de destaque|Azul;espera:700;menu:Layout do overlay|Detalhado;espera:1100", "Overlay", true),
+        new("sobreposicao", "Configurações", "espera:700;menu:Canto dos números|Superior direito;espera:700;menu:Cor de destaque|Azul;espera:700;menu:Formato dos números|Detalhado;espera:1100", "Números no jogo", true),
         new("config-dados", "Configurações", "espera:700;menu:Guardar os minutos|1 ano;espera:1400;menu:Cópia automática|Todo dia;espera:1300", "Dados e cópias", true),
         new("config-sobre", "Configurações", "espera:900;rola:200;espera:900;rola:-200;espera:500", "Sobre", true),
         new("config-geral", "Configurações", "espera:700;menu:Tema|Claro;espera:1400;menu:Tema|Escuro;espera:900", "Geral", true), // por último: troca o tema duas vezes, e uma parada aqui não leva as outras

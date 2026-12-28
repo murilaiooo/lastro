@@ -20,7 +20,7 @@ internal sealed class ProgramsHome : SimplePage
 
     public ProgramsHome(MainWindow w) : base(w)
     {
-        _look = Ui.Button("Procurar versões novas", () => _ = Updates.Look(), "Procurar versões novas no catálogo do winget", "Main"); (_look.Height, _look.Padding) = (38, new(18, 0, 18, 0));
+        _look = Ui.Button("Procurar versões novas", () => _ = Updates.Look(), "Procurar versões novas dos seus programas", "Main"); (_look.Height, _look.Padding) = (38, new(18, 0, 18, 0));
         _every = Ui.Button("Atualizar todos", Every, "Atualizar todos os programas que têm versão nova", "Main"); (_every.Height, _every.Padding, _every.Margin) = (38, new(18, 0, 18, 0), new(10, 0, 0, 0));
         _stop = Ui.Button("Parar depois deste", () => Updates.Unqueue(), "Terminar o programa de agora e não atualizar os outros"); (_stop.Height, _stop.Padding, _stop.Margin) = (38, new(18, 0, 18, 0), new(10, 0, 0, 0));
         var both = Ui.Across(_look, _every, _stop); (both.VerticalAlignment, both.Margin) = (VerticalAlignment.Center, new(16, 0, 0, 0)); DockPanel.SetDock(both, Dock.Right);
@@ -37,7 +37,7 @@ internal sealed class ProgramsHome : SimplePage
     public override void Show(View v) { }
 
     private int _reading;
-    private async void Load() { Draw(); await Read(); }
+    private async void Load() { Draw(); await Read(); await Updates.Recall(); }
     /// <summary>Lê a lista e depois os desenhos, para os nomes aparecerem na hora.</summary>
     private async Task Read()
     {
@@ -66,7 +66,7 @@ internal sealed class ProgramsHome : SimplePage
         var yes = Ui.Button("Atualizar agora", () => { _ask.Children.Clear(); Updates.Enqueue(go); }, style: "Main"); var no = Ui.Button("Cancelar", () => { _ask.Children.Clear(); _every.Focus(); }); no.Margin = new(10, 0, 0, 0);
         var line = Ui.Across(yes, no); line.Margin = new(0, 12, 0, 0);
         _ask.Children.Add(Box(Ui.Stack(Ui.Text(go.Length == 1 ? "Atualizar 1 programa?" : $"Atualizar {go.Length} programas, um depois do outro?", 14.5, wrap: true),
-            Soft("Salve o seu trabalho e feche esses programas antes. O Windows pode pedir o seu Sim em alguns. O winget não volta sozinho para a versão anterior.", 4), line), new(0, 14, 0, 0)));
+            Soft("Salve o seu trabalho e feche esses programas antes. O Windows pode pedir o seu Sim em alguns. Depois, não dá para voltar à versão anterior por aqui.", 4), line), new(0, 14, 0, 0)));
         yes.Focus();
     }
 
@@ -76,13 +76,13 @@ internal sealed class ProgramsHome : SimplePage
         var fresh = _rows.Count(r => r.State == Fresh.New && !Good(r)); var (total, over, good) = Updates.ProgramRound; var all = _rows.Count; var run = Updates.ProgramsRunning;
         _title.Text = Updates.Looking ? "Procurando versões novas"
             : run ? total <= 1 ? "Atualizando o programa" : $"Atualizando {Math.Min(over + 1, total)} de {total} programas"
-            : Updates.NeedsTerms ? "Falta você aceitar os termos do catálogo" : Updates.ProgramsWhy is not null ? "Não deu para procurar"
+            : Updates.NeedsTerms ? "Falta você aceitar os termos da Microsoft" : Updates.ProgramsWhy is not null ? "Não deu para procurar"
             : total > 0 ? good == total ? total == 1 ? "Programa atualizado" : $"{total} programas atualizados" : good == 0 ? total == 1 ? "O programa não foi atualizado" : "Nenhum programa foi atualizado" : $"{good} de {total} programas atualizados"
             : _have is null ? "Lendo os programas" : Updates.Programs is null ? all == 1 ? "1 programa instalado" : $"{all} programas instalados" : fresh == 0 ? "Nenhum programa para atualizar" : fresh == 1 ? "1 programa tem versão nova" : $"{fresh} programas têm versão nova";
         _sub.Text = Updates.Looking ? "Costuma levar menos de 1 minuto." : run ? "Pode usar o PC e trocar de tela, mas não feche o Lastro nem desligue agora."
-            : Updates.NeedsTerms ? "O catálogo é da Microsoft. Os termos estão em aka.ms/microsoft-store-terms-of-transaction." : Updates.ProgramsWhy is { } w ? w + "."
+            : Updates.NeedsTerms ? "A lista de programas é da Microsoft. Os termos estão em aka.ms/microsoft-store-terms-of-transaction." : Updates.ProgramsWhy is { } w ? w + "."
             : total > 0 ? good == total ? "Pronto." : "O motivo está ao lado de cada um."
-            : Updates.When is { } t ? $"Procurei às {t:HH:mm} no catálogo oficial do winget, da Microsoft.{(Updates.Unread > 0 ? $" {Updates.Unread} não deram para ler." : "")}" : "Procurar usa a internet. Nada é instalado sem você clicar.";
+            : Updates.When is { } t ? $"{Lang.Show(Updates.At(t))}. {Lang.Show("O Lastro olha a lista oficial da Microsoft.")}{(Updates.Unread > 0 ? $" {Updates.Unread} não deram para ler." : "")}" : "O Lastro só instala quando você clica.";
         var on = Updates.Looking || run; _flow.Visibility = on ? Visibility.Visible : Visibility.Collapsed; _flow.Value = run && total > 1 ? over * 100 / total : null;
         _look.Content = Updates.Looking ? "Procurando" : Updates.NeedsTerms ? "Aceitar os termos e procurar" : "Procurar versões novas"; _look.IsEnabled = !on && Updates.Installing is null && !Updates.Running && !Updates.LookingDrivers;
         _look.Visibility = run ? Visibility.Collapsed : Visibility.Visible;
@@ -109,7 +109,7 @@ internal sealed class ProgramsHome : SimplePage
         }
         if (seen.Length == 0) _list.Children.Add(Soft(_rows.Count == 0 ? "O Windows não informou nenhum programa." : "Nenhum programa com esse nome.", 18));
         _more.Visibility = parts > 0 && find.Length == 0 ? Visibility.Visible : Visibility.Collapsed; _more.Content = _parts ? "Esconder os componentes" : hidden == 1 ? "Mostrar mais 1 componente" : $"Mostrar mais {hidden} componentes"; AutomationProperties.SetHelpText(_more, "Partes que outros programas instalam, como o Visual C++ e o .NET");
-        _note.Text = "O que está fora do catálogo do winget se atualiza pelo próprio programa ou pelo site de quem fez. Os da Microsoft Store se atualizam por ela.";
+        _note.Text = "Programa fora da lista da Microsoft se atualiza sozinho ou pelo site de quem fez. Os da Microsoft Store se atualizam por ela.";
         _done.Children.Clear(); if (Updates.Memory.Done.Length == 0) return;
         _done.Children.Add(Title("O que já foi atualizado"));
         foreach (var n in Updates.Memory.Done.Take(12)) _done.Children.Add(PartsHome.Line(n.Name, $"{n.At.ToString(Time.F("d MMM, HH:mm"), Time.Pt)}. De {n.From ?? "versão desconhecida"} para {n.To}", (n.Text, n.Ok ? "Acc" : "Warn")));
@@ -121,7 +121,7 @@ internal sealed class ProgramsHome : SimplePage
         var (state, ink, latest) = r.State switch
         {
             Fresh.New => ("Tem versão nova", "Warn", u!.Available), Fresh.Current => ("Em dia", "Acc", "É a mais nova"), Fresh.Ignored => ("Ignorado", "Ink2", u!.Available),
-            Fresh.Store => ("Instalado", "Ink2", "Pela Microsoft Store"), Fresh.Outside => ("Instalado", "Ink2", "Fora do catálogo"), Fresh.Self => ("Instalado", "Ink2", "Pelo botão no topo do Lastro"),
+            Fresh.Store => ("Instalado", "Ink2", "Pela Microsoft Store"), Fresh.Outside => ("Instalado", "Ink2", "Fora da lista da Microsoft"), Fresh.Self => ("Instalado", "Ink2", "Pelo botão no topo do Lastro"),
             Fresh.Unsure => ("Instalado", "Ink2", r.Why ?? "Não deu para conferir"), _ => ("Instalado", "Ink2", "Ainda não procurei"),
         };
         var says = Ui.Text(state, 14, ink: ink, wrap: true); UIElement cell = says; FrameworkElement? act = null;

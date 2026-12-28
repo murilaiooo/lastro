@@ -194,7 +194,7 @@ public sealed partial class Recorder
         await _profiles.WaitAsync();
         try
         {
-            if (await Thermal.IsActive(revision)) throw new InvalidOperationException("Este perfil está em uso. Ative outro ou devolva ao firmware antes.");
+            if (await Thermal.IsActive(revision)) throw new InvalidOperationException("Este perfil está em uso. Ative outro ou volte ao automático antes.");
             return await WriteAsync(db => db.DeleteProfile(revision)) > 0;
         }
         finally { _profiles.Release(); }

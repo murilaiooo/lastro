@@ -189,7 +189,7 @@ internal sealed class DriversHome : SimplePage
     private static void Bar(string k, Flow bar) { var on = Updates.Percent.TryGetValue(k, out var p); bar.Visibility = on ? Visibility.Visible : Visibility.Collapsed; bar.Value = on ? p : 0; }
     private void Changed() => Dispatcher.BeginInvoke(async () => { if (!Updates.Running && !Updates.LookingDrivers) _have = await Task.Run(PresentDrivers.List); Draw(); });
     public override void Show(View v) { }
-    private async void Load() { if (_have is null) { await Task.Run(Machine.Read); _have = await Task.Run(PresentDrivers.List); } Draw(); }
+    private async void Load() { if (_have is null) { await Task.Run(Machine.Read); _have = await Task.Run(PresentDrivers.List); } Draw(); await Updates.Recall(); }
 
     private static string Day(DateOnly? d) => d is { } x ? x.ToString(Time.F("dd/MM/yyyy"), Time.Pt) : "sem data";
     /// <summary>A BIOS escreve mês/dia/ano.</summary>
@@ -249,7 +249,7 @@ internal sealed class DriversHome : SimplePage
         _sub.Text = Updates.LookingDrivers ? (Updates.WindowsAnswered ? "O Windows Update já respondeu. Falta a NVIDIA." : Updates.CardAnswered && Updates.Card is not null ? "A NVIDIA já respondeu. Falta o Windows Update." : "Perguntando ao Windows Update.") + $" Costuma levar menos de 1 minuto. Procurando há {spent} s."
             : Updates.Running ? $"{pct} % do total. Pode usar o PC e trocar de tela, mas não desligue agora."
             : total > 0 ? Updates.Restart ? "Reinicie o PC para terminar." : good == total ? "Pronto. Não precisa reiniciar." : "O motivo está ao lado de cada um."
-            : Updates.DriversWhy is { } why ? why + "." : Updates.DriversWhen is { } t ? $"Procurei às {t:HH:mm} no Windows Update{(Updates.Card is not null ? " e na NVIDIA" : "")}. Os fabricantes podem ter versões que não estão lá." : "Procurar usa a internet. Nada é instalado sem você clicar.";
+            : Updates.DriversWhy is { } why ? why + "." : Updates.DriversWhen is { } t ? $"{Lang.Show(Updates.At(t))}. {Lang.Show(Updates.Card is not null ? "Olhei no Windows Update e na NVIDIA." : "Olhei no Windows Update.")}" : "O Lastro só instala quando você clica.";
         var on = Updates.LookingDrivers || Updates.Running; _flow.Visibility = on ? Visibility.Visible : Visibility.Collapsed; _flow.Value = Updates.Running ? pct : null;
         _look.Content = Updates.LookingDrivers ? "Procurando" : "Procurar versões novas"; _look.IsEnabled = !on && Updates.Installing is null && !Updates.ProgramsRunning; _every.IsEnabled = !Updates.LookingDrivers && !Updates.ProgramsRunning;
         if (Updates.LookingDrivers && IsLoaded) _tick.Start(); else _tick.Stop();

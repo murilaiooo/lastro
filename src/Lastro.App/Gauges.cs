@@ -70,7 +70,7 @@ internal sealed class Gauges : Grid
         var fastest = h.Sensors.Where(s => s is { Kind: SensorKind.Rpm, Present: true, Hidden: false, Value: not null }).MaxBy(s => s.Value);
         var fault = h.Controls.FirstOrDefault(c => c.Mode == ChannelState.Fault);
         var ours = h.Controls.Count(c => c.Mode is ChannelState.Curve or ChannelState.Manual);
-        var (who, ink) = fault is not null ? ("atenção", "Crit") : ours > 0 ? ("pelo Lastro", "Acc") : h.Controls.Any(c => c.Owner == ControlOwner.Other) ? ("outro programa", "Ink2") : ("pelo firmware", "Ink2");
+        var (who, ink) = fault is not null ? ("atenção", "Crit") : ours > 0 ? ("pelo Lastro", "Acc") : h.Controls.Any(c => c.Owner == ControlOwner.Other) ? ("outro programa", "Ink2") : ("no automático", "Ink2");
         Put(_fan, fastest?.Value is { } rpm ? rpm == 0 ? "Paradas" : Time.N(rpm) + " RPM" : "–", who, ink);
     }
 }

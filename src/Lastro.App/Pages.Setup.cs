@@ -45,12 +45,13 @@ internal sealed class SetupHome : SimplePage
     {
         var p = UserPrefs.Now;
         return ("O que o Lastro mostra e avisa", "Os avisos aparecem como notificação do Windows.", Ui.Stack(SettingsPage.Group("Sempre à vista",
-            SettingsPage.Line("Números na barra de tarefas", "Temperaturas e bateria dos aparelhos sem fio, ao lado do relógio", Ui.Switch("Números na barra de tarefas", p.Bar, x => Save(UserPrefs.Now with { Bar = x }))),
+            SettingsPage.Line("Números na barra de tarefas", "Temperaturas, internet e bateria dos aparelhos sem fio, ao lado do relógio", Ui.Switch("Números na barra de tarefas", p.Bar, x => Save(UserPrefs.Now with { Bar = x }))),
             SettingsPage.Line("Números por cima do jogo", $"Mostra quadros por segundo e temperaturas. Liga e desliga com {OverlayPrefs.Hotkey}", Ui.Switch("Números por cima do jogo", p.OverlayNow.On, x => Save(UserPrefs.Now with { Overlay = UserPrefs.Now.OverlayNow with { On = x } })))),
             Pad(SettingsPage.Group("Avisar quando",
                 SettingsPage.Line("Uma ventoinha ou temperatura sair do normal", "", Ui.Switch("Avisar de ventoinha e temperatura", p.HeatNotice, x => Save(UserPrefs.Now with { HeatNotice = x }))),
                 SettingsPage.Line("Um disco piorar", "Quando a saúde dele passa a atenção ou ruim", Ui.Switch("Avisar quando um disco piorar", p.DiskHealthNotice, x => Save(UserPrefs.Now with { DiskHealthNotice = x }))),
-                SettingsPage.Line("O PC desligar sem aviso", "Pergunta o que você viu quando ele volta", Ui.Switch("Avisar de desligamento inesperado", p.CrashNotice, x => Save(UserPrefs.Now with { CrashNotice = x })))), 0, 26, 0, 0)));
+                SettingsPage.Line("O PC desligar sem aviso", "Pergunta o que você viu quando ele volta", Ui.Switch("Avisar de desligamento inesperado", p.CrashNotice, x => Save(UserPrefs.Now with { CrashNotice = x })))), 0, 26, 0, 0),
+            Pad(SettingsPage.Group("Procurar versões novas", SettingsPage.LookLine(Save)), 0, 26, 0, 0)));
     }
 
     private (string, string, UIElement) Fans()

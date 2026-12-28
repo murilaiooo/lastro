@@ -9,10 +9,9 @@ namespace Lastro.App;
 
 internal sealed record UpdateNote(DateTime At, string Id, string Name, string? From, string To, bool Ok, string Text);
 internal sealed record UpdateMemory(string[] Ignored, UpdateNote[] Done);
-internal sealed record DriverOffer(OfferedDriver Offer, InstalledDriver For);
 
 /// <summary>
-/// Procura e instala atualizações, só quando a pessoa pede. Programas pelo winget, do catálogo oficial da Microsoft. Drivers pelo Windows Update.
+/// Procura atualizações quando a pessoa pede ou, sozinho, no intervalo das Configurações. Instala só quando a pessoa pede. Programas pelo winget, do catálogo oficial da Microsoft. Drivers pelo Windows Update.
 /// Continua de pé quando a pessoa troca de tela: uma instalação não para no meio.
 /// </summary>
 internal static class Updates
@@ -55,7 +54,7 @@ internal static class Updates
         {
             if (Machine.Sample) { await Task.Delay(1200); (Programs, Catalog, When) = (Samples.Programs, Samples.Catalog, DateTime.Now); return; }
             await LookPrograms(terms);
-            When = DateTime.Now;
+            When = DateTime.Now; Keep(l => l with { Terms = NeedsTerms, Programs = Programs is { } p ? new(DateTime.UtcNow, [.. p], Catalog is { } c ? [.. c] : null, Unread) : l.Programs });
         }
         finally { Looking = false; Changed?.Invoke(); }
     }
@@ -74,10 +73,43 @@ internal static class Updates
                 async Task Say(Task t, Action done) { await t; done(); Moved?.Invoke(); }
                 await Task.WhenAll(Say(LookDrivers(), () => WindowsAnswered = true), Say(LookCard(), () => CardAnswered = true));
             }
-            DriversWhen = DateTime.Now;
+            DriversWhen = DateTime.Now; Keep(l => l with { Drivers = Drivers is { } d ? new(DateTime.UtcNow, [.. d], Card, CardInstalled) : l.Drivers });
         }
         finally { LookingDrivers = false; Changed?.Invoke(); }
     }
+
+    private static void Keep(Func<Lookup, Lookup> change) { if (!Machine.Sample && !Rehearsal) Lookup.Save(change); }
+
+    /// <summary>A procura sozinha: sem janela, sem aceitar termos e sem instalar. O ícone da bandeja lê o resultado e avisa.</summary>
+    public static async Task Alone()
+    {
+        Lookup.Save(l => l with { TriedUtc = DateTime.UtcNow });
+        await LookForDrivers(); await Look();
+    }
+
+    private static bool _recalled;
+    /// <summary>Traz o que a última procura achou, para a tela não começar vazia. O que mudou de versão desde então sai da lista.</summary>
+    public static async Task Recall()
+    {
+        if (_recalled || Machine.Sample) return; _recalled = true;
+        var (l, programs, drivers) = await Task.Run(() => { var l = Lookup.Load(); return (l, l.Programs is null ? [] : InstalledPrograms.List(), l.Drivers is null ? [] : PresentDrivers.List()); });
+        static bool Recent(DateTime utc) => utc <= DateTime.UtcNow && DateTime.UtcNow - utc < TimeSpan.FromDays(31);
+        if (l.Programs is { } p && When is null && !Looking && Recent(p.Utc))
+        {
+            var done = Memory.Done.Where(d => d.Ok && d.At.ToUniversalTime() > p.Utc).Select(d => d.Id).ToHashSet();
+            // Com o mesmo nome e outra versão, já foi atualizado por fora
+            bool Still(ProgramUpdate u) => !done.Contains(u.Id) && (programs.Where(x => x.Name.Trim().Equals(u.Name.Trim(), StringComparison.OrdinalIgnoreCase)).ToArray() is not { Length: > 0 } same || u.Installed is null || same.Any(x => x.Version is null || x.Version == u.Installed));
+            (Programs, Catalog, Unread, When) = ([.. p.Items.Where(Still)], p.Catalog, p.Unread, p.Utc.ToLocalTime());
+        }
+        if (l.Drivers is { } f && DriversWhen is null && !LookingDrivers && Recent(f.Utc))
+        {
+            var now = drivers.Where(d => d.Class.Equals("Display", StringComparison.OrdinalIgnoreCase) && d.Provider.Contains("NVIDIA", StringComparison.OrdinalIgnoreCase)).Select(d => Nvidia.FromWindows(d.Version)).FirstOrDefault(v => v is not null);
+            (Drivers, Card, CardInstalled, DriversWhen) = ([.. f.Items.Where(o => drivers.Any(d => d.Device == o.For.Device && d.Version == o.For.Version))], now is null ? null : f.Card, now, f.Utc.ToLocalTime());
+        }
+        Changed?.Invoke();
+    }
+    /// <summary>A hora da procura, com o dia quando não foi hoje.</summary>
+    public static string At(DateTime t) => t.Date == DateTime.Today ? $"Procurei às {t:HH:mm}" : $"Procurei em {t.ToString(Time.F("d MMM, HH:mm"), Time.Pt)}";
 
     /// <summary>Pergunta à NVIDIA pelo modelo da placa. Vai só o modelo e a versão do Windows.</summary>
     private static async Task LookCard()
@@ -264,12 +296,12 @@ internal static class Updates
             var r = Winget.Read(text);
             // Sem nada para atualizar, o winget não desenha tabela: uma frase curta ou um código próprio. Texto que não deu para entender nunca vira "em dia"
             if (r is null && (code is unchecked((int)0x8A15002B) or unchecked((int)0x8A150014) || code == 0 && text.Split('\n').Count(l => l.Trim().Length > 0) <= 2)) r = new([], 0);
-            if (r is null) { (Programs, ProgramsWhy) = (null, code == 0 ? "Não deu para entender a resposta do winget" : $"O winget não respondeu. Código {unchecked((uint)code):X}"); return; }
+            if (r is null) { (Programs, ProgramsWhy) = (null, code == 0 ? "Não deu para entender a resposta do Windows" : $"O Windows não respondeu à procura. Código {unchecked((uint)code):X}"); return; }
             var (known, table) = await Run(b, 120); Catalog = known == 0 ? Winget.ReadCatalog(table) : null;
             (Programs, Unread) = ([.. r.Items.Where(x => Winget.Refused(x.Id, x.Name) is null)], r.Unread);
         }
-        catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { (Programs, ProgramsWhy) = (null, "O winget não está neste PC. Ele vem no Instalador de Aplicativo, da Microsoft Store"); }
-        catch (TimeoutException) { (Programs, ProgramsWhy) = (null, "O winget demorou demais. Tente de novo"); }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { (Programs, ProgramsWhy) = (null, "Falta o Instalador de Aplicativo do Windows. Ele é grátis na Microsoft Store"); }
+        catch (TimeoutException) { (Programs, ProgramsWhy) = (null, "Demorou demais. Tente de novo"); }
     }
 
     private static async Task LookDrivers()
@@ -350,7 +382,7 @@ internal static class Updates
                 (ok, text) = code == Winget.PackageTerms ? (false, Terms) : Winget.Outcome(code);
             }
         }
-        catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { text = "O winget não está neste PC"; }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { text = "Falta o Instalador de Aplicativo do Windows"; }
         catch (TimeoutException) { text = "Passou de 30 minutos. A instalação pode continuar por conta própria"; }
         Installing = null; Percent.Remove(p.Id); State[p.Id] = (text, ok ? "Acc" : "Warn");
         if (!Machine.Sample) Save(Memory with { Done = [new(DateTime.Now, p.Id, p.Name, p.Installed, p.Available, ok, text), .. Memory.Done.Take(199)] });

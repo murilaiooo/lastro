@@ -8,7 +8,7 @@ namespace Lastro.App;
 /// <summary>Configurações em partes. As da pessoa valem na hora. As do gravador são validadas e guardadas por ele.</summary>
 internal sealed class SettingsPage : Page
 {
-    private static readonly string[] Parts = ["Geral", "Energia e custo", "Gravação", "Avisos", "Overlay", "Dados e cópias", "Espaço térmico", "Sobre"];
+    private static readonly string[] Parts = ["Geral", "Energia e custo", "Gravação", "Avisos", "Números no jogo", "Dados e cópias", "Espaço térmico", "Sobre"];
     private readonly ContentControl _body = new() { Focusable = false };
     private readonly TextBlock _saved = Ui.Text("", ink: "Acc");
     private readonly StackPanel _sources = new(), _self = new(), _tabs, _skipped = new();
@@ -119,6 +119,9 @@ internal sealed class SettingsPage : Page
         });
         return t;
     }
+    /// <summary>A procura sozinha por versões novas. A mesma linha nas Configurações e na configuração inicial.</summary>
+    internal static FrameworkElement LookLine(Action<UserPrefs> save) => Line("Programas e drivers", "O Lastro procura versões novas sozinho e avisa. Ele só instala quando você clicar",
+        Choice("Procurar versões novas de programas e drivers", Lookup.Choices, () => UserPrefs.Now.LookEvery, x => x == 1 ? "Todo dia" : $"A cada {x} dias", x => save(UserPrefs.Now with { LookEvery = x })));
     private static FrameworkElement Pads(FrameworkElement e) { e.Margin = new(e.Margin.Left, e.Margin.Top, e.Margin.Right, e.Margin.Bottom + 20); return e; }
 
     private void Build()
@@ -142,31 +145,31 @@ internal sealed class SettingsPage : Page
             case "Gravação":
                 body = Two(Group("O que o Lastro grava", _service is null ? Note("O gravador ainda não respondeu.") : Ui.Stack(
                         Line("Sem mouse nem teclado", "Depois deste tempo, conta como ninguém usando. Vale daqui em diante", Choice("Tempo sem mouse nem teclado", [(1, "1 min"), (2, "2 min"), (3, "3 min"), (5, "5 min"), (10, "10 min"), (15, "15 min"), (30, "30 min")], () => _service.IdleMinutes, x => $"{x} min", x => Save(s => s with { IdleMinutes = x }))),
-                        Line("GPU por programa", "Tempo de GPU de cada aplicativo. É a leitura mais pesada do Lastro", Ui.Switch("GPU por programa", _service.GpuByApp, x => Save(s => s with { GpuByApp = x }))),
-                        Line("Rede por aplicativo", "Quanto cada programa baixa e envia. Lê o tamanho do tráfego e o processo, nunca o conteúdo. Nenhum endereço é guardado", Ui.Switch("Rede por aplicativo", _service.NetByApp, x => Save(s => s with { NetByApp = x }))),
+                        Line("Placa de vídeo por programa", "Quanto cada programa usa dela. É o que mais pesa no Lastro", Ui.Switch("Placa de vídeo por programa", _service.GpuByApp, x => Save(s => s with { GpuByApp = x }))),
+                        Line("Rede por aplicativo", "Quanto cada programa baixa e envia. O Lastro nunca vê o conteúdo", Ui.Switch("Rede por aplicativo", _service.NetByApp, x => Save(s => s with { NetByApp = x }))),
                         Line("Gravação", _pausedNote, _pause))),
                     Ui.Stack(Group("Destinos da rede",
-                        Line("Histórico de destinos", "Para quais domínios cada programa falou, por hora. Só neste PC. Nunca endereço, página, conteúdo ou senha. Liga também a rede por aplicativo", Ui.Switch("Histórico de destinos", _service is { Destinations: true, NetByApp: true }, x => Save(s => s with { Destinations = x, NetByApp = s.NetByApp || x }))),
+                        Line("Histórico de destinos", "Com quais sites cada programa falou, hora a hora. Fica só neste PC, sem página, conteúdo ou senha. Liga também a rede por aplicativo", Ui.Switch("Histórico de destinos", _service is { Destinations: true, NetByApp: true }, x => Save(s => s with { Destinations = x, NetByApp = s.NetByApp || x }))),
                         Line("Guardar por", "Depois disso, o mais antigo sai sozinho. Há também um teto de espaço, cerca de 10 MB", Choice("Prazo do histórico de destinos", [(7, "7 dias"), (30, "30 dias"), (90, "90 dias"), (180, "180 dias")], () => _service?.DestDays ?? 30, x => $"{x} dias", x => Save(s => s with { DestDays = x }))),
                         Line("Apagar histórico", "Apaga todos os destinos já guardados. Não tem volta", Ui.Button("Apagar", EraseDest)),
                         _skipped),
                     Pad(Group("Sensores", _sources), 0, 24, 0, 0)));
                 _ = Skipped();
                 break;
-            case "Overlay":
+            case "Números no jogo":
                 var o = p.OverlayNow;
                 void SaveO(Func<OverlayPrefs, OverlayPrefs> f) => Save(UserPrefs.Now with { Overlay = f(UserPrefs.Now.OverlayNow).Valid() });
                 (string Key, string Name, string Hint)[] items = [
-                    ("fps", "FPS", "Último segundo"), ("baixo", "1 % baixo", "Últimos 512 quadros"),
-                    ("tempo", "Tempo de quadro", "Milissegundos"), ("grafico", "Gráfico do ritmo", "Picos em laranja"),
-                    ("gputemp", "Temperatura GPU", "Graus Celsius"), ("gpuuse", "Uso GPU", "Percentual"),
-                    ("cputemp", "Temperatura CPU", "Processador inteiro"), ("cpuuse", "Uso CPU", "Percentual"),
-                    ("ram", "RAM", "GiB"), ("vram", "VRAM", "GiB"),
-                    ("gpuclock", "Clock GPU", "MHz"), ("cpuclock", "Clock CPU", "GHz"),
-                    ("gpuw", "Potência GPU", "Watts"), ("cpuw", "Potência CPU", "Watts"),
-                    ("memtemp", "Memória GPU", "Temperatura"), ("fan1", "Ventoinha GPU 1", "RPM"), ("fan2", "Ventoinha GPU 2", "RPM"),
-                    ("download", "Download", "Mbps"), ("upload", "Upload", "Mbps"), ("energia", "CPU + GPU", "Watts"),
-                    ("modo", "Modo de apresentação", "Direta, Compositor ou Exclusiva"), ("medindo", "Indicador de benchmark", "Só durante medição"), ("status", "Mensagem de erro de captura", "Só quando necessário")];
+                    ("fps", "FPS", "Último segundo"), ("baixo", "1 % baixo", "O FPS nos piores momentos"),
+                    ("tempo", "Tempo de quadro", "Quanto cada imagem demora"), ("grafico", "Gráfico do ritmo", "Um pico é um engasgo"),
+                    ("gputemp", "Temperatura da placa de vídeo", ""), ("gpuuse", "Uso da placa de vídeo", "Quanto ela está trabalhando"),
+                    ("cputemp", "Temperatura do processador", ""), ("cpuuse", "Uso do processador", "Quanto ele está trabalhando"),
+                    ("ram", "Memória do PC", "Quanto está em uso"), ("vram", "Memória de vídeo", "Quanto está em uso"),
+                    ("gpuclock", "Velocidade da placa de vídeo", "Em MHz"), ("cpuclock", "Velocidade do processador", "Em GHz"),
+                    ("gpuw", "Energia da placa de vídeo", "Em watts"), ("cpuw", "Energia do processador", "Em watts"),
+                    ("memtemp", "Temperatura da memória de vídeo", ""), ("fan1", "Ventoinha 1 da placa de vídeo", "Em RPM"), ("fan2", "Ventoinha 2 da placa de vídeo", "Em RPM"),
+                    ("download", "Download", "Mbps"), ("upload", "Upload", "Mbps"), ("energia", "Energia dos dois somada", "Processador e placa de vídeo, em watts"),
+                    ("modo", "Como o jogo chega à tela", "Direta é a mais rápida"), ("medindo", "Aviso de medição", "Só enquanto mede"), ("status", "Aviso de falha", "Só quando não dá para medir")];
                 void SetItems(string[] keys) { SaveO(x => x with { Items = keys }); Build(); }
                 var ordered = o.Shown.Concat(OverlayPrefs.AllItems.Except(o.Shown)).ToArray();
                 FrameworkElement Item((string Key, string Name, string Hint) it)
@@ -181,38 +184,40 @@ internal sealed class SettingsPage : Page
                         SetItems(on ? [.. current, it.Key] : [.. current.Where(k => k != it.Key)]);
                     }));
                 }
-                var selection = Ui.Stack(Note("Cada indicador é independente. Use as setas para ordenar. Nenhum selecionado oculta o painel sem parar a gravação."),
+                var selection = Ui.Stack(Note("Ligue só o que você quer ver. As setas mudam a ordem."),
                     Ui.Across(Ui.Button("Todos", () => SetItems([.. OverlayPrefs.AllItems])), Ui.Button("Nenhum", () => SetItems([])), Ui.Button("Padrão", () => SetItems([.. OverlayPrefs.DefaultItems]))),
                     Group(null, [.. ordered.Select(key => Item(items.First(x => x.Key == key)))]));
-                body = Two(Group("Overlay de jogo",
-                        Line("Overlay", $"Aparece por cima do jogo enquanto o Lastro mede os quadros, sem entrar no jogo. Atalho: {OverlayPrefs.Hotkey}, também no meio da partida", Ui.Switch("Overlay", o.On, x => SaveO(y => y with { On = x }))),
-                        Line("Canto", "Da tela onde o jogo está", Ui.Picker("Canto do overlay", OverlayPrefs.Corners, () => UserPrefs.Now.OverlayNow.Corner, x => SaveO(y => y with { Corner = x }))),
-                        Line("Distância da borda", "Na escala do overlay", Choice("Distância da borda", [(0, "Colado"), (8, "8 px"), (16, "16 px"), (32, "32 px"), (64, "64 px")], () => UserPrefs.Now.OverlayNow.OffsetX, x => $"{x} px", x => SaveO(y => y with { OffsetX = x, OffsetY = x }))),
-                        Line("Tamanho", "O texto acompanha a escala do Windows", Choice("Tamanho do overlay", [(80, "80 %"), (100, "100 %"), (125, "125 %"), (150, "150 %"), (200, "200 %")], () => UserPrefs.Now.OverlayNow.Size, x => $"{x} %", x => SaveO(y => y with { Size = x }))),
-                        Line("Fundo", "O texto fica sempre opaco", Choice("Fundo do overlay", [(0, "Sem fundo"), (45, "Leve"), (75, "Médio"), (100, "Sólido")], () => UserPrefs.Now.OverlayNow.Opacity, x => $"{x} %", x => SaveO(y => y with { Opacity = x }))),
-                        Line("Fonte", "Tipografia do overlay", Ui.Picker("Fonte do overlay", OverlayPrefs.Fonts, () => UserPrefs.Now.OverlayNow.Font, x => SaveO(y => y with { Font = x }))),
-                        Line("Cor de destaque", "FPS e gráfico", Ui.Picker("Cor de destaque", OverlayPrefs.Palettes, () => UserPrefs.Now.OverlayNow.Palette, x => SaveO(y => y with { Palette = x }))),
-                        Line("Layout", "Densidade e largura do painel", Ui.Picker("Layout do overlay", OverlayPrefs.Layouts, () => UserPrefs.Now.OverlayNow.Layout, x => SaveO(y => y with { Layout = x }))),
-                        Line("Medição de benchmark", $"{OverlayPrefs.BenchHotkey} com o jogo aberto. Resultado em Jogos, Medições", Choice("Duração da medição", [.. OverlayPrefs.BenchChoices.Select(x => (x, x == 0 ? "Até apertar de novo" : x < 60 ? $"{x} s" : $"{x / 60} min"))], () => UserPrefs.Now.OverlayNow.BenchSeconds, x => x == 0 ? "Até apertar de novo" : $"{x} s", x => SaveO(y => y with { BenchSeconds = x }))),
+                body = Two(Group("Números por cima do jogo",
+                        Line("Mostrar no jogo", $"Aparece sozinho quando um jogo abre. {OverlayPrefs.Hotkey} liga e desliga, também no meio da partida", Ui.Switch("Mostrar no jogo", o.On, x => SaveO(y => y with { On = x }))),
+                        Line("Canto", "Da tela onde o jogo está", Ui.Picker("Canto dos números", OverlayPrefs.Corners, () => UserPrefs.Now.OverlayNow.Corner, x => SaveO(y => y with { Corner = x }))),
+                        Line("Distância da borda", "Espaço até a beirada da tela", Choice("Distância da borda", [(0, "Colado"), (8, "8 px"), (16, "16 px"), (32, "32 px"), (64, "64 px")], () => UserPrefs.Now.OverlayNow.OffsetX, x => $"{x} px", x => SaveO(y => y with { OffsetX = x, OffsetY = x }))),
+                        Line("Tamanho", "Das letras e do quadro", Choice("Tamanho dos números", [(80, "80 %"), (100, "100 %"), (125, "125 %"), (150, "150 %"), (200, "200 %")], () => UserPrefs.Now.OverlayNow.Size, x => $"{x} %", x => SaveO(y => y with { Size = x }))),
+                        Line("Fundo", "O texto fica sempre opaco", Choice("Fundo dos números", [(0, "Sem fundo"), (45, "Leve"), (75, "Médio"), (100, "Sólido")], () => UserPrefs.Now.OverlayNow.Opacity, x => $"{x} %", x => SaveO(y => y with { Opacity = x }))),
+                        Line("Letra", "O desenho das letras", Ui.Picker("Letra dos números", OverlayPrefs.Fonts, () => UserPrefs.Now.OverlayNow.Font, x => SaveO(y => y with { Font = x }))),
+                        Line("Cor de destaque", "Do FPS e do gráfico", Ui.Picker("Cor de destaque", OverlayPrefs.Palettes, () => UserPrefs.Now.OverlayNow.Palette, x => SaveO(y => y with { Palette = x }))),
+                        Line("Formato", "Compacto ocupa menos espaço na tela", Ui.Picker("Formato dos números", OverlayPrefs.Layouts, () => UserPrefs.Now.OverlayNow.Layout, x => SaveO(y => y with { Layout = x }))),
+                        Line("Medir o desempenho", $"Aperte {OverlayPrefs.BenchHotkey} com o jogo aberto. O resultado fica em Jogos, Medições", Choice("Duração da medição", [.. OverlayPrefs.BenchChoices.Select(x => (x, x == 0 ? "Até apertar de novo" : x < 60 ? $"{x} s" : $"{x / 60} min"))], () => UserPrefs.Now.OverlayNow.BenchSeconds, x => x == 0 ? "Até apertar de novo" : $"{x} s", x => SaveO(y => y with { BenchSeconds = x }))),
                         Line("Esconder de gravações", "Some de gravações, transmissões e capturas de tela. Continua na sua tela", Ui.Switch("Esconder de gravações", o.HideFromCapture, x => SaveO(y => y with { HideFromCapture = x }))),
-                        Note("Por ser uma janela por cima do jogo, ele pode tirar o jogo do modo de tela direta em placas sem camadas de hardware. A linha \"Como chega à tela\" mostra se isso aconteceu.")),
+                        Note("Em alguns PCs, mostrar números por cima do jogo custa um pouco de desempenho. Na dúvida, desligue e compare.")),
                     Ui.Stack(Group("O que mostrar", selection),
-                    Pad(Group("Jogos em tela cheia exclusiva",
-                        Line("Mandar o texto a outro programa", "Nesse modo nenhuma janela fica por cima do jogo. Se você já usa um programa de sobreposição que desenha dentro do jogo, o Lastro entrega o texto a ele, quando ele aceita", Ui.Switch("Mandar o texto a outro programa", o.Rtss, x => SaveO(y => y with { Rtss = x })))), 0, 24, 0, 0)));
+                    Pad(Group("Se os números não aparecem no jogo",
+                        Line("Mandar os números a outro programa", "Alguns jogos tomam a tela inteira e escondem os números. Se você já usa um programa que desenha dentro do jogo, o Lastro pode mandar os números para ele", Ui.Switch("Mandar os números a outro programa", o.Rtss, x => SaveO(y => y with { Rtss = x })))), 0, 24, 0, 0)));
                 break;
             case "Avisos":
                 (int, string)[] heat = [.. new[] { 0, 70, 75, 80, 83, 85, 90 }.Select(c => (c, c == 0 ? "Desligado" : Say.C(c)))], room = [(0, "Desligado"), (5, "5 % livres"), (10, "10 % livres"), (15, "15 % livres"), (20, "20 % livres")];
-                body = Two(Group("Notificações do Windows",
+                body = Two(Ui.Stack(Pads(Group("Notificações do Windows",
                         Line("Desligamento inesperado", "Pergunta o que você viu quando o PC volta", Ui.Switch("Avisar de desligamento inesperado", p.CrashNotice, x => Save(UserPrefs.Now with { CrashNotice = x }))),
                         Line("Gravador parado", "Depois de 30 minutos sem gravar", Ui.Switch("Avisar de gravador parado", p.StoppedNotice, x => Save(UserPrefs.Now with { StoppedNotice = x }))),
                         Line("Placa de vídeo quente", "Quando passa 1 minuto nesta temperatura ou acima. No máximo um aviso a cada 30 minutos", Choice("Temperatura para avisar", heat, () => UserPrefs.Now.GpuAlertC, x => Say.C(x), x => Save(UserPrefs.Now with { GpuAlertC = x }))),
                         Line("Temperaturas e ventoinhas", "Os alertas de Temperaturas, na aba Alertas. Um aviso por acontecimento", Ui.Switch("Avisar dos alertas de temperatura e ventoinha", p.HeatNotice, x => Save(UserPrefs.Now with { HeatNotice = x }))),
                         Line("Um disco piorar", "Quando a saúde dele passa a atenção ou ruim", Ui.Switch("Avisar quando um disco piorar", p.DiskHealthNotice, x => Save(UserPrefs.Now with { DiskHealthNotice = x }))),
-                        Line("Pouco espaço em disco", "Um aviso por dia para cada disco", Choice("Espaço para avisar", room, () => UserPrefs.Now.DiskAlertPct, x => $"{x} % livres", x => Save(UserPrefs.Now with { DiskAlertPct = x })))),
+                        Line("Pouco espaço em disco", "Um aviso por dia para cada disco", Choice("Espaço para avisar", room, () => UserPrefs.Now.DiskAlertPct, x => $"{x} % livres", x => Save(UserPrefs.Now with { DiskAlertPct = x }))))),
+                    Group("Procurar versões novas", LookLine(Save))),
                     Ui.Stack(Pads(Group("Barra de tarefas",
                         Line("Mostrar na barra de tarefas", "Ao lado do relógio, sempre à vista. Some com tela cheia e quando não há espaço", Ui.Switch("Mostrar na barra de tarefas", p.Bar, x => { Save(UserPrefs.Now with { Bar = x }); Build(); })),
                         Line("Temperatura do processador", "", Ui.Switch("Processador na barra de tarefas", p.BarCpu, x => Save(UserPrefs.Now with { BarCpu = x }))),
                         Line("Temperatura da placa de vídeo", "", Ui.Switch("Placa de vídeo na barra de tarefas", p.BarGpu, x => Save(UserPrefs.Now with { BarGpu = x }))),
+                        Line("Download e upload", "A velocidade da internet agora", Ui.Switch("Download e upload na barra de tarefas", p.BarNet, x => Save(UserPrefs.Now with { BarNet = x }))),
                         Line("Bateria dos aparelhos sem fio", Devices(), Ui.Switch("Baterias na barra de tarefas", p.BarBatteries, x => Save(UserPrefs.Now with { BarBatteries = x }))))),
                     Group("Ícone da bandeja",
                         Line("Texto ao passar o mouse", "O que o ícone mostra ao lado do relógio", Ui.Picker("Texto do ícone", ["Energia e GPU", "Uso do PC", "Rede"], () => UserPrefs.Now.Tray, x => Save(UserPrefs.Now with { Tray = x }))),
@@ -240,7 +245,7 @@ internal sealed class SettingsPage : Page
                 break;
             case "Sobre":
                 body = Two(Ui.Stack(SelfUpdate.Part(Save), Pad(Group("Custo do próprio Lastro", _self), 0, 24, 0, 0), Pad(Group("Funcionou no seu PC?", Compat.Part(W)), 0, 24, 0, 0)), Group("Como ele funciona",
-                    Para("Seus dados ficam neste PC. O Lastro não tem conta e não envia o que mede. Ao abrir e de hora em hora ele pergunta à página dele no GitHub se saiu versão nova, e você pode desligar isso ao lado. Fora isso, só usa a internet quando você clica para procurar ou instalar atualizações: pergunta à Microsoft pelos programas e drivers, e à NVIDIA pelo modelo da placa."),
+                    Para("Seus dados ficam neste PC. O Lastro não tem conta e não envia o que mede. Ao abrir e de hora em hora ele pergunta à página dele no GitHub se saiu versão nova, e você pode desligar isso ao lado. Uma vez por semana, ou no intervalo que você escolher em Configurações, ele pergunta à Microsoft e à NVIDIA se há versão nova dos seus programas e drivers. Só baixa e instala quando você clica."),
                     Para("Ele não lê o título das janelas, o que você digita, endereços da internet nem nomes de arquivos. De cada programa, guarda o nome e quanto ele usou. O domínio de destino (exemplo.com.br, nunca a página) só é guardado se você ligar o histórico de destinos em Gravação."),
                     Para("Energia vem dos contadores do processador e da placa NVIDIA. A tomada não é medida: pediria um medidor externo. A temperatura do processador e as ventoinhas da placa-mãe vêm do componente de sensores, o único que roda como administrador. A rede de cada programa só é lida se você ligar em Gravação."),
                     Para("Ferramentas de IA no próprio PC podem ler os dados, nunca mudar: configure o programa (qualquer um com MCP) para abrir \"C:\\Program Files\\Lastro\\Lastro.exe\" --mcp. Ficam expostos só estes assuntos, os mesmos de Lastro.exe --consulta: " + string.Join(", ", Consulta.Topics.Select(t => t.Name)) + ". Nada sai do PC por aí; quem lê é o programa que você configurar."),

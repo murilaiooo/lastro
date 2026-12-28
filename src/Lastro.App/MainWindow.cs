@@ -703,7 +703,7 @@ internal sealed class MainWindow : Window
         Go("Saúde do sistema", "Todos os eventos"); await Task.Delay(1500);
         if (Find<DataGrid>(_page!, g => g.Items.Count > 1) is { } e) e.SelectedIndex = 1;
         await shot("n8-saude-instante", 2500);
-        Go("Configurações", "Overlay"); await shot("n9-config-overlay", 1500);
+        Go("Configurações", "Números no jogo"); await shot("n9-config-overlay", 1500);
         Go("Configurações", "Gravação"); await shot("n10-config-gravacao", 2000);
     }
 
@@ -813,7 +813,7 @@ internal sealed class MainWindow : Window
             if (only?.Contains("Otimizar") == true)
             {
                 void Press(string t) => Find<Button>(_page!, b => b.IsVisible && b.IsEnabled && (b.Content as string == t || b.Content as string == Lang.Show(t)))?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-                Go("Otimizações"); await Shot("s20-otimizar-1", 900); Press("Otimizar o PC"); await Shot("s20-otimizar-2-pergunta", 700); Press("Otimizar agora"); await Shot("s20-otimizar-3-andamento", 350); await Shot("s20-otimizar-4-pronto", 1500);
+                Go("Otimizações"); await Shot("s20-otimizar-1", 900); if (Find<ScrollViewer>(_page!, v => v.ScrollableHeight > 0) is { } half) { half.ScrollToEnd(); await Shot("s20-otimizar-1b", 400); half.ScrollToTop(); } Press("Otimizar o PC"); await Shot("s20-otimizar-2-pergunta", 700); Press("Otimizar agora"); await Shot("s20-otimizar-3-andamento", 350); await Shot("s20-otimizar-4-pronto", 1500);
                 Press("Desfazer tudo"); await Task.Delay(400); Press("Desfazer agora"); await Shot("s20-otimizar-5-desfeito", 1800);
                 Go("Aplicativos do Windows"); await Task.Delay(900); foreach (var k in new[] { 1, 3 }) { var c = new List<CheckBox>(); void Walk(DependencyObject o) { if (o is CheckBox x) c.Add(x); for (var n = 0; n < VisualTreeHelper.GetChildrenCount(o); n++) Walk(VisualTreeHelper.GetChild(o, n)); } Walk(_page!); if (c.Count > k) { c[k].IsChecked = true; c[k].RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); } }
                 await Shot("s21-aplicativos-1", 500); Press("Remover os marcados"); await Shot("s21-aplicativos-2-pergunta", 500); Press("Remover agora"); await Shot("s21-aplicativos-3-pronto", 2500);
@@ -822,7 +822,7 @@ internal sealed class MainWindow : Window
             if (only?.Contains("Jogos") == true)
             {
                 void Press(string t) => Find<Button>(_page!, b => b.IsVisible && b.IsEnabled && (b.Content as string == t || b.Content as string == Lang.Show(t)))?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-                Go("Painel de jogos"); await Shot("s24-jogos-1", 1800); if (Find<ScrollViewer>(_page!, v => v.ScrollableHeight > 0) is { } sv) foreach (var k in new[] { 2, 3, 4 }) { sv.ScrollToVerticalOffset((k - 1) * sv.ViewportHeight * .9); await Shot($"s24-jogos-{k}", 400); }
+                Go("Painel de jogos"); await Shot("s24-jogos-1", 1800); Find<Button>(_page!, b => AutomationProperties.GetName(b) == "Avançado")?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); await Task.Delay(300); if (Find<ScrollViewer>(_page!, v => v.ScrollableHeight > 0) is { } sv) foreach (var k in new[] { 2, 3, 4 }) { sv.ScrollToVerticalOffset((k - 1) * sv.ViewportHeight * .9); await Shot($"s24-jogos-{k}", 400); }
                 Go("Controle de videogame"); await Shot("s25-controle-1", 3500); Press("Medir a folga"); await Shot("s25-controle-2-folga", 4600);
             }
             if (only is null || only.Contains("Aplicativos")) { Go("Aplicativos"); await Shot("s12-aplicativos"); }
@@ -844,7 +844,7 @@ internal sealed class MainWindow : Window
         }
         for (var i = 0; i < Places.Length; i++) if (only is null || only.Contains(Places[i])) { Go(Places[i]); await Shot($"{i + 1:00}-{Places[i].Split(' ')[0].ToLowerInvariant()}"); }
         if (Environment.GetCommandLineArgs().Contains("--principais")) { Close(); return; }
-        foreach (var (page, tabs) in new[] { ("Hardware", new[] { "Processador", "Placa de vídeo", "Memória", "Discos", "Este PC" }), ("Relatórios", ["Dia a dia"]), ("Configurações", ["Energia e custo", "Gravação", "Avisos", "Overlay", "Dados e cópias", "Espaço térmico", "Sobre"]) })
+        foreach (var (page, tabs) in new[] { ("Hardware", new[] { "Processador", "Placa de vídeo", "Memória", "Discos", "Este PC" }), ("Relatórios", ["Dia a dia"]), ("Configurações", ["Energia e custo", "Gravação", "Avisos", "Números no jogo", "Dados e cópias", "Espaço térmico", "Sobre"]) })
             foreach (var t in tabs) { Go(page, t); await Shot($"{page.Split(' ')[0].ToLowerInvariant()}-{t.Split(' ')[0].ToLowerInvariant()}"); }
         Go("Saúde do sistema", "Mudanças no sistema"); await Shot("saude-mudancas"); Go("Saúde do sistema", "Só avisos");
         Go("Rede");

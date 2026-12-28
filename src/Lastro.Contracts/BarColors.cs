@@ -9,14 +9,18 @@ public static class BarColors
     private static readonly (double At, uint Dark, uint Light)[] Charge =
         [(.06, 0xFF5A52, 0xC42B1C), (.20, 0xFF9F43, 0xC76300), (.38, 0xF2D64B, 0xA88400), (.62, 0xA6DB5A, 0x5E8E14), (.85, 0x52D07A, 0x1E8A45)];
 
+    // Internet: cores que não existem nas outras duas, porque aqui não há bom nem ruim
+    private static readonly (double At, uint Dark, uint Light)[] Down = [(.05, 0x7F8CFF, 0x4350D0), (.9, 0xC09BFF, 0x7A3FD0)], Up = [(.05, 0xD08BFF, 0x8E35C4), (.9, 0xFF86C8, 0xC0307F)];
+
+    public static bool Net(string kind) => kind is "baixa" or "envia";
     public static bool Hot(string kind) => kind is "cpu" or "gpu";
 
     // 1024 passos prontos por escala: a conta da mistura é cara para refazer a cada ponto do anel
-    private static readonly uint[]?[] Ready = new uint[]?[4];
+    private static readonly uint[]?[] Ready = new uint[]?[8];
     public static uint Of(string kind, double level, bool light)
     {
-        var s = Hot(kind) ? Heat : Charge;
-        var t = Ready[(Hot(kind) ? 2 : 0) + (light ? 1 : 0)] ??= [.. Enumerable.Range(0, 1025).Select(i => Exact(s, i / 1024.0, light))];
+        var (s, at) = kind == "baixa" ? (Down, 4) : kind == "envia" ? (Up, 6) : Hot(kind) ? (Heat, 2) : (Charge, 0);
+        var t = Ready[at + (light ? 1 : 0)] ??= [.. Enumerable.Range(0, 1025).Select(i => Exact(s, i / 1024.0, light))];
         return t[(int)Math.Round(Math.Clamp(level, 0, 1) * 1024)];
     }
     private static uint Exact((double At, uint Dark, uint Light)[] s, double level, bool light)
@@ -30,6 +34,7 @@ public static class BarColors
     /// <summary>Quanto o número deve chamar atenção, de 0 a 1: perto de 85 °C, ou abaixo de 20 % de bateria.</summary>
     public static double Urgent(string kind, double level)
     {
+        if (Net(kind)) return 0;
         var t = Math.Clamp(Hot(kind) ? (level - .72) / .12 : (.24 - level) / .12, 0, 1);
         return t * t * (3 - 2 * t);
     }

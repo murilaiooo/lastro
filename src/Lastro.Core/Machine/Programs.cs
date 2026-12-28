@@ -34,7 +34,7 @@ public static class Programs
             rows.Add(p.Name.Equals("Lastro", StringComparison.OrdinalIgnoreCase) ? new(p, Fresh.Self, null)
                 : ups.TryGetValue(p, out var u) ? new(p, ignored.Contains(u.Id) ? Fresh.Ignored : Fresh.New, u)
                 : !asked ? new(p, Fresh.Unasked, null)
-                : c?.Available is not null ? new(p, Fresh.Unsure, null, Winget.Refused(c.Id, c.Name) ?? "O winget vê uma versão nova, mas não oferece para este PC")
+                : c?.Available is not null ? new(p, Fresh.Unsure, null, Winget.Refused(c.Id, c.Name) ?? "Existe versão nova, mas não para este PC")
                 : c is not null ? new(p, Fresh.Current, null)
                 : p.Store ? new(p, Fresh.Store, null)
                 : catalog is null ? new(p, Fresh.Unsure, null)

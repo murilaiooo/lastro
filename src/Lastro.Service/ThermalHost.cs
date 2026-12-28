@@ -204,10 +204,10 @@ public sealed class ThermalHost : IControlWriter, IDisposable
     private ControlDescriptor CheckMeasurement(string control)
     {
         Free();
-        if (Busy) throw new InvalidOperationException("Devolva todos os canais ao firmware e conclua a medição anterior.");
+        if (Busy) throw new InvalidOperationException("Volte todas as ventoinhas ao automático e conclua a medição anterior.");
         var d = _now.Inv.Controls.FirstOrDefault(c => c.Key == control) ?? throw new ArgumentException("Controle não encontrado.");
         if (d.Blocked is { } w) throw new InvalidOperationException(w);
-        if (_now.Snap.Controls.GetValueOrDefault(control)?.Owner != ControlOwner.Firmware) throw new InvalidOperationException("O modo firmware ainda não foi confirmado.");
+        if (_now.Snap.Controls.GetValueOrDefault(control)?.Owner != ControlOwner.Firmware) throw new InvalidOperationException("A volta ao automático ainda não foi confirmada.");
         return d;
     }
 

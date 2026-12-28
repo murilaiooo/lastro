@@ -72,7 +72,7 @@ public sealed class Calibrator(ControlDescriptor d, IControlWriter writer, long 
         if (!_attempted) return;
         bool ok; try { ok = writer.Release(d.Key); } catch (Exception) { ok = false; }
         if (ok) return;
-        Error = (Error is null ? "" : Error + ". ") + "O firmware não confirmou que voltou a mandar";
+        Error = (Error is null ? "" : Error + ". ") + "A placa não confirmou que voltou a mandar";
         Phase = CalibrationPhase.Aborted; Result = null;
         try { if (allowFallback) writer.Set(d.Key, d.MaxPct, ControlEngine.LeaseMs); } catch (Exception) { /* A devolução continua sem confirmação. */ }
     }

@@ -38,7 +38,7 @@ internal sealed partial class SessionsPage
         {
             _side.Children.Add(Ui.Head("Medições"));
             _side.Children.Add(Ui.Text($"Uma medição grava cada quadro de um trecho do jogo, para comparar antes e depois de mudar driver, configuração ou peça.", ink: "Ink2", margin: new(0, 8, 0, 0), wrap: true));
-            _side.Children.Add(Ui.Text($"Com o jogo aberto, aperte {OverlayPrefs.BenchHotkey}. O overlay mostra o tempo. A duração fica em Configurações, Overlay.", ink: "Ink2", margin: new(0, 8, 0, 0), wrap: true));
+            _side.Children.Add(Ui.Text($"Com o jogo aberto, aperte {OverlayPrefs.BenchHotkey}. O tempo aparece na tela do jogo. A duração fica em Configurações, Números no jogo.", ink: "Ink2", margin: new(0, 8, 0, 0), wrap: true));
             return;
         }
         var other = _benches.FirstOrDefault(x => x.Id == _against && x.Id != b.Id);

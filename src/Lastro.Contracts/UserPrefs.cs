@@ -59,6 +59,8 @@ public sealed record OverlayPrefs(bool On = true, string Corner = "Superior esqu
 /// <param name="GpuAlertC">Zero desliga.</param>
 /// <param name="LookForUpdate">Procurar versão nova do Lastro ao abrir e de hora em hora.</param>
 /// <param name="Bar">Temperaturas e baterias na barra de tarefas do Windows, ao lado do relógio.</param>
+/// <param name="BarNet">Download e upload de agora na barra de tarefas.</param>
+/// <param name="LookEvery">De quantos em quantos dias procurar versões novas de programas e drivers. Zero desliga. Só procura e avisa.</param>
 /// <param name="Language">"pt" ou "en" para fixar. Vazio ou nulo segue o Windows.</param>
 /// <param name="Setup">Falso: a configuração inicial ainda não foi vista. Nulo é de quem já usava o Lastro antes dela, e não a vê sozinha.</param>
 /// <param name="DiskAlertPct">Aviso quando sobra menos que isto. Zero desliga.</param>
@@ -66,7 +68,7 @@ public sealed record UserPrefs(string Theme = "sistema", double Tariff = 0.16, s
     double RestW = 0, double Efficiency = 0.9, string[]? Cards = null, bool CrashNotice = true, int GpuAlertC = 0, int DiskAlertPct = 0, bool StoppedNotice = true, string Tray = "Energia e GPU", long[]? HeatShown = null, bool HeatNotice = true,
     bool Fahrenheit = false, string[]? TrayTemperatures = null, string[]? TemperatureOrder = null, string[]? FanOrder = null,
     int ThermalSetupStep = 0, Dictionary<string, ThermalSetupPair>? ThermalSetupPairs = null, OverlayPrefs? Overlay = null, string[]? Board = null, bool NetNotice = false, bool DiskHealthNotice = true, int Zoom = 0, string Sky = "Maré", bool LookForUpdate = true,
-    bool Bar = true, bool BarCpu = true, bool BarGpu = true, bool BarBatteries = true, string? Language = null, bool? Setup = null)
+    bool Bar = true, bool BarCpu = true, bool BarGpu = true, bool BarBatteries = true, string? Language = null, bool? Setup = null, bool BarNet = true, int LookEvery = 7)
 {
     public const int TrayTemperatureLimit = 12;
     public static readonly string[] DefaultCards = ["Energia", "Rede", "Em atividade", "Saúde"];
@@ -94,6 +96,7 @@ public sealed record UserPrefs(string Theme = "sistema", double Tariff = 0.16, s
                     TrayTemperatures = ValidKeys(p.TrayTemperatures, TrayTemperatureLimit),
                     TemperatureOrder = ValidKeys(p.TemperatureOrder, 1024),
                     FanOrder = ValidKeys(p.FanOrder, 1024),
+                    LookEvery = Math.Clamp(p.LookEvery, 0, 90),
                     ThermalSetupStep = Math.Clamp(p.ThermalSetupStep, 0, 5),
                     Overlay = p.Overlay?.Valid(),
                     ThermalSetupPairs = p.ThermalSetupPairs?.Where(pair => KeyOk(pair.Key) &&
