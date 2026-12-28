@@ -38,12 +38,12 @@ internal abstract class Page(MainWindow w) : Grid
     protected void Fill(UIElement e) => Children.Add(e);
 
     /// <param name="simple">A versão simples da tela, quando ela tem uma.</param>
-    public static Page Make(string name, MainWindow w, bool simple = false) => name is "Peças" ? new PartsHome(w) : name is "Drivers" ? new DriversHome(w) : name is "Programas instalados" ? new ProgramsHome(w) : name is "Otimizações" ? new OptimizeHome(w) : name is "Aplicativos do Windows" ? new BundledHome(w) : name is "Abrir com o Windows" ? new StartupHome(w) : name is SetupHome.Name_ ? new SetupHome(w) : name is "Energia por programa" ? new RulesHome(w) : name is "Bloquear internet" ? new BlockHome(w) : name is "Luzes" ? new LightsHome(w) : simple ? name switch
+    public static Page Make(string name, MainWindow w, bool simple = false) => name is "Peças" ? new PartsHome(w) : name is "Drivers" ? new DriversHome(w) : name is "Programas instalados" ? new ProgramsHome(w) : name is "Painel de jogos" ? new GamesHome(w) : name is "Controle de videogame" ? new PadHome(w) : name is "Otimizações" ? new OptimizeHome(w) : name is "Aplicativos do Windows" ? new BundledHome(w) : name is "Abrir com o Windows" ? new StartupHome(w) : name is SetupHome.Name_ ? new SetupHome(w) : name is "Energia por programa" ? new RulesHome(w) : name is "Bloquear internet" ? new BlockHome(w) : name is "Luzes" ? new LightsHome(w) : simple ? name switch
     {
         "Ventoinhas" => new FansHome(w), "Temperaturas" => new HeatHome(w), "Rede" => new NetHome(w), "Aplicativos" => new AppsHome(w), "Relatórios" => new PastHome(w), "Configurações" => new SettingsHome(w), _ => new StartPage(w),
     } : name switch
     {
-        "Energia" => new EnergyPage(w), "Rede" => new NetworkPage(w), "Atividade" => new ActivityPage(w), "Aplicativos" => new AppsPage(w), "Sessões" => new SessionsPage(w), "Jogos" => new SessionsPage(w, games: true),
+        "Energia" => new EnergyPage(w), "Rede" => new NetworkPage(w), "Atividade" => new ActivityPage(w), "Aplicativos" => new AppsPage(w), "Sessões" => new SessionsPage(w), "Partidas" => new SessionsPage(w, games: true),
         "Hardware" => new HardwarePage(w), "Temperaturas" => new HeatPage(w), "Ventoinhas" => new FansPage(w), "Armazenamento" => new StoragePage(w), "Saúde do sistema" => new HealthPage(w), "Relatórios" => new ReportPage(w), "Configurações" => new SettingsPage(w),
         _ => new OverviewPage(w),
     };

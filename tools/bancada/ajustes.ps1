@@ -11,7 +11,7 @@ New-Item -ItemType Directory $entra, $sai -Force | Out-Null; Copy-Item $exe.Dire
 $ErrorActionPreference = 'Continue'; Copy-Item C:\entra\app C:\app -Recurse; $x = 'C:\app\Lastro.exe'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 function Ver($nome) {
-    foreach ($p in 'personalization-start', 'notifications', 'privacy-general', 'privacy-feedback', 'privacy-speech', 'privacy-speechtyping', 'privacy-activityhistory', 'delivery-optimization', 'gaming-gamemode', 'gaming-gamedvr', 'lockscreen', 'taskbar') {
+    foreach ($p in 'personalization-start', 'notifications', 'privacy-general', 'privacy-feedback', 'privacy-speech', 'privacy-speechtyping', 'privacy-activityhistory', 'delivery-optimization', 'gaming-gamemode', 'gaming-gamedvr', 'display-advancedgraphics-default', 'lockscreen', 'taskbar') {
         Start-Process "ms-settings:$p"; Start-Sleep -Milliseconds 3500
         $t = [Windows.Automation.TreeScope]::Descendants; $c = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::IsTogglePatternAvailableProperty, $true)
         $w = [Windows.Automation.AutomationElement]::RootElement.FindFirst('Children', (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ClassNameProperty, 'ApplicationFrameWindow')))

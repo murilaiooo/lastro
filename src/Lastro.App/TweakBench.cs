@@ -14,7 +14,7 @@ internal static class TweakBench
         if (Environment.UserName != "WDAGUtilityAccount") { o.WriteLine("Só no Windows descartável."); return 2; }
         var file = Path.Combine(Path.GetTempPath(), "..", "ajustes-antes.txt"); var ok = true;
         void Check(string what, bool good) { ok &= good; o.WriteLine((good ? "PASSOU " : "FALHOU ") + what); }
-        string Now() => string.Join('\n', Tweaks.All.SelectMany(t => t.Values.Select(v => $"{t.Id} {v.Name}={Tweaker.Read(v) ?? "(nada)"}")));
+        string Now() => string.Join('\n', Tweaks.All.SelectMany(t => t.Values.Select(v => $"{t.Id} {v.Name} {v.Part}={Tweaker.Read(v) ?? "(nada)"}")));
         switch (phase)
         {
             case "ligar":

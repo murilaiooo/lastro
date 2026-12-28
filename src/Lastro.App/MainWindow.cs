@@ -18,13 +18,13 @@ internal sealed class MainWindow : Window
     private static readonly (string Name, string[] Pages)[] Sections =
     [
         ("Painel", ["Visão geral"]), ("Refrigeração", ["Ventoinhas", "Temperaturas"]), ("Desempenho", ["Hardware", "Peças", "Energia", "Armazenamento"]), ("Luzes", ["Luzes"]), ("Rede", ["Rede", "Bloquear internet"]), ("Drivers", ["Drivers"]), ("Programas", ["Programas instalados", "Energia por programa"]), ("Otimizar", ["Otimizações", "Aplicativos do Windows", "Abrir com o Windows"]),
-        ("Uso", ["Aplicativos", "Atividade", "Sessões", "Jogos"]), ("Histórico", ["Saúde do sistema", "Relatórios"]), ("Configurações", ["Configurações"]),
+        ("Jogos", ["Painel de jogos", "Controle de videogame", "Partidas"]), ("Uso", ["Aplicativos", "Atividade", "Sessões"]), ("Histórico", ["Saúde do sistema", "Relatórios"]), ("Configurações", ["Configurações"]),
     ];
     private static readonly string[] Places = [.. Sections.SelectMany(s => s.Pages)];
     /// <summary>Menu do modo simples: uma tela por assunto, com nome que qualquer pessoa entende. As outras abrem pelos links e por Opções avançadas.</summary>
     private static readonly (string Name, string[] Pages)[] Short =
     [
-        ("Início", ["Visão geral"]), ("Ventoinhas", ["Ventoinhas"]), ("Temperaturas", ["Temperaturas"]), ("Peças", ["Peças"]), ("Luzes", ["Luzes"]), ("Drivers", ["Drivers"]), ("Internet", ["Rede", "Bloquear internet"]), ("Programas", ["Programas instalados", "Aplicativos", "Energia por programa"]), ("Otimizar", ["Otimizações", "Aplicativos do Windows", "Abrir com o Windows"]), ("Histórico", ["Relatórios"]), ("Configurações", ["Configurações"]),
+        ("Início", ["Visão geral"]), ("Ventoinhas", ["Ventoinhas"]), ("Temperaturas", ["Temperaturas"]), ("Peças", ["Peças"]), ("Luzes", ["Luzes"]), ("Drivers", ["Drivers"]), ("Internet", ["Rede", "Bloquear internet"]), ("Programas", ["Programas instalados", "Aplicativos", "Energia por programa"]), ("Otimizar", ["Otimizações", "Aplicativos do Windows", "Abrir com o Windows"]), ("Jogos", ["Painel de jogos", "Controle de videogame"]), ("Histórico", ["Relatórios"]), ("Configurações", ["Configurações"]),
     ];
     private static (string Name, string[] Pages)[] Menu => Mode.Full ? Sections : Short;
     /// <summary>No modo simples, a tela completa está aberta por cima da simples.</summary>
@@ -347,7 +347,7 @@ internal sealed class MainWindow : Window
         _last[section] = name;
         Subs(name);
         if (_nav.TryGetValue(section, out var here)) here.IsChecked = true; else foreach (var r in _nav.Values) r.IsChecked = false;
-        _periodBox.Visibility = name is "Configurações" or "Peças" or "Drivers" or "Programas instalados" or "Otimizações" or "Aplicativos do Windows" or "Abrir com o Windows" or "Configuração inicial" or "Energia por programa" or "Bloquear internet" or "Luzes" || Plain && name is ("Visão geral" or "Ventoinhas") ? Visibility.Collapsed : Visibility.Visible;
+        _periodBox.Visibility = name is "Configurações" or "Peças" or "Drivers" or "Programas instalados" or "Otimizações" or "Aplicativos do Windows" or "Abrir com o Windows" or "Configuração inicial" or "Painel de jogos" or "Controle de videogame" or "Energia por programa" or "Bloquear internet" or "Luzes" || Plain && name is ("Visão geral" or "Ventoinhas") ? Visibility.Collapsed : Visibility.Visible;
         _compare.Visibility = !Plain && name is "Visão geral" or "Energia" or "Temperaturas" ? Visibility.Visible : Visibility.Collapsed; // só onde há comparação
         if (tab is not null) p.Tab(tab);
         var other = !ReferenceEquals(_scroll.Content, p); _scroll.Content = p;
@@ -692,8 +692,8 @@ internal sealed class MainWindow : Window
     private async Task CaptureNew(Func<string, int, Task> shot)
     {
         Go("Visão geral"); await shot("n1-visao-aviso", 2500);
-        Go("Jogos"); await shot("n2-jogos-partidas", 2000);
-        Go("Jogos", "Medições"); await shot("n3-medicoes", 2000);
+        Go("Partidas"); await shot("n2-jogos-partidas", 2000);
+        Go("Partidas", "Medições"); await shot("n3-medicoes", 2000);
         if (Find<DataGrid>(_page!, g => g.HasItems) is { } g) g.SelectedIndex = 0;
         await shot("n4-medicao-escolhida", 1500);
         if (_page is SessionsPage sp) { sp.CompareWithNext(); await shot("n5-medicao-comparada", 1500); }
@@ -819,6 +819,12 @@ internal sealed class MainWindow : Window
                 await Shot("s21-aplicativos-1", 500); Press("Remover os marcados"); await Shot("s21-aplicativos-2-pergunta", 500); Press("Remover agora"); await Shot("s21-aplicativos-3-pronto", 2500);
                 Go("Abrir com o Windows"); await Shot("s22-inicio", 1500); SetupHome.Again(this); for (var k = 1; k < 6; k++) { await Shot($"s23-inicial-{k}", 900); Press("Continuar"); }
             }
+            if (only?.Contains("Jogos") == true)
+            {
+                void Press(string t) => Find<Button>(_page!, b => b.IsVisible && b.IsEnabled && (b.Content as string == t || b.Content as string == Lang.Show(t)))?.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                Go("Painel de jogos"); await Shot("s24-jogos-1", 1800); if (Find<ScrollViewer>(_page!, v => v.ScrollableHeight > 0) is { } sv) foreach (var k in new[] { 2, 3, 4 }) { sv.ScrollToVerticalOffset((k - 1) * sv.ViewportHeight * .9); await Shot($"s24-jogos-{k}", 400); }
+                Go("Controle de videogame"); await Shot("s25-controle-1", 3500); Press("Medir a folga"); await Shot("s25-controle-2-folga", 4600);
+            }
             if (only is null || only.Contains("Aplicativos")) { Go("Aplicativos"); await Shot("s12-aplicativos"); }
             if (only is null || only.Contains("Energia por programa")) { Go("Energia por programa"); await Shot("s13-energia-por-programa"); }
             foreach (var (page, file) in new[] { ("Bloquear internet", "s14-bloquear"), ("Luzes", "s15-luzes") }) if (only is null || only.Contains(page)) { Go(page); await Shot(file); }
@@ -854,7 +860,7 @@ internal sealed class MainWindow : Window
         Set(new(UserPrefs.Now.StartPeriod));
         foreach (var n in new[] { "Aplicativos", "Sessões" })
         {
-            Go(n, "Jogos"); await Task.Delay(1500);
+            Go(n, "Partidas"); await Task.Delay(1500);
             if (Find<DataGrid>(_page!, g => g.HasItems) is { } g) g.SelectedIndex = 0;
             await Shot("15-escolhido-" + n.ToLowerInvariant());
             if (Find<Button>(_page!, b => b.Content is "Editar") is { } e) { e.RaiseEvent(new(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); await Shot("15-editar"); }

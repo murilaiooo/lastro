@@ -299,6 +299,8 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 ![Comparação de duas medições de um jogo](docs/imagens/jogos-comparar.gif)
 
+- Painel só de jogos: avisa se o monitor está abaixo dos hertz que aceita, liga os ajustes de jogo do Windows e desfaz quando você quiser
+- Teste do controle: botões, alavancas e gatilhos ao vivo no desenho, folga das alavancas e vibração. 🧪 Controles que não são do padrão Xbox
 - Lista de partidas, com duração, temperatura e potência
 - 🧪 Quadros por segundo (FPS), 1 % mais baixo e engasgos
 - 🧪 Números por cima do jogo, com 23 itens para escolher, sem injetar nada nele
@@ -350,7 +352,7 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 ![Início no tema claro](docs/imagens/simples-inicio-claro.gif)
 
-- Modo simples, com onze telas, e modo completo, com tudo no menu
+- Modo simples, com doze telas, e modo completo, com tudo no menu
 - Busca no topo: escreva "barulho" ou "disco cheio" e chegue à tela certa
 - Fundo vivo no Início, Maré ou Aurora, na cor das luzes ou da temperatura, com chave para desligar o movimento
 - Letra e gráficos que crescem com a janela
@@ -402,7 +404,6 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 | Área | O que está planejado |
 | --- | --- |
-| **[Painel só de jogos](https://github.com/murilaiooo/lastro/issues/6)** | Otimização de jogos, números por cima do jogo e controle de videogame, reunidos e ampliados num lugar só |
 | **Mais placas-mãe** | Ventoinhas, tensões e luzes em outros modelos, um de cada vez e com prova em cada um |
 | **Histórico das tensões** | Guardar e comparar, como nas temperaturas |
 

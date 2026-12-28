@@ -43,7 +43,7 @@ Mudam o jeito de usar o PC ou têm um custo. Cada um diz o que se perde.
 - **Busca da internet no menu Iniciar, Widgets, Recall, histórico de atividades, fala pela internet, personalização da digitação.**
 - **Aparência:** transparência, extensões de arquivo, menu Iniciar à esquerda, Visão de Tarefas.
 - **Limpeza:** arquivos temporários e Lixeira, mostrando o tamanho antes.
-- **Jogos:** mouse sem aceleração e o atalho das teclas de aderência.
+- **Jogos:** mouse sem aceleração, jogos em janela mais rápidos, taxa de atualização variável e o atalho das teclas de aderência. Ficam também no Painel de jogos.
 
 ## O que o Lastro não faz
 

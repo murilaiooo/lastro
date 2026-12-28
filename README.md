@@ -301,6 +301,8 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ![Comparison of two measurements of a game](docs/imagens/en/jogos-comparar.gif)
 
+- A panel just for games: tells you if the monitor is below the refresh rate it supports, turns on the Windows game tweaks and undoes them whenever you want
+- Controller test: buttons, sticks and triggers live on the drawing, stick drift and vibration. 🧪 Controllers that do not follow the Xbox standard
 - List of sessions, with duration, temperature and power
 - 🧪 Frames per second (FPS), 1% lows and stutters
 - 🧪 Numbers on top of the game, with 23 items to choose from, without injecting anything into it
@@ -352,7 +354,7 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ![Home in the light theme](docs/imagens/en/simples-inicio-claro.gif)
 
-- Simple mode, with eleven screens, and full mode, with everything in the menu
+- Simple mode, with twelve screens, and full mode, with everything in the menu
 - Search at the top: type "noise" or "drive full" and get to the right screen
 - Live background on the home screen, Tide or Aurora, in the color of the lights or of the temperature, with a switch to turn the motion off
 - Text and charts that grow with the window
@@ -404,7 +406,6 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 | Area | What is planned |
 | --- | --- |
-| **[Games-only panel](https://github.com/murilaiooo/lastro/issues/6)** | Game optimization, numbers on top of the game and the game controller, brought together and expanded in one place |
 | **More motherboards** | Fans, voltages and lights on other models, one at a time and proven on each |
 | **Voltage history** | Store and compare, as with temperatures |
 

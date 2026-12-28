@@ -59,6 +59,7 @@
 1 aplicativo removido	1 app removed
 1 aplicativo veio com o Windows	1 app came with Windows
 1 aviso do Windows	1 Windows warning
+1 coisa para acertar	1 thing to fix
 1 coisa para você ver	1 thing for you to see
 1 dia	1 day
 1 dia gravado. Escolha um período maior para comparar dias.	1 day recorded. Choose a longer period to compare days.
@@ -131,6 +132,7 @@ A devolução ainda não foi confirmada.	The hand-back has not been confirmed ye
 A estimativa aparece em Energia e nos Relatórios, sempre com a palavra estimado. Monitor e acessórios ficam de fora.	The estimate appears in Energy and in Reports, always with the word estimated. Monitor and accessories are left out.
 A faixa de temperatura que ela tenta manter	The temperature range it tries to keep
 A ferramenta da NVIDIA não respondeu	NVIDIA's tool did not respond
+A folga é grande: o personagem ou a câmera pode andar sozinho. Aumente a zona morta no jogo.	The drift is large: the character or camera may move on its own. Increase the dead zone in the game.
 A foto continua, sem os textos por cima	The picture stays, without the text over it
 A gravação do histórico está pausada	History recording is paused
 A gravação está pausada	Recording is paused
@@ -230,13 +232,17 @@ Abrir em	Open on
 Abrir junto com o Windows	Start with Windows
 Abrir na Microsoft Store: {0}	Open in the Microsoft Store: {0}
 Abrir o Armazenamento do Windows	Open Windows Storage settings
+Abrir o Bluetooth do Windows	Open Windows Bluetooth settings
 Abrir o Gerenciador de Dispositivos do Windows	Open Windows Device Manager
 Abrir o Lastro	Open Lastro
 Abrir o ícone	Open the icon
+Abrir os ajustes avançados de tela do Windows	Open Windows advanced display settings
+Abrir os ajustes de elementos gráficos do Windows	Open Windows graphics settings
 Abrir os aplicativos de inicialização do Windows	Open Windows Startup apps
 Abrir os aplicativos de inicialização do Windows. Ligue o Lastro para o ícone abrir sozinho	Open Windows startup apps. Turn Lastro on so the icon opens by itself
 Abrir perfis	Open profiles
 Abrir site da {0}	Open the {0} website
+Abrir todos os ajustes dos números por cima do jogo	Open all settings for the numbers over the game
 Acc	
 AcceptedPrivacyPolicy	AcceptedPrivacyPolicy
 Aceitar e atualizar	Accept and update
@@ -248,6 +254,7 @@ Acende e apaga de uma vez	Turns on and off at once
 Acende e apaga devagar	Turns on and off slowly
 Acender cada uma de uma cor	Light each one in a different color
 Acer	
+Acertar	Fix
 Aceso no PC	Lit on the PC
 Acima de	Above
 Acompanha	Follow
@@ -289,7 +296,10 @@ Ajuste feito	Tweak applied
 Ajuste fora do limite.	Offset out of range.
 Ajuste proporcional	Proportional adjustment
 Ajustes e medidas	Settings and measurements
+Ajustes para jogos	Tweaks for games
 Alarme e cronômetro	Alarm and stopwatch
+Alavanca direita	Right stick
+Alavanca esquerda	Left stick
 Alerta	Alert
 Alerta de temperatura ou ventoinha	Temperature or fan alert
 Alerta fora do limite.	Alert out of range.
@@ -351,8 +361,10 @@ Aparelho Bluetooth	Bluetooth device
 Aparelho Logitech	Logitech device
 Aparelhos Bluetooth, controles do Xbox, fones da Apple e aparelhos sem fio da Logitech	Bluetooth devices, Xbox controllers, Apple headphones and Logitech wireless devices
 Aparência	Appearance
+Aparência dos números	Look of the numbers
 Aparência dos números por cima do jogo	Look of the numbers over the game
 Aparência e abertura	Appearance and startup
+Aperte cada botão e gire as alavancas. O que funciona acende no desenho.	Press each button and spin the sticks. What works lights up in the drawing.
 ApicId	
 Aplicando	Applying
 Aplicar	Apply
@@ -486,6 +498,7 @@ Baixando da NVIDIA	Downloading from NVIDIA
 Baixando da NVIDIA, {0} %	Downloading from NVIDIA, {0}%
 Baixando e instalando. O Windows pode pedir o seu Sim	Downloading and installing. Windows may ask for your Yes
 Baixando, {0} %	Downloading, {0}%
+Baixo	Down
 Banco inteiro do Lastro	Lastro's whole database
 Bare	
 Barra de tarefas	Taskbar
@@ -497,6 +510,7 @@ Bateria	Battery
 Bateria do notebook	Laptop battery
 Bateria dos aparelhos sem fio	Battery of wireless devices
 Bateria em {0}. Ligue o notebook na tomada	Battery at {0}. Plug in the laptop
+Bateria: {0}	Battery: {0}
 Baterias na barra de tarefas	Batteries on the taskbar
 Bloco cortado.	Truncated block.
 Bloco da versão {0}. Atualize o Lastro.	Block from version {0}. Update Lastro.
@@ -512,9 +526,13 @@ Bluetooth
 Boas-vindas ao Lastro	Welcome to Lastro
 Body	
 Bolhas quentes sobem de uma ventoinha para a outra	Hot bubbles rise from one fan to the next
+Bolinha	Circle
 Bom	Good
 Bomba	Pump
 BootId	
+Botão {0}	Button {0}
+Botões que já responderam	Buttons that responded
+Botões, alavancas, gatilhos, folga e vibração	Buttons, sticks, triggers, drift and vibration
 Box	
 Branco	White
 Brilho	Brightness
@@ -564,17 +582,20 @@ Cancelar a calibração	Cancel calibration
 Cancelar configuração	Cancel setup
 Canto	Corner
 Canto do overlay	Overlay corner
+Canto dos números	Corner for the numbers
 Capacidade	Capacity
 Carga	Charge
 Cargas completas	Full charges
 Celsius (°C)	
 Cerca de {0}	About {0}
 Cerca de {0} do histórico mais antigo serão apagados.	About {0} of the oldest history will be deleted.
+Certo	OK
 Chegou a {0} °C	It reached {0} °C
 Chip	
 Chipset	
 Chuva neon	Neon rain
 Ciano	Cyan
+Cima	Up
 Claro	Light
 Clima	Weather
 Clipchamp	Clipchamp
@@ -600,6 +621,7 @@ Com as curvas que você trouxe de outro programa.	With the curves you brought fr
 Com dois programas da lista abertos, vale o que está mais em cima.	When two programs on the list are open, the one higher up wins.
 Com erro no Windows (código {0})	Error in Windows (code {0})
 Com o jogo aberto, aperte {0}. O overlay mostra o tempo. A duração fica em Configurações, Overlay.	With the game open, press {0}. The overlay shows the time. The duration is in Settings, Overlay.
+Com o jogo aberto, aperte {0}. Serve para comparar antes e depois de um ajuste	With the game open, press {0}. Useful to compare before and after a tweak
 Com o jogo na frente	With the game in front
 Com {0}, o histórico completo cabe por cerca de {1}. Depois disso: {2}.	With {0}, the full history fits for about {1}. After that: {2}.
 Com {0}, tudo cabe nos prazos ao lado por mais de 10 anos.	With {0}, everything fits within the periods beside this for more than 10 years.
@@ -646,6 +668,8 @@ Comum com jogo ou trabalho pesado. Com o PC parado, vale conferir as ventoinhas.
 Concluir	Finish
 Concluir leva os pares ao editor de curvas. Eles passam a fazer parte do perfil quando você o salva. Para comandar ventoinhas, a ativação continua sendo uma ação separada.	Finish takes the pairs to the curve editor. They become part of the profile when you save it. To control fans, activation is still a separate action.
 Condição do alerta	Alert condition
+Conecte pelo cabo, pelo receptor ou por Bluetooth. Ele aparece aqui sozinho	Connect it by cable, receiver or Bluetooth. It shows up here on its own
+Conecte pelo cabo, pelo receptor ou por Bluetooth. Ele aparece aqui sozinho.	Connect it by cable, receiver or Bluetooth. It shows up here on its own.
 Conector JRAINBOW1	JRAINBOW1 header
 Conector JRAINBOW2	JRAINBOW2 header
 Conector JRAINBOW{0}	JRAINBOW{0} header
@@ -702,6 +726,9 @@ Control Panel\Mouse	Control Panel\Mouse
 Controlador de memória (SoC)	Memory controller (SoC)
 Controlador do chipset	Chipset controller
 Controle	Controller
+Controle de videogame	Game controller
+Controle do PlayStation 4	PlayStation 4 controller
+Controle do PlayStation 5	PlayStation 5 controller
 Controle dos pais	Parental controls
 Controle não encontrado.	Control not found.
 Controle {0}	Controller {0}
@@ -730,6 +757,7 @@ Correspondência entre o arquivo e este PC	Match between the file and this PC
 Cortana	Cortana
 Cortinas de luz se dobram entre as estrelas	Curtains of light fold among the stars
 Costuma levar menos de 1 minuto.	It usually takes less than 1 minute.
+Create	Create
 Cresce até os prazos acima e depois quase para	It grows until the limits above and then almost stops
 Criando o serviço que grava o histórico	Creating the service that records the history
 Criando um ponto de restauração	Creating a restore point
@@ -806,6 +834,7 @@ Depois do driver novo	After the new driver
 Descartar mudanças	Discard changes
 Description	
 Desempenho	Performance
+Desenho do controle	Drawing of the controller
 Desenho em movimento	Moving design
 Desenhos em movimento	Moving designs
 Desenhos, cor, velocidade e brilho	Designs, color, speed and brightness
@@ -867,6 +896,8 @@ Dica	Tip
 Dicas	Tips
 Diferença	Difference
 Diferença proporcional	Proportional difference
+DirectXUserGlobalSettings	DirectXUserGlobalSettings
+Direita	Right
 Direta	Direct
 Direta, Compositor ou Exclusiva	Direct, Compositor or Exclusive
 Direto, em camada da placa	Direct, on a hardware layer
@@ -942,6 +973,7 @@ Eficiência da fonte, por cento	Power supply efficiency, in percent
 Ele	It
 Ele descobre sozinho as peças que você tem. Tudo fica guardado só neste PC, sem conta e sem anúncio.	It finds the parts you have on its own. Everything is stored only on this PC, with no account and no ads.
 Ele não lê o título das janelas, o que você digita, endereços da internet nem nomes de arquivos. De cada programa, guarda o nome e quanto ele usou. O domínio de destino (exemplo.com.br, nunca a página) só é guardado se você ligar o histórico de destinos em Gravação.	It does not read window titles, what you type, internet addresses or file names. For each program, it stores the name and how much it used. The destination domain (example.com, never the page) is only stored if you turn on the destination history in Recording.
+Em alguns monitores o brilho pode oscilar	On some monitors the brightness may flicker
 Em atividade	Active
 Em carga	Under load
 Em dia	Up to date
@@ -952,6 +984,7 @@ Em uso	In use
 Em uso por {0}	In use by {0}
 Em uso. Sem leitura de temperatura	In use. No temperature reading
 Em vez da tela de início com arquivos recentes	Instead of the home page with recent files
+Em {0} Hz, o máximo dela nesta resolução	At {0} Hz, its maximum at this resolution
 Em {0} o Windows perdeu parte dos eventos, e ali os valores são um mínimo	During {0} Windows lost part of the events, so the values there are a minimum
 Em {0}. Se não souber, deixe como está	In {0}. If you don't know, leave it as it is
 Em {0}. Troque pelo valor da sua conta	In {0}. Replace it with the value from your bill
@@ -982,6 +1015,7 @@ Energia	Energy
 Energia da CPU	CPU energy
 Energia e GPU	Energy and GPU
 Energia e custo	Energy and cost
+Energia e prioridade que valem enquanto o jogo está aberto	Power and priority that apply while the game is open
 Energia medida	Measured energy
 Energia medida, CPU + GPU	Measured energy, CPU + GPU
 Energia por programa	Energy per program
@@ -1052,7 +1086,10 @@ Esperando o seu Sim na janela do Windows	Waiting for your Yes in the Windows pro
 Esperando o seu Sim. Depois, baixa e instala	Waiting for your Yes. Then it downloads and installs
 Esperando um jogo	Waiting for a game
 Espetáculo	Showcase
+Esquerda	Left
+Esquerda {0} %, direita {1} %. {2}	Left {0} %, right {1} %. {2}
 Esse período ainda não chegou	That period has not happened yet
+Essencial	Essential
 Esta peça não confirmou que pode parar.	This part has not confirmed that it can stop.
 Esta semana	This week
 Esta tela volta sozinha quando o gravador responder.	This screen comes back on its own when the recorder responds.
@@ -1089,6 +1126,8 @@ Estimativa pela gravação deste PC, em {0} dias ligados, com {1} sensores.	Esti
 Estimativa provisória: só {0} dias ligados medidos até agora, com {1} sensores.	Provisional estimate: only {0} days on measured so far, with {1} sensors.
 Está a {0}, há 1 minuto em {1} ou mais.	It is at {0}, and has been at {1} or more for 1 minute.
 Está bom assim. Se quiser mudar, escolha um modo abaixo.	It is fine like this. If you want to change it, choose a mode below.
+Está em {0} Hz e aceita {1} Hz. Mais Hz deixa o movimento mais suave	It is at {0} Hz and supports {1} Hz. More Hz makes motion smoother
+Está normal.	It's normal.
 Está parado. O Lastro não acorda o disco só para olhar	It is asleep. Lastro does not wake the drive just to look
 Estúdio Exemplo	Example Studio
 Esvaziar	Empty
@@ -1116,6 +1155,7 @@ Exemplo.Musica
 Exemplo.Navegador	
 Exemplo.Planilhas	
 Exemplo.Zip	
+Exibir	View
 Explorador abre em Este Computador	File Explorer opens to This PC
 Exportar	Export
 ExpressVPN.SystemService.exe	
@@ -1187,8 +1227,10 @@ Fogo e gelo aceleram, batem, e um dos dois vence	Fire and ice speed up, clash, a
 Fogueira	Campfire
 Folga	Margin
 Folga antes de descer	Margin before going down
+Folga grande	Large drift
 Folga para acabar	Margin to end
 Folga para o alerta acabar	Margin for the alert to end
+Folga pequena	Small drift
 Fonte	Font
 Fonte do overlay	Overlay font
 Fontes	Sources
@@ -1232,6 +1274,7 @@ Games	Games
 Gastando	Using
 Gatilho	Trigger
 Gatilho, duas velocidades	Trigger, two speeds
+Gatilhos	Triggers
 Geral	General
 Gerenciador de janelas do Windows	Windows window manager
 GiB	
@@ -1332,6 +1375,7 @@ Há duas curvas chamadas {0}. Só a primeira veio.	There are two curves named {0
 Há identificadores, fontes ou canais inválidos no perfil.	There are invalid identifiers, sources or channels in the profile.
 Há pedidos térmicos demais em andamento.	Too many thermal requests in progress.
 Há um atalho dentro de {0}	There is a link inside {0}
+Há uma folga pequena, que a maioria dos jogos ignora.	There is a small drift, which most games ignore.
 Há uma medição em andamento.	A measurement is in progress.
 IA local	Local AI
 Icons	
@@ -1411,8 +1455,11 @@ Jogo	Game
 Jogo de Corrida	Racing Game
 Jogos	Games
 Jogos Exemplo	Example Games
+Jogos antigos em janela ou sem borda respondem mais rápido	Older games in a window or borderless respond faster
 Jogos de cartas, com anúncios	Card games, with ads
+Jogos dos últimos 30 dias	Games from the last 30 days
 Jogos e internet	Games and internet
+Jogos em janela mais rápidos	Faster windowed games
 Jogos em tela cheia exclusiva	Games in exclusive full screen
 Jogos na frente	Games in front
 Juntando leituras para a média	Gathering readings for the average
@@ -1504,6 +1551,7 @@ Lendo os programas	Reading the programs
 Lenovo	
 Ler a temperatura do processador	Read the processor temperature
 Ler as peças como administrador	Read the parts as administrator
+Leva alguns segundos.	It takes a few seconds.
 Leva alguns segundos. Se o Windows pedir, clique em Sim.	It takes a few seconds. If Windows asks, click Yes.
 Leva cerca de um minuto, e seu histórico continua.	It takes about a minute, and your history is kept.
 Leva cerca de um minuto. Deixe esta janela aberta.	It takes about a minute. Leave this window open.
@@ -1517,12 +1565,14 @@ Lido, gravado e ocupado são do período. Vida usada, horas e gravado na vida s�
 Ligada, mostra quanto cada programa baixou e enviou, daqui em diante. Lê só o tamanho do tráfego e o processo: nunca o conteúdo, e nenhum endereço é guardado.	When on, it shows how much each program downloaded and uploaded from now on. It reads only the traffic size and the process: never the content, and no address is stored.
 Ligado	On
 Ligado agora	On now
+Ligado na tomada	Plugged in
 Ligado por {0}{1}	On for {0}{1}
 Ligado, em uso e sem ninguém	On, in use and nobody there
 Ligado, guarda para quais domínios cada programa falou (exemplo.com.br), com os bytes por hora. Só neste PC. Nunca o endereço, a página, o conteúdo ou senha. Prazo, exclusão por aplicativo e apagar ficam em Configurações, Gravação.	When on, it stores which domains each program talked to (example.com), with the bytes per hour. Only on this PC. Never the address, the page, the content or a password. Retention, per-app exclusion and deletion are in Settings, Recording.
 Ligando	Turning on
 Ligar	Turn on
 Ligar a rede por aplicativo	Turn on network per app
+Ligar os ajustes de jogo recomendados	Turn on the recommended game tweaks
 Ligar, desligar e escolher o que aparece	Turn on, off and choose what shows
 Limiar térmico para acionar a proteção	Temperature that triggers the protection
 Limitada pela temperatura	Limited by temperature
@@ -1647,7 +1697,10 @@ Medindo a {0} %	Measuring at {0}%
 Medindo {0}	Measuring {0}
 Medindo {0} por {1} s	Measuring {0} for {1} s
 Medindo {0}. Ctrl+Shift+F11 para parar	Measuring {0}. Ctrl+Shift+F11 to stop
+Medir a folga	Measure drift
+Medir a folga das alavancas soltas	Measure the drift of the released sticks
 Medir de novo	Measure again
+Medir o desempenho	Measure performance
 Medir rotação e calibrar	Measure rotation and calibrate
 Medium	Medium
 Medição começou	Measurement started
@@ -1689,6 +1742,7 @@ Menos watts: menos calor e barulho, e um pouco menos de desempenho. Mais watts: 
 Mensagem de erro de captura	Capture error message
 Mensagens e fotos do celular no PC	Phone messages and photos on the PC
 Menta	Mint
+Menu	Menu
 Menu Iniciar à esquerda	Start menu on the left
 Metadados inválidos no bloco térmico.	Invalid metadata in the thermal block.
 Meteoro	Meteor
@@ -1779,6 +1833,7 @@ Mostrando também	Also showing
 Mostrar	Show
 Mostrar de novo o programa ignorado	Show the ignored program again
 Mostrar de novo os {0} ignorados	Show the {0} ignored ones again
+Mostrar durante o jogo	Show during the game
 Mostrar junto, embaixo	Show together, below
 Mostrar mais 1 componente	Show 1 more component
 Mostrar mais {0} componentes	Show {0} more components
@@ -1856,6 +1911,7 @@ Música	Music
 Música Exemplo	Example Music
 NT SERVICE\Lastro	
 NVIDIA Corporation	
+Na bateria o notebook rende menos. Ligue na tomada para jogar	On battery the laptop performs worse. Plug it in to play
 Na escala do overlay	At the overlay's scale
 Na fila	In line
 Na frente	In front
@@ -1893,6 +1949,7 @@ Nenhum aviso. As temperaturas estão sem leitura agora.	No warnings. There are n
 Nenhum aviso. Período: {0}.	No warnings. Period: {0}.
 Nenhum aviso. Uma peça está quente, o que é comum com jogo ou trabalho pesado.	No warnings. One part is hot, which is common during games or heavy work.
 Nenhum controle apareceu no inventário.	No controls appeared in the inventory.
+Nenhum controle ligado	No controller connected
 Nenhum dia gravado neste período.	No days recorded in this period.
 Nenhum disco SATA	No SATA drives
 Nenhum disco respondeu.	No drive responded.
@@ -1902,6 +1959,7 @@ Nenhum erro de dados	No data errors
 Nenhum evento neste período	No events in this period
 Nenhum evento para mostrar neste período. Escolha um período maior ou outra gravidade.	No events to show in this period. Choose a longer period or another severity.
 Nenhum evento · {0}	No events · {0}
+Nenhum jogo ainda. Jogue por um minuto ou mais e ele aparece aqui.	No games yet. Play for a minute or more and it shows up here.
 Nenhum jogo em primeiro plano por 1 minuto ou mais neste período	No game in the foreground for 1 minute or more in this period
 Nenhum jogo sendo medido agora	No game being measured right now
 Nenhum medidor	No tachometer
@@ -1976,6 +2034,7 @@ Nova regra	New rule
 Novo alerta	New alert
 Novo perfil	New profile
 Novo sensor	New sensor
+Numa regra, o plano de energia muda quando o jogo abre e volta quando ele fecha.	In a rule, the power plan changes when the game opens and goes back when it closes.
 NumberOfSIUFInPeriod	NumberOfSIUFInPeriod
 Nuvens roxas, raios que descem e o brilho que sobra	Purple clouds, lightning coming down and the glow that remains
 Não	No
@@ -2003,6 +2062,7 @@ Não deu para guardar o estado de antes. Nada mudou	Couldn't save the previous s
 Não deu para guardar o modo no seu perfil.	Could not save the mode in your profile.
 Não deu para ler as peças deste PC.	Could not read this PC's parts.
 Não deu para ler: {0}	Could not read: {0}
+Não deu para medir. Tente de novo.	Couldn't measure. Try again.
 Não deu para montar este modo agora.	Could not build this mode right now.
 Não deu para mudar 1. Ele está na lista abaixo.	Couldn't change 1. It is in the list below.
 Não deu para mudar {0}. Eles estão na lista abaixo.	Couldn't change {0}. They are in the list below.
@@ -2079,6 +2139,7 @@ O Lastro saiu deste PC. O driver PawnIO, instalado agora, ficou: para tirar, use
 O Lastro só lê esta ventoinha. Quem decide a velocidade é a BIOS ou a placa de vídeo.	Lastro only reads this fan. Its speed is decided by the BIOS or the graphics card.
 O Lastro só mostra a rotação.	Lastro only shows the rotation.
 O Lastro usa este componente. Pode ser preciso reiniciar o PC	Lastro uses this component. The PC may need to restart
+O PC agora	The PC right now
 O PC desligar sem aviso	The PC shuts down without warning
 O PC já está otimizado	The PC is already optimized
 O PC parou sem desligar normalmente mais de uma vez. Em cada um, Saúde do sistema mostra os números de antes da queda.	The PC stopped without shutting down normally more than once. For each one, System health shows the numbers from before the crash.
@@ -2120,6 +2181,7 @@ O Windows não disse como terminou. Procure de novo para conferir	Windows did no
 O Windows não guarda fotos da sua tela. Só alguns PCs têm esse recurso	Windows doesn't keep pictures of your screen. Only some PCs have this feature
 O Windows não guarda nem envia o que você abriu	Windows doesn't store or send what you opened
 O Windows não guarda palavras e escrita para as sugestões	Windows doesn't store words and handwriting for suggestions
+O Windows não informou	Windows didn't say
 O Windows não informou nenhum programa.	Windows did not report any program.
 O Windows não informou o clock da CPU	Windows did not report the CPU clock
 O Windows não registrou a causa	Windows did not record the cause
@@ -2228,6 +2290,7 @@ O medidor de rotação não respondeu	The tachometer did not respond
 O mesmo controle aparece duas vezes.	The same control appears twice.
 O modo firmware ainda não foi confirmado.	Firmware mode has not been confirmed yet.
 O modo não foi ligado. As ventoinhas continuam como estavam.	The mode was not turned on. The fans stay as they were.
+O monitor acompanha os quadros do jogo. Só vale em monitor que aceita	The monitor follows the game's frames. Only works on monitors that support it
 O monitoramento do chip da placa-mãe está desligado	Monitoring on the motherboard chip is off
 O monitoramento está desligado no chip	Monitoring is off on the chip
 O motivo está ao lado de cada um.	The reason is next to each one.
@@ -2276,9 +2339,11 @@ O que decide a velocidade de {0}	What decides the speed of {0}
 O que entrou e saiu	What came in and went out
 O que esteve na frente	What was in front
 O que estiver guardado dentro deles é apagado e não volta. O aplicativo em si pode ser instalado de novo pela Microsoft Store.	Anything stored inside them is deleted and can't be recovered. The app itself can be installed again from the Microsoft Store.
+O que está abaixo costuma atrapalhar o jogo sem ninguém perceber.	What is below often gets in the way of a game without anyone noticing.
 O que está deixando o PC lento	What is slowing the PC down
 O que está fora do catálogo do winget se atualiza pelo próprio programa ou pelo site de quem fez. Os da Microsoft Store se atualizam por ela.	Programs that are not in the winget catalog update on their own or from their maker's website. Microsoft Store apps update through the Store.
 O que está protegido não cabe. O menor limite possível agora é {0} MB.	What is protected does not fit. The smallest possible limit now is {0} MB.
+O que falta acertar, ajustes, números por cima do jogo e controle	What is left to fix, tweaks, numbers over the game and controller
 O que fazer quando encher	What to do when it fills up
 O que havia antes voltou a rodar.	The previous version is running again.
 O que já foi atualizado	What has already been updated
@@ -2314,6 +2379,7 @@ O seu PC por dentro	Inside your PC
 O sol desce no céu, o mar reflete e a cidade acende	The sun goes down in the sky, the sea reflects it and the city lights up
 O tempo de resposta vai de 0 a 120 s.	The response time goes from 0 to 120 s.
 O tempo do PC tem de crescer.	The PC's time must increase.
+O teste só lê o controle. Um botão que não acende em nenhuma tentativa costuma estar gasto ou sujo.	The test only reads the controller. A button that never lights up is usually worn or dirty.
 O texto acompanha a escala do Windows	The text follows the Windows scale
 O texto fica sempre opaco	The text is always opaque
 O total da placa está acima.	The adapter total is above.
@@ -2362,6 +2428,7 @@ Opcional, do fabricante\n{0}	Optional, from the manufacturer\n{0}
 Opcional. Junta ou suaviza temperaturas para usar em uma curva.	Optional. Combines or smooths temperatures for use in a curve.
 Opcional. Mede a rotação em cada velocidade e onde a ventoinha para. Leva até 8 minutos	Optional. Measures the rotation at each speed and where the fan stops. Takes up to 8 minutes
 OpenConsole.exe	
+Options	Options
 Opções avançadas	Advanced options
 Opções avançadas: {0}	Advanced options: {0}
 Opções de {0}	Options for {0}
@@ -2375,6 +2442,7 @@ Origem desconhecida.	Unknown source.
 Origem e cálculo	Source and calculation
 Origem {0}	Source {0}
 Originais da placa	Built into the board
+Os ajustes recomendados estão ligados. Dá para desfazer nesta tela ou na aba Otimizar.	The recommended tweaks are on. You can undo them on this screen or in the Optimize tab.
 Os ajustes recomendados estão todos ligados.	All the recommended tweaks are on.
 Os ajustes recomendados estão todos ligados. Pode concluir.	All the recommended tweaks are on. You can finish.
 Os alertas de Temperaturas, na aba Alertas. Um aviso por acontecimento	The alerts from Temperatures, on the Alerts tab. One notification per event
@@ -2435,6 +2503,7 @@ Package
 Padrão	Default
 Padrão, sem medidor	Default, no tachometer
 Painel	Dashboard
+Painel de jogos	Games panel
 Painel para programadores	Dashboard for developers
 PairedFanSensor	
 Par escolhido para revisão	Pair chosen for review
@@ -2564,6 +2633,7 @@ Placa de vídeo 2	Graphics card 2
 Placa de vídeo chegou a {0}. A do processador e as de cada peça ficam em Temperaturas.	The graphics card reached {0}. The processor's and each part's temperatures are in Temperatures.
 Placa de vídeo de exemplo	Example graphics card
 Placa de vídeo na barra de tarefas	Graphics card on the taskbar
+Placa de vídeo no Windows	Graphics card in Windows
 Placa de vídeo quente	Graphics card is hot
 Placa de vídeo simulada	Simulated graphics card
 Placa de vídeo, máxima	Graphics card, maximum
@@ -2647,7 +2717,9 @@ Precisa de atenção	Needs attention
 Precisam de você	Need your attention
 PrecisionX_x64	
 Preparando	Getting ready
+Preparando o Windows	Preparing Windows
 Preparando o pareamento	Getting the pairing ready
+Preparar para jogar	Get ready to play
 PresentMode	
 PresentMon com soma diferente da esperada: {0}	PresentMon with an unexpected checksum: {0}
 PresentMon não abriu: {0}	PresentMon did not open: {0}
@@ -2691,6 +2763,7 @@ Processadores lógicos	Logical processors
 ProcessorNameString	
 Procurando	Checking
 Procurando a partida: {0} %	Looking for the starting point: {0}%
+Procurando o controle	Looking for the controller
 Procurando qual medidor desacelera	Looking for the tachometer that slows down
 Procurando versões novas	Looking for new versions
 Procurando…	Looking…
@@ -2721,6 +2794,7 @@ Programas que mais exigem	Most demanding programs
 Programas que prometem atualizar todos os drivers ficam de fora	Programs that promise to update every driver are left out
 Programas sem internet	Programs without internet
 Pronto	Done
+Pronto para jogar	Ready to play
 Pronto, voltar ao desenho	Done, back to the design
 Pronto.	Done.
 Pronto. A placa aceitou o teto de {0} MHz.	Done. The card accepted the {0} MHz cap.
@@ -2755,10 +2829,13 @@ Pôr do sol neon	Neon sunset
 Pôr na bandeja	Add to tray
 Pôr na fila	Add to line
 Pôr no gráfico	Add to chart
+Quadrado	Square
 Quadro	Frame
 Quadro grande demais.	Frame too large.
 Quadros	Frames
 Quadros dos jogos	Game frames
+Quadros por segundo e temperaturas, sem entrar no jogo. Atalho: {0}	Frames per second and temperatures, without touching the game. Shortcut: {0}
+Qual placa cada jogo usa e o agendamento pela placa de vídeo	Which card each game uses, and hardware-accelerated scheduling
 Quando	When
 Quando a saúde dele passa a atenção ou ruim	When its health changes to attention or bad
 Quando encher	When it fills up
@@ -2823,6 +2900,7 @@ Reexibir	Show again
 Refazer (Ctrl+Y)	Redo (Ctrl+Y)
 Refrigerado	Cool
 Refrigeração	Cooling
+Regras para cada jogo	Rules for each game
 Regras para cada programa	Rules for each program
 Regras por programa	Rules per program
 Reguladores (VRM)	Regulators (VRM)
@@ -2922,6 +3000,7 @@ ScoobeSystemSettingEnabled	ScoobeSystemSettingEnabled
 Se acontecer de novo, copie os detalhes e conte na página do Lastro no GitHub. Nada é enviado sozinho.	If it happens again, copy the details and tell us on Lastro's GitHub page. Nothing is sent on its own.
 Se algum está para falhar	Whether one is about to fail
 Se gravar mais	If it records more
+Se um jogo antigo piscar ou ficar com a imagem estranha, desligue	If an older game flickers or looks wrong, turn it off
 Se uma ficar sem valor, o resultado também fica	If one has no value, neither does the result
 Se uma leitura falhar ou o PC esquentar demais, elas aceleram ou voltam ao automático.	If a reading fails or the PC gets too hot, they speed up or go back to automatic.
 Se você lê email por ele, fica sem o programa	If you read email with it, you lose the program
@@ -2931,6 +3010,7 @@ Segoe Fluent Icons
 Segoe Fluent Icons, Segoe MDL2 Assets	
 Segoe MDL2 Assets	
 Segoe UI	
+Segoe UI Symbol	Segoe UI Symbol
 Segoe UI Variable Display, Segoe UI	
 Segoe UI Variable Text	
 Segoe UI Variable Text, Segoe UI	
@@ -2997,6 +3077,7 @@ Sem medidas neste período	No measurements in this period
 Sem medidas. O Lastro ainda não gravava.	No measurements. Lastro was not recording yet.
 Sem medidor	No tachometer
 Sem medidor de rotação	No tachometer
+Sem medição de quadros	No frame measurement
 Sem mouse nem teclado	No mouse or keyboard
 Sem ninguém	Nobody there
 Sem nome	No name
@@ -3070,6 +3151,7 @@ Sobras de instalações e programas, paradas há mais de um dia	Leftovers from i
 Sobre	About
 SoftLandingEnabled	SoftLandingEnabled
 Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages	Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages
+Solte as duas alavancas e não encoste no controle.	Let go of both sticks and don't touch the controller.
 Som	Sound
 Som Exemplo	Example Sound
 Som do Windows	Windows sound
@@ -3097,6 +3179,7 @@ Superior esquerdo	Top left
 Surfshark.Service.exe	
 Suspenso por {0}	Suspended for {0}
 Suspensão	Sleep
+SwapEffectUpgradeEnable	SwapEffectUpgradeEnable
 Switch	
 System	
 System.AppUserModel.PackageFullName	
@@ -3118,6 +3201,7 @@ Só nesta conta	Only for this account
 Só o seu PC na busca do Iniciar	Only your PC in Start search
 Só onde ainda não há um nome seu	Only where you have not set a name yet
 Só os dados de diagnóstico obrigatórios	Only required diagnostic data
+Só os quadros	Frames only
 Só quando necessário	Only when needed
 Só temperaturas e ventoinhas. O resto do histórico do Lastro não entra nesta conta	Temperatures and fans only. The rest of Lastro's history is not part of this
 Só {0}	Only {0}
@@ -3128,16 +3212,20 @@ TailoredExperiencesWithDiagnosticDataEnabled	TailoredExperiencesWithDiagnosticDa
 Tamanho	Size
 Tamanho da tela	Screen size
 Tamanho do overlay	Overlay size
+Tamanho, cores, fonte, ordem e gravação de tela	Size, colors, font, order and screen recording
 Tarifa	Rate
 TaskbarAl	TaskbarAl
 TaskbarCreated	
 TaskbarEndTask	TaskbarEndTask
+Taxa de atualização variável	Variable refresh rate
 Tctl	
 Tctl/Tdie	
 Tela	Screen
 Tela ao abrir	Screen on opening
 Tela azul	Blue screen
 Tela cheia exclusiva	Exclusive full screen
+Tela principal	Main display
+Tela, energia e ajustes de jogo estão como deveriam.	Display, power and game tweaks are as they should be.
 Tem versão nova	New version available
 Tem {0}. Mantenha uma cópia dos seus arquivos	It has {0}. Keep a copy of your files
 Tema	Theme
@@ -3202,7 +3290,10 @@ Tentar de novo	Try again
 Terminar o programa de agora e não atualizar os outros	Finish the current program and leave the others
 Testar	Test
 Testar e medir	Test and measure
+Testar o controle	Test the controller
+Testar o controle de videogame	Test the game controller
 Testar uma velocidade	Test a speed
+Testar vibração	Test vibration
 Teto, atrás	Roof, back
 Teto, na frente	Roof, front
 Texto ao passar o mouse	Text on hover
@@ -3249,6 +3340,7 @@ Todos os sensores, alertas e comparações.	All sensors, alerts and comparisons.
 Tornar privado	Make private
 Total	
 Total por programa e velocidade de agora	Total per program and speed right now
+Touchpad	Touchpad
 Transporte da VPN, já contado acima	VPN transport, already counted above
 Travamento da placa de vídeo registrado pelo Windows	Graphics card crash recorded by Windows
 Travamentos e avisos	Freezes and warnings
@@ -3259,6 +3351,7 @@ Trazer de outro programa	Bring from another program
 Trecho	Range
 Trecho protegido da limpeza	Range protected from cleanup
 Trechos protegidos nunca entram na limpeza	Protected ranges are never cleaned up
+Triângulo	Triangle
 Troca de cor	Color change
 Troca entre os originais a cada 30 segundos	Switches between the built-in ones every 30 seconds
 Troca este modo simples pelo menu completo, com todas as telas e gráficos. Dá para voltar em Configurações, Geral	Replaces this simple view with the full menu, with every screen and chart. You can switch back in Settings, General
@@ -3424,12 +3517,14 @@ Ver bateria	See battery
 Ver com mais detalhe	See in more detail
 Ver discos	See drives
 Ver em Temperaturas	See in Temperatures
+Ver medições	See measurements
 Ver na NVIDIA	See at NVIDIA
 Ver no Windows	See in Windows
 Ver no fabricante	See at the manufacturer
 Ver nos gráficos	See in the charts
 Ver o que foi	See what it was
 Ver o que mudou	See what changed
+Ver partidas	See sessions
 Ver programas instalados	See installed programs
 Ver programas para atualizar	See programs to update
 Ver temperaturas	See temperatures
@@ -3518,6 +3613,7 @@ WorkerW
 Writing	Writing
 XamlExplorerHostIslandWindow	
 Xbox	Xbox
+Xis	Cross
 Zoom	
 \Epic Games\	
 \GPU Engine(*)\Running Time	
@@ -3561,6 +3657,7 @@ começa e para	starts and stops
 compilação #	build #
 configuracao inicial primeira vez comecar assistente setup	first run setup start wizard welcome begin
 controlador conhecido	known controller
+controle joystick gamepad xbox playstation dualsense analogico drift folga botao vibracao	controller joystick gamepad xbox playstation dualsense analog stick drift button vibration rumble
 copia backup seguranca dados historico	copy backup safety data history
 curva ventoinha avancado manual velocidade fixa calibrar	curve fan advanced manual fixed speed calibrate
 curva {0}	{0} curve
@@ -3613,6 +3710,7 @@ importada {0}	imported {0}
 inicializacao iniciar ligar abrir sozinho lento demora startup	startup boot launch open automatically slow autostart
 internet rede wifi velocidade download consumo dados lenta	internet network wifi speed download usage data slow
 jogo fps quadros partida desempenho game	game fps frames session performance gaming
+jogo jogar game gamer fps hz monitor otimizar	game play gaming fps hz monitor optimize
 leitura de rede por aplicativo	per-app network reading
 leitura dos nomes de destino	reading of destination names
 lento travando pesado devagar programa processador cpu uso memoria ram	slow lag laggy freezing heavy program processor cpu usage memory ram
@@ -3682,6 +3780,7 @@ pelo firmware	by the firmware
 pico	peak
 placa de vídeo	graphics card
 placa de vídeo 	graphics card 
+placa de vídeo até {0}	graphics card up to {0}
 placa-mãe e outros	motherboard and others
 potencia limite watts placa video gpu undervolt velocidade	power limit watts video card gpu undervolt speed
 poucos quadros	few frames
@@ -3766,6 +3865,7 @@ yyyy-MM-dd HH:mm:ss
 {0} aviso(s) novo(s).	{0} new warning(s).
 {0} avisos do Windows	{0} Windows warnings
 {0} baixados	{0} downloaded
+{0} coisas para acertar	{0} things to fix
 {0} coisas para você ver	{0} things for you to see
 {0} com o jogo aberto. Resultado em Jogos, Medições	{0} with the game open. Results in Games, Measurements
 {0} cuida de {1}.	{0} takes care of {1}.
@@ -3847,6 +3947,7 @@ yyyy-MM-dd HH:mm:ss
 {0} programas têm versão nova	{0} programs have a new version
 {0} programas usaram a internet pela primeira vez: {1}{2}.	{0} programs used the internet for the first time: {1}{2}.
 {0} px	
+{0} quadros por segundo em média	{0} frames per second on average
 {0} recebe o pedido fixo de {1} % até você devolver. A proteção térmica continua ativa. A leitura de rotação mostra a resposta da ventoinha.	{0} gets a fixed request of {1}% until you hand it back. Thermal protection stays active. The rotation reading shows how the fan responds.
 {0} receberá comandos temporários. Deixe o PC em repouso e acompanhe a medição.\n\nSe a leitura falhar ou a temperatura subir, o gravador encerra a medição e solicita a devolução ao firmware.	{0} will receive temporary commands. Leave the PC idle and watch the measurement.\n\nIf the reading fails or the temperature rises, the recorder ends the measurement and requests the hand-back to the firmware.
 {0} rodou limitado pela temperatura	{0} ran limited by temperature

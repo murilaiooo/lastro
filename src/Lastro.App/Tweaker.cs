@@ -29,8 +29,8 @@ internal static class Tweaker
 
     public static string? Read(TweakValue v)
     {
-        if (Machine.Sample) return Pretend.GetValueOrDefault((v.Key, v.Name));
-        try { using var root = RegistryKey.OpenBaseKey(v.Hive == Hive.User ? RegistryHive.CurrentUser : RegistryHive.LocalMachine, RegistryView.Registry64); using var k = root.OpenSubKey(v.Key); return Say(k?.GetValue(v.Name)); }
+        if (Machine.Sample) return Pretend.GetValueOrDefault((v.Key, v.Part ?? v.Name));
+        try { using var root = RegistryKey.OpenBaseKey(v.Hive == Hive.User ? RegistryHive.CurrentUser : RegistryHive.LocalMachine, RegistryView.Registry64); using var k = root.OpenSubKey(v.Key); var had = Say(k?.GetValue(v.Name)); return v.Part is { } p ? Inside.Get(had, p) : had; }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Security.SecurityException) { return null; }
     }
     private static string? Say(object? o) => o switch { null => null, int i => unchecked((uint)i).ToString(System.Globalization.CultureInfo.InvariantCulture), string s => s, _ => "?" };
@@ -51,7 +51,7 @@ internal static class Tweaker
         {
             var todo = which.Where(t => On(t) != on).ToArray(); string? why = null;
             var work = todo.Select(t => (T: t, W: on ? Tweaks.TurnOn(t, Read) : Tweaks.TurnOff(t, _past.GetValueOrDefault(t.Id), Read))).ToArray();
-            if (Machine.Sample) { foreach (var w in work.SelectMany(x => x.W)) { if (w.To is null) Pretend.Remove((w.Value.Key, w.Value.Name)); else Pretend[(w.Value.Key, w.Value.Name)] = w.To; } await Task.Delay(700); }
+            if (Machine.Sample) { foreach (var w in work.SelectMany(x => x.W)) { if (w.To is null) Pretend.Remove((w.Value.Key, w.Value.Part ?? w.Value.Name)); else Pretend[(w.Value.Key, w.Value.Part ?? w.Value.Name)] = w.To; } await Task.Delay(700); }
             // O valor antigo vai para o disco antes de qualquer mudança. Sem conseguir guardar, nada muda
             if (on) { var next = new Dictionary<string, TweakPast>(_past); foreach (var t in todo) next[t.Id] = Tweaks.Remember(t, Read, DateTime.Now); if (!Machine.Sample && !Save(next)) return new(0, [.. todo.Select(t => t.Name)], "Não deu para guardar o estado de antes. Nada mudou"); _past = next; }
             if (!Machine.Sample)
@@ -72,6 +72,7 @@ internal static class Tweaker
 
     private static void Write(RegistryKey root, TweakWrite w)
     {
+        if (w.Value.Part is { } part) { using var one = root.CreateSubKey(w.Value.Key, true); if (Inside.Set(one.GetValue(w.Value.Name) as string, part, w.To) is { } all) one.SetValue(w.Value.Name, all, RegistryValueKind.String); else one.DeleteValue(w.Value.Name, false); return; }
         if (w.To is null) { using var k = root.OpenSubKey(w.Value.Key, true); k?.DeleteValue(w.Value.Name, false); return; }
         using var made = root.CreateSubKey(w.Value.Key, true);
         if (w.Value.Text) made.SetValue(w.Value.Name, w.To, RegistryValueKind.String); else made.SetValue(w.Value.Name, unchecked((int)uint.Parse(w.To, System.Globalization.CultureInfo.InvariantCulture)), RegistryValueKind.DWord);

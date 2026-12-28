@@ -73,13 +73,17 @@ internal sealed class OptimizeHome : SimplePage
             _list.Children.Add(Title(g)); _list.Children.Add(Ui.Rule());
             foreach (var t in Tweaks.All.Where(t => t.Group == g))
             {
-                var s = Ui.Switch(t.Name, Tweaker.On(t), x => One(t, x)); s.IsEnabled = !busy; AutomationProperties.SetHelpText(s, t.Cost is null ? t.Text : t.Text + ". " + t.Cost);
-                var parts = new List<UIElement>(); if (t.Easy) { var tag = Ui.Text("Recomendado", 12.5, ink: "Ink2", margin: new(0, 0, 14, 0)); tag.VerticalAlignment = VerticalAlignment.Center; parts.Add(tag); } parts.Add(s);
-                var line = SettingsPage.Line(t.Name, t.Text, [.. parts]); if (t.Cost is { } c && ((DockPanel)line.Children[0]).Children[1] is StackPanel words) words.Children.Add(Ui.Text(c, 12, ink: "Warn", margin: new(0, 2, 16, 0), wrap: true));
-                _list.Children.Add(line);
+                _list.Children.Add(Row(t, busy, One));
             }
         }
         _list.Children.Add(Soft("Alguns ajustes usam uma regra do Windows feita para empresas. Nesses, o Windows pode dizer que a opção é gerenciada pela organização. É o Lastro, e desligar aqui tira o aviso.", 16));
+    }
+    internal static FrameworkElement Row(Tweak t, bool busy, Action<Tweak, bool> set)
+    {
+        var s = Ui.Switch(t.Name, Tweaker.On(t), x => set(t, x)); s.IsEnabled = !busy; AutomationProperties.SetHelpText(s, t.Cost is null ? t.Text : t.Text + ". " + t.Cost);
+        var parts = new List<UIElement>(); if (t.Easy) { var tag = Ui.Text("Recomendado", 12.5, ink: "Ink2", margin: new(0, 0, 14, 0)); tag.VerticalAlignment = VerticalAlignment.Center; parts.Add(tag); } parts.Add(s);
+        var line = SettingsPage.Line(t.Name, t.Text, [.. parts]); if (t.Cost is { } c && ((DockPanel)line.Children[0]).Children[1] is StackPanel words) words.Children.Add(Ui.Text(c, 12, ink: "Warn", margin: new(0, 2, 16, 0), wrap: true));
+        return line;
     }
 }
 

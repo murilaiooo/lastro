@@ -6,8 +6,9 @@ public enum Hive { User, Machine }
 /// <param name="On">O valor com o ajuste ligado.</param>
 /// <param name="Usual">O que o Windows faz quando o valor não existe.</param>
 /// <param name="Also">Outros valores que já têm o mesmo efeito, ou um mais forte. Ficam como estão.</param>
+/// <param name="Part">O nome dentro do texto, quando o valor guarda vários ajustes juntos.</param>
 /// <param name="Text">Guardado como texto. Os outros são números.</param>
-public sealed record TweakValue(Hive Hive, string Key, string Name, string On, string Usual, string[]? Also = null, bool Text = false)
+public sealed record TweakValue(Hive Hive, string Key, string Name, string On, string Usual, string[]? Also = null, bool Text = false, string? Part = null)
 {
     /// <summary>As chaves de política só aceitam o administrador, mesmo na parte da pessoa.</summary>
     public bool Policy => Key.StartsWith(@"SOFTWARE\Policies\", StringComparison.OrdinalIgnoreCase);
@@ -31,7 +32,7 @@ public sealed record TweakWrite(TweakValue Value, string? To);
 /// <summary>Os ajustes do Windows que o Lastro conhece, e as contas de ligar e desfazer. Não toca no Windows: quem lê e grava é a tela.</summary>
 public static class Tweaks
 {
-    public const string Games = "Jogos e internet", Quiet = "Propaganda e interrupções", Private = "Privacidade", Look = "Do seu jeito";
+    public const string Games = "Jogos", Quiet = "Propaganda e interrupções", Private = "Privacidade", Look = "Do seu jeito";
     public static readonly string[] Groups = [Games, Quiet, Private, Look];
     private const string Now = @"SOFTWARE\Microsoft\Windows\CurrentVersion\", Explorer = Now + @"Explorer\Advanced", Offers = Now + "ContentDeliveryManager", Policies = @"SOFTWARE\Policies\Microsoft\";
     private static TweakValue U(string key, string name, string on, string usual, string[]? also = null, bool text = false) => new(Hive.User, key, name, on, usual, also, text);
@@ -42,8 +43,9 @@ public static class Tweaks
     [
         new("modo-jogo", Games, "Modo de Jogo", "O Windows dá prioridade ao jogo que está aberto", [U(@"SOFTWARE\Microsoft\GameBar", "AutoGameModeEnabled", "1", "1")]),
         new("gravacao", Games, "Não gravar jogos em segundo plano", "Gravar o tempo todo ocupa a placa de vídeo e o disco", [U(Now + "GameDVR", "HistoricalCaptureEnabled", "0", "0")]),
-        new("envio", Games, "Não enviar atualizações para outros PCs", "O Windows deixa de usar a sua internet para isso. As suas atualizações continuam chegando", [M(Policies + @"Windows\DeliveryOptimization", "DODownloadMode", "0", "1", ["99", "100"])]),
         new("ponteiro", Games, "Mouse sem aceleração", "O ponteiro anda sempre a mesma distância que a sua mão", [U(@"Control Panel\Mouse", "MouseSpeed", "0", "1", text: true), U(@"Control Panel\Mouse", "MouseThreshold1", "0", "6", text: true), U(@"Control Panel\Mouse", "MouseThreshold2", "0", "10", text: true)], false, "O mouse muda de jeito, e pode levar uns dias para acostumar"),
+        new("em-janela", Games, "Jogos em janela mais rápidos", "Jogos antigos em janela ou sem borda respondem mais rápido", [new(Hive.User, @"SOFTWARE\Microsoft\DirectX\UserGpuPreferences", "DirectXUserGlobalSettings", "1", "0", null, true, "SwapEffectUpgradeEnable")], false, "Se um jogo antigo piscar ou ficar com a imagem estranha, desligue"),
+        new("taxa-variavel", Games, "Taxa de atualização variável", "O monitor acompanha os quadros do jogo. Só vale em monitor que aceita", [new(Hive.User, @"SOFTWARE\Microsoft\DirectX\UserGpuPreferences", "DirectXUserGlobalSettings", "1", "0", null, true, "VRROptimizeEnable")], false, "Em alguns monitores o brilho pode oscilar"),
         new("aderencia", Games, "Shift cinco vezes não abre nada", "Desliga o atalho das teclas de aderência, que tira você do jogo", [U(@"Control Panel\Accessibility\StickyKeys", "Flags", "506", "510", text: true)], false, "Quem usa as teclas de aderência perde o atalho para ligar", true),
 
         new("iniciar", Quiet, "Sem sugestões no menu Iniciar", "Tira dicas, atalhos e propaganda de aplicativos", [U(Explorer, "Start_IrisRecommendations", "0", "1")]),
@@ -55,6 +57,7 @@ public static class Tweaks
         new("sozinhos", Quiet, "Sem aplicativos sugeridos instalados sozinhos", "O Windows não baixa jogos e programas que você não pediu", [Offer("SilentInstalledAppsEnabled")]),
         new("bloqueio", Quiet, "Sem dicas na tela de bloqueio", "A foto continua, sem os textos por cima", [Offer("RotatingLockScreenOverlayEnabled"), Offer("SubscribedContent-338387Enabled")]),
         new("opiniao", Quiet, "Sem pedidos de opinião", "O Windows para de perguntar o que você achou", [U(@"SOFTWARE\Microsoft\Siuf\Rules", "NumberOfSIUFInPeriod", "0", "1")]),
+        new("envio", Quiet, "Não enviar atualizações para outros PCs", "O Windows deixa de usar a sua internet para isso. As suas atualizações continuam chegando", [M(Policies + @"Windows\DeliveryOptimization", "DODownloadMode", "0", "1", ["99", "100"])]),
         new("busca", Quiet, "Só o seu PC na busca do Iniciar", "A busca mostra programas e arquivos, sem resultados da internet", [U(Policies + @"Windows\Explorer", "DisableSearchBoxSuggestions", "1", "0")], false, "A busca do Iniciar deixa de responder com a internet", true),
         new("widgets", Quiet, "Sem o painel de widgets", "Tira notícias e clima da barra de tarefas", [M(Policies + "Dsh", "AllowNewsAndInterests", "0", "1")], false, "O painel de notícias e clima deixa de abrir", true),
 
