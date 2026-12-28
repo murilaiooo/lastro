@@ -390,10 +390,15 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ## What is coming
 
-**Nothing on this list exists yet.** These are plans, without dates, and the order may change.
+**Nothing on this list is ready yet.** These are plans, without dates, and the order may change. You can follow and comment on [each request](https://github.com/murilaiooo/lastro/issues).
 
 | Area | What is planned |
 | --- | --- |
+| **[Initial setup](https://github.com/murilaiooo/lastro/issues/2)** | A short step by step the first time it opens, to set the main options |
+| **[Automatic language](https://github.com/murilaiooo/lastro/issues/3)** | Lastro always in the language of Windows, changing along with it |
+| **[Optimization panel](https://github.com/murilaiooo/lastro/issues/4)** | One place to tune Windows and turn off the unnecessary apps and features it comes with |
+| **[Optimize the PC in one click](https://github.com/murilaiooo/lastro/issues/5)** | One button that applies the tweaks at once. The set of tweaks is still being planned |
+| **[Games-only panel](https://github.com/murilaiooo/lastro/issues/6)** | Game optimization, numbers on top of the game and the game controller, brought together and expanded in one place |
 | **More motherboards** | Fans, voltages and lights on other models, one at a time and proven on each |
 | **Voltage history** | Store and compare, as with temperatures |
 

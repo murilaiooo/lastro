@@ -388,10 +388,15 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 ## O que vem por aí
 
-**Nada desta lista existe ainda.** São planos, sem data, e a ordem pode mudar.
+**Nada desta lista está pronto ainda.** São planos, sem data, e a ordem pode mudar. Dá para acompanhar e opinar em [cada pedido](https://github.com/murilaiooo/lastro/issues).
 
 | Área | O que está planejado |
 | --- | --- |
+| **[Configuração inicial](https://github.com/murilaiooo/lastro/issues/2)** | Um passo a passo curto na primeira abertura, para acertar as principais configurações |
+| **[Idioma automático](https://github.com/murilaiooo/lastro/issues/3)** | O Lastro sempre no idioma do Windows, mudando junto com ele |
+| **[Painel de otimizações](https://github.com/murilaiooo/lastro/issues/4)** | Um lugar só para ajustar o Windows e desativar os aplicativos e recursos desnecessários que já vêm com ele |
+| **[Otimizar o PC com um clique](https://github.com/murilaiooo/lastro/issues/5)** | Um botão que aplica os ajustes de uma vez. O conjunto de ajustes ainda está sendo planejado |
+| **[Painel só de jogos](https://github.com/murilaiooo/lastro/issues/6)** | Otimização de jogos, números por cima do jogo e controle de videogame, reunidos e ampliados num lugar só |
 | **Mais placas-mãe** | Ventoinhas, tensões e luzes em outros modelos, um de cada vez e com prova em cada um |
 | **Histórico das tensões** | Guardar e comparar, como nas temperaturas |
 
