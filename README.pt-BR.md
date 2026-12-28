@@ -4,7 +4,7 @@
 
 <p align="center"><a href="https://murilaiooo.github.io/lastro/#pt"><b>Conheça o site do Lastro</b></a></p>
 
-<p align="center"><a href="https://murilaiooo.github.io/lastro/#video-pt"><img src="docs/imagens/video.webp" alt="Vídeo de apresentação do Lastro: a maré muda de cor, as ventoinhas aceleram e as luzes trocam de desenho" width="800"></a><br><a href="https://murilaiooo.github.io/lastro/#video-pt"><b>Assista ao vídeo de 72 segundos, com som</b></a></p>
+<p align="center"><a href="https://murilaiooo.github.io/lastro/#video-pt"><img src="docs/imagens/video.webp" alt="Vídeo de apresentação do Lastro: uma linha só vira a maré, o gráfico de temperatura, as ventoinhas com luzes e, no fim, o desenho inteiro" width="800"></a><br><a href="https://murilaiooo.github.io/lastro/#video-pt"><b>Assista ao vídeo em 4K, com som</b></a></p>
 
 # Lastro
 
