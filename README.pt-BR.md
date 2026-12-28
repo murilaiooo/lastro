@@ -278,6 +278,8 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 ### Otimizar o Windows
 
+![Otimizar o PC com um clique](docs/imagens/simples-otimizar.gif)
+
 - **Um botão** faz os ajustes recomendados: tira propaganda, sugestões e coleta de dados. Mostra tudo antes de começar, e **Desfazer tudo** devolve cada valor ao que era
 - Um interruptor para cada ajuste, com o que você perde escrito embaixo quando há algo a perder
 - Remover aplicativos que vêm com o Windows, só os que você marcar
@@ -296,6 +298,10 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 - Provado com um mouse Logitech, um controle do Xbox por Bluetooth e fones AirPods Pro. 🧪 Outros aparelhos Bluetooth que mostram a bateria no Windows. Outras marcas com receptor próprio ainda não
 
 ### Jogos
+
+![Painel de jogos](docs/imagens/simples-jogos.gif)
+
+![Teste do controle de videogame](docs/imagens/simples-controle.gif)
 
 ![Comparação de duas medições de um jogo](docs/imagens/jogos-comparar.gif)
 
@@ -351,6 +357,8 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 ### Aparência e facilidade
 
 ![Início no tema claro](docs/imagens/simples-inicio-claro.gif)
+
+![Configuração inicial](docs/imagens/simples-configuracao-inicial.gif)
 
 - Modo simples, com doze telas, e modo completo, com tudo no menu
 - Busca no topo: escreva "barulho" ou "disco cheio" e chegue à tela certa

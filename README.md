@@ -280,6 +280,8 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ### Optimize Windows
 
+![Optimize the PC with one click](docs/imagens/en/simples-otimizar.gif)
+
 - **One button** applies the recommended tweaks: it removes ads, suggestions and data collection. It shows everything before starting, and **Undo all** puts each value back to what it was
 - One switch for each tweak, with what you lose written below when there is something to lose
 - Remove apps that come with Windows, only the ones you select
@@ -298,6 +300,10 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 - Proven with a Logitech mouse, an Xbox controller over Bluetooth and AirPods Pro. 🧪 Other Bluetooth devices whose battery Windows shows. Other brands with their own receiver are not supported yet
 
 ### Games
+
+![Games panel](docs/imagens/en/simples-jogos.gif)
+
+![Game controller test](docs/imagens/en/simples-controle.gif)
 
 ![Comparison of two measurements of a game](docs/imagens/en/jogos-comparar.gif)
 
@@ -353,6 +359,8 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 ### Appearance and ease of use
 
 ![Home in the light theme](docs/imagens/en/simples-inicio-claro.gif)
+
+![First-run setup](docs/imagens/en/simples-configuracao-inicial.gif)
 
 - Simple mode, with twelve screens, and full mode, with everything in the menu
 - Search at the top: type "noise" or "drive full" and get to the right screen
