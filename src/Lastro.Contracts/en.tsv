@@ -1361,6 +1361,7 @@ Ferramentas de IA no próprio PC podem ler os dados, nunca mudar: configure o pr
 Fica em C:\ProgramData\Lastro\sensores e tem só um número em °C. Outro programa escreve, o Lastro lê	It lives in C:\ProgramData\Lastro\sensores and holds a single number in °C. Another program writes it, Lastro reads it
 Fica parada com a placa fria	Stays still while the card is cool
 Ficaram na frente usando a placa de vídeo como um jogo. Marcados como jogo, entram nesta lista com as partidas antigas.	They stayed in front using the graphics card the way a game does. Marked as games, they join this list with their past sessions.
+Ficou com a placa-mãe	Left to the motherboard
 Ficou com a placa-mãe, por segurança	Left to the motherboard, to be safe
 File	
 FilePath	
