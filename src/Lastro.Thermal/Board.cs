@@ -9,13 +9,11 @@ namespace Lastro.Thermal;
 /// </summary>
 internal sealed class HardwareBoard : IThermalProvider, IControlWriter
 {
-    private const string Cpu = "lhm:/amdcpu/0/temperature/", Intel = "lastro:/intelcpu/0/temperature/0", Lpc = "lhm:/lpc/nct6687d/", SourceName = "Placa-mãe e processador", GpuSource = "Placa de vídeo";
-    private static readonly string[] TempNames = [Nct6687.CpuName, "Placa-mãe", "Reguladores (VRM)", "Chipset", "Soquete do processador", "Entrada 5 do chip (não confirmada)", "Conector M.2 1"];
-    private static readonly string[] FanNames = ["Processador", "Bomba", "Gabinete 1", "Gabinete 2", "Gabinete 3", "Gabinete 4", "Gabinete 5", "Gabinete 6"];
+    private const string Cpu = "lhm:/amdcpu/0/temperature/", Intel = "lastro:/intelcpu/0/temperature/0", SourceName = "Placa-mãe e processador", GpuSource = "Placa de vídeo";
     public const int Idle = 3000, Active = 1000;
 
     private readonly AmdCpu? _cpu; private readonly IntelCpu? _intel;
-    private readonly LpcBus? _bus; private readonly Nct6687? _chip;
+    private readonly LpcBus? _bus; private readonly IBoardChip? _chip; private readonly string Lpc = "lhm:/lpc/nct6687d/"; private readonly LaptopFans? _laptop;
     private readonly GpuFans? _gpu;
     private readonly AtaDisks? _disks;
     private readonly Dimms? _dimms;
@@ -23,9 +21,8 @@ internal sealed class HardwareBoard : IThermalProvider, IControlWriter
     private readonly byte?[] _wrote = new byte?[Nct6687.Channels];
     private readonly HashSet<int> _ccds = [];
     private readonly Action<string> _log;
-    private byte _seen; private int _chipFails; private long _voltsAt = long.MinValue / 2; private double[]? _volts;
+    private byte _seen, _fixed; private int _chipFails; private long _voltsAt = long.MinValue / 2; private double[]? _volts;
     private const int VoltsMs = 10_000;
-    private readonly bool _boardListed;
     public string Name => SourceName;
     /// <summary>Por que nenhuma ventoinha pode ser comandada. Nulo quando pode.</summary>
     public string? Blocked { get; set; }
@@ -34,32 +31,55 @@ internal sealed class HardwareBoard : IThermalProvider, IControlWriter
 
     public HardwareBoard(byte seen, Action<string> log, Func<long> clock)
     {
-        (_seen, _log) = ((byte)(seen | 1), log);
+        (_seen, _log) = (seen, log);
         using var k = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS");
         using var c = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0");
         (_maker, _board) = (k?.GetValue("BaseBoardManufacturer") as string ?? "", k?.GetValue("BaseBoardProduct") as string ?? "Placa-mãe");
         _cpuName = (c?.GetValue("ProcessorNameString") as string)?.Trim() ?? "Processador";
-        _print = $"{_board}/{k?.GetValue("BIOSVersion")}/nct6687d";
-        _boardListed = Listed;
         // Peça que não existe neste PC é normal. Peça que falhou pode ser o driver ainda abrindo: aí vale tentar de novo
         var failed = false;
         T? Try<T>(string what, Func<T> open) where T : class { try { return open(); } catch (Exception e) { failed |= e is not (NotSupportedException or DllNotFoundException); log($"{what}: {e.Message}"); return null; } }
         var pawn = Pawn; if (!pawn) log("O driver PawnIO não está instalado: sem temperatura do processador e sem ventoinhas da placa-mãe.");
         var amd = AmdCpu.Id().Family != 0;
         _cpu = pawn && amd ? Try("Processador", () => new AmdCpu()) : null; _intel = pawn && !amd ? Try("Processador", () => new IntelCpu()) : null;
-        _bus = _boardListed ? Try("Placa-mãe", () => new LpcBus()) : null;
-        if (!_boardListed) log($"Placa-mãe {_maker} {_board} fora da lista conferida. As ventoinhas dela não são lidas nem comandadas.");
-        _chip = _bus is null ? null : new(_bus);
+        (_bus, _chip) = Try("Placa-mãe", () => OpenChip()!) is { } both ? (both.Bus, both.Chip) : (null, null);
+        if (_chip is not null)
+        {
+            Lpc = $"lhm:/lpc/{_chip.Id}/";
+            if (_chip.Proven) _seen |= 1; else log($"Placa-mãe {_maker} {_board}, chip {_chip.Id}: reconhecida, mas nunca conferida numa peça igual. {_chip.ReadOnly ?? "Cada ventoinha precisa mostrar que obedece antes de seguir a curva"}.");
+        }
+        _print = $"{_board}/{k?.GetValue("BIOSVersion")}/{_chip?.Id ?? "sem chip"}";
         // Em notebook quem cuida das ventoinhas é o controlador do fabricante, e perguntar à placa de vídeo a tiraria do descanso
         if (Portable) log("Notebook: as ventoinhas ficam com o fabricante.");
+        _laptop = Portable ? Try("Ventoinhas do notebook", () => LaptopFans.Open(k?.GetValue("SystemManufacturer") as string ?? _maker, SourceName, clock)) : null;
         _gpu = Portable ? null : Try("Ventoinhas da placa de vídeo", () => new GpuFans());
         _disks = Try("Discos SATA", () => new AtaDisks("Discos", clock));
         _dimms = _cpu is null ? null : Try("Memória", () => new Dimms(SourceName, clock));
-        if (failed && _cpu is null && _intel is null && _chip is null && _gpu is null) throw new InvalidOperationException("Nenhuma peça respondeu");
+        if (failed && _cpu is null && _intel is null && _chip is null && _gpu is null && _laptop is null) throw new InvalidOperationException("Nenhuma peça respondeu");
     }
 
-    /// <summary>A placa-mãe está na lista das conferidas, e o driver está aqui para falar com ela.</summary>
-    public static bool Listed { get { using var k = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS"); return Pawn && Nct6687.Supported(k?.GetValue("BaseBoardManufacturer") as string, k?.GetValue("BaseBoardProduct") as string); } }
+    /// <summary>O chip de ventoinhas desta placa. Em notebook nem procura: lá as mesmas portas são do controlador do fabricante.</summary>
+    /// <returns>Nulo sem o driver ou em notebook.</returns>
+    public static Opened? OpenChip()
+    {
+        if (!Pawn || Portable) return null;
+        using var k = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS");
+        var (maker, board) = (k?.GetValue("BaseBoardManufacturer") as string, k?.GetValue("BaseBoardProduct") as string);
+        var bus = new LpcBus(Nct6687.Supported(maker, board) ? Nct6687.ChipId : null);
+        try { var chip = BoardChips.Open(bus.Model, bus, maker, board); if (!chip.Proven) chip.Read(); return new(bus, chip); }
+        catch { bus.Dispose(); throw; }
+    }
+    public sealed record Opened(LpcBus Bus, IBoardChip Chip) : IDisposable { public void Dispose() => Bus.Dispose(); }
+    /// <summary>Como a placa deixou os canais que o Lastro pegou. Vai ao disco antes do primeiro comando.</summary>
+    public string Undo
+    {
+        get => _chip is { Undo.Length: > 0 } c ? $"{c.Id}|{c.Undo}" : "";
+        set { if (_chip is not null) Restore(_chip, value); }
+    }
+    /// <summary>Só vale para o mesmo chip.</summary>
+    public static void Restore(IBoardChip chip, string undo) { if (undo.Split('|') is [var id, var text] && id == chip.Id) chip.Undo = text; }
+    /// <summary>Guarda o automático deste canal. Falso quando não há automático para devolver.</summary>
+    public bool Remember(string control) => Where(control) is not ( >= 0 and var i, _) || _chip!.Remember(i);
     /// <summary>Notebook ou tablet, segundo o próprio Windows.</summary>
     public static bool Portable { get; } = PowerDeterminePlatformRoleEx(2) is 2 or 8;
     [System.Runtime.InteropServices.DllImport("powrprof.dll")] private static extern int PowerDeterminePlatformRoleEx(uint version);
@@ -71,29 +91,35 @@ internal sealed class HardwareBoard : IThermalProvider, IControlWriter
         var s = new List<SensorDescriptor>(); var c = new List<ControlDescriptor>();
         if (_cpu is not null)
         {
-            s.Add(new(Cpu + 2, SensorKind.Temperature, SourceName, _cpuName, "Processador (Tctl)", Idle));
+            s.Add(new(Cpu + 2, SensorKind.Temperature, SourceName, _cpuName, "Processador (Tctl)", Idle, CpuLimit.Amd(_cpuName)));
             foreach (var i in _ccds.Order()) s.Add(new(Cpu + (3 + i), SensorKind.Temperature, SourceName, _cpuName, $"Bloco de núcleos {i + 1}", Idle));
         }
-        if (_intel is not null) s.Add(new(Intel, SensorKind.Temperature, SourceName, _cpuName, "Processador", Idle));
+        if (_intel is not null) s.Add(new(Intel, SensorKind.Temperature, SourceName, _cpuName, "Processador", Idle, _intel.Limit));
         if (_chip is not null)
         {
-            for (var i = 0; i < Nct6687.Sensors; i++) s.Add(new($"{Lpc}temperature/{i}", SensorKind.Temperature, SourceName, _board, TempNames[i], Idle));
-            for (var i = 0; i < Nct6687.Channels; i++)
+            for (var i = 0; i < _chip.TempNames.Length; i++) s.Add(new($"{Lpc}temperature/{i}", SensorKind.Temperature, SourceName, _board, _chip.TempNames[i], Idle));
+            for (var i = 0; i < _chip.Channels; i++)
             {
                 if ((_seen >> i & 1) == 0) continue;
-                s.Add(new($"{Lpc}fan/{i}", SensorKind.Rpm, SourceName, _board, FanNames[i], Idle));
-                s.Add(new($"{Lpc}control/{i}/duty", SensorKind.Duty, SourceName, _board, FanNames[i], Idle));
-                var critical = i <= 1;
-                c.Add(new($"{Lpc}control/{i}", SourceName, _board, FanNames[i], $"{Lpc}fan/{i}", critical ? 20 : 0, 100, !critical, critical, Blocked, $"{_print}/{i}"));
+                s.Add(new($"{Lpc}fan/{i}", SensorKind.Rpm, SourceName, _board, _chip.FanNames[i], Idle));
+                s.Add(new($"{Lpc}control/{i}/duty", SensorKind.Duty, SourceName, _board, _chip.FanNames[i], Idle));
+                // Em placa não conferida não se sabe onde está a do processador ou a bomba: nenhuma pode parar
+                var critical = i <= 1 || !_chip.Proven;
+                var why = Blocked ?? _chip.ReadOnly ?? ((_fixed >> i & 1) != 0 ? "A BIOS ou outro programa deixou esta ventoinha em velocidade fixa. Para o Lastro cuidar dela, volte ao automático lá" : null);
+                c.Add(new($"{Lpc}control/{i}", SourceName, _board, _chip.FanNames[i], $"{Lpc}fan/{i}", !_chip.Proven ? 30 : critical ? 20 : 0, 100, !critical, critical, why, $"{_print}/{i}", _chip.Proven));
             }
         }
-        if (_chip is not null) for (var i = 0; i < Nct6687.Rails.Length; i++) s.Add(new($"{Lpc}voltage/{i}", SensorKind.Voltage, SourceName, _board, Nct6687.Rails[i].Name, VoltsMs));
+        if (Volts is not null) for (var i = 0; i < Nct6687.Rails.Length; i++) s.Add(new($"{Lpc}voltage/{i}", SensorKind.Voltage, SourceName, _board, Nct6687.Rails[i].Name, VoltsMs));
+        if (_laptop is not null) s.AddRange(_laptop.Sensors);
         if (_gpu is not null)
             foreach (var f in _gpu.Fans) c.Add(new(f.Key, GpuSource, f.Card, f.Name, f.Rpm, f.Min, f.Max, true, false, Blocked, f.Print));
         if (_dimms is not null) s.AddRange(_dimms.Sensors);
         if (_disks is not null) s.AddRange(_disks.Sensors);
         return new(0, s, c);
     }
+
+    /// <summary>As tensões passam por divisores que mudam de placa para placa: só na conferida o número quer dizer alguma coisa.</summary>
+    private Nct6687? Volts => _chip is Nct6687 { Proven: true } v ? v : null;
 
     public (IReadOnlyList<SensorReading> Sensors, IReadOnlyList<ControlReading> Controls) Read(long now)
     {
@@ -124,29 +150,33 @@ internal sealed class HardwareBoard : IThermalProvider, IControlWriter
             {
                 var r = _chip.Read(); _chipFails = 0;
                 for (var i = 0; i < r.Temps.Length; i++) Add($"{Lpc}temperature/{i}", SensorKind.Temperature, r.Temps[i]);
-                for (var i = 0; i < Nct6687.Channels; i++)
+                byte stuck = 0;
+                for (var i = 0; i < _chip.Channels; i++)
                 {
+                    var hand = (r.Manual >> i & 1) != 0; if (hand && _wrote[i] is null && !_chip.Proven) stuck |= (byte)(1 << i);
                     if (r.Rpm[i] > 0) _seen |= (byte)(1 << i);
                     if ((_seen >> i & 1) == 0) continue;
                     Add($"{Lpc}fan/{i}", SensorKind.Rpm, r.Rpm[i]);
-                    var duty = Nct6687.ToPct(r.Duty[i]);
+                    double? duty = hand || r.DutyInAuto ? Nct6687.ToPct(r.Duty[i]) : null;
                     Add($"{Lpc}control/{i}/duty", SensorKind.Duty, duty);
-                    c.Add(new($"{Lpc}control/{i}", duty, EcOwner.Of((r.Manual >> i & 1) != 0, r.Command[i], _wrote[i]), Quality.Good, now));
+                    c.Add(new($"{Lpc}control/{i}", duty, EcOwner.Of(hand, r.Command[i], _wrote[i]), Quality.Good, now));
                 }
+                _fixed = stuck;
             }
             catch (Exception e) when (e is IOException or TimeoutException or InvalidDataException or InvalidOperationException)
             {
                 if (_chipFails++ is 0 or 100) _log("Placa-mãe: " + e.Message);
                 foreach (var d in Discover().Sensors.Where(d => d.Key.StartsWith(Lpc, StringComparison.Ordinal))) s.Add(new(d.Key, null, Quality.Timeout, now));
-                for (var i = 0; i < Nct6687.Channels; i++) if ((_seen >> i & 1) != 0) c.Add(new($"{Lpc}control/{i}", null, ControlOwner.Unknown, Quality.Timeout, now));
+                for (var i = 0; i < _chip.Channels; i++) if ((_seen >> i & 1) != 0) c.Add(new($"{Lpc}control/{i}", null, ControlOwner.Unknown, Quality.Timeout, now));
             }
-        if (_chip is not null)
+        if (Volts is { } rails)
         {
             if (now - _voltsAt >= VoltsMs)
-                try { _voltsAt = now; _volts = _chip.Volts(); }
+                try { _voltsAt = now; _volts = rails.Volts(); }
                 catch (Exception e) when (e is IOException or TimeoutException or InvalidDataException or InvalidOperationException) { _volts = null; }
             for (var i = 0; i < Nct6687.Rails.Length; i++) s.Add(_volts is { } v ? double.IsNaN(v[i]) ? new($"{Lpc}voltage/{i}", null, Quality.Invalid, _voltsAt) : new($"{Lpc}voltage/{i}", Scale.Store(SensorKind.Voltage, v[i]), Quality.Good, _voltsAt) : new($"{Lpc}voltage/{i}", null, Quality.Timeout, now));
         }
+        if (_laptop is not null) s.AddRange(_laptop.Last);
         for (var i = 0; i < (_gpu?.Fans.Length ?? 0); i++) c.Add(_gpu!.Read(i, now));
         if (_dimms is not null) s.AddRange(_dimms.Last);
         if (_disks is not null) s.AddRange(_disks.Last);
@@ -155,7 +185,7 @@ internal sealed class HardwareBoard : IThermalProvider, IControlWriter
 
     private (int Board, int Gpu) Where(string control)
     {
-        if (control.StartsWith(Lpc + "control/", StringComparison.Ordinal) && int.TryParse(control.AsSpan(Lpc.Length + 8), out var i) && i is >= 0 and < Nct6687.Channels && _chip is not null) return (i, -1);
+        if (control.StartsWith(Lpc + "control/", StringComparison.Ordinal) && int.TryParse(control.AsSpan(Lpc.Length + 8), out var i) && _chip is not null && i >= 0 && i < _chip.Channels) return (i, -1);
         return (-1, _gpu is null ? -1 : Array.FindIndex(_gpu.Fans, f => f.Key == control));
     }
     public Held Bit(string control) => Where(control) switch { ( >= 0 and var b, _) => new((byte)(1 << b), 0), (_, >= 0 and var g) => new(0, (byte)(1 << g)), _ => default };
@@ -190,5 +220,5 @@ internal sealed class HardwareBoard : IThermalProvider, IControlWriter
         }
     }
 
-    public void Dispose() { _cpu?.Dispose(); _intel?.Dispose(); _bus?.Dispose(); _gpu?.Dispose(); _disks?.Dispose(); _dimms?.Dispose(); }
+    public void Dispose() { _cpu?.Dispose(); _intel?.Dispose(); _bus?.Dispose(); _gpu?.Dispose(); _disks?.Dispose(); _dimms?.Dispose(); _laptop?.Dispose(); }
 }

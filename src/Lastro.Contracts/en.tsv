@@ -5,6 +5,7 @@
  Entre uma e outra mudou: {0}.	 Between one and the other, this changed: {0}.
  Fora do histórico: {0}.	 Left out of the history: {0}.
  Nada mudou no PC entre elas, pelo que o Lastro viu: pode ser o próprio jogo, a cena ou a configuração.	 Nothing changed in the PC between them, as far as Lastro saw: it may be the game itself, the scene or the settings.
+ O Lastro ainda não foi provado numa placa-mãe igual à sua: ele confere se cada ventoinha obedece, e a que não obedece fica com a placa. Se notar algo estranho, volte ao automático.	 Lastro has not been proven on a motherboard like yours yet: it checks whether each fan obeys, and one that does not stays with the board. If you notice anything odd, go back to automatic.
  O Lastro ainda não gravava nesse momento, então não há medidas de antes e depois.	 Lastro was not recording yet at that moment, so there are no measurements before and after.
  O PC voltou às {0}, {1} depois do último sinal. Causa indeterminada.	 The PC came back at {0}, {1} after the last sign of life. Cause undetermined.
  O Windows vai pedir o seu Sim uma vez.	 Windows will ask for your Yes once.
@@ -105,6 +106,7 @@
 @erro|O Windows não abriu a instalação.	
 @erro|O Windows não deixou o roteiro de instalação rodar (código {0}). Em PC de empresa ou escola, a política pode impedir.	
 @passo|1|Abrindo o pacote	
+A BIOS ou outro programa deixou esta ventoinha em velocidade fixa. Para o Lastro cuidar dela, volte ao automático lá	The BIOS or another program left this fan at a fixed speed. For Lastro to take care of it, set it back to automatic there
 A Microsoft não usa esses dados para sugerir produtos	Microsoft doesn't use that data to suggest products
 A Microsoft não usa o jeito como você usa o PC para oferecer produtos	Microsoft does not use how you use the PC to offer products
 A Microsoft pode usar o jeito como você usa o PC para oferecer produtos	Microsoft can use how you use the PC to offer you products
@@ -276,6 +278,7 @@ Acende e apaga de uma vez	Turns on and off at once
 Acende e apaga devagar	Turns on and off slowly
 Acender cada uma de uma cor	Light each one in a different color
 Acer	
+AcerGamingFunction	AcerGamingFunction
 Acertar	Fix
 Aceso no PC	Lit on the PC
 Acima de	Above
@@ -336,6 +339,7 @@ Algo falhou nesta tela, e a gravação continua no serviço.\n\n{0}	Something fa
 Alguns ajustes usam uma regra do Windows feita para empresas. Nesses, o Windows pode dizer que a opção é gerenciada pela organização. É o Lastro, e desligar aqui tira o aviso.	Some tweaks use a Windows policy made for businesses. For those, Windows may say the option is managed by your organization. That is Lastro, and turning it off here removes the message.
 Alguns jogos tomam a tela inteira e escondem os números. Se você já usa um programa que desenha dentro do jogo, o Lastro pode mandar os números para ele	Some games take over the whole screen and hide the numbers. If you already use a program that draws inside the game, Lastro can send the numbers to it
 Alguém prendeu este programa nesta versão, pelo winget	Someone pinned this program to this version, through winget
+Alienware	Alienware
 Alivia um pouco a placa de vídeo em PCs mais simples	Takes a little load off the graphics card on simpler PCs
 AllowMissingSensor	
 AllowNewsAndInterests	AllowNewsAndInterests
@@ -462,6 +466,8 @@ Assistente antiga, já desativada pela Microsoft	Old assistant, already retired 
 Assistente de inteligência artificial	Artificial intelligence assistant
 Assistência Rápida	Quick Assist
 Associações para o rascunho	Pairings for the draft
+AsusAtkWmi_WMNB	AsusAtkWmi_WMNB
+AsusFanControlService	AsusFanControlService
 Atalho para o Office. Não remove o Word nem o Excel	Shortcut to Office. Doesn't remove Word or Excel
 Atenção	Attention
 Ativado em	Activated on
@@ -598,6 +604,7 @@ Buscar no Iniciar só o que está no seu PC	Search only your PC from Start
 Buscar programa	Search programs
 Buscar sensor	Search for a sensor
 Buscar uma tela ou ajuste (Ctrl+K)	Search for a screen or setting (Ctrl+K)
+Bytes	Bytes
 CPU, média	CPU, average
 CPU, média e máxima	CPU, average and maximum
 Cabem seis sensores. Tire um antes	Six sensors fit. Remove one first
@@ -611,6 +618,7 @@ Cada programa com a versão que você tem e a nova.	Each program with the versio
 Cada um volta ao que era antes de o Lastro mudar.{0}	Each one goes back to what it was before Lastro changed it.{0}
 Cada valor lido	Every value read
 Cada ventoinha de uma cor	Each fan in a different color
+Cada ventoinha precisa mostrar que obedece antes de seguir a curva	Each fan has to show that it obeys before it follows the curve
 Cada vez que o PC ficou ligado, do início ao desligamento	Each time the PC was on, from start to shutdown
 Cada vez que você salva, nasce uma versão nova. As antigas continuam aqui para voltar atrás.	Each time you save, a new version is created. The old ones stay here in case you want to go back.
 Calibrar	Calibrate
@@ -647,6 +655,7 @@ Cerca de {0} do histórico mais antigo serão apagados.	About {0} of the oldest 
 Certo	OK
 Chegou a {0} °C	It reached {0} °C
 Chip	
+Chip desconhecido	Unknown chip
 Chipset	
 Chuva neon	Neon rain
 Ciano	Cyan
@@ -700,6 +709,7 @@ Começo	Start
 Começo do trecho marcado. Use as setas e confirme com Enter	Start of the marked range. Use the arrow keys and confirm with Enter
 Command	
 CommandMode	
+CommandType	CommandType
 Como .pdf e .exe no fim do nome. Ajuda a reconhecer um arquivo falso	Like .pdf and .exe at the end of the name. Helps you spot a fake file
 Como .pdf e .exe. Ajuda a reconhecer um arquivo falso	Such as .pdf and .exe. Helps you spot a fake file
 Como a conta de luz é calculada	How the electricity bill is calculated
@@ -739,6 +749,7 @@ Conector JRAINBOW2	JRAINBOW2 header
 Conector JRAINBOW{0}	JRAINBOW{0} header
 Conector M.2 1	M.2 slot 1
 Conector sem medidor	Header with no tachometer
+Conector {0}	Header {0}
 Conexão	Connection
 Conexão de rede	Network connection
 Conferida antes de substituir a antiga	Checked before replacing the old one
@@ -749,6 +760,7 @@ Conferindo os sensores	Checking the sensors
 Conferindo os sensores antes de voltar a comandar	Checking the sensors before taking control again
 Conferindo os sensores depois de uma pausa	Checking the sensors after a pause
 Conferindo quais medidores voltam a acelerar	Checking which tachometers speed up again
+Conferindo se ela obedece	Checking whether it obeys
 Conferir no fabricante	Check with the manufacturer
 Configurar	Set up
 Configurations	
@@ -872,6 +884,7 @@ Dados	Data
 Dados e cópias	Data and backups
 Dança de dois	Dance for two
 Das letras e do quadro	Of the letters and the panel
+Data	Data
 Data da BIOS	BIOS date
 De	From
 De 0 a 100 % da capacidade. {0}	From 0 to 100% of the capacity. {0}
@@ -957,6 +970,7 @@ Detectar medidor	Detect tachometer
 Detectar medidor de rotação	Detect tachometer
 Dev Home	Dev Home
 Devagar	Slow
+Device_ID	Device_ID
 Devolução	Hand back
 Devolução pedida. Confira nos cartões quem comanda.	Return requested. Check the cards to see who is in control.
 Devolva todos os canais ao firmware e conclua a medição anterior.	Hand all channels back to the firmware and finish the previous measurement.
@@ -967,6 +981,7 @@ Devolver ao automático	Return to automatic
 Devolver as ventoinhas ao automático	Return the fans to automatic
 Devolver as ventoinhas ao firmware	Give the fans back to the firmware
 Devolver: {0}	Hand back: {0}
+Devolvidas à placa	Handed back to the board
 Devolvido a pedido	Handed back on request
 Devolvido para medir	Handed back to measure
 Dia	Day
@@ -978,6 +993,7 @@ Dica	Tip
 Dicas	Tips
 Diferença	Difference
 Diferença proporcional	Proportional difference
+DipAwayMode	DipAwayMode
 DirectXUserGlobalSettings	DirectXUserGlobalSettings
 Direita	Right
 Direta	Direct
@@ -1106,6 +1122,7 @@ Encaixe B2	Slot B2
 Encaixes	Slots
 Encerrado pela Microsoft	Discontinued by Microsoft
 Encerramento anterior deixou ventoinhas emprestadas ({0}). Devolvidas à placa	The previous shutdown left fans on loan ({0}). Handed back to the board
+Encerramento anterior deixou ventoinhas emprestadas ({0}). {1}	The previous shutdown left fans on loan ({0}). {1}
 Encerrar programa pela barra de tarefas	End a program from the taskbar
 Encerrar: {0}	End: {0}
 Endereço inesperado do chip: {0}	Unexpected chip address: {0}
@@ -1200,6 +1217,7 @@ Esses jogos funcionam do jeito antigo	Those games run the old way
 Esta peça não confirmou que pode parar.	This part has not confirmed that it can stop.
 Esta semana	This week
 Esta tela volta sozinha quando o gravador responder.	This screen comes back on its own when the recorder responds.
+Esta ventoinha está em velocidade fixa na BIOS	This fan is set to a fixed speed in the BIOS
 Esta ventoinha não aceita outro nome.	This fan does not accept another name.
 Esta ventoinha não tem medidor de rotação. Escolha o par dela antes.	This fan has no tachometer. Choose its pair first.
 Esta ventoinha pode parar	This fan can stop
@@ -1220,6 +1238,7 @@ Este arquivo só desinstala. Baixe o instalador completo na página do Lastro.	T
 Este arquivo só desinstala. Baixe o instalador completo.	This file only uninstalls. Download the full installer.
 Este aviso	This alert
 Este efeito	This effect
+Este fabricante não oferece a rotação das ventoinhas	This manufacturer does not provide the fan speed
 Este modo não pode ser usado: {0}	This mode cannot be used: {0}
 Este mês	This month
 Este perfil deixa todas as ventoinhas com o firmware.	This profile leaves all fans to the firmware.
@@ -1319,6 +1338,7 @@ Fan GPU 2	GPU fan 2
 Fan GPU {0}	GPU fan {0}
 FanControl	
 FanCurves	
+FanSensorInformation	FanSensorInformation
 FanSensors	
 FanSpeed	
 Faz a conta com os que responderam. Sem isto, um sensor mudo deixa o resultado sem valor	Calculates with the ones that responded. Without this, one silent sensor leaves the result with no value
@@ -1341,6 +1361,7 @@ Ferramentas de IA no próprio PC podem ler os dados, nunca mudar: configure o pr
 Fica em C:\ProgramData\Lastro\sensores e tem só um número em °C. Outro programa escreve, o Lastro lê	It lives in C:\ProgramData\Lastro\sensores and holds a single number in °C. Another program writes it, Lastro reads it
 Fica parada com a placa fria	Stays still while the card is cool
 Ficaram na frente usando a placa de vídeo como um jogo. Marcados como jogo, entram nesta lista com as partidas antigas.	They stayed in front using the graphics card the way a game does. Marked as games, they join this list with their past sessions.
+Ficou com a placa-mãe, por segurança	Left to the motherboard, to be safe
 File	
 FilePath	
 Files	Files
@@ -1412,6 +1433,9 @@ Gatilho, duas velocidades	Trigger, two speeds
 Gatilhos	Triggers
 Geral	General
 Gerenciador de janelas do Windows	Windows window manager
+GetFeatureValue	GetFeatureValue
+GetGamingSysInfo	GetGamingSysInfo
+Get_Fan	Get_Fan
 GiB	
 Gigabyte	
 Global\Access_ISABUS.HTP.Method	
@@ -1538,6 +1562,7 @@ Importar	Import
 Importar de um arquivo…	Import from a file…
 Impressora	Printer
 Impressora Exemplo	Example Printer
+InData	InData
 Inclui sensores que estão fora do PC	Includes sensors that are not in this PC
 Indicador de benchmark	Benchmark indicator
 Indisponível	Unavailable
@@ -1608,6 +1633,7 @@ Jogos em janela mais rápidos	Faster windowed games
 Jogos em tela cheia exclusiva	Games in exclusive full screen
 Jogos na frente	Games in front
 Juntando leituras para a média	Gathering readings for the average
+Já começa no modo Padrão, que serve para a maioria dos PCs, e volta ao automático com um clique. Em notebook, quase sempre o fabricante não deixa.	Starts in Standard mode, which suits most PCs, and goes back to automatic with one click. On laptops, the manufacturer almost never allows it.
 Já existe outra versão instalada	Another version is already installed
 Já existe um serviço Lastro em outro lugar.	There is already a Lastro service somewhere else.
 Já há uma instalação em andamento.	An installation is already in progress.
@@ -2133,6 +2159,7 @@ Nenhum aviso, temperaturas normais e espaço livre nos discos.	No warnings, norm
 Nenhum aviso. As temperaturas estão sem leitura agora.	No warnings. There are no temperature readings right now.
 Nenhum aviso. Período: {0}.	No warnings. Period: {0}.
 Nenhum aviso. Uma peça está quente, o que é comum com jogo ou trabalho pesado.	No warnings. One part is hot, which is common during games or heavy work.
+Nenhum chip de ventoinhas respondeu nesta placa	No fan chip answered on this board
 Nenhum controle apareceu no inventário.	No controls appeared in the inventory.
 Nenhum controle ligado	No controller connected
 Nenhum dia gravado neste período.	No days recorded in this period.
@@ -2180,7 +2207,9 @@ Nenhuma placa física respondeu	No physical adapter responded
 Nenhuma ventoinha com medidor de rotação foi encontrada.	No fan with a tachometer was found.
 Nenhuma ventoinha encontrada	No fans found
 Nesse modo nenhuma janela fica por cima do jogo. Se você já usa um programa de sobreposição que desenha dentro do jogo, o Lastro entrega o texto a ele, quando ele aceita	In this mode no window can sit over the game. If you already use an overlay program that draws inside the game, Lastro hands it the text, when that program accepts it
+Nesta placa o fabricante não documenta como devolver a ventoinha depois. O Lastro só mostra os números	On this board the manufacturer does not document how to hand the fan back afterwards. Lastro only shows the numbers
 Neste PC	On this PC
+Neste PC quem manda nelas é a própria placa, e assim está seguro. O Lastro mostra os números que conseguir ler.	On this PC the board itself is in charge of them, and that is safe. Lastro shows the numbers it can read.
 Neste período só existe o total da placa. A leitura por aplicativo começou em {0}.	This period only has the adapter total. Per-app readings started on {0}.
 Neste ritmo, {0} no mês	At this pace, {0} for the month
 Net	
@@ -2314,6 +2343,7 @@ O Lastro comandava {0} ventoinhas e agora achou {1}.	Lastro was controlling {0} 
 O Lastro compara os seus programas com o catálogo oficial da Microsoft.	Lastro compares your programs with Microsoft's official catalog.
 O Lastro continua aberto	Lastro is still open
 O Lastro cuida delas	Lastro takes care of them
+O Lastro cuida delas no modo Padrão, que acompanha o calor do processador e da placa de vídeo. Dá para trocar ou desligar com um clique.	Lastro takes care of them in Standard mode, which follows the heat of the processor and the graphics card. You can change it or turn it off with one click.
 O Lastro escolhe o limite pela previsão ao lado, com folga	Lastro chooses the limit from the forecast beside this, with some room
 O Lastro está cuidando das ventoinhas	Lastro is taking care of the fans
 O Lastro está ligando junto com o Windows. Os dados aparecem aqui em alguns segundos.	Lastro is starting along with Windows. The data shows up here in a few seconds.
@@ -2323,6 +2353,7 @@ O Lastro foi feito em um PC só. Conte como ele se saiu no seu: funcionou, falto
 O Lastro já comanda as ventoinhas, do jeito que você escolheu.	Lastro already controls the fans, the way you chose.
 O Lastro já está medindo este PC. Os gráficos começam vazios e vão se enchendo com o tempo.	Lastro is already measuring this PC. The charts start empty and fill up over time.
 O Lastro não achou aqui uma ventoinha que saiba comandar. Quem cuida delas é a própria placa	Lastro did not find a fan here that it knows how to control. The board itself takes care of them
+O Lastro não achou neste PC uma ventoinha que saiba comandar. Ele conhece as das placas GeForce e os chips mais comuns das placas-mãe ASUS, ASRock, Gigabyte e MSI. Aqui, quem cuida delas continua sendo a própria placa. Você pode ajudar a incluir a sua em Configurações, Sobre.	Lastro did not find a fan on this PC that it knows how to control. It knows those on GeForce cards and the most common chips on ASUS, ASRock, Gigabyte and MSI motherboards. Here, the board itself keeps taking care of them. You can help add yours in Settings, About.
 O Lastro não achou neste PC uma ventoinha que saiba comandar. Hoje ele comanda as das placas GeForce e as de uma placa-mãe conferida, a MSI MAG B650 TOMAHAWK WIFI. Nos outros casos, quem cuida delas continua sendo a própria placa. Você pode ajudar a incluir a sua em Configurações, Sobre.	Lastro did not find a fan it knows how to control in this PC. Today it controls the ones on GeForce cards and on one verified motherboard, the MSI MAG B650 TOMAHAWK WIFI. In other cases, the board itself keeps taking care of them. You can help add yours in Settings, About.
 O Lastro não conhece {0} {1} deste arquivo, e nada deles foi trazido: {2}{3}	Lastro does not recognize {0} {1} in this file, and nothing from them was brought in: {2}{3}
 O Lastro não conseguiu comandar esta ventoinha.	Lastro could not control this fan.
@@ -2423,6 +2454,7 @@ O Windows pode enviar mais dados sobre o seu PC	Windows may send more data about
 O Windows pode gravar suas partidas o tempo todo	Windows may record your games all the time
 O Windows pode gravar suas partidas o tempo todo. Sem isso, sobra mais força para o jogo	Windows can record your matches all the time. Without that, more power is left for the game
 O Windows pode instalar jogos e aplicativos por conta própria	Windows may install games and apps on its own
+O Windows recusou a consulta ({0})	Windows refused the query ({0})
 O Windows recusou a leitura de rede por aplicativo: {0} ({1})	Windows refused the per-app network reading: {0} ({1})
 O Windows reiniciou o driver de vídeo porque a placa parou de responder por alguns segundos. Costuma vir do driver, de overclock ou subtensão, de temperatura ou da energia que chega à placa. Vários seguidos apontam para a placa ou o driver, não para um jogo só.	Windows restarted the graphics driver because the card stopped responding for a few seconds. It usually comes from the driver, overclocking or undervolting, temperature, or the power reaching the card. Several in a row point to the card or the driver, not to a single game.
 O Windows reiniciou o driver porque a placa parou de responder. Veja em Saúde do sistema o que estava na frente e a temperatura em cada vez.	Windows restarted the driver because the card stopped responding. In System health, see what was in front and the temperature each time.
@@ -2465,6 +2497,8 @@ O botão some. O atalho Windows + Tab continua funcionando	The button disappears
 O catálogo é da Microsoft. Os termos estão em aka.ms/microsoft-store-terms-of-transaction.	The catalog is Microsoft's. The terms are at aka.ms/microsoft-store-terms-of-transaction.
 O chip da placa-mãe não respondeu	The motherboard chip did not respond
 O chip de ventoinhas desta placa não é um NCT6687D	This board's fan chip is not an NCT6687D
+O chip desta placa ({0}) ainda não é conhecido pelo Lastro	The chip on this board ({0}) is not known to Lastro yet
+O chip não disse o endereço dele	The chip did not report its address
 O clima também deixa de aparecer ali	The weather also stops showing there
 O componente de sensores não abriu neste PC. O Lastro funciona, com menos temperaturas.	The sensor component did not open on this PC. Lastro works, with fewer temperatures.
 O componente de sensores parou de responder com ventoinhas emprestadas. Encerrando	The sensor component stopped responding with fans on loan. Closing
@@ -2547,6 +2581,7 @@ O menu Iniciar sugere dicas e aplicativos	The Start menu suggests tips and apps
 O menu fica no canto, como era antes do Windows 11	The menu sits in the corner, as it did before Windows 11
 O menu fica no meio da barra de tarefas	The menu sits in the middle of the taskbar
 O mesmo controle aparece duas vezes.	The same control appears twice.
+O modo Padrão não ligou: {0}	Standard mode did not turn on: {0}
 O modo firmware ainda não foi confirmado.	Firmware mode has not been confirmed yet.
 O modo não foi ligado. As ventoinhas continuam como estavam.	The mode was not turned on. The fans stay as they were.
 O monitor acompanha a velocidade do jogo, se ele aceitar	The monitor follows the game's speed, if it supports that
@@ -2753,6 +2788,7 @@ Otimizar o PC com os ajustes recomendados	Optimize the PC with the recommended t
 Otimizações	Tweaks
 Ou clique no canto do desenho.	Or click a corner of the picture.
 Ou diga por quanto tempo	Or say for how long
+OutData	OutData
 Outlook	Outlook
 Outra conta	Another account
 Outra pessoa vê a sua tela para ajudar	Someone else sees your screen to help
@@ -2781,7 +2817,8 @@ PC mais frio, com mais barulho.	Cooler PC, with more noise.
 PCIe {0}.0, {1} vias	PCIe {0}.0, {1} lanes
 Paciência	Solitaire
 Package	
-Padrão	Default
+Package_32	Package_32
+Padrão	Standard
 Padrão do Windows	Windows default
 Padrão, sem medidor	Default, no tachometer
 Painel	Dashboard
@@ -2936,7 +2973,11 @@ Placa-mãe de exemplo	Example motherboard
 Placa-mãe e processador	Motherboard and processor
 Placa-mãe simulada	Simulated motherboard
 Placa-mãe {0} {1} fora da lista conferida. As ventoinhas dela não são lidas nem comandadas.	Motherboard {0} {1} is not on the verified list. Its fans are neither read nor controlled.
+Placa-mãe {0} {1}, chip {2}: reconhecida, mas nunca conferida numa peça igual. {3}.	Motherboard {0} {1}, chip {2}: recognized, but never verified on an identical part. {3}.
 Placa-mãe, qualquer sensor	Motherboard, any sensor
+Placa-mãe, sensor 1 (não confirmada)	Motherboard, sensor 1 (unconfirmed)
+Placa-mãe, sensor 2 (não confirmada)	Motherboard, sensor 2 (unconfirmed)
+Placa-mãe, sensor 3 (não confirmada)	Motherboard, sensor 3 (unconfirmed)
 Placa-mãe: {0}	Motherboard: {0}
 Planetas da placa	Board planets
 Planilhas Exemplo	Example Sheets
@@ -3175,6 +3216,8 @@ Quem joga pelo Game Pass precisa dele	Game Pass players need it
 Quem mais leu e gravou	What read and wrote the most
 Quem mais usou	Who used the most
 Quem manda agora é o {0}.	{0} is in charge right now.
+Quem manda nela é o notebook	The laptop is in charge of it
+Quem pedir mais	Whichever asks for more
 Quem pesou nos últimos 10 minutos	What weighed the most in the last 10 minutes
 Quem pinta este desenho é o ícone do Lastro ao lado do relógio. Com ele fechado, as luzes param no último quadro.	This design is painted by the Lastro icon next to the clock. With it closed, the lights stop on the last frame.
 Quem usa as teclas de aderência perde o atalho para ligar	Sticky Keys users lose the shortcut to turn it on
@@ -3182,8 +3225,10 @@ Quem usa no trabalho ou na escola fica sem o programa	If you use it for work or 
 Quem usou a internet	Who used the internet
 Quente	Hot
 Quente: {0}	Hot: {0}
+Quer outro jeito?	Want it another way?
 Radar	
 Rascunho recuperado	Draft recovered
+RawData	RawData
 Reabrir assistente	Reopen the assistant
 Realtek	
 Realtek - MEDIA - 6.0.9900.1	Realtek - MEDIA - 6.0.9900.1
@@ -3193,6 +3238,7 @@ Recalibrar	Recalibrate
 Recebendo	Receiving
 Recebido	Received
 Recomendado	Recommended
+Recomendado. Segue o que o seu processador e a sua placa de vídeo aguentam.	Recommended. Follows what your processor and graphics card can handle.
 Rede	Network
 Rede Exemplo 2.5 GbE	Example Network 2.5 GbE
 Rede física	Physical network
@@ -3281,6 +3327,7 @@ Ruim	Bad
 Rule	
 Run	Run
 Run32	Run32
+Ryzen	Ryzen
 Rápida	Fast
 SQLite {0} é antigo demais.	SQLite {0} is too old.
 SSD Exemplo 1 TB	Example SSD 1 TB
@@ -3326,6 +3373,7 @@ Segoe UI Variable Display, Segoe UI
 Segoe UI Variable Text	
 Segoe UI Variable Text, Segoe UI	
 Segue Mais quente do PC, {0}	Follows Hottest in the PC, {0}
+Segue o que o seu processador e a sua placa de vídeo aguentam. Serve para a maioria dos PCs.	Follows what your processor and graphics card can handle. Suits most PCs.
 Segue {0}{1}	Follows {0}{1}
 Segundos antes de trocar	Seconds before switching
 Segundos para descer	Seconds to go down
@@ -3453,6 +3501,7 @@ Shift cinco vezes não abre nada	Pressing Shift five times opens nothing
 ShowSyncProviderNotifications	ShowSyncProviderNotifications
 ShowTaskViewButton	ShowTaskViewButton
 Siga os passos na janela que abriu	Follow the steps in the window that opened
+Sign	Sign
 Silenciado	Muted
 Silenciado por 1 hora	Muted for 1 hour
 Silenciar por 1 h	Mute for 1 h
@@ -3466,6 +3515,7 @@ Sistema acompanha o Windows	System follows Windows
 Sites não leem a sua lista de idiomas	Websites can't read your language list
 Sites não veem os seus idiomas	Sites do not see your languages
 Situação	Status
+Size	Size
 Skype	Skype
 SleepInProgress	
 SmbusPIIX4.bin	
@@ -3489,6 +3539,7 @@ Some com as ofertas que aparecem ali dentro	Removes the offers that show up in t
 Some com o painel de notícias e clima	Removes the news and weather panel
 Some de gravações, transmissões e capturas de tela. Continua na sua tela	Hidden from recordings, streams and screenshots. It stays on your screen
 Soquete do processador	Processor socket
+Soquete do processador (não confirmada)	Processor socket (unconfirmed)
 Start_IrisRecommendations	Start_IrisRecommendations
 StartupFolder	StartupFolder
 Step	
@@ -3521,6 +3572,7 @@ System
 System.AppUserModel.PackageFullName	
 System.AppUserModel.PackageInstallPath	System.AppUserModel.PackageInstallPath
 SystemComponent	
+SystemManufacturer	SystemManufacturer
 SystemTime	
 SystemUsesLightTheme	
 São leituras do sensor da placa-mãe, atualizadas a cada 10 segundos. Servem para acompanhar mudanças, não para medir com precisão. O Lastro só lê, nunca altera tensão.	These are readings from the motherboard sensor, updated every 10 seconds. They are good for following changes, not for precise measurement. Lastro only reads voltages and never changes them.
@@ -3727,6 +3779,7 @@ Térmica	Thermal
 Térmica, volta perdida: {0}	Thermal, lost cycle: {0}
 Têm versão nova	New version available
 Um aviso por dia para cada disco	One alert a day for each drive
+Um clique escolhe entre menos barulho e mais frio, ou devolve tudo à placa-mãe. Isto encerra a configuração inicial e abre a tela das ventoinhas	One click chooses between less noise and more cooling, or gives everything back to the motherboard. This ends the initial setup and opens the fans screen
 Um clique escolhe entre menos barulho e mais frio. Isto encerra a configuração inicial e abre a tela das ventoinhas	One click chooses between less noise and more cooling. This ends the setup and opens the fans screen
 Um disco de fogo gira na frente e puxa as estrelas de trás	A disc of fire spins in front and pulls in the stars from behind
 Um disco estiver enchendo	A drive is filling up
@@ -3753,6 +3806,7 @@ Um ícone perto do relógio. Dá para desligar no Windows, em Aplicativos de ini
 Uma chave para cada ajuste, com o que acontece ligado e desligado	One switch for each tweak, with what happens when it is on and off
 Uma cor só, parada	A single color, still
 Uma curva sem nome ficou de fora.	A curve with no name was left out.
+Uma delas não voltou, e a anotação fica para a próxima abertura	One of them did not go back, and the note stays for the next start
 Uma devolução não foi confirmada.	A hand-back was not confirmed.
 Uma faixa com todas as cores passa pelas ventoinhas	A band with every color passes through the fans
 Uma fonte 80 Plus Gold fica perto de 90	An 80 Plus Gold power supply is close to 90
@@ -3873,9 +3927,11 @@ Ventoinha {0}	Fan {0}
 Ventoinhas	Fans
 Ventoinhas da placa de vídeo	Graphics card fans
 Ventoinhas desenhadas com o efeito escolhido	Fans drawn with the chosen effect
+Ventoinhas do notebook	Laptop fans
 Ventoinhas ligadas em sequência	Fans connected in sequence
 Ventoinhas ligadas lá	Fans turned on there
 Ventoinhas no conector JRAINBOW{0}	Fans on the JRAINBOW{0} header
+Ventoinhas no modo {0}, que já vem ligado.	Fans in {0} mode, which is on from the start.
 Ver	View
 Ver alertas	See alerts
 Ver aplicativos	See apps
@@ -4008,6 +4064,7 @@ access denied
 aceita comando	accepts commands
 agora	now
 agora {0}	now {0}
+ainda não conferida ({0})	not verified yet ({0})
 apagou de vez	it switched off suddenly
 app	
 arraste	
@@ -4067,6 +4124,7 @@ equilibrado	balanced
 erro ao guardar ou ler dados	error storing or reading data
 erros ao guardar ou ler dados	errors storing or reading data
 escura	
+esquentou antes de o Lastro confirmar que ela obedece. Ficou com a placa-mãe	it got hot before Lastro could confirm that it obeys. Left to the motherboard
 está aberto	is open
 evento	event
 eventos	events
@@ -4129,12 +4187,16 @@ não informado	not reported
 não instalado	not installed
 não sabe	not sure
 não sei	not sure
+o Lastro pediu mais velocidade e a rotação ficou em {0} RPM. Ficou com a placa-mãe	Lastro asked for more speed and it stayed at {0} RPM. Left to the motherboard
 o comando foi recusado. Devolvido ao firmware	the command was refused. Handed back to the firmware
 o comando foi recusado. Voltou ao automático	the command was refused. Back to automatic
 o começo é anterior ao Lastro	the start is from before Lastro
 o firmware não confirmou a devolução	the firmware did not confirm the hand-back
+o medidor de rotação parou no meio da conferência. Ficou com a placa-mãe	the speed sensor stopped during the check. Left to the motherboard
 o mesmo	the same
 o sensor {0}	the {0} sensor
+obedece ao Lastro	obeys Lastro
+obedece: foi de {0} para {1} RPM	it obeys: went from {0} to {1} RPM
 oculta	hidden
 ocultas	hidden
 otimizar otimizacao rapido acelerar propaganda anuncio privacidade telemetria tweak ajuste windows debloat	optimize fast speed up ads privacy telemetry tweak windows debloat
@@ -4172,16 +4234,20 @@ ruim	bad
 sc.exe {0} falhou com código {1}	sc.exe {0} failed with code {1}
 secure system	
 seguindo a curva	following the curve
+sem chip	no chip
+sem comando agora	not controlled now
 sem controlador conhecido	no known controller
 sem data	no date
 sem informação	no information
 sem leitura	no reading
+sem leitura agora	no reading now
 sem leitura por	no readings for
 sem leitura por {0}	no readings for {0}
 sem limite	no limit
 sem medidor de rotação	no tachometer
 sem ninguém	nobody there
 sem registro	no record
+sem rotação não dá para confirmar que ela obedece. Ficou com a placa-mãe	without a speed reading there is no way to confirm that it obeys. Left to the motherboard
 sem valor agora	no value now
 setor esperando conferência	sector waiting for a check
 setor que não pôde ser lido	sector that could not be read
@@ -4372,6 +4438,7 @@ yyyy-MM-dd HH:mm:ss
 {0}, segundo o Windows	{0}, according to Windows
 {0}, sem limite	{0}, no limit
 {0}, só do processador	{0}, processor only
+{0}, só leitura	{0}, read-only
 {0}, temperatura nos últimos 10 minutos	{0}, temperature over the last 10 minutes
 {0}, {1} de {2}	{0}, {1} of {2}
 {0}, {1} processadores lógicos	{0}, {1} logical processors

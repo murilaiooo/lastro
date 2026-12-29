@@ -569,7 +569,7 @@ public sealed partial class Recorder : IDisposable
                 if (_pauseFrom > 0) { _store.AddGap("todas", PcTime.Key(_boot, _pauseFrom), t, "paused"); _pauseFrom = 0; }
             }
         });
-        ThermalCommitted();
+        ThermalCommitted(); ThermalDefault(ms);
         _lateMax = Math.Max(_lateMax, late);
         _commitMax = Math.Max(_commitMax, us);
         Backup(game, ms);
@@ -674,7 +674,7 @@ public sealed partial class Recorder : IDisposable
             use[id] = (u.Cpu + Math.Max(0, p.Cpu100ns - before.Cpu100ns), u.Read + Math.Max(0, p.ReadB - before.ReadB), u.Write + Math.Max(0, p.WriteB - before.WriteB));
         }
         _lastProc = map;
-        if (_thermal is { Simulated: false, Bench: false } th) th.Rival = now.Select(p => p.Image.ToLowerInvariant() switch { "fancontrol.exe" or "argusmonitor.exe" or "speedfan.exe" => "outro programa de ventoinhas", _ => null }).FirstOrDefault(x => x is not null);
+        if (_thermal is { Simulated: false, Bench: false } th) th.Rival = now.Select(p => p.Image.ToLowerInvariant() switch { "fancontrol.exe" or "argusmonitor.exe" or "speedfan.exe" or "asusfancontrolservice.exe" or "dipawaymode.exe" or "siv.exe" => "outro programa de ventoinhas", _ => null }).FirstOrDefault(x => x is not null);
 
         // Motores diferentes trabalham ao mesmo tempo: vale o mais ocupado, sem somar
         Dictionary<long, long>? gpu = null;

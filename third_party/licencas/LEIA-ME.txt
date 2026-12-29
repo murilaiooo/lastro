@@ -18,4 +18,8 @@ Microsoft.Data.Sqlite e bibliotecas do .NET, da .NET Foundation
 Referências, sem código dentro do Lastro
 
 LibreHardwareMonitor (MPL 2.0): https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
-    Nomes de sensores e funcionamento do chip da placa-mãe.
+    Nomes de sensores e funcionamento dos chips de ventoinhas das placas-mãe.
+Linux, drivers nct6775, asus-wmi, acer-wmi, dell-wmi-ddv, hp-wmi, lenovo-wmi e msi-wmi-platform (GPL 2.0): https://kernel.org
+    Endereços e formato das respostas de cada fabricante. Só os fatos: nenhum trecho foi copiado.
+AMD, página de especificações dos processadores: https://www.amd.com/en/products/specifications/processors.html
+    Temperatura máxima de trabalho de cada modelo.

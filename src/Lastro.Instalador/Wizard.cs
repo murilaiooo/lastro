@@ -101,7 +101,7 @@ internal sealed class Wizard : Window
         Add("\uE7E8", "Abrir junto com o Windows", "Um ícone perto do relógio. Dá para desligar no Windows, em Aplicativos de inicialização.", Need("Pode desligar"));
         if (!Pawn || _shots) Add("\uE9CA", "Ler a temperatura do processador", "Baixa e instala o PawnIO, um driver gratuito de outro autor, do endereço oficial dele. Instalar é aceitar a licença dele.", Switch("Instalar o driver PawnIO", _order.Driver, v => _order.Driver = v));
         else _order.Driver = false;
-        Add("\uE9F5", "Poder cuidar das ventoinhas", "Só em peças já conferidas, e nada muda até você escolher um modo. Em notebook, quase sempre o fabricante não deixa.", Switch("Permitir o controle das ventoinhas", _order.Fans, v => _order.Fans = v));
+        Add("\uE9F5", "Poder cuidar das ventoinhas", "Já começa no modo Padrão, que serve para a maioria dos PCs, e volta ao automático com um clique. Em notebook, quase sempre o fabricante não deixa.", Switch("Permitir o controle das ventoinhas", _order.Fans, v => _order.Fans = v));
         var go = Primary("Instalar", Run); var shield = new TextBlock { Text = "\uEA18", FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), Margin = new Thickness(0, 1, 9, 0), VerticalAlignment = VerticalAlignment.Center };
         go.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { shield, new TextBlock { Text = Lang.Show("Instalar") } } }; AutomationProperties.SetName(go, Lang.Show("Instalar"));
         var note = Text("O Windows vai perguntar uma vez se você permite. Responda Sim.", 13.5, Ink); note.VerticalAlignment = VerticalAlignment.Center; note.Margin = new Thickness(16, 0, 0, 0);

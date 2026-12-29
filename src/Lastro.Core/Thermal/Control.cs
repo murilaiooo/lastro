@@ -76,11 +76,13 @@ public sealed class ControlEngine(IControlWriter writer)
     private sealed class Chan
     {
         public required ControlDescriptor D; public Channel? C; public ChannelState State = ChannelState.Firmware; public readonly OutputShaper Shape = new();
-        public double? Asked, Written; public long WroteAt, WroteSince, StaleSince = -1, StallSince = -1, HotUntil = -1, RetryAt, ConflictSince = -1; public int Good, Fails; public bool Emergency, Stalled; public string? Note; public CalibrationResult? Cal;
+        public double? Asked, Written; public long WroteAt, WroteSince, StaleSince = -1, StallSince = -1, HotUntil = -1, RetryAt, ConflictSince = -1; public int Good, Fails; public bool Emergency, Stalled; public string? Note; public CalibrationResult? Cal; public long ProbeAt = -1; public double ProbePct; public double? ProbeRpm;
         public bool Ours => State is ChannelState.Manual or ChannelState.Curve;
     }
     private readonly Dictionary<string, Chan> _chans = [];
     private readonly List<ControlEvent> _events = [];
+    /// <summary>Em peça nunca conferida: as que já mostraram que obedecem, e as que não obedeceram e ficam com a placa até a pessoa ligar de novo.</summary>
+    private readonly HashSet<string> _answered = [], _muted = [];
     private CurveRunner? _runner;
     private int _epoch = -1;
     private long _now, _seq = -1;
@@ -88,8 +90,8 @@ public sealed class ControlEngine(IControlWriter writer)
     public Dictionary<string, Value> Nodes { get; private set; } = [];
     public IReadOnlyDictionary<string, SensorDescriptor> Sensors => _sensors;
 
-    public sealed record View(ControlDescriptor D, ChannelState State, double? AskedPct, string? Curve, string? Note, bool Emergency, bool Calibrated, string? Paired = null, bool IgnoreTachometer = false);
-    public IReadOnlyList<View> Channels => [.. _chans.Values.Select(c => new View(c.D, c.State, c.Asked, c.C?.Curve, c.Note, c.Emergency, c.C?.IgnoreTachometer != true && c.Cal?.Matches(c.D, c.C?.Paired) == true, c.C?.Paired, c.C?.IgnoreTachometer == true))];
+    public sealed record View(ControlDescriptor D, ChannelState State, double? AskedPct, string? Curve, string? Note, bool Emergency, bool Calibrated, string? Paired = null, bool IgnoreTachometer = false, bool Muted = false);
+    public IReadOnlyList<View> Channels => [.. _chans.Values.Select(c => new View(c.D, c.State, c.Asked, c.C?.Curve, c.Note, c.Emergency, c.C?.IgnoreTachometer != true && c.Cal?.Matches(c.D, c.C?.Paired) == true, c.C?.Paired, c.C?.IgnoreTachometer == true, _muted.Contains(c.D.Key)))];
     public Channel? ChannelOf(string control) => _chans.GetValueOrDefault(control)?.C;
     /// <summary>Comandando ou prestes a: a leitura precisa ser de segundo em segundo.</summary>
     public bool Active => _chans.Values.Any(c => c.Ours || c.State is ChannelState.Releasing or ChannelState.Armed);
@@ -122,14 +124,16 @@ public sealed class ControlEngine(IControlWriter writer)
     public void SetCalibration(string control, CalibrationResult? cal) { if (_chans.TryGetValue(control, out var c)) c.Cal = cal; }
 
     /// <summary>Liga um perfil já aprovado e conferido. Nada é escrito ainda: cada canal espera três leituras boas.</summary>
-    public void Activate(ThermalProfile p, long now)
+    /// <param name="again">O Lastro religando sozinho. A ventoinha que não obedeceu continua de fora.</param>
+    public void Activate(ThermalProfile p, long now, bool again = false)
     {
         _now = now;
+        if (!again) _muted.Clear();
         _runner = new(p);
         var by = p.Channels.ToDictionary(c => c.Control);
         foreach (var c in _chans.Values)
         {
-            if (by.GetValueOrDefault(c.D.Key) is { Mode: not ChannelMode.Firmware } n && c.D.Blocked is null)
+            if (by.GetValueOrDefault(c.D.Key) is { Mode: not ChannelMode.Firmware } n && c.D.Blocked is null && !_muted.Contains(c.D.Key))
             {
                 (c.C, c.Fails, c.Good) = (n, 0, 0);
                 // Trocar de perfil não solta a ventoinha no meio do caminho: a rampa continua de onde estava
@@ -137,7 +141,7 @@ public sealed class ControlEngine(IControlWriter writer)
                 else if (c.State != ChannelState.Releasing) c.State = ChannelState.Armed;
                 c.Note = null;
             }
-            else { c.C = null; if (c.Ours || c.State == ChannelState.Armed) BeginRelease(c, "O perfil deixa esta ventoinha no automático"); }
+            else { c.C = null; if (_muted.Contains(c.D.Key)) continue; if (c.Ours || c.State == ChannelState.Armed) BeginRelease(c, "O perfil deixa esta ventoinha no automático"); }
         }
         Say(null, "perfil", 0, $"Perfil {p.Name} ativado");
     }
@@ -150,6 +154,7 @@ public sealed class ControlEngine(IControlWriter writer)
         if (c.State == ChannelState.Releasing) throw new InvalidOperationException("Aguarde a confirmação de devolução.");
         if (!(pct is >= 0 and <= 100)) throw new ArgumentException("De 0 a 100 %.");
         c.C = (c.C ?? new Channel(control)) with { Mode = ChannelMode.Manual, ManualPct = pct };
+        _muted.Remove(control);
         (c.Fails, c.Good) = (0, GoodNeeded); // a pessoa está olhando: não espera
         if (!c.Ours) c.Shape.Reset();
         c.State = ChannelState.Manual;
@@ -195,7 +200,7 @@ public sealed class ControlEngine(IControlWriter writer)
         if (ok)
         {
             c.State = c.C is null ? c.D.Blocked is null ? ChannelState.Firmware : ChannelState.Observe : ChannelState.Fault;
-            (c.Asked, c.Written, c.Emergency, c.Stalled, c.StaleSince, c.StallSince, c.ConflictSince) = (null, null, false, false, -1, -1, -1);
+            (c.Asked, c.Written, c.Emergency, c.Stalled, c.StaleSince, c.StallSince, c.ConflictSince, c.ProbeAt) = (null, null, false, false, -1, -1, -1, -1);
             c.Shape.Reset();
             return;
         }
@@ -205,6 +210,37 @@ public sealed class ControlEngine(IControlWriter writer)
     }
 
     private void Fail(Chan c, string kind, string text) { Say(c, kind, 2, text); c.State = ChannelState.Releasing; c.RetryAt = 0; TryRelease(c); }
+
+    public const int ProbeMs = 9000, ProbeGiveUpMs = 60_000; private const double ProbeStep = 35;
+    /// <summary>
+    /// Peça nunca conferida: ao assumir, segura uma velocidade, sobe um degrau e olha a rotação. Se ela não acompanha, o Lastro não está mandando de verdade, e a placa fica com a ventoinha.
+    /// Nunca pede menos que a curva.
+    /// </summary>
+    /// <returns>A velocidade a pedir agora, ou nulo se a ventoinha foi devolvida.</returns>
+    private double? Probe(Chan c, double want, double? turns, long now)
+    {
+        if (c.D.Proven || _answered.Contains(c.D.Key)) return want;
+        if (c.Emergency) { Mute(c, "esquentou antes de o Lastro confirmar que ela obedece. Ficou com a placa-mãe"); return null; }
+        if (c.ProbeAt < 0) (c.ProbeAt, c.ProbePct, c.ProbeRpm) = (now, Math.Max(want, 40), null);
+        var low = Math.Max(want, Math.Min(c.ProbePct, 100 - ProbeStep));
+        c.Note = "Conferindo se ela obedece";
+        if (c.ProbeRpm is not { } before)
+        {
+            if (now - c.ProbeAt < ProbeMs) return low;
+            if (turns is not null && low <= 100 - ProbeStep + 1) { (c.ProbeRpm, c.ProbePct, c.ProbeAt) = (turns, low, now); return Math.Min(100, low + ProbeStep); }
+            // Sem medidor respondendo ou já perto do máximo não dá para comparar
+            if (turns is null && now - c.ProbeAt > ProbeGiveUpMs) { Mute(c, "sem rotação não dá para confirmar que ela obedece. Ficou com a placa-mãe"); return null; }
+            return low;
+        }
+        var high = Math.Max(want, Math.Min(100, c.ProbePct + ProbeStep));
+        if (now - c.ProbeAt < ProbeMs) return high;
+        if (turns is null) { if (now - c.ProbeAt > ProbeGiveUpMs) { Mute(c, "o medidor de rotação parou no meio da conferência. Ficou com a placa-mãe"); return null; } return high; }
+        if (turns - before < Math.Max(50, before * .06)) { Mute(c, $"o Lastro pediu mais velocidade e a rotação ficou em {turns:0} RPM. Ficou com a placa-mãe"); return null; }
+        _answered.Add(c.D.Key); c.ProbeAt = -1;
+        Say(c, "resposta", 0, $"obedece: foi de {before:0} para {turns:0} RPM"); c.Note = null;
+        return want;
+    }
+    private void Mute(Chan c, string why) { _muted.Add(c.D.Key); c.C = null; Say(c, "resposta", 1, why); c.State = ChannelState.Releasing; c.RetryAt = 0; TryRelease(c); }
 
     /// <summary>Uma volta. Chamar no máximo a cada segundo e sempre com o tempo do PC.</summary>
     public void Tick(ThermalSnapshot s, long now, Func<FileSensor, Value> file)
@@ -246,7 +282,7 @@ public sealed class ControlEngine(IControlWriter writer)
         });
         // Manual ligado fora do perfil
         foreach (var c in _chans.Values.Where(c => c.State == ChannelState.Manual && _runner.Profile.Channels.All(x => x.Control != c.D.Key))) Step(c, new(c.C!.ManualPct), Sensor, s, now);
-        foreach (var c in _chans.Values.Where(c => c.Ours)) if (c.StaleSince < 0 && !c.Emergency && !c.Stalled) c.Note = null;
+        foreach (var c in _chans.Values.Where(c => c.Ours)) if (c.StaleSince < 0 && !c.Emergency && !c.Stalled && c.ProbeAt < 0) c.Note = null;
     }
 
     private IEnumerable<string> Roots(string id)
@@ -325,8 +361,12 @@ public sealed class ControlEngine(IControlWriter writer)
         var pct = c.Shape.Next(ch, c.D, y.V ?? 100, c.Cal, now, c.Emergency);
         if (pct is not { } p) { Fail(c, "conta", "a curva em RPM precisa de calibração. Voltou ao automático"); return; }
 
-        // Parada inesperada: manda girar e o medidor diz zero
         var rpm = ch.Tachometer(c.D);
+        double? seen = rpm is not null && s.Sensors.GetValueOrDefault(rpm) is { Value: { } moving, Why: Quality.Good } meter && now - meter.AtMs is >= 0 and <= 3000 ? moving : null;
+        if (Probe(c, p, seen, now) is not { } tried) return;
+        p = tried;
+
+        // Parada inesperada: manda girar e o medidor diz zero
         if (rpm is not null && s.Sensors.GetValueOrDefault(rpm) is { Value: { } turns, Why: Quality.Good } tach && now - tach.AtMs is >= 0 and <= 3000 && c.Written is { } w)
         {
             var need = Math.Max(c.D.MinPct, c.Cal?.StartPct ?? ch.StartPct);

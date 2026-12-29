@@ -13,9 +13,10 @@ public sealed record SensorRow(long Id, string Key, SensorKind Kind, string Sour
     [JsonIgnore] public string Title => Alias ?? Name;
 }
 /// <param name="Mode">Estado do canal.</param>
+/// <param name="Proven">Falso quando o comando nunca foi conferido numa peça igual a esta.</param>
 /// <param name="NameId">Sensor que guarda o nome dado pela pessoa a este controle.</param>
 /// <param name="AskedPct">O que o Lastro pediu. Nulo quando quem manda é o firmware.</param>
-public sealed record ControlRow(string Key, string Source, string Hardware, string Name, string? Alias, string? Rpm, double? DutyPct, double? RpmNow, ControlOwner Owner, ChannelState Mode, string? Curve, double? AskedPct, double MinPct, double MaxPct, bool CanZero, bool Critical, string? Blocked, bool Calibrated, string? Note, long? NameId);
+public sealed record ControlRow(string Key, string Source, string Hardware, string Name, string? Alias, string? Rpm, double? DutyPct, double? RpmNow, ControlOwner Owner, ChannelState Mode, string? Curve, double? AskedPct, double MinPct, double MaxPct, bool CanZero, bool Critical, string? Blocked, bool Calibrated, string? Note, long? NameId, bool Proven = true);
 /// <param name="Control">Nulo quando o controle existe e está autorizado. Senão, por que está desligado.</param>
 /// <param name="Simulated">Placa de mentira: nada aqui é deste PC.</param>
 /// <param name="Profile">Revisão do perfil que vale agora.</param>

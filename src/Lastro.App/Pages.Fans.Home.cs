@@ -45,7 +45,7 @@ internal sealed partial class Editor
 
     private void Home(StackPanel s)
     {
-        if (_inv.Controls.Count == 0) { s.Children.Add(Ui.Text("O Lastro não achou neste PC uma ventoinha que saiba comandar. Hoje ele comanda as das placas GeForce e as de uma placa-mãe conferida, a MSI MAG B650 TOMAHAWK WIFI. Nos outros casos, quem cuida delas continua sendo a própria placa. Você pode ajudar a incluir a sua em Configurações, Sobre.", ink: "Ink2", wrap: true)); return; }
+        if (_inv.Controls.Count == 0) { s.Children.Add(Ui.Text("O Lastro não achou neste PC uma ventoinha que saiba comandar. Ele conhece as das placas GeForce e os chips mais comuns das placas-mãe ASUS, ASRock, Gigabyte e MSI. Aqui, quem cuida delas continua sendo a própria placa. Você pode ajudar a incluir a sua em Configurações, Sobre.", ink: "Ink2", wrap: true)); return; }
         var controls = _page.OrganizedControls(Whole.Controls).ToArray();
         // Conector vazio não disputa lugar com ventoinha de verdade
         if (UserPrefs.Now.FanOrder is not { Length: > 0 }) controls = [.. controls.OrderBy(d => d.Rpm is null && ChannelOf(d) is { Paired: null, Mode: ChannelMode.Firmware })];
@@ -84,7 +84,7 @@ internal sealed partial class Editor
 
     // Começo ------------------------------------------------------------------------------------
     private static readonly (StarterKind Kind, string Name, string Note)[] Ready =
-        [(StarterKind.Quiet, "Silencioso", "Menos ruído no dia a dia. Só acelera de verdade quando esquenta."), (StarterKind.Balanced, "Equilibrado", "Meio-termo entre ruído e temperatura. Bom para começar."), (StarterKind.Cool, "Refrigerado", "Temperatura mais baixa, com mais ruído.")];
+        [(StarterKind.Standard, "Padrão", "Segue o que o seu processador e a sua placa de vídeo aguentam. Serve para a maioria dos PCs."), (StarterKind.Quiet, "Silencioso", "Menos ruído no dia a dia. Só acelera de verdade quando esquenta."), (StarterKind.Balanced, "Equilibrado", "Meio-termo entre ruído e temperatura. Bom para começar."), (StarterKind.Cool, "Refrigerado", "Temperatura mais baixa, com mais ruído.")];
 
     /// <summary>Enquanto nenhuma ventoinha foi configurada, a tela pergunta o que a pessoa quer em vez de mostrar campos.</summary>
     private Border Start()

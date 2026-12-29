@@ -16,7 +16,7 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 
 ## Baixar e instalar
 
-**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.11.0.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
+**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.12.0.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
 
 ![O instalador: explica cada permissão, instala e avisa quando está pronto](docs/imagens/instalador.gif)
 
@@ -35,7 +35,7 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 Abra o Terminal na pasta do arquivo e compare o resultado com o que está no `.sha256` da mesma página:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.11.0.exe
+Get-FileHash .\Instalar-Lastro-2.12.0.exe
 ```
 
 </details>
@@ -52,7 +52,7 @@ Get-FileHash .\Instalar-Lastro-2.11.0.exe
 | Ler as peças como administrador | Várias temperaturas só respondem assim | Não |
 | Abrir junto com o Windows | O ícone ao lado do relógio, com os avisos | Sim, no Windows, em Aplicativos de inicialização |
 | Driver [PawnIO](https://pawnio.eu) | Ler a temperatura do processador. É de outro autor, gratuito, e baixado do endereço oficial dele | Sim |
-| Poder cuidar das ventoinhas | Só em peças já conferidas, e nada muda até você escolher um modo | Sim |
+| Poder cuidar das ventoinhas | Já começa no modo Padrão, que serve para a maioria dos PCs, e volta ao automático com um clique | Sim |
 
 ## Em notebook
 
@@ -74,7 +74,7 @@ Get-FileHash .\Instalar-Lastro-2.11.0.exe
 
 </details>
 
-## Estado da 2.11.0
+## Estado da 2.12.0
 
 As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. Ligando o PC do zero, o serviço abriu em 18 segundos e as ventoinhas entraram nas curvas em cerca de 24, numa medição só. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -88,16 +88,18 @@ O Lastro foi feito e provado em **um PC só**: Ryzen 9000, GeForce RTX 5060, pla
 | Temperatura do processador | Ryzen 9000 | Ryzen e Threadripper de famílias próximas; Intel com sensor do conjunto | AMD antigos |
 | Consumo do processador | Ryzen 9000 | Onde o Windows mostrar o contador de energia | |
 | Temperatura, potência e ventoinhas da placa de vídeo | GeForce RTX 5060 | Outras GeForce | Radeon e Intel: uso e, onde o Windows informar, temperatura. Sem potência nem ventoinhas |
-| Ventoinhas e tensões da placa-mãe | MSI MAG B650 TOMAHAWK WIFI (MS-7D75) | | Qualquer outra: nada é lido nem comandado |
+| Ventoinhas da placa-mãe | MSI MAG B650 TOMAHAWK WIFI (MS-7D75) | Outras MSI com chip NCT6687D; ASUS e ASRock com chip Nuvoton NCT6779D a NCT6799D; Gigabyte com chip ITE IT8620E a IT8696E | NCT6683D, NCT6686D e o NCT6687D fora da MSI: só leitura. Outros chips: nada é lido nem comandado |
+| Tensões da placa-mãe | A mesma MSI | | Qualquer outra |
 | Luzes da placa-mãe | A mesma MSI | | Qualquer outra |
+| Rotação das ventoinhas de notebook | | Lenovo, ASUS, Acer, Dell, MSI e HP, nos modelos em que o fabricante oferece a leitura | Comandar: quem manda é o notebook |
 | Bateria | | Notebooks com Windows 11, conforme o que a bateria informa | |
 | Temperatura da memória | DDR5 em plataforma AMD | | Intel e DDR4 |
 
-Peça que o Lastro não conhece nunca recebe comando: quem cuida dela continua sendo a própria placa. Em **Configurações, Sobre** há um relatório de compatibilidade, sem dados pessoais, para copiar e colar na página do projeto.
+**Em placa ainda não provada, a ventoinha precisa mostrar que obedece.** O Lastro pede mais velocidade e olha a rotação. Se ela não acompanha, se a leitura some ou se o PC esquenta antes disso, a ventoinha volta para a placa. Conector que parece bomba de água não é tocado, e nenhuma ventoinha fica abaixo de 30 %. O que o Lastro não conhece nunca recebe comando. Em **Configurações, Sobre** há um relatório de compatibilidade, sem dados pessoais, para copiar e colar na página do projeto.
 
 ## Tudo o que ele faz
 
-Vale para a versão 2.11.0. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
+Vale para a versão 2.12.0. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
 
 **Vá direto para:** [Instalar](#baixar-e-instalar) · [Notebook](#em-notebook) · [Ventoinhas](#ventoinhas) · [Temperaturas](#temperaturas) · [Peças e discos](#peças-e-discos) · [Drivers e atualizações](#drivers-e-atualizações) · [Energia](#energia) · [Internet](#internet) · [Programas e uso](#programas-e-uso) · [Otimizar o Windows](#otimizar-o-windows) · [Jogos](#jogos) · [Histórico](#histórico-e-problemas) · [Avisos](#avisos-e-ícone-ao-lado-do-relógio) · [Aparência](#aparência-e-facilidade) · [Dados](#seus-dados) · [Automação](#automação) · [**O que vem por aí**](#o-que-vem-por-aí)
 
@@ -158,7 +160,7 @@ O comando passou em seis ventoinhas reais, com falhas provocadas de propósito (
 - Ficha do processador, da placa de vídeo, dos pentes de memória e da placa-mãe
 - Saúde de todos os discos, NVMe e SATA, com nota simples: bom, atenção ou ruim
 - Lista das peças, da BIOS e dos drivers, com o que mudou
-- 🧪 Tensões medidas pela placa-mãe, ao vivo: 12 V, 5 V, 3,3 V, processador e memória. Sem histórico, e só na placa conferida
+- 🧪 Tensões medidas pela placa-mãe, ao vivo: 12 V, 5 V, 3,3 V, processador e memória. Sem histórico, e só na MSI provada
 
 <details>
 <summary>Mais telas de peças e discos</summary>
@@ -422,7 +424,8 @@ E falta terminar o que está marcado com 🧪, começando pelas ventoinhas no di
 ## Limites
 
 - O instalador e os programas ainda não têm assinatura digital, por isso o aviso do Windows ao abrir.
-- O comando das ventoinhas da placa-mãe só é liberado na MSI MAG B650 TOMAHAWK WIFI (MS-7D75), com chip NCT6687D. Em outra placa, o Lastro não lê nem comanda essas ventoinhas.
+- O comando das ventoinhas da placa-mãe só foi provado na MSI MAG B650 TOMAHAWK WIFI (MS-7D75). Nas outras com chip conhecido ele funciona com a conferência descrita acima, e o nome de cada conector não é conhecido. Placas Gigabyte mais novas têm um segundo controlador que pode desfazer o comando; nesse caso, a ventoinha fica com a placa.
+- As ventoinhas já começam no modo Padrão, que segue o limite de temperatura do processador e da placa de vídeo. **Voltar ao automático**, na tela Ventoinhas, desliga.
 - A temperatura do processador e as ventoinhas da placa-mãe dependem do driver [PawnIO](https://pawnio.eu). O instalador oferece baixá-lo do endereço oficial, e você pode recusar. Sem ele, o resto funciona.
 - Com o Windows inteiro congelado, a última velocidade fica até reiniciar.
 - Com outro programa de ventoinhas conhecido aberto, o Lastro não comanda as dele.

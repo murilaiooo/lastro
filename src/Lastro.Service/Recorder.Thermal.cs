@@ -49,6 +49,29 @@ public sealed partial class Recorder
         _thermal!.Resume(p, revision);
     }
 
+    private long _nextDefault; private bool _chosen;
+    /// <summary>
+    /// Quem nunca escolheu nada recebe o modo Padrão, assim que as peças respondem. Uma vez só: qualquer escolha, inclusive voltar ao automático, vale mais.
+    /// </summary>
+    private void ThermalDefault(long ms)
+    {
+        if (_chosen || _thermal is not { Simulated: false, Bench: false } || ms < _nextDefault) return;
+        _nextDefault = ms + 15_000;
+        if (_store.Setting(ActiveKey) is not null) { _chosen = true; return; }
+        if (_thermal.Suggest() is not { } p) return;
+        _nextDefault = ms + 120_000;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                if (await SaveProfile(p, "user") is not { Revision: { } revision } || await WriteAsync(db => db.Setting(ActiveKey)) is not null) return;
+                await ActivateProfile(revision);
+                _log($"Ventoinhas no modo {p.Name}, que já vem ligado.");
+            }
+            catch (Exception e) when (e is ArgumentException or InvalidOperationException or TimeoutException or Microsoft.Data.Sqlite.SqliteException) { _log("O modo Padrão não ligou: " + e.Message); }
+        });
+    }
+
     // Os alertas de fábrica valem para todo sensor daquele tipo. "*" no sensor é isso
     private static readonly AlertRule[] DefaultRules =
     [
@@ -151,7 +174,7 @@ public sealed partial class Recorder
             return new ControlRow(c.Key, c.Source, c.Hardware, c.Name, id is { } named && known.TryGetValue(named, out var k) ? k.Alias : null, rpm,
                 r is { Why: Quality.Good } ? r.DutyPct : null,
                 rpm is not null && now.Snap.Sensors.GetValueOrDefault(rpm) is { Value: { } turns, Why: Quality.Good } tach && at - tach.AtMs is >= 0 and <= 3000 ? turns : null,
-                r?.Owner ?? ControlOwner.Unknown, v?.State ?? ChannelState.Unavailable, v?.Curve, v?.AskedPct, c.MinPct, c.MaxPct, c.CanZero, c.Critical, c.Blocked, host.HasCalibration(c.Key, c.Print, rpm), v?.Note, id);
+                r?.Owner ?? ControlOwner.Unknown, v?.State ?? ChannelState.Unavailable, v?.Curve, v?.AskedPct, c.MinPct, c.MaxPct, c.CanZero, c.Critical, c.Blocked, host.HasCalibration(c.Key, c.Print, rpm), v?.Note, id, c.Proven);
         });
         return new(now.Snap.Seq, now.Inv.Epoch, at + _offset, [.. rows], [.. controls], why, host.Simulated, now.Profile, host.Sources,
             [.. now.Alerts.Select(a => new AlertRow(a.Rule.Id, AlertText(a), a.Rule.Severity, a.FromMs + _offset, host.Silenced(a.Rule.Id)))], [.. now.Nodes.Select(n => new SinkRow(n.Key, n.Value.V is { } v ? Math.Round(v, 2) : null, n.Value.Why))]);

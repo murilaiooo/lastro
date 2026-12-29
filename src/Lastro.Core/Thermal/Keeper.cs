@@ -21,7 +21,7 @@ public sealed class ProfileKeeper
 
     /// <summary>Canais que o perfil pede, que podem ser comandados e que não estão conosco.</summary>
     public static bool Lost(ThermalProfile p, IEnumerable<ControlEngine.View> now) =>
-        now.Any(v => v.D.Blocked is null && v.State is (ChannelState.Firmware or ChannelState.Fault or ChannelState.Observe) && p.Channels.Any(c => c.Control == v.D.Key && c.Mode != ChannelMode.Firmware));
+        now.Any(v => v.D.Blocked is null && !v.Muted && v.State is (ChannelState.Firmware or ChannelState.Fault or ChannelState.Observe) && p.Channels.Any(c => c.Control == v.D.Key && c.Mode != ChannelMode.Firmware));
 
     /// <param name="ready">Dá para comandar agora: nada bloqueia, nenhuma medição, perfil sem erro.</param>
     /// <returns>Verdadeiro uma vez, na hora de ligar de novo.</returns>

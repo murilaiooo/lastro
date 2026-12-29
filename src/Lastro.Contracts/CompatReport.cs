@@ -34,7 +34,8 @@ public static class CompatReport
         }
         b.Append("\n**Ventoinhas**\n\n");
         if (h.Controls.Length == 0) b.Append("- nenhuma que aceite comando\n");
-        foreach (var c in h.Controls) Line(c.Name, $"{(c.RpmNow is { } r ? $"{r:0} RPM" : "sem medidor de rotação")}, {(c.Blocked is { } why ? "só leitura (" + why + ")" : "aceita comando")}");
+        foreach (var c in h.Controls) Line(c.Name, $"{(c.RpmNow is { } r ? $"{r:0} RPM" : "sem medidor de rotação")}, {(c.Blocked is { } why ? "só leitura (" + why + ")" : c.Proven ? "aceita comando" : c.Mode is ChannelState.Curve or ChannelState.Manual && c.Note is null ? "obedece ao Lastro" : "ainda não conferida (" + (c.Note ?? "sem comando agora") + ")")}");
+        foreach (var s in h.Sensors.Where(s => s is { Kind: SensorKind.Rpm, Present: true } && h.Controls.All(c => c.Rpm != s.Key))) Line(s.Name, $"{(s.Value is { } r ? $"{r:0} RPM" : "sem leitura agora")}, só leitura");
         if (h.Control is { } no) Line("Comando", no);
         b.Append("\n**Fontes**\n\n");
         foreach (var s in h.Sources) Line(s.Name, s.Ok ? (s.Detail == "Lendo" ? "lendo" : s.Detail) : "não abriu (" + s.Detail + ")");

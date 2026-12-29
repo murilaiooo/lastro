@@ -171,6 +171,21 @@ public sealed class ThermalHost : IControlWriter, IDisposable
     });
     /// <summary>O perfil que estava ligado antes de o serviço fechar. Volta sozinho quando as peças responderem.</summary>
     public void Resume(ThermalProfile p, int revision) => _asks.Enqueue(() => _keep.Want(p, revision, true));
+    private volatile int _steadyEpoch = -1; private long _steadyAt;
+    /// <summary>O modo Padrão para as peças deste PC. Só depois de meio minuto com a mesma lista, com a placa mandando em tudo e com leitura boa.</summary>
+    public ThermalProfile? Suggest()
+    {
+        var now = _now; var at = _clock();
+        if (now.Inv.Epoch != _steadyEpoch) { (_steadyEpoch, _steadyAt) = (now.Inv.Epoch, at); return null; }
+        if (at - _steadyAt < 30_000 || WhyNoControl is not null || Measuring || now.Profile is not null) return null;
+        var p = Starter.Make(now.Inv, StarterKind.Standard, "modelo-padrao", Before);
+        return p is null || p.Check(now.Inv, CalibratedControls(p)).Any(i => i.Fatal) ? null : p;
+        (double?, double?) Before(string key)
+        {
+            var c = now.Snap.Controls.GetValueOrDefault(key); var d = now.Inv.Controls.First(x => x.Key == key);
+            return (c?.DutyPct, d.Rpm is { } r && now.Snap.Sensors.GetValueOrDefault(r) is { Value: { } v, Why: Quality.Good } ? v : null);
+        }
+    }
     public Task<bool> Manual(string control, double pct) => Ask(e =>
     {
         Free();
@@ -390,7 +405,7 @@ public sealed class ThermalHost : IControlWriter, IDisposable
         string? bad = lost ? WhyNoControl ?? p.Check(inv, CalibratedControls(p)).FirstOrDefault(i => i.Fatal)?.Text : null;
         if (_keep.Due(now, bad is null, lost))
         {
-            _engine.Activate(p, now); _profile = _keep.Revision;
+            _engine.Activate(p, now, true); _profile = _keep.Revision;
             if (!_took) Event(new(now, null, "perfil", 0, $"O perfil {p.Name} voltou {(Environment.TickCount64 - _opened) / 1000.0:0.0} s depois de o serviço abrir"));
             _took = true;
         }

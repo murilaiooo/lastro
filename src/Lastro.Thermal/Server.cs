@@ -35,7 +35,7 @@ internal sealed class Server(bool fake, SecurityIdentifier owner, SecurityIdenti
     private readonly bool _fake = fake;
     private readonly Notes? _notes = fake ? null : new(folder);
     // Só a thread das peças mexe nestes
-    private IThermalProvider? _board; private WatcherLink? _watcher; private Held _noted; private byte _seen; private string? _refused; private long _refusedUntil;
+    private IThermalProvider? _board; private WatcherLink? _watcher; private Held _noted; private string _undo = ""; private byte _seen; private string? _refused; private long _refusedUntil;
     private volatile BrokerReadReply _now = new(0, Inventory.Empty, [], [], null);
     private long _alive = Environment.TickCount64, _fast = long.MinValue / 2;
     private int _suspended;
@@ -149,11 +149,11 @@ internal sealed class Server(bool fake, SecurityIdentifier owner, SecurityIdenti
         {
             if (_notes is not null)
             {
-                (_noted, _seen) = _notes.Read();
+                (_noted, _seen, _undo) = _notes.Read();
                 if (_noted.None) _noted = default;
             }
             var inv = Inventory.Empty;
-            long next = 0, discover = 0, open = 0;
+            long next = 0, discover = 0, open = 0; string? blocked = null;
             while (!_stop.IsCancellationRequested)
             {
                 var now = Ms();
@@ -188,9 +188,9 @@ internal sealed class Server(bool fake, SecurityIdentifier owner, SecurityIdenti
                     {
                         if (_board is HardwareBoard real) real.Blocked = Blocked;
                         var (sensors, controls) = _board.Read(now);
-                        if (now >= discover || _board is HardwareBoard h && (h.Seen != _seen || inv.Controls.Count > 0 && inv.Controls[0].Blocked != h.Blocked))
+                        if (now >= discover || _board is HardwareBoard h && (h.Seen != _seen || h.Blocked != blocked))
                         {
-                            discover = now + 60_000;
+                            discover = now + 60_000; blocked = (_board as HardwareBoard)?.Blocked;
                             if (_board is HardwareBoard seen && seen.Seen != _seen) { _seen = seen.Seen; Note(_noted); }
                             var found = _board.Discover();
                             if (!inv.Sensors.SequenceEqual(found.Sensors) || !inv.Controls.SequenceEqual(found.Controls))
@@ -229,12 +229,13 @@ internal sealed class Server(bool fake, SecurityIdentifier owner, SecurityIdenti
         if (!_noted.None && _rival is not null) Note(default);
         if (!_noted.None)
         {
-            var left = _noted;
+            board.Undo = _undo;
+            Held left = _noted, stuck = default;
             foreach (var c in board.Discover().Controls)
-                if (board.Bit(c.Key) is var b && ((b.Board & left.Board) != 0 || (b.Gpu & left.Gpu) != 0) && board.Release(c.Key)) left = new((byte)(left.Board & ~b.Board), (byte)(left.Gpu & ~b.Gpu));
+                if (board.Bit(c.Key) is var b && ((b.Board & left.Board) != 0 || (b.Gpu & left.Gpu) != 0) && !board.Release(c.Key)) stuck = new((byte)(stuck.Board | b.Board), (byte)(stuck.Gpu | b.Gpu));
             // Bits de conectores que não existem nesta placa não têm o que devolver
-            Log($"Encerramento anterior deixou ventoinhas emprestadas ({_noted.Text}). Devolvidas à placa");
-            Note(default);
+            Log($"Encerramento anterior deixou ventoinhas emprestadas ({_noted.Text}). {(stuck.None ? "Devolvidas à placa" : "Uma delas não voltou, e a anotação fica para a próxima abertura")}");
+            Note(stuck);
         }
     }
     private void Close()
@@ -246,7 +247,9 @@ internal sealed class Server(bool fake, SecurityIdentifier owner, SecurityIdenti
     private void Note(Held held)
     {
         if (_notes is null) return;
-        try { _notes.Write(held, _seen); _noted = held; }
+        // Depois da queda, a anotação antiga vale até ser usada
+        var undo = held.None ? "" : (_board as HardwareBoard)?.Undo is { Length: > 0 } now ? now : _undo;
+        try { _notes.Write(held, _seen, undo); (_noted, _undo) = (held, undo); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Log("Anotação: " + e.Message); }
     }
     private Held Holding(string? also = null)
@@ -282,7 +285,8 @@ internal sealed class Server(bool fake, SecurityIdentifier owner, SecurityIdenti
                 Log("Vigia aberto" + (_watcher.Shared ? ", no mesmo grupo do agendador" : ""));
             }
             catch (Exception e) { Log("Vigia: " + e.Message); (_refused, _refusedUntil) = ("O processo vigia não abriu", Ms() + 30_000); return false; }
-        if (_noted != all) { Note(all); if (_noted != all) return false; }
+        if (_board is HardwareBoard real && !real.Remember(control)) throw new InvalidOperationException("Esta ventoinha está em velocidade fixa na BIOS");
+        if (_noted != all || _board is HardwareBoard { Undo: { Length: > 0 } undo } && undo != _undo) { Note(all); if (_noted != all) return false; }
         return _watcher.Beat(all, Ms());
     }
 

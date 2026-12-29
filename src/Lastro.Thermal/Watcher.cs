@@ -7,24 +7,24 @@ using Microsoft.Win32.SafeHandles;
 
 namespace Lastro.Thermal;
 
-/// <summary>Uma linha que sobrevive a queda: o que estava emprestado e em quais conectores já girou algo.</summary>
+/// <summary>O que sobrevive a queda: o que estava emprestado, em quais conectores já girou algo e como a placa deixou cada canal emprestado.</summary>
 internal sealed class Notes(string folder)
 {
     private string Path_ => Path.Combine(folder, "ventoinhas.txt");
-    public (Held Held, byte Seen) Read()
+    public (Held Held, byte Seen, string Undo) Read()
     {
         try
         {
             var l = File.ReadAllLines(Path_);
-            return (l.Length > 0 ? Held.Parse(l[0]) ?? new(0xFF, 0xFF) : default, l.Length > 1 && byte.TryParse(l[1], System.Globalization.NumberStyles.HexNumber, null, out var s) ? s : (byte)0);
+            return (l.Length > 0 ? Held.Parse(l[0]) ?? new(0xFF, 0xFF) : default, l.Length > 1 && byte.TryParse(l[1], System.Globalization.NumberStyles.HexNumber, null, out var s) ? s : (byte)0, l.Length > 2 ? l[2] : "");
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return default; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return (default, 0, ""); }
     }
     /// <summary>Vai ao disco antes de o comando valer. Só escreve quando muda.</summary>
-    public void Write(Held held, byte seen)
+    public void Write(Held held, byte seen, string undo = "")
     {
         using var f = new FileStream(Path_, FileMode.Create, FileAccess.Write, FileShare.Read, 64, FileOptions.WriteThrough);
-        f.Write(System.Text.Encoding.ASCII.GetBytes($"{held.Text}\r\n{seen:X2}\r\n"));
+        f.Write(System.Text.Encoding.ASCII.GetBytes($"{held.Text}\r\n{seen:X2}\r\n{(undo.Length > 0 ? undo + "\r\n" : "")}"));
         f.Flush(true);
     }
 }
@@ -124,9 +124,10 @@ internal static partial class Watcher
         _ = parent.SafeHandle; // guarda o processo certo mesmo que o número seja reaproveitado
         if (parent.ProcessName != Process.GetCurrentProcess().ProcessName) return 5;
 
-        // Aberto desde já: na hora do resgate não depende de abrir nada novo. Em placa-mãe não conferida só há ventoinhas da placa de vídeo para devolver
-        using var bus = HardwareBoard.Listed ? new LpcBus() : null;
-        var chip = bus is null ? null : new Nct6687(bus);
+        // Aberto desde já: na hora do resgate não depende de abrir nada novo. Sem chip conhecido só há ventoinhas da placa de vídeo para devolver
+        HardwareBoard.Opened? open = null;
+        try { open = HardwareBoard.OpenChip(); } catch (NotSupportedException) { }
+        using var bus = open; var chip = open?.Chip;
         chip?.Read();
         output.Write("P"u8); output.Flush();
 
@@ -159,7 +160,7 @@ internal static partial class Watcher
         }
     }
 
-    private static int Rescue(Nct6687? chip, Held held, Process parent, string folder, Action<string> log)
+    private static int Rescue(IBoardChip? chip, Held held, Process parent, string folder, Action<string> log)
     {
         var began = Ms();
         // Travado, mas vivo: se voltasse depois da devolução, escreveria de novo
@@ -169,6 +170,8 @@ internal static partial class Watcher
             try { parent.Kill(); parent.WaitForExit(2000); } catch (Exception e) when (e is Win32Exception or InvalidOperationException) { log("Encerrar: " + e.Message); }
         }
         var left = held;
+        // Quem comandava anotou como cada canal estava antes de mexer nele
+        var note = new Notes(folder); if (chip is not null) HardwareBoard.Restore(chip, note.Read().Undo);
         for (var i = 0; i < 120 && !left.None; i++)
         {
             if (i > 0) Thread.Sleep(500);
@@ -182,7 +185,7 @@ internal static partial class Watcher
                 catch (Exception e) { if (i == 0) log(e.Message); }
         }
         log(left.None ? $"O vigia devolveu as ventoinhas ({held.Text}) ao firmware em {Ms() - began} ms" : $"O vigia não conseguiu devolver tudo. Faltou {left.Text}");
-        try { var n = new Notes(folder); n.Write(left, n.Read().Seen); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { log("Anotação: " + e.Message); }
+        try { var was = note.Read(); note.Write(left, was.Seen, left.None ? "" : was.Undo); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { log("Anotação: " + e.Message); }
         return left.None ? 0 : 1;
     }
 }

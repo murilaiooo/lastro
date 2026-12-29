@@ -45,7 +45,7 @@ Pode sem perguntar: código, compilação, pacotes NuGet do projeto, testes, son
 
 ## Outros PCs
 
-O app é público. Nada de nome de peça, posição de ventoinha, disco ou pasta fixos no código: descobrir, e explicar o que faltar. Peça não conferida não recebe comando, e o app diz isso. Textos não citam programas de terceiros, salvo os que vêm dentro do Lastro ou de que ele depende. O que só foi provado no PC de referência é descrito assim.
+O app é público. Nada de nome de peça, posição de ventoinha, disco ou pasta fixos no código: descobrir, e explicar o que faltar. Peça desconhecida não recebe comando, e o app diz isso. Chip conhecido em placa não provada passa antes pela conferência (`ControlEngine.Probe`), e o app diz que falta prova. Textos não citam programas de terceiros, salvo os que vêm dentro do Lastro ou de que ele depende. O que só foi provado no PC de referência é descrito assim.
 
 ## Trabalho
 

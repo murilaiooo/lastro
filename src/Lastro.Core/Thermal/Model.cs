@@ -22,7 +22,8 @@ public static class Scale
 }
 
 /// <param name="Key">Identidade estável: origem, peça e canal. Não muda entre partidas nem com a ordem em que o Windows acha as peças.</param>
-public sealed record SensorDescriptor(string Key, SensorKind Kind, string Source, string Hardware, string Name, int CadenceMs);
+/// <param name="LimitC">Até quanto o fabricante deixa esta peça trabalhar. Nulo quando não se sabe.</param>
+public sealed record SensorDescriptor(string Key, SensorKind Kind, string Source, string Hardware, string Name, int CadenceMs, double? LimitC = null);
 
 /// <param name="Value">Na escala de <see cref="Scale"/>. Nulo sempre vem com motivo.</param>
 /// <param name="AtMs">Tempo do PC em que a fonte foi lida.</param>
@@ -39,7 +40,8 @@ public enum ControlOwner { Unknown, Firmware, Lastro, Other }
 /// <param name="Critical">Processador ou bomba: nunca para.</param>
 /// <param name="Blocked">Por que o Lastro não pode comandar. Nulo quando pode.</param>
 /// <param name="Print">Placa, BIOS, chip e canal. Perfil e calibração só valem com a mesma impressão.</param>
-public sealed record ControlDescriptor(string Key, string Source, string Hardware, string Name, string? Rpm, double MinPct, double MaxPct, bool CanZero, bool Critical, string? Blocked, string Print);
+/// <param name="Proven">Falso quando o comando nunca foi conferido numa peça igual. O motor confere na hora se a ventoinha obedece, e a tela avisa.</param>
+public sealed record ControlDescriptor(string Key, string Source, string Hardware, string Name, string? Rpm, double MinPct, double MaxPct, bool CanZero, bool Critical, string? Blocked, string Print, bool Proven = true);
 
 public sealed record ControlReading(string Key, double? DutyPct, ControlOwner Owner, Quality Why, long AtMs);
 

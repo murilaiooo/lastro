@@ -72,61 +72,99 @@ internal sealed class SharedLock : IDisposable
     public void Dispose() => _m.Dispose();
 }
 
-/// <summary>O NCT6687D da placa-mãe, pelas portas que o módulo LpcIO libera depois de reconhecer o chip.</summary>
+/// <summary>O chip de ventoinhas da placa-mãe, pelas portas que o módulo LpcIO libera depois de achar o endereço dele.</summary>
 internal sealed class LpcBus : IEcBus, IDisposable
 {
     private readonly PawnModule _io;
     private readonly SharedLock _isa = new(@"Global\Access_ISABUS.HTP.Method");
-    private readonly ushort _page, _index, _data;
+    private readonly ushort _page, _index, _data; private readonly int _slot; private int _bank = -1;
     public ushort Base { get; }
+    public ChipModel Model { get; }
 
-    public LpcBus()
+    /// <param name="only">Placa conferida: procura só o chip que ela tem, do jeito de sempre.</param>
+    public LpcBus(ushort? only = null)
     {
         _io = new("LpcIO.bin");
         try
         {
             if (!_isa.Enter(Nct6687.BusMs)) throw new TimeoutException("Outro programa está segurando o barramento da placa-mãe");
-            try { Base = Find(); } finally { _isa.Leave(); }
-            // Janela 1 do controlador embutido. A janela 0 é a do próprio firmware
+            try { (Base, Model, _slot) = Find(only); } finally { _isa.Leave(); }
+            // NCT668x: janela 1 do controlador embutido, porque a 0 é a do próprio firmware. Os outros têm só índice e valor, nas mesmas portas
             (_page, _index, _data) = ((ushort)(Base + 4), (ushort)(Base + 5), (ushort)(Base + 6));
         }
         catch { Dispose(); throw; }
     }
 
-    private ushort Find()
+    private void Out(int port, int value) => _io.Call("ioctl_pio_outb"u8, [port, value], false);
+    private (ushort, ChipModel, int) Find(ushort? only)
     {
+        var other = 0;
         for (var slot = 0; slot < 2; slot++)
         {
             var port = slot == 0 ? 0x2E : 0x4E;
             _io.Call("ioctl_select_slot"u8, [slot], false);
-            _io.Call("ioctl_pio_outb"u8, [port, 0x87], false); _io.Call("ioctl_pio_outb"u8, [port, 0x87], false);
+            Out(port, 0x87); Out(port, 0x87);
             try
             {
                 var id = Sio(0x20) << 8 | Sio(0x21);
-                if (id != Nct6687.ChipId) continue;
-                _io.Call("ioctl_find_bars"u8, [], false);
-                _io.Call("ioctl_superio_outb"u8, [0x07, 0x0B], false);
-                var a = Sio(0x60) << 8 | Sio(0x61);
-                Thread.Sleep(1);
-                if (a != (Sio(0x60) << 8 | Sio(0x61))) throw new IOException("O endereço do chip mudou entre duas leituras");
-                if ((a & 7) == 5) a &= 0xFFF8;
-                if (a < 0x100 || (a & 0xF007) != 0) throw new IOException($"Endereço inesperado do chip: {a:X4}");
-                if ((Sio(0x30) & 1) == 0) throw new IOException("O monitoramento está desligado no chip");
-                return (ushort)a;
+                if (BoardChips.Of(id) is { Port: not ChipFamily.Ite } m && (only is null || only == id)) return (Address(m, 0x0B), m, slot);
+                if (id is not (0 or 0xFFFF)) other = id;
             }
-            finally { _io.Call("ioctl_pio_outb"u8, [port, 0xAA], false); }
+            finally { Out(port, 0xAA); }
+            // Os da ITE só respondem a outra senha, e o principal fica sempre na primeira porta
+            if (only is not null || slot != 0) continue;
+            Out(port, 0x87); Out(port, 0x01); Out(port, 0x55); Out(port, 0x55);
+            var ite = Sio(0x20) << 8 | Sio(0x21);
+            try
+            {
+                if (BoardChips.Of(ite) is { Port: ChipFamily.Ite } m) return (Address(m, 0x04), m, slot);
+                if (ite is not (0 or 0xFFFF)) other = ite;
+            }
+            finally { if (ite >> 8 is 0x86 or 0x87) _io.Call("ioctl_superio_outb"u8, [0x02, 0x02], false); }
         }
-        throw new NotSupportedException("O chip de ventoinhas desta placa não é um NCT6687D");
+        throw new NotSupportedException(other == 0 ? "Nenhum chip de ventoinhas respondeu nesta placa" : $"O chip desta placa ({other:X4}) ainda não é conhecido pelo Lastro");
+    }
+    private ushort Address(ChipModel m, int device)
+    {
+        _io.Call("ioctl_find_bars"u8, [], false);
+        _io.Call("ioctl_superio_outb"u8, [0x07, device], false);
+        var a = Sio(0x60) << 8 | Sio(0x61);
+        Thread.Sleep(1);
+        if (a != (Sio(0x60) << 8 | Sio(0x61))) throw new IOException("O endereço do chip mudou entre duas leituras");
+        if (a == 0xFFFF) throw new IOException("O chip não disse o endereço dele");
+        a &= 0xFFF8; // os três bits de baixo não fazem parte do endereço, e algumas BIOS os deixam ligados
+        if (a < 0x100 || (a & 0xF000) != 0) throw new IOException($"Endereço inesperado do chip: {a:X4}");
+        if ((Sio(0x30) & 1) == 0) throw new IOException("O monitoramento está desligado no chip");
+        if (m.Locked) Unlock();
+        return (ushort)a;
+    }
+    /// <summary>Nos Nuvoton mais novos a BIOS pode trancar a janela de leitura. É um bit da configuração do chip.</summary>
+    private void Unlock() { var v = Sio(0x28); if ((v & 0x10) != 0) _io.Call("ioctl_superio_outb"u8, [0x28, v & ~0x10], false); }
+    public bool Reopen()
+    {
+        if (!Model.Locked) return false;
+        var port = _slot == 0 ? 0x2E : 0x4E;
+        Out(port, 0x87); Out(port, 0x87);
+        try { if ((Sio(0x20) << 8 | Sio(0x21)) != Model.Id) return false; Unlock(); return true; }
+        finally { Out(port, 0xAA); _bank = -1; }
     }
     private int Sio(int register) => (byte)_io.Call("ioctl_superio_inb"u8, [register], true);
 
     private void Point(ushort address)
     {
+        if (Model.Port == ChipFamily.NuvotonBank)
+        {
+            // O banco escolhido vale até alguém trocar, e com o barramento reservado ninguém troca
+            if (_bank != address >> 8) { Out(_index, 0x4E); Out(_data, address >> 8); _bank = address >> 8; }
+            Out(_index, address & 0xFF);
+            return;
+        }
+        if (Model.Port == ChipFamily.Ite) { Out(_index, address & 0xFF); return; }
         _io.Call("ioctl_pio_outb"u8, [_page, 0xFF], false);
         _io.Call("ioctl_pio_outb"u8, [_page, address >> 8], false);
         _io.Call("ioctl_pio_outb"u8, [_index, address & 0xFF], false);
     }
-    public bool Enter(int ms) => _isa.Enter(ms);
+    public bool Enter(int ms) { _bank = -1; return _isa.Enter(ms); }
     public void Leave() => _isa.Leave();
     public byte Read(ushort address) { Point(address); return (byte)_io.Call("ioctl_pio_inb"u8, [_data], true); }
     public void Write(ushort address, byte value) { Point(address); _io.Call("ioctl_pio_outb"u8, [_data, value], false); }
@@ -200,6 +238,7 @@ internal sealed class IntelCpu : IDisposable
         return b == 0x756E6547 && d == 0x49656E69 && c == 0x6C65746E && top >= 6 && (System.Runtime.Intrinsics.X86.X86Base.CpuId(6, 0).Eax & 1 << 6) != 0; // GenuineIntel com sensor do conjunto
     }
     private ulong Msr(long at) => (ulong)_io.Call("ioctl_read_msr"u8, [at], true);
+    public double Limit => _limit;
     public double Read() => IntelTemp.Read(_limit, Msr(IntelTemp.Package));
     public void Dispose() => _io.Dispose();
 }

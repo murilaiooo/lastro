@@ -26,6 +26,8 @@ public sealed class FakeBoard : IThermalProvider, IControlWriter
     public Func<long, (double Cpu, double Gpu)> Load = ms => { var m = ms / 60_000.0; return (Math.Clamp(.22 + .2 * Math.Sin(m / 3) + (m % 17 > 12 ? .45 : 0), 0, 1), Math.Clamp(m % 23 > 11 ? .8 + .1 * Math.Sin(m) : .06, 0, 1)); };
     // Falhas
     public bool FailWrites, RejectWrites, FailRelease, FreezeReadings, HangReads; public int Print = 1; public int CadenceMs = 5000; public int ExtraSensors;
+    /// <summary>Finge uma placa-mãe que o Lastro nunca viu.</summary>
+    public bool Unproven;
     public readonly HashSet<string> Stalled = [], Missing = [], Taken = [];
     public int Writes, Releases;
     public double? Asked(string control) { lock (_lock) return _fans.First(f => f.Key == control).Asked; }
@@ -49,7 +51,7 @@ public sealed class FakeBoard : IThermalProvider, IControlWriter
             }
             s.Add(new("sim:/lpc/it8689e/voltage/0", SensorKind.Voltage, Name, "Placa-mãe simulada", "Linha de 12 V", CadenceMs));
             for (var i = 0; i < ExtraSensors; i++) s.Add(T("/extra/" + i, "Extra", "Sensor " + i));
-            return new(0, [.. s.Where(x => !Missing.Contains(x.Key))], [.. _fans.Where(f => !Missing.Contains(f.Key)).Select(f => new ControlDescriptor(f.Key, Name, f.Id.StartsWith("NV", StringComparison.Ordinal) ? "Placa de vídeo simulada" : "Placa-mãe simulada", f.Name, f.Tach ? f.Rpm_ : null, f.Critical ? 20 : 0, 100, f.Zero, f.Critical, null, $"simulada-{Print}/{f.Id}"))]);
+            return new(0, [.. s.Where(x => !Missing.Contains(x.Key))], [.. _fans.Where(f => !Missing.Contains(f.Key)).Select(f => new ControlDescriptor(f.Key, Name, f.Id.StartsWith("NV", StringComparison.Ordinal) ? "Placa de vídeo simulada" : "Placa-mãe simulada", f.Name, f.Tach ? f.Rpm_ : null, f.Critical ? 20 : 0, 100, f.Zero, f.Critical, null, $"simulada-{Print}/{f.Id}", !Unproven || f.Id.StartsWith("NV", StringComparison.Ordinal)))]);
         }
     }
 

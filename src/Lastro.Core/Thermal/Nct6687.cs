@@ -10,6 +10,8 @@ public interface IEcBus
     void Write(ushort address, byte value);
     void Pause(int ms);
     long Ms { get; }
+    /// <summary>Destranca a janela do chip outra vez, com o barramento já reservado. Falso onde não existe tranca.</summary>
+    bool Reopen() => false;
 }
 
 /// <param name="Temps">°C. NaN quando o chip não tem aquela leitura.</param>
@@ -17,27 +19,59 @@ public interface IEcBus
 /// <param name="Duty">O que sai no pino, de 0 a 255.</param>
 /// <param name="Command">O último valor pedido por um programa. No modo da placa-mãe ele não vale nada.</param>
 /// <param name="Manual">Um bit por canal: 1 é comandado por programa, 0 é a placa-mãe.</param>
-public sealed record EcReading(double[] Temps, int[] Rpm, byte[] Duty, byte[] Command, byte Manual);
+/// <param name="DutyInAuto">Falso quando, no automático, o chip não diz a velocidade de agora.</param>
+public sealed record EcReading(double[] Temps, int[] Rpm, byte[] Duty, byte[] Command, byte Manual, bool DutyInAuto = true);
+
+/// <summary>Onde fica cada canal nos chips NCT668x. A conversa é a mesma; os endereços mudam com a variante.</summary>
+/// <param name="Mode">Registro e bit que entregam o canal a um programa.</param>
+public sealed record EcMap(string Id, string[] Names, ushort[] Fan, ushort[] Out, ushort[] Command, (ushort At, byte Bit)[] Mode, bool Proven, string? ReadOnly = null)
+{
+    private static ushort[] Run(int from, int step) => [.. Enumerable.Range(0, 8).Select(i => (ushort)(from + step * i))];
+    private static (ushort, byte)[] Bits(ushort at) => [.. Enumerable.Range(0, 8).Select(i => (at, (byte)(1 << i)))];
+    private static readonly string[] Msi = ["Processador", "Bomba", "Gabinete 1", "Gabinete 2", "Gabinete 3", "Gabinete 4", "Gabinete 5", "Gabinete 6"], Plain = [.. Enumerable.Range(1, 8).Select(i => $"Conector {i}")];
+    /// <summary>A placa em que o mapa foi conferido, peça por peça.</summary>
+    public static readonly EcMap Listed = new("nct6687d", Msi, Run(0x140, 2), Run(0x160, 1), Run(0xA28, 1), Bits(0xA00), true);
+    /// <summary>MSI das séries 800: processador e bomba no lugar de sempre, e as de gabinete em outra parte do chip, de trás para a frente.</summary>
+    private static readonly EcMap Series800 = new("nct6687dr", Msi, [0x140, 0x142, 0x15E, 0x15C, 0x15A, 0x158, 0x156, 0x154], [0x160, 0x161, 0xE05, 0xE04, 0xE03, 0xE02, 0xE01, 0xE00],
+        [0xA28, 0xA29, 0x265, 0x264, 0x263, 0x262, 0x261, 0x260], [(0xA00, 1), (0xA00, 2), (0x80F, 0x80), (0x80F, 0x40), (0x80F, 0x20), (0x80F, 0x10), (0x80F, 8), (0x80F, 4)], false);
+
+    public static EcMap Of(ChipModel m, string? maker, string? board)
+    {
+        if (Nct6687.Supported(maker, board)) return Listed;
+        if (m.Id != Nct6687.ChipId || maker?.Contains("Micro-Star", StringComparison.OrdinalIgnoreCase) != true)
+            return Listed with { Id = m.Name, Names = Plain, Proven = false, ReadOnly = "Nesta placa o fabricante não documenta como devolver a ventoinha depois. O Lastro só mostra os números" };
+        return new[] { "B840", "B850", "B860", "X870", "Z890" }.Any(x => board?.Contains(x, StringComparison.OrdinalIgnoreCase) == true) ? Series800 : Listed with { Proven = false };
+    }
+}
 
 /// <summary>
-/// Nuvoton NCT6687D. O mapa foi conferido só na MSI MAG B650 TOMAHAWK WIFI (MS-7D75).
+/// Nuvoton NCT6687D e parentes. O mapa foi conferido em peça real só na MSI MAG B650 TOMAHAWK WIFI (MS-7D75).
 /// A troca de velocidade é uma conversa: pede a configuração, espera o chip abrir, escreve, fecha e confere se ele aceitou.
 /// Toda espera tem limite, e nada conta como feito sem reler o registro.
 /// </summary>
-public sealed class Nct6687(IEcBus bus)
+public sealed class Nct6687(IEcBus bus, EcMap map) : IBoardChip
 {
+    public Nct6687(IEcBus bus) : this(bus, EcMap.Listed) { }
+    public string Id => map.Id;
+    int IBoardChip.Channels => Channels;
+    public string[] FanNames => map.Names;
+    public string[] TempNames { get; } = [CpuName, "Placa-mãe", "Reguladores (VRM)", "Chipset", "Soquete do processador", "Entrada 5 do chip (não confirmada)", "Conector M.2 1"];
+    public bool Proven => map.Proven;
+    public string? ReadOnly => map.ReadOnly;
+    /// <summary>A curva da placa continua no chip, e limpar o bit basta para ela voltar: não há o que guardar.</summary>
+    public string Undo { get => ""; set { } }
+    public bool Remember(int channel) => true;
     public const int Channels = 8, Sensors = 7;
     /// <summary>A mesma peça medida pela placa-mãe, por outro barramento.</summary>
     public const string CpuName = "Processador (sensor da placa)";
     /// <summary>Identificação do chip nos registros 0x20 e 0x21.</summary>
     public const ushort ChipId = 0xD592;
-    private const ushort Temp = 0x100, Fan = 0x140, Out = 0x160, Monitor = 0x180, Mode = 0xA00, Request = 0xA01, Command = 0xA28, Status = 0xCF8;
+    private const ushort Temp = 0x100, Monitor = 0x180, Mode = 0xA00, Request = 0xA01, Status = 0xCF8;
     private const byte Ask = 0x80, Done = 0x40, Phase = 0x08, Invalid = 0x10, Checked = 0x20, Locked = 0x40;
     public const int BusMs = 500, WaitMs = 1000;
 
     /// <summary>
-    /// Só a placa em que este mapa foi conferido, peça por peça. Outras MSI usam o mesmo chip, e as da série 800 usam uma variante
-    /// com outros registros: escrever numa delas com este mapa seria errado. Placa nova entra aqui depois de medida.
+    /// A placa em que este mapa foi conferido, peça por peça. Nas outras o comando também funciona, mas a tela diz que falta a prova.
     /// </summary>
     public static bool Supported(string? maker, string? board) =>
         maker?.Contains("Micro-Star", StringComparison.OrdinalIgnoreCase) == true && board?.Contains("MS-7D75", StringComparison.OrdinalIgnoreCase) == true;
@@ -53,9 +87,9 @@ public sealed class Nct6687(IEcBus bus)
 
     public EcReading Read() => Session(() =>
     {
-        var manual = bus.Read(Mode);
+        var manual = Hands();
         // Barramento solto responde tudo em 1. Nenhum estado normal do chip tem estes dois juntos.
-        if (manual == 0xFF && bus.Read(Status) == 0xFF) throw new InvalidDataException("O chip da placa-mãe não respondeu");
+        if (bus.Read(Mode) == 0xFF && bus.Read(Status) == 0xFF) throw new InvalidDataException("O chip da placa-mãe não respondeu");
         if ((bus.Read(Monitor) & 0x80) == 0) throw new InvalidDataException("O monitoramento do chip da placa-mãe está desligado");
         var t = new double[Sensors]; var rpm = new int[Channels]; var duty = new byte[Channels]; var cmd = new byte[Channels];
         for (var i = 0; i < Sensors; i++)
@@ -66,10 +100,10 @@ public sealed class Nct6687(IEcBus bus)
         }
         for (var i = 0; i < Channels; i++)
         {
-            var v = bus.Read((ushort)(Fan + 2 * i)) << 8 | bus.Read((ushort)(Fan + 2 * i + 1));
+            var v = bus.Read(map.Fan[i]) << 8 | bus.Read((ushort)(map.Fan[i] + 1));
             rpm[i] = v < 20_000 ? v : -1;
-            duty[i] = bus.Read((ushort)(Out + i));
-            cmd[i] = bus.Read((ushort)(Command + i));
+            duty[i] = bus.Read(map.Out[i]);
+            cmd[i] = bus.Read(map.Command[i]);
         }
         return new EcReading(t, rpm, duty, cmd, manual);
     });
@@ -115,13 +149,13 @@ public sealed class Nct6687(IEcBus bus)
     public bool Set(int channel, byte value) => Session(() =>
     {
         ArgumentOutOfRangeException.ThrowIfNegative(channel); ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(channel, Channels);
-        var bit = (byte)(1 << channel); var at = (ushort)(Command + channel);
+        var (reg, bit) = map.Mode[channel]; var at = map.Command[channel];
         if (!Begin()) return false;
         // Nada disto vale até o fechamento: o canal não passa por um valor antigo no meio
-        var mode = bus.Read(Mode);
-        if ((mode & bit) == 0) bus.Write(Mode, (byte)(mode | bit));
+        var mode = bus.Read(reg);
+        if ((mode & bit) == 0) bus.Write(reg, (byte)(mode | bit));
         if (bus.Read(at) != value) bus.Write(at, value);
-        return Commit() && (bus.Read(Mode) & bit) != 0 && bus.Read(at) == value;
+        return Commit() && (bus.Read(reg) & bit) != 0 && bus.Read(at) == value;
     });
 
     /// <summary>
@@ -130,20 +164,28 @@ public sealed class Nct6687(IEcBus bus)
     /// </summary>
     public bool Release(byte channels) => channels == 0 || Session(() =>
     {
-        bool Clear() { var m = bus.Read(Mode); if ((m & channels) != 0) bus.Write(Mode, (byte)(m & ~channels)); return (bus.Read(Mode) & channels) == 0; }
-        if (Clear()) { bus.Pause(20); if ((bus.Read(Mode) & channels) == 0) return true; }
+        var parts = Enumerable.Range(0, Channels).Where(i => (channels >> i & 1) != 0).GroupBy(i => map.Mode[i].At).Select(g => (At: g.Key, Bits: (byte)g.Sum(i => map.Mode[i].Bit))).ToArray();
+        bool Free() => parts.All(p => (bus.Read(p.At) & p.Bits) == 0);
+        bool Clear() { foreach (var (at, bits) in parts) { var m = bus.Read(at); if ((m & bits) != 0) bus.Write(at, (byte)(m & ~bits)); } return Free(); }
+        if (Clear()) { bus.Pause(20); if (Free()) return true; }
         for (var i = 0; i < 2; i++)
         {
             if (!Begin()) continue;
             Clear();
             Commit();
-            if ((bus.Read(Mode) & channels) == 0) return true;
+            if (Free()) return true;
         }
         return false;
     });
 
-    /// <summary>Barato: só o registro de modo.</summary>
-    public byte Manual() => Session(() => bus.Read(Mode));
+    /// <summary>Barato: só os registros de modo.</summary>
+    public byte Manual() => Session(Hands);
+    private byte Hands()
+    {
+        byte all = 0; ushort at = 0; byte v = 0;
+        for (var i = 0; i < Channels; i++) { if (map.Mode[i].At != at) v = bus.Read(at = map.Mode[i].At); if ((v & map.Mode[i].Bit) != 0) all |= (byte)(1 << i); }
+        return all;
+    }
 }
 
 /// <summary>Quem comanda um canal, pelo que o chip mostra e pelo que nós escrevemos.</summary>

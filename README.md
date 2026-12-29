@@ -18,7 +18,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 
 ## Download and install
 
-**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.11.0.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
+**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.12.0.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
 
 ![The installer: it explains each permission, installs, and says when it is ready](docs/imagens/en/instalador.gif)
 
@@ -37,7 +37,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 Open Terminal in the file's folder and compare the result with the `.sha256` file on the same page:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.11.0.exe
+Get-FileHash .\Instalar-Lastro-2.12.0.exe
 ```
 
 </details>
@@ -54,7 +54,7 @@ Get-FileHash .\Instalar-Lastro-2.11.0.exe
 | Read the parts as administrator | Several temperatures only answer that way | No |
 | Start with Windows | The icon next to the clock, with the alerts | Yes, in Windows, under Startup apps |
 | [PawnIO](https://pawnio.eu) driver | Reading the processor temperature. It is by another author, free, and downloaded from their official address | Yes |
-| Be able to take care of the fans | Only on parts already verified, and nothing changes until you choose a mode | Yes |
+| Be able to take care of the fans | Starts in Standard mode, which suits most PCs, and goes back to automatic with one click | Yes |
 
 ## On a laptop
 
@@ -76,7 +76,7 @@ Get-FileHash .\Instalar-Lastro-2.11.0.exe
 
 </details>
 
-## State of 2.11.0
+## State of 2.12.0
 
 Fan control was proven with the installed program: six real fans obeyed, and returned to the firmware when the program was killed on purpose. **Do not replace your fan control with it yet**: sleep, hibernation and several days of use are still missing. From a cold start, the service opened in 18 seconds and the fans followed their curves in about 24, in a single measurement. The numbers are in [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -90,16 +90,18 @@ Lastro was made and proven on **a single PC**: Ryzen 9000, GeForce RTX 5060, MSI
 | Processor temperature | Ryzen 9000 | Ryzen and Threadripper from nearby families; Intel with a package sensor | Older AMD |
 | Processor power | Ryzen 9000 | Where Windows exposes the energy counter | |
 | Graphics card temperature, power and fans | GeForce RTX 5060 | Other GeForce cards | Radeon and Intel: usage and, where Windows reports it, temperature. No power or fans |
-| Motherboard fans and voltages | MSI MAG B650 TOMAHAWK WIFI (MS-7D75) | | Any other: nothing is read or controlled |
+| Motherboard fans | MSI MAG B650 TOMAHAWK WIFI (MS-7D75) | Other MSI boards with the NCT6687D chip; ASUS and ASRock with a Nuvoton NCT6779D to NCT6799D chip; Gigabyte with an ITE IT8620E to IT8696E chip | NCT6683D, NCT6686D and the NCT6687D outside MSI: read-only. Other chips: nothing is read or controlled |
+| Motherboard voltages | The same MSI board | | Any other |
 | Motherboard lights | The same MSI board | | Any other |
+| Laptop fan speed | | Lenovo, ASUS, Acer, Dell, MSI and HP, on models where the manufacturer offers the reading | Control: the laptop is in charge |
 | Battery | | Laptops with Windows 11, depending on what the battery reports | |
 | Memory temperature | DDR5 on an AMD platform | | Intel and DDR4 |
 
-A part Lastro does not know never receives commands: the board itself keeps looking after it. Under **Settings, About** there is a compatibility report, without personal data, to copy and paste on the project page.
+**On a board not proven yet, the fan has to show that it obeys.** Lastro asks for more speed and watches the fan. If it does not follow, if the reading disappears or if the PC gets hot before that, the fan goes back to the board. A header that looks like a water pump is not touched, and no fan stays below 30%. What Lastro does not know never receives commands. Under **Settings, About** there is a compatibility report, without personal data, to copy and paste on the project page.
 
 ## Everything it does
 
-This applies to version 2.11.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
+This applies to version 2.12.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
 
 **Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and drives](#parts-and-drives) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Optimize Windows](#optimize-windows) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
 
@@ -160,7 +162,7 @@ Control passed on six real fans, with failures caused on purpose ([result](docs/
 - Details of the processor, graphics card, memory modules and motherboard
 - Health of every drive, NVMe and SATA, with a simple grade: good, attention or bad
 - List of parts, BIOS and drivers, with what changed
-- 🧪 Voltages measured by the motherboard, live: 12 V, 5 V, 3.3 V, processor and memory. No history, and only on the verified board
+- 🧪 Voltages measured by the motherboard, live: 12 V, 5 V, 3.3 V, processor and memory. No history, and only on the proven MSI board
 
 <details>
 <summary>More screens of parts and drives</summary>
@@ -424,7 +426,8 @@ What is marked with 🧪 also has to be finished, starting with day-to-day fan c
 ## Limits
 
 - The installer and the programs do not have a digital signature yet, which is why Windows shows the warning.
-- Motherboard fan control is only enabled on the MSI MAG B650 TOMAHAWK WIFI (MS-7D75), with the NCT6687D chip. On any other board, Lastro neither reads nor controls those fans.
+- Motherboard fan control was only proven on the MSI MAG B650 TOMAHAWK WIFI (MS-7D75). On other boards with a known chip it works with the check described above, and the name of each header is not known. Newer Gigabyte boards have a second controller that may undo the command; in that case, the fan stays with the board.
+- Fans start in Standard mode, which follows the temperature limit of the processor and the graphics card. **Back to automatic**, on the Fans screen, turns it off.
 - Processor temperature and motherboard fans depend on the [PawnIO](https://pawnio.eu) driver. The installer offers to download it from the official address, and you can refuse. Without it, the rest works.
 - If Windows freezes completely, the last speed stays until you restart.
 - While another known fan program is open, Lastro does not control that program's fans.

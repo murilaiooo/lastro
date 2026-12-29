@@ -441,6 +441,7 @@ internal sealed class FansHome : SimplePage
     private sealed record Choice(string Id, string Name, string Note, StarterKind? Kind, ProfileRow? Row);
     private static readonly (string Id, string Name, string Note, StarterKind Kind)[] Ready =
     [
+        ("padrao", "Padrão", "Recomendado. Segue o que o seu processador e a sua placa de vídeo aguentam.", StarterKind.Standard),
         ("silencioso", "Silencioso", "Menos barulho. Acelera quando o PC esquenta.", StarterKind.Quiet), ("equilibrado", "Equilibrado", "Meio-termo entre barulho e temperatura.", StarterKind.Balanced),
         ("refrigerado", "Refrigerado", "PC mais frio, com mais barulho.", StarterKind.Cool),
     ];
@@ -519,7 +520,10 @@ internal sealed class FansHome : SimplePage
     private bool On(Choice c) => _h is { } h && (c.Id == Auto ? Ours(h) == 0 && Rival(h) is null : c.Row is { } r && InUse(r) && Ours(h) > 0);
     /// <summary>Com outro programa no comando, o impedimento é da hora, não da peça: a prévia continua valendo.</summary>
     private Inventory Pc => _inv! with { Controls = [.. _inv!.Controls.Select(c => c with { Blocked = _h?.Control is not null ? null : _h?.Controls.FirstOrDefault(r => r.Key == c.Key)?.Blocked })] };
-    private ThermalProfile? ProfileOf(Choice c) => _inv is null ? null : c.Kind is { } k ? Starter.Make(Pc, k, Model + c.Id) : c.Row is { } r ? _known.GetValueOrDefault(r.Revision) : null;
+    private ThermalProfile? ProfileOf(Choice c) => _inv is null ? null : c.Kind is { } k ? Starter.Make(Pc, k, Model + c.Id, Before) : c.Row is { } r ? _known.GetValueOrDefault(r.Revision) : null;
+
+    /// <summary>Como a placa toca cada ventoinha sozinha. Com o Lastro no comando, o número já não diz isso.</summary>
+    private (double?, double?) Before(string key) => _h?.Controls.FirstOrDefault(r => r.Key == key) is { Owner: ControlOwner.Firmware } r ? (r.DutyPct, r.RpmNow) : default;
 
     // Desenho ----------------------------------------------------------------------------------------
     private void Draw()
@@ -552,6 +556,8 @@ internal sealed class FansHome : SimplePage
         else if (Rival(h) is { } other) (title, sub) = ($"O {other} está cuidando das ventoinhas", $"Dois programas não podem mandar ao mesmo tempo. Para usar um modo do Lastro, feche o {other} primeiro.");
         else if (h.Control is { } why) (title, sub) = ("O próprio PC está cuidando das ventoinhas", $"Por enquanto o Lastro só mostra os números. {why}.");
         else (title, sub) = ("O próprio PC está cuidando das ventoinhas", "Está bom assim. Se quiser mudar, escolha um modo abaixo.");
+        if (_h is { } live && live.Controls.Any(c => !c.Proven && c.Blocked is null))
+            sub += " O Lastro ainda não foi provado numa placa-mãe igual à sua: ele confere se cada ventoinha obedece, e a que não obedece fica com a placa. Se notar algo estranho, volte ao automático.";
         if (h_Simulated) sub = "Placa simulada, nada aqui é deste PC. " + sub;
         (_title.Text, _sub.Text) = (title, sub); _title.SetResourceReference(TextBlock.ForegroundProperty, ink);
         _back.Visibility = back ? Visibility.Visible : Visibility.Collapsed;
@@ -600,11 +606,19 @@ internal sealed class FansHome : SimplePage
         SensorRow? Named(ControlRow c) => h.Sensors.FirstOrDefault(s => s.Id == c.NameId);
         // Conector vazio não é ventoinha: sem medidor, só aparece em Opções avançadas
         var shown = Arrangement.Ordered(h.Controls.Where(c => c.Rpm is not null && Named(c)?.Hidden != true).OrderByDescending(c => Named(c)?.Favorite == true).ThenBy(Say.Control), UserPrefs.Now.FanOrder, c => c.Key).ToArray();
-        var key = string.Join('|', shown.Select(c => c.Key + Say.Control(c)));
+        // Notebook: o fabricante deixa ler a rotação, e mais nada
+        var meters = h.Sensors.Where(s => s is { Kind: SensorKind.Rpm, Present: true, Hidden: false } && h.Controls.All(c => c.Rpm != s.Key)).ToArray();
+        var key = string.Join('|', shown.Select(c => c.Key + Say.Control(c)).Concat(meters.Select(m => m.Key + m.Title)));
         if (key != _drawnFans)
         {
             _drawnFans = key; _live.Clear(); _sparks.Clear(); _fans.Children.Clear();
-            if (shown.Length == 0) _fans.Children.Add(Soft("Nenhuma ventoinha com medidor de rotação foi encontrada."));
+            if (shown.Length + meters.Length == 0) _fans.Children.Add(Soft("Nenhuma ventoinha com medidor de rotação foi encontrada."));
+            foreach (var m in meters)
+            {
+                var turns = Ui.Text("–", 24, margin: new(0, 4, 0, 2)); var line = new Spark($"{m.Title}, rotação nos últimos 10 minutos", "AFan", v => Time.N(v) + " RPM", _sparks.FirstOrDefault()?.Height ?? 64) { Least = 800, Margin = new(0, 10, 0, 0) }; _sparks.Add(line);
+                _fans.Children.Add(Box(Ui.Stack(Ui.Text(m.Title, 14.5), turns, Soft("Quem manda nela é o notebook"), line), new(0, 0, 12, 12)));
+                _live.Add(() => { line.Now(Trails.Key(m)); turns.Text = _h?.Sensors.FirstOrDefault(s => s.Key == m.Key)?.Value is { } v ? v == 0 ? "Parada" : Time.N(v) + " RPM" : "–"; });
+            }
             foreach (var c in shown)
             {
                 TextBlock rpm = Ui.Text("–", 24, margin: new(0, 4, 0, 2)), sub = Soft(""); var name = Say.Control(c);
@@ -620,7 +634,7 @@ internal sealed class FansHome : SimplePage
                     if (meter is not null) chart.Now(Trails.Key(meter));
                     rpm.Text = r?.RpmNow is { } v ? v == 0 ? "Parada" : Time.N(v) + " RPM" : "–";
                     var asks = Choices().FirstOrDefault(x => x.Id == _pick) is { } pick && ProfileOf(pick) is { } p && p.Channels.FirstOrDefault(x => x.Control == c.Key) is { } ch ? Preview.Pct(p, Read, ch) : null;
-                    sub.Text = r is null ? "Sem leitura" : r.Mode == ChannelState.Fault ? r.Note ?? "Não respondeu" : r.RpmNow == 0 && SensorGroup.Of(c.Key) == "gpu" ? "Fica parada com a placa fria"
+                    sub.Text = r is null ? "Sem leitura" : !r.Proven && (r.Blocked ?? r.Note) is { } said ? said.EndsWith("Ficou com a placa-mãe", StringComparison.Ordinal) ? "Ficou com a placa-mãe, por segurança" : said : r.Mode == ChannelState.Fault ? r.Note ?? "Não respondeu" : r.RpmNow == 0 && SensorGroup.Of(c.Key) == "gpu" ? "Fica parada com a placa fria"
                         : r.DutyPct is not { } d ? "Velocidade não informada" : asks is { } y ? $"Agora {d:0} %, neste modo {y:0} %" : $"{d:0} % da velocidade";
                     sub.SetResourceReference(TextBlock.ForegroundProperty, r?.Mode == ChannelState.Fault ? "Crit" : "Ink2");
                 });

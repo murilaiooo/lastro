@@ -7,7 +7,9 @@ internal sealed unsafe partial class Programs
 {
     private static readonly string[] AntiCheat = ["vgc", "vgtray", "faceit", "faceitclient", "faceitservice", "easyanticheat", "easyanticheat_eos", "beservice", "beservice_x64", "esportal"];
     private const string Another = "outro programa de ventoinhas";
-    private static readonly Dictionary<string, string> Rivals = new(StringComparer.OrdinalIgnoreCase) { ["FanControl"] = Another, ["ArgusMonitor"] = Another, ["speedfan"] = Another };
+    private static readonly Dictionary<string, string> Rivals = new(StringComparer.OrdinalIgnoreCase) { ["FanControl"] = Another, ["ArgusMonitor"] = Another, ["speedfan"] = Another,
+        // Dos próprios fabricantes de placa: mandam nos mesmos conectores
+        ["AsusFanControlService"] = Another, ["DipAwayMode"] = Another, ["SIV"] = Another };
     private Dictionary<uint, (string? Rival, string? Guard)> _known = [];
     private uint[] _ids = new uint[1024];
 

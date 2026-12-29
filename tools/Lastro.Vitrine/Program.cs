@@ -37,6 +37,7 @@ pipe.Start();
 Console.WriteLine("PRONTO");
 var writes = (ConcurrentQueue<Action>)Get("_writes")!; var ready = (AutoResetEvent)Get("_writeReady")!;
 var stop = Path.Combine(dir, "parar");
+var asked2 = false; var tell = 0L;
 while (!File.Exists(stop))
 {
     var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -44,6 +45,8 @@ while (!File.Exists(stop))
     store.HoldMinutes = 0;
     store.Transaction(() => { sim.Tick(now - sim.Offset, false); store1.Invoke(rec, [now]); });
     done.Invoke(rec, null);
+    if (Sim.New && !asked2 && thermal.Suggest() is { } p) { asked2 = true; _ = Task.Run(async () => { await rec.ActivateProfile((await rec.SaveProfile(p, "user")).Revision!.Value); Console.WriteLine("MODO " + p.Name); }); }
+    if (Sim.New && Environment.TickCount64 - tell > 10_000) { tell = Environment.TickCount64; foreach (var c in thermal.Now.Channels) Console.WriteLine($"{c.D.Name}: {c.State} {c.Muted} {c.Note}"); }
     // A bateria também é inventada: a do PC que gera as telas não aparece
     var drain = (now / 1000 % 5400) / 5400.0;
     Set("_portable", notebook); Set("_battery", (long.MaxValue / 2, notebook ? new Lastro.Core.Machine.BatteryState(Math.Round(86 - 50 * drain), false, false, -(6.5 + 14 * sim.Load(now).Cpu), 91, 143, 50.9, 56, (int)(330 - 200 * drain)) : null));
@@ -57,11 +60,13 @@ while (!File.Exists(stop))
 sealed class Sim(Store s)
 {
     public static bool Notebook;
+    /// <summary>Placa que o Lastro nunca viu, com uma ventoinha que não obedece. Em notebook, uma ventoinha que só dá para ler.</summary>
+    public static readonly bool New = Environment.GetEnvironmentVariable("VITRINE_NOVA") is not null;
     /// <summary>No notebook só há a temperatura do processador, a do SSD e um ponto do fabricante. Nenhuma ventoinha.</summary>
     public static IThermalProvider Board(Func<long, (double Cpu, double Gpu)> load)
     {
-        var b = new FakeBoard { Load = load }; if (!Notebook) return b;
-        foreach (var x in b.Discover().Sensors.Where(x => x.Key is not ("sim:/amdcpu/0/temperature/2" or "sim:/nvme/0/temperature/0"))) b.Missing.Add(x.Key);
+        var b = new FakeBoard { Load = load, Unproven = New }; if (New) b.Stalled.Add("sim:/lpc/it8689e/control/2"); if (!Notebook) return b;
+        foreach (var x in b.Discover().Sensors.Where(x => x.Key is not ("sim:/amdcpu/0/temperature/2" or "sim:/nvme/0/temperature/0") && !(New && x is { Kind: SensorKind.Rpm, Name: "Processador" }))) b.Missing.Add(x.Key);
         foreach (var x in b.Discover().Controls) b.Missing.Add(x.Key);
         return b;
     }

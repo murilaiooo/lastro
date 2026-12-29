@@ -44,7 +44,7 @@ Um pedido que você pode colar na sua IA:
 
 Um erro aqui pode superaquecer o PC de alguém. Pull request que quebre uma destas regras não entra.
 
-1. **Peça não conferida não recebe comando.** Nem para experimentar.
+1. **Peça desconhecida não recebe comando.** Nem para experimentar. Chip conhecido em placa ainda não provada só segue a curva depois de a ventoinha mostrar que obedece, e o estado anterior vai ao disco antes.
 2. **Na dúvida, devolver à placa.** Leitura que falta, valor absurdo, travamento ou fechamento terminam com o firmware no comando.
 3. **Nada conta como feito sem reler** e ver que a peça aceitou.
 4. **A ventoinha do processador e a bomba nunca param**, e têm um mínimo.

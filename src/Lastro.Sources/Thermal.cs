@@ -12,9 +12,9 @@ namespace Lastro.Sources;
 public sealed class NvmlThermal : IThermalProvider
 {
     // A identidade vale até a próxima descoberta. Valores e qualidade são sempre novos.
-    private sealed record Card(nint Dev, string Key, string Name, int Fans, string Print)
+    private sealed record Card(nint Dev, string Key, string Name, int Fans, string Print, double? Limit)
     {
-        public SensorDescriptor Temperature { get; } = new(Key + "/temperature/0", SensorKind.Temperature, "Placa de vídeo", Name, "Núcleo", 5000);
+        public SensorDescriptor Temperature { get; } = new(Key + "/temperature/0", SensorKind.Temperature, "Placa de vídeo", Name, "Núcleo", 5000, Limit);
         public Fan[] Channels { get; } = Enumerable.Range(0, Fans).Select(i =>
         {
             var label = Fans == 1 ? "Ventoinha" : $"Ventoinha {i + 1}";
@@ -54,7 +54,7 @@ public sealed class NvmlThermal : IThermalProvider
                 if (cards.Any(c => c.Key == key)) throw new InvalidOperationException("Identidade NVIDIA duplicada");
                 var rc = nvmlDeviceGetNumFans(d, out var fans);
                 var count = rc == 0 ? (int)Math.Min(fans, 8) : rc == 3 ? 0 : _cards.FirstOrDefault(c => c.Key == key)?.Fans ?? 0;
-                cards.Add(new(d, key, name, count, $"{name}/{bios}/{id}"));
+                cards.Add(new(d, key, name, count, $"{name}/{bios}/{id}", Limit(d)));
             }
             cards.Sort((a, b) => StringComparer.Ordinal.Compare(a.Key, b.Key));
             _cards = cards;
@@ -128,6 +128,13 @@ public sealed class NvmlThermal : IThermalProvider
         return (s, [.. _cards.SelectMany(g => g.Channels).Select(f => new ControlReading(f.Control, null, ControlOwner.Unknown, Quality.Asleep, now))]);
     }
 
+    /// <summary>A própria placa diz até onde pode trabalhar (3) ou, nas que não dizem, a partir de quando ela se segura (1).</summary>
+    private static double? Limit(nint dev)
+    {
+        foreach (var kind in new[] { 3, 1 })
+            try { if (nvmlDeviceGetTemperatureThreshold(dev, kind, out var c) == 0 && c is >= 70 and <= 110) return c; } catch (EntryPointNotFoundException) { return null; }
+        return null;
+    }
     private static double? Rpm(nint dev, uint fan)
     {
         var f = new FanRpm { Version = (uint)Marshal.SizeOf<FanRpm>() | 1u << 24, Fan = fan };
@@ -148,6 +155,7 @@ public sealed class NvmlThermal : IThermalProvider
     [DllImport("nvml")] private static extern int nvmlDeviceGetVbiosVersion(nint dev, byte[] v, int len);
     [DllImport("nvml")] private static extern int nvmlDeviceGetNumFans(nint dev, out uint n);
     [DllImport("nvml")] private static extern int nvmlDeviceGetTemperature(nint dev, int sensor, out uint c);
+    [DllImport("nvml")] private static extern int nvmlDeviceGetTemperatureThreshold(nint dev, int kind, out uint c);
     [DllImport("nvml")] private static extern int nvmlDeviceGetFanSpeed_v2(nint dev, uint fan, out uint pct);
     [DllImport("nvml")] private static extern int nvmlDeviceGetFanSpeedRPM(nint dev, ref FanRpm f);
     [DllImport("nvml")] private static extern int nvmlDeviceGetFanControlPolicy_v2(nint dev, uint fan, out uint policy);
