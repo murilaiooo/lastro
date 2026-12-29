@@ -1,6 +1,8 @@
 # Telas e interações
 
-Fonte de verdade sobre estrutura e comportamento. Aparência em [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Regras de cálculo em [ANALYTICS_ENGINE.md](ANALYTICS_ENGINE.md).
+> **Histórico, não é regra.** Descreve quatro telas (Registro, Sessões, Máquina, Resumo) que não são mais as do app. Telas e menus de hoje: [DESENHO-2.0](../docs/DESENHO-2.0.md). As pranchas citadas não estão neste repositório.
+
+Era a fonte de verdade sobre estrutura e comportamento. Aparência em [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Regras de cálculo em [ANALYTICS_ENGINE.md](ANALYTICS_ENGINE.md).
 
 ## Estrutura
 
@@ -19,7 +21,7 @@ Três níveis, sempre na mesma ordem: a trilha responde em um olhar, a tabela em
 
 ## Registro
 
-Pranchas: [01](wireframes/01-registro-claro.png), [02 escuro](wireframes/02-registro-escuro.png), [03 seleção](wireframes/03-selecao-claro.png), [04 incidente](wireframes/04-incidente-claro.png), [10 em 1280](wireframes/10-registro-1280.png), [11 primeira abertura](wireframes/11-primeira-abertura.png).
+Pranchas: 01, 02 escuro, 03 seleção, 04 incidente, 10 em 1280, 11 primeira abertura.
 
 - **Visão geral**: o período maior que contém o atual. A janela azul é o que está embaixo, e pode ser arrastada.
 - **Trilhas**: Eventos, Uso, Energia, Rede, Temperatura. O cabeçalho mostra o total do intervalo e, com cursor, o valor na hora dele. O da Energia troca a medida: CPU + GPU, CPU, GPU, Tomada. Um número que já está no cabeçalho **não se repete** no inspetor. Trilha sem fonte não aparece.
@@ -31,21 +33,21 @@ Pranchas: [01](wireframes/01-registro-claro.png), [02 escuro](wireframes/02-regi
 
 ## Sessões
 
-Prancha: [05](wireframes/05-sessoes-escuro.png). Abas por tipo, régua que começa em zero, trilhas sobrepostas, lista de sessões e diferenças. `A` e `B` marcam as duas escolhidas, e o padrão é a última e a equivalente anterior. O inspetor começa pela conclusão em uma frase, ou por "Ainda sem conclusão" com o que falta, e lista cada condição de equivalência com o valor. Sem equivalência, o título é "Sessões não equivalentes" e diz o motivo.
+Prancha: 05. Abas por tipo, régua que começa em zero, trilhas sobrepostas, lista de sessões e diferenças. `A` e `B` marcam as duas escolhidas, e o padrão é a última e a equivalente anterior. O inspetor começa pela conclusão em uma frase, ou por "Ainda sem conclusão" com o que falta, e lista cada condição de equivalência com o valor. Sem equivalência, o título é "Sessões não equivalentes" e diz o motivo.
 
 ## Máquina
 
-Prancha: [06](wireframes/06-maquina-claro.png). Componentes à esquerda, com um valor cada. No centro, a régua em 2 h por pixel, mudanças como marcos e as tendências do componente. Embaixo, Falhas recorrentes, Mudanças, Vida útil e espaço (com "dias até encher" quando a tendência for clara), Sensores. No inspetor, leitura atual, Gerar dossiê e Anotar. "Desde quando estava bom" é uma data arrastável na régua que filtra Mudanças.
+Prancha: 06. Componentes à esquerda, com um valor cada. No centro, a régua em 2 h por pixel, mudanças como marcos e as tendências do componente. Embaixo, Falhas recorrentes, Mudanças, Vida útil e espaço (com "dias até encher" quando a tendência for clara), Sensores. No inspetor, leitura atual, Gerar dossiê e Anotar. "Desde quando estava bom" é uma data arrastável na régua que filtra Mudanças.
 
 Antes de 60 dias, o gráfico de tendência mostra os pontos sem faixa e diz quantos trechos faltam.
 
 ## Resumo
 
-Prancha: [07](wireframes/07-resumo-claro.png). Uma página por semana, com a régua de 7 dias no topo. Ordem fixa: veredito, ocorrências e energia **na régua**, depois as listas de ocorrências, mudanças, aplicativos, rede e até 3 observações. O inspetor traz energia, tempo e o que faltou. Seção vazia some, menos Ocorrências, que diz "Nenhuma". Os botões ‹ › e PgUp PgDn trocam a semana. Ctrl+P imprime. Nenhum número do Resumo fica sem link para o intervalo no Registro.
+Prancha: 07. Uma página por semana, com a régua de 7 dias no topo. Ordem fixa: veredito, ocorrências e energia **na régua**, depois as listas de ocorrências, mudanças, aplicativos, rede e até 3 observações. O inspetor traz energia, tempo e o que faltou. Seção vazia some, menos Ocorrências, que diz "Nenhuma". Os botões ‹ › e PgUp PgDn trocam a semana. Ctrl+P imprime. Nenhum número do Resumo fica sem link para o intervalo no Registro.
 
 ## Bandeja
 
-Prancha: [08](wireframes/08-gramatica-claro.png). Um clique abre uma lista curta: leituras, hoje, pendência, Abrir, Pausar por 1 h. O ícone muda só de forma e só em dois casos: coleta pausada e coleta com problema. Só duas notificações existem, nunca em tela cheia: depois de um desligamento inesperado, e quando o gravador está parado há 30 min.
+Prancha: 08. Um clique abre uma lista curta: leituras, hoje, pendência, Abrir, Pausar por 1 h. O ícone muda só de forma e só em dois casos: coleta pausada e coleta com problema. Só duas notificações existem, nunca em tela cheia: depois de um desligamento inesperado, e quando o gravador está parado há 30 min.
 
 ## Configurações
 

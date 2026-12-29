@@ -1,34 +1,36 @@
 # Lastro: guia para agentes
 
-Gravador de voo e histórico de um PC Windows. Local, offline, um usuário. Interface em português do Brasil e inglês: por dentro tudo é português, e `Lang.Show` traduz só na saída, por `src/Lastro.Contracts/en.tsv`. Texto novo sem linha em inglês não passa no teste.
+Gravador de voo e histórico de um PC Windows. Lê sensores, comanda ventoinhas e luzes, e ajusta o Windows. Os dados ficam no PC. App público, feito para PCs diferentes. Interface em português do Brasil e inglês: por dentro tudo é português, e `Lang.Show` traduz só na saída, por `src/Lastro.Contracts/en.tsv`. Texto novo sem linha em inglês não passa no teste.
 
 ## Onde está a verdade
 
+Quando dois textos discordam, vale o que o dono pediu por último, depois a decisão mais nova no `DECISION_LOG.md`, depois este arquivo. Abra só o que a tarefa pede.
+
 | Assunto | Arquivo |
 | --- | --- |
-| Índice e ordem de leitura | `plan-v2/README.md` |
-| O que fazer agora | `plan-v2/IMPLEMENTATION_ROADMAP.md` e `docs/resultados/` |
-| Produto | `plan-v2/PRODUCT_SPEC.md` |
+| O que fazer agora | O pedido do dono e as [issues abertas](https://github.com/murilaiooo/lastro/issues) |
+| Por que é assim, e o que mudou | `plan-v2/DECISION_LOG.md`. É longo: procure pelo assunto, e a data mais nova vale |
 | Processos, projetos, pipe, instalador | `plan-v2/ARCHITECTURE.md` |
 | APIs e cadências | `plan-v2/DATA_COLLECTION.md` |
 | Significado dos números | `plan-v2/METRICS_CATALOG.md` |
-| Esquema, retenção, backup | `plan-v2/DATABASE_DESIGN.md`, `plan-v2/schema/schema_v1.sql`, `schema_v2.sql` e `schema_v3.sql` |
+| Esquema, retenção, backup | `plan-v2/DATABASE_DESIGN.md` e `plan-v2/schema/schema_v1.sql` a `schema_v6.sql` |
 | Fórmulas e limiares | `plan-v2/ANALYTICS_ENGINE.md` |
-| Aparência e layout | `docs/DESENHO-2.0.md`, desde 23/12/2026 |
-| Telas e teclado | `plan-v2/UX_SPECIFICATION.md` |
+| Aparência, layout e menus | `docs/DESENHO-2.0.md` |
+| Ajustes do Windows (Otimizar) | `docs/OTIMIZACOES.md` |
 | Limites de custo | `plan-v2/PERFORMANCE_BUDGET.md` |
 | Permissões e proibições | `plan-v2/SECURITY_MODEL.md` |
 | Provas | `plan-v2/TESTING_AND_ACCEPTANCE.md` |
-| Por que é assim | `plan-v2/DECISION_LOG.md` |
-| Como colaborar de fora | `CONTRIBUTING.md` |
+| Ventoinhas, privacidade e como colaborar | `CONTRIBUTING.md` |
 
-`PLANO.md`, `DESIGN.md`, `MATRIZ-DE-METRICAS.md`, `wireframes/` na raiz e `original-codex/` são a proposta original do Codex. Não edite. Nada ali vale mais como regra; siga `plan-v2` e `docs/DESENHO-2.0.md`. Onde uma prancha antiga pede um dado que não é medido (tomada, temperatura da CPU), mostre o que é medido e diga o que é.
+São só história, e não valem como regra: `plan-v2/IMPLEMENTATION_ROADMAP.md`, `PRODUCT_SPEC.md`, `UX_SPECIFICATION.md` e `DESIGN_SYSTEM.md`, a proposta original do Codex e as pranchas. As duas últimas não estão neste repositório.
 
 ## Pare e pergunte ao dono antes de
 
-Elevar, instalar ou registrar serviço. Criar pasta em `ProgramData` ou `Program Files`. Mexer em registro, política, plano de energia ou driver. Gerar carga, abrir jogo, transferir arquivos grandes, reiniciar ou suspender. Instalar programa na máquina. Publicar, enviar ou assinar qualquer coisa.
+No PC de alguém: elevar, instalar programa ou serviço, criar pasta em `ProgramData` ou `Program Files`, mexer em registro, política, plano de energia ou driver, gerar carga, abrir jogo, transferir arquivos grandes, reiniciar ou suspender. Publicar, enviar ou assinar qualquer coisa.
 
-Pode sem perguntar: código, compilação, pacotes NuGet do projeto, testes, sondas sem elevação que só leem.
+Uma autorização permanente do dono conta como resposta: não pergunte de novo o que ela já cobre. Quem colabora de fora não publica versões.
+
+Pode sem perguntar: código, compilação, pacotes NuGet do projeto, testes, sondas sem elevação que só leem. A bancada do Windows descartável (`tools/bancada`) também, com aviso antes, porque abre janela.
 
 ## Regras que não se negociam
 
@@ -39,7 +41,9 @@ Pode sem perguntar: código, compilação, pacotes NuGet do projeto, testes, son
 5. Nenhuma frase afirma causa.
 6. Só o serviço abre o banco. A interface usa o pipe.
 7. `Lastro.Core` não referencia Windows, banco nem relógio do sistema.
-8. Nenhum driver, injeção, rede, título de janela, linha de comando ou endereço remoto gravado. Única exceção: domínio de destino, opcional e desligado por padrão (DECISION_LOG, 17/12/2026). Rede só para procurar e instalar atualizações, e só no clique da pessoa (DECISION_LOG, 23/12/2026). Consultas sozinhas, só duas: a de versão nova do Lastro, ao abrir e de hora em hora, com chave para desligar (DECISION_LOG, 24/12/2026). E a de versões novas de programas e drivers, uma vez por semana, com intervalo e chave nas Configurações: só procura e avisa, nunca instala nem aceita termos (DECISION_LOG, 28/12/2026).
+8. Nada de injeção em outro programa. Nunca gravar título de janela, linha de comando ou endereço remoto. Única exceção: domínio de destino, opcional e desligado por padrão (DECISION_LOG, 17/12/2026).
+   - **Driver:** só o PawnIO, opcional, instalado pelo winget com a escolha da pessoa (DECISION_LOG, 24/12/2026). Em notebook, vale também o driver do fabricante que já está nele, como o da ASUS (28/12/2026). O Lastro não traz driver no pacote. Sem ele, o app abre e diz o que falta.
+   - **Rede:** só para procurar e instalar atualizações, no clique da pessoa. Consultas sozinhas, só duas, cada uma com chave para desligar: a versão nova do Lastro, ao abrir e de hora em hora (24/12/2026), e versões novas de programas e drivers, uma vez por semana, com intervalo ajustável (28/12/2026). Elas só procuram e avisam: nunca instalam nem aceitam termos.
 9. Nunca parar processo, serviço ou sessão ETW de outro programa.
 10. Fórmula nova é versão nova de método. A história não muda em silêncio.
 
@@ -49,24 +53,23 @@ O app é público. Nada de nome de peça, posição de ventoinha, disco ou pasta
 
 ## Trabalho
 
-- Uma tarefa do roteiro por vez. Trilhas paralelas só depois dos contratos congelados e em projetos diferentes.
+- Faça só o que foi pedido. Ideia extra vira sugestão, não código.
+- Prove o que mudou e o que isso pode afetar, uma vez. A bancada inteira é para mudança no instalador, no serviço ou no comando das ventoinhas. Diga o que não foi testado.
 - Teste que falha primeiro. Resultado esperado calculado por outro caminho.
-- Interface: comparar com a prancha e rodar os 18 itens do sistema visual. Mostrar a captura.
+- Interface: seguir `docs/DESENHO-2.0.md` e olhar a captura nos tamanhos e temas que a mudança afeta.
 - Plano errado? Escreva a evidência, proponha a linha no `DECISION_LOG.md` e siga o que for reversível.
-- Relatório de fase com números reais, inclusive os que reprovaram. "Inconclusivo" não é aprovado.
+- Resultado com números reais, inclusive os que reprovaram. "Inconclusivo" não é aprovado.
 - Sem dependência nova sem dizer licença, tamanho e o que substitui.
 
 ## Comandos
-
-Definidos na Fase 0 e mantidos aqui:
 
 ```
 dotnet build Lastro.sln
 dotnet test
 dotnet run --project tools/Lastro.Ensaio -c Release      # quedas simuladas, sem hardware
 .\instalador\preparar.ps1                                # monta .local/entrega-<versão>
-pwsh .\instalador\publicar.ps1 -Exe <instalador> -Notas <arquivo> -Novidades '...' -News '...'   # assina, confere e publica; só com o dono, e nunca pela página do GitHub
-.\instalador\telas.ps1 -Versao 2.1.1                    # atualiza só a janela, sem administrador; vale ao reabrir
+pwsh .\instalador\publicar.ps1 -Exe <instalador> -Notas <arquivo> -Novidades '...' -News '...'   # assina, confere e publica; só com autorização do dono, e nunca pela página do GitHub
+.\instalador\telas.ps1 -Versao <x.y.z>                    # atualiza só a janela, sem administrador; vale ao reabrir
 .\tests\instalador.ps1 -Entrega <pasta> -Anterior <pasta com os programas antigos>
 pwsh .\tools\bancada\abrir.ps1 -Atual <instalador> -Saida <pasta nova>   # Windows 11 limpo na Área Restrita; abre janela, avise antes
 pwsh .\tools\bancada\chaves.ps1 -Entrega <pasta de preparar.ps1> -Saida <pasta nova>   # clica em cada chave do Otimizar e desinstala programas de ensaio, no mesmo Windows descartável
@@ -74,5 +77,3 @@ pwsh .\tools\bancada\quebrar.ps1 -Instalador <Instalar-Lastro-x.y.z.exe> -Saida 
 pwsh .\tools\bancada\telas.ps1 -Saida <pasta nova>       # grava as telas da página no mesmo Windows descartável; depois, tools/telas/animar.sh
 tools/Lastro.Bancada <pasta> [--so-leitura]              # hardware real, elevada: só com o dono
 ```
-
-As pranchas são refeitas com `sh shoot.sh <chrome-headless-shell.exe>` dentro de `plan-v2/wireframes`.

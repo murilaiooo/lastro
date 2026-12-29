@@ -1,6 +1,8 @@
 # Roteiro de implementação
 
-Fonte de verdade sobre ordem, portões e o que pode andar em paralelo. O risco maior vem primeiro. Uma fase só começa quando os portões da anterior passaram, com o resultado escrito em `docs/resultados/fase-N.md`.
+> **Histórico, não é regra.** Roteiro das primeiras fases, de dezembro de 2026. O que fazer agora vem do pedido do dono e das issues abertas; o que mudou está no [DECISION_LOG](DECISION_LOG.md).
+
+Era a fonte de verdade sobre ordem, portões e o que pode andar em paralelo. O risco maior vem primeiro. Uma fase só começa quando os portões da anterior passaram, com o resultado escrito em `docs/resultados/fase-N.md`.
 
 **Núcleo:** fases 0, 1A, 1B e 2. **Avançado:** 3 e 4. **Futuro:** 5. O produto é completo em si ao fim da fase 2.
 

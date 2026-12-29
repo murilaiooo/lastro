@@ -1,6 +1,6 @@
 # Registro de decisões
 
-Cada linha diz o que o Codex propôs, o problema, o que ficou no lugar e o preço. Original intacto em [../original-codex/](../original-codex/). Para mudar uma decisão, acrescente uma linha com data. Não apague a antiga.
+Cada linha diz o que o Codex propôs, o problema, o que ficou no lugar e o preço. Original intacto em ../original-codex/. Para mudar uma decisão, acrescente uma linha com data. Não apague a antiga.
 
 **[V]** verificado em documentação ou neste PC · **[H]** hipótese com prova marcada no [roteiro](IMPLEMENTATION_ROADMAP.md).
 
@@ -82,7 +82,7 @@ EAV e blobs compactados, DuckDB como banco, histogramas por hora (percentis vêm
 
 ## Revisão adversarial
 
-Resultados e correções em [AUDIT_REPORT.md](AUDIT_REPORT.md), seção "Segunda revisão".
+Resultados e correções em AUDIT_REPORT.md, seção "Segunda revisão".
 
 ## Depois da auditoria
 
@@ -110,7 +110,7 @@ Resultados e correções em [AUDIT_REPORT.md](AUDIT_REPORT.md), seção "Segunda
 
 **14/12/2026, sem plugins e sem parada em 0 % nas peças reais.** Outros programas têm os dois. DLL de terceiros num processo de administrador fere o modelo de segurança. Parar uma ventoinha real só depois de prova em cada canal.
 
-**14/12/2026, candidata 1.4.0-rc.1.** A auditoria encontrou caminhos em que a devolução depende do processo ou do driver que falhou. A candidata bloqueia comandos físicos no serviço e no broker, inclusive diante da autorização anterior. A política da GPU permanece em vigor. A economia de I/O preserva o commit durável e a revisão de retenção exige resumo válido do mesmo grupo e intervalo. O schema continua v4. As calibrações novas ficam no formato 2 e registram o tacômetro e as faixas de RPM instável. [Segurança](../docs/resultados/seguranca-termica-candidata.md) · [Paridade](../docs/resultados/paridade-1.4-rc1.md)
+**14/12/2026, candidata 1.4.0-rc.1.** A auditoria encontrou caminhos em que a devolução depende do processo ou do driver que falhou. A candidata bloqueia comandos físicos no serviço e no broker, inclusive diante da autorização anterior. A política da GPU permanece em vigor. A economia de I/O preserva o commit durável e a revisão de retenção exige resumo válido do mesmo grupo e intervalo. O schema continua v4. As calibrações novas ficam no formato 2 e registram o tacômetro e as faixas de RPM instável. Segurança · Paridade
 
 **16/12/2026, visão de produto e roteiro.** O dono quer que o Lastro substitua os programas separados de placa de vídeo, sobreposição, ventoinhas, sensores, rede, quadros e saúde dos discos, o Monitor de Confiabilidade e o Gerenciador de Tarefas. Roteiro em nove fases (0 base, 1 quadros, 2 overlay, 3 benchmark, 4 incidentes, 5 insights, 6 sensores e rede, 7 telas, 8 acesso por IA), aprovado em 17/12/2026 (UTC). "Fácil e intuitivo" é critério de aceite de toda fase.
 
@@ -277,3 +277,5 @@ Resultados e correções em [AUDIT_REPORT.md](AUDIT_REPORT.md), seção "Segunda
 **28/12/2026, bateria de qualquer mouse sem fio.** A pedido do dono. Cada marca tem o próprio formato; o Lastro pergunta só às conhecidas, pela marca e pelo modelo, e nunca manda mensagem a aparelho desconhecido. Mouse sem fio sem resposta aparece com um traço e o motivo. A pergunta de rotina sai a cada 2 minutos e só com alguém usando o PC, para não gastar a bateria.
 
 **28/12/2026, avisos de bateria.** A pedido do dono. Um aviso ao chegar em 15 % e um ao encher, para mouse, teclado, fone e controle. O de pouca só volta depois de a carga passar de 20 % ou de o aparelho ir para o carregador; o de cheia, só depois de ter caído a 95 % ou menos. Leitura velha não avisa. Só diz que está carregando quando o aparelho diz.
+
+**29/12/2026, instruções em dia.** A pedido do dono. `AGENTS.md`, `CONTRIBUTING.md` e os documentos do plano ainda proibiam driver, mandavam seguir o roteiro das primeiras fases e descreviam telas que não existem mais. Roteiro, produto, telas e sistema visual antigos viraram história. A regra do driver passa a dizer o que já valia: só o PawnIO, opcional, e em notebook o driver do fabricante que já está nele. Prova é do que mudou, não de tudo a cada versão. Nenhum código mudou.

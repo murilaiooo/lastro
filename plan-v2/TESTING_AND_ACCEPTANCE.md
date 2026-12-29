@@ -2,6 +2,10 @@
 
 Fonte de verdade sobre como se prova cada requisito. Limites de custo em [PERFORMANCE_BUDGET.md](PERFORMANCE_BUDGET.md).
 
+## Quanto testar
+
+Prove o que mudou e o que isso pode afetar, uma vez. As camadas e a matriz abaixo são o catálogo de provas, não uma lista para rodar inteira a cada versão. A bancada inteira (`tools/bancada`) é para mudança no instalador, no serviço ou no comando das ventoinhas. Teste que instala, desinstala ou muda o Windows roda na Área Restrita, não no PC de quem usa. O que não foi testado é dito.
+
 ## Princípios
 
 - `Lastro.Core` é puro. Quase toda conta é testada sem Windows e sem esperar o relógio.
@@ -16,7 +20,7 @@ Fonte de verdade sobre como se prova cada requisito. Limites de custo em [PERFOR
 | Unidade | Contadores, partição de tempo, tarifa, sessões, equivalência, formatação | Cada mudança |
 | Propriedade | Somas fecham para qualquer sequência: leituras fora de ordem, quedas do contador, saltos de relógio | Cada mudança |
 | Integração | Serviço com fontes falsas, banco real, pipe real | Cada mudança |
-| Referência visual | Pranchas do controle de gráfico em claro, escuro, 100 e 150% | Cada mudança na interface |
+| Referência visual | Capturas do próprio app em claro, escuro, 100 e 150% | Cada mudança na interface |
 | Máquina real | Fontes verdadeiras contra ferramenta de referência | Cada fase |
 | Recuperação | Morte do processo, corte de energia, disco cheio, banco corrompido | Cada fase |
 | Duração | 72 h nas Fases 1A e 1B, 14 dias no fim da Fase 2 | Fim de fase |
@@ -55,13 +59,13 @@ Testes que cortam energia, carregam a máquina, abrem jogos ou mexem em rede pre
 | R19 | Leve | Orçamento | Protocolos de desempenho | Nenhum máximo estourado |
 | R20 | Não atrapalha jogo | Modo jogo | Protocolo de jogo | Fase 1B: um jogo, ou decisão escrita do dono. Versão 1.0: dois jogos dentro da margem |
 | R21 | Permissão mínima | Conta e ACL | Lista de segurança | Todos os itens |
-| R22 | Nada sai do PC | Sem rede | 24 h de captura por processo | Zero conexões |
+| R22 | Nada sai do PC | Rede só para atualizações | 24 h de captura por processo | Zero conexões além das consultas de atualização; com as chaves desligadas, zero |
 | R23 | Privado não fica no arquivo | Regra de app | Marcar privado antes e **depois** de usar. Parar o agente e abrir o app privado. Busca no banco, WAL e backup | Nenhum nome encontrado |
-| R24 | Interface fiel às pranchas | Controle e páginas da fase | 18 itens do [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), só nas telas entregues | Todos, em claro e escuro, 1920 e 1280 |
+| R24 | Interface fiel ao desenho | Páginas que mudaram | Regras do [DESENHO-2.0](../docs/DESENHO-2.0.md) | Todas, em claro e escuro, da janela mínima à larga |
 | R25 | Acessível | Automação e teclado | Roteiro completo sem mouse, com Narrador, nas telas entregues | Toda tarefa possível. Contraste medido |
 | R26 | Monitores diferentes | PerMonitorV2 | Arrastar entre 100 e 150% 20 vezes | Sem borrão, mesmo instante sob o cursor ±1 px |
-| R27 | Convive com outros monitores | Uma leitura por vez, sem driver | 8 h com programas de ventoinhas, de placa de vídeo e de rede abertos | Nenhum erro deles. Nenhuma sessão ETW alheia parada |
-| R28 | Instala e remove limpo | Inno Setup | Instalar, atualizar, remover 5 vezes | Nada sobra, menos os dados se a pessoa mantiver |
+| R27 | Convive com outros monitores | Uma leitura por vez, com as travas comuns | 8 h com programas de ventoinhas, de placa de vídeo e de rede abertos | Nenhum erro deles. Nenhuma sessão ETW alheia parada |
+| R28 | Instala e remove limpo | Instalador próprio | Instalar, atualizar, remover 5 vezes | Nada sobra, menos os dados se a pessoa mantiver |
 | R29 | Resumo diz a verdade | Modelos de frase | 12 semanas sintéticas com resposta conhecida | 100% dos vereditos certos |
 | R30 | Padrões não inventam | Teste em 5, 10, 20 e 40 eventos | 10 mil históricos sem padrão, com quedas em grupo. Curva de poder publicada para 3, 5 e 10 vezes | ≤ 1% de alarme falso somando todas as verificações. ≥ 80% de detecção de um padrão de 5 vezes com 40 eventos e 12% de exposição. Na tela, "poucos casos" abaixo do poder de 80% |
 | R31 | Deriva não confunde estação | Regressão sem ventoinha | Simulação física: resistência térmica sobe, ventoinha reage. Verão de +8 °C | Nenhum alerta sem desgaste. Desgaste de 5 °C detectado em ≤ 28 dias |
@@ -79,10 +83,10 @@ Qualquer um basta, mesmo com o resto aprovado:
 3. Dado perdido em atualização, migração ou restauração.
 4. Uma frase que afirma causa.
 5. Rótulo "PC" ou "computador" em energia que é só CPU + GPU.
-6. Conexão de rede iniciada pelo aplicativo.
-7. Driver carregado, proteção desligada ou processo de terceiro afetado.
+6. Conexão de rede além das atualizações permitidas.
+7. Driver fora dos permitidos no [SECURITY_MODEL.md](SECURITY_MODEL.md), proteção desligada ou processo de terceiro afetado.
 8. Orçamento máximo estourado, ou teste inconclusivo apresentado como aprovado.
-9. Prancha com dados que não fecham.
+9. Imagem do projeto com dados que não fecham.
 
 ## Definição de pronto de uma tarefa
 

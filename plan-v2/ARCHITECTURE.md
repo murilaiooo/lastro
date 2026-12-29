@@ -19,7 +19,7 @@ Fonte de verdade sobre processos, tecnologias, contratos e instalação. Coleta 
         lastro.db (WAL)  →  backup semanal
 ```
 
-Três processos é o mínimo. O serviço vive antes do login e depois do logout. `GetLastInputInfo` e a janela em primeiro plano só existem dentro da sessão do usuário, por isso o agente [V]. A interface é pesada e fica fechada quase sempre.
+Três processos é o mínimo. O quarto, de sensores, e o dos números por cima do jogo são opcionais. O serviço vive antes do login e depois do logout. `GetLastInputInfo` e a janela em primeiro plano só existem dentro da sessão do usuário, por isso o agente [V]. A interface é pesada e fica fechada quase sempre.
 
 ## Escolha por componente
 
@@ -36,8 +36,8 @@ Três processos é o mínimo. O serviço vive antes do login e depois do logout.
 | Gráficos | Controle WPF próprio: linha, envelope, barra, trilha de estado | O difícil é a semântica: lacuna, proveniência, cursor sincronizado, automação | ScottPlot e LiveCharts2, usados só como oráculo na Fase 0 |
 | Bandeja | `Shell_NotifyIcon` por P/Invoke dentro do agente, sem WPF | O agente fica residente e precisa ser leve | Bandeja na interface |
 | Relatórios | HTML gerado pela interface, com CSS de impressão. CSV para dados | Sem biblioteca de PDF | PDF |
-| Instalador | Inno Setup, por máquina, elevado uma vez | Uma pessoa, sem custo, script legível | MSI/WiX, MSIX |
-| Atualização | Manual: rodar o instalador mais novo, offline | O serviço nunca se atualiza sozinho | Atualizador automático |
+| Instalador | Janela própria, um arquivo só com o .NET dentro (`Lastro.Instalador`), por máquina, elevado uma vez | Serve a quem não tem nada instalado (DECISION_LOG, 24/12/2026) | Inno Setup, MSI/WiX, MSIX |
+| Atualização | Por dentro do app desde a 2.6.0: o Lastro avisa, a pessoa clica e aceita o pedido do Windows. Arquivo assinado e conferido | Nada se instala sozinho. Ver [SECURITY_MODEL.md](SECURITY_MODEL.md) | Atualização silenciosa |
 
 O suporte do .NET 10 termina em **14/11/2028** [V]. O plano prevê trocar de LTS a cada 2 ou 3 anos. Essa troca é uma tarefa de manutenção com a bateria completa de testes, não uma fase.
 
@@ -52,7 +52,10 @@ O suporte do .NET 10 termina em **14/11/2028** [V]. O plano prevê trocar de LTS
 | `Lastro.Service` | Laço, rollup, incidentes, servidor do pipe | todos acima |
 | `Lastro.Agent` | Entrada, foco, bloqueio, bandeja | Contracts |
 | `Lastro.App` | WPF, controle de gráfico, páginas | Core, Contracts |
-| `tests/*` | Um projeto de teste por projeto, mais `Lastro.Replay` | |
+| `Lastro.Thermal` | Componente de sensores, ventoinhas e luzes | ver adiante |
+| `Lastro.Overlay` | Números por cima do jogo, em janela própria | |
+| `Lastro.Instalador` | Janela do instalador | |
+| `tests/*` | `Lastro.Core.Tests` e `Lastro.Storage.Tests` | |
 | `tools/probes` | Sondas da Fase 0. Nunca viram produção | |
 
 Regra de dependência: `Lastro.App` e `Lastro.Agent` **não** referenciam `Storage` nem `Sources`. Um teste de arquitetura falha a compilação se isso mudar.
@@ -79,7 +82,7 @@ Um temporizador coalescível a cada 2 s, sem `timeBeginPeriod`. Em cada volta: r
 
 Quadro: `u32 tamanho | u16 versão | u16 tipo | u32 id | corpo`. Pedido de até 64 KB, resposta de até 16 MB. Séries são colunas little-endian: `i64 t0`, `i32 passo`, `i32 n`, depois uma matriz por métrica e um mapa de bits de ausência. Versão incompatível: a interface mostra "atualize a interface" e não tenta adivinhar.
 
-Comandos da v1, e só estes:
+Comandos da v1. As versões seguintes acrescentaram outros: a lista de hoje está em `src/Lastro.Contracts`.
 
 | Grupo | Comandos |
 | --- | --- |
@@ -112,11 +115,11 @@ Tudo por identificador, nunca por caminho. Não existe comando que receba SQL, c
 2. Atualizar: o instalador para o serviço e troca binários em `Program Files`. A cópia de segurança e a migração rodam dentro do serviço, nunca elevadas: o instalador escreve um trabalho único em chave `HKLM` que só administrador altera e inicia o serviço pelo SCM. O serviço lê o trabalho, registra o fim na própria pasta e **ignora qualquer argumento de partida**, porque o dono pode iniciá-lo. Volta de versão em [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
 3. Remover: tira serviço, agente e binários. **Pergunta** sobre os dados, com a opção padrão de manter.
 
-Sem assinatura enquanto o aplicativo existir em um só PC. Se houver distribuição, ver [SECURITY_MODEL.md](SECURITY_MODEL.md).
+O app é distribuído ao público, ainda sem assinatura que o Windows reconheça. Ver [SECURITY_MODEL.md](SECURITY_MODEL.md).
 
 ## Hardware futuro
 
-Nada no código cita um modelo de CPU, GPU ou disco. Cada componente tem identidade, e um conjunto de componentes, drivers e métodos forma uma **época**, definida em [DATABASE_DESIGN.md](DATABASE_DESIGN.md). Trocou a GPU: abre época nova, a tela mostra a troca como marco e nenhuma comparação cruza a fronteira sem avisar. GPUs AMD e Intel entram depois por outra `ISource`. Sem fonte, a trilha diz "sem fonte" e some do padrão.
+Nada no código cita um modelo de CPU, GPU ou disco. Cada componente tem identidade, e um conjunto de componentes, drivers e métodos forma uma **época**, definida em [DATABASE_DESIGN.md](DATABASE_DESIGN.md). Trocou a GPU: abre época nova, a tela mostra a troca como marco e nenhuma comparação cruza a fronteira sem avisar. GPUs AMD e Intel são lidas pelos contadores do Windows (DECISION_LOG, 24/12/2026). Sem fonte, a trilha diz "sem fonte" e some do padrão.
 
 ## Componente de sensores (versão 2.0)
 

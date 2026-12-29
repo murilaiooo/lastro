@@ -1,6 +1,8 @@
 # Sistema visual: A Régua
 
-Fonte de verdade sobre aparência. Comportamento em [UX_SPECIFICATION.md](UX_SPECIFICATION.md). Pranchas em [wireframes/](wireframes/), geradas por código a partir de um único conjunto de dados que fecha as contas.
+> **Histórico, não é regra.** Substituído por [DESENHO-2.0](../docs/DESENHO-2.0.md) em 23/12/2026. As pranchas citadas não estão neste repositório.
+
+Era a fonte de verdade sobre aparência. Comportamento em [UX_SPECIFICATION.md](UX_SPECIFICATION.md). Pranchas em wireframes/, geradas por código a partir de um único conjunto de dados que fecha as contas.
 
 ## Ideia
 

@@ -8,7 +8,7 @@ Um instrumento, não um painel de propaganda. O lastro é o peso que mantém o n
 
 ## Estrutura
 
-- **Sete assuntos no topo**: Painel, Refrigeração, Desempenho, Rede, Uso, Histórico, Configurações. Sem barra lateral: a largura é dos gráficos e tabelas.
+- **Doze assuntos no topo**: Painel, Refrigeração, Desempenho, Luzes, Rede, Drivers, Programas, Otimizar, Jogos, Uso, Histórico, Configurações. A lista que vale está em `src/Lastro.App/MainWindow.cs`. Sem barra lateral: a largura é dos gráficos e tabelas.
 - **Régua de agora**, logo abaixo, igual em todas as telas: processador, placa de vídeo, ventoinhas (e quem as comanda), memória, rede e programa na frente.
 - **Painel configurável**: cada pessoa escolhe os blocos e a ordem.
 - **Refrigeração**: um cartão por ventoinha, com rotação, porcentagem e uma lista só: automático, velocidade fixa ou curva. Embaixo, um cartão por curva. O resto fica atrás dos três pontos ou dentro do cartão.
@@ -17,7 +17,7 @@ Um instrumento, não um painel de propaganda. O lastro é o peso que mantém o n
 
 É o que abre. Serve a quem nunca viu um monitor de PC.
 
-- **Dez telas sem abas**: Início, Ventoinhas, Temperaturas, Peças, Luzes, Drivers, Internet, Programas, Histórico, Configurações.
+- **Doze assuntos**: Início, Ventoinhas, Temperaturas, Peças, Luzes, Drivers, Internet, Programas, Otimizar, Jogos, Histórico, Configurações.
 - Cada tela começa com a resposta em uma frase ("Temperaturas normais", "O próprio PC está cuidando das ventoinhas") e só depois mostra os números.
 - **Ventoinhas é escolher um modo**: automático, silencioso, equilibrado, refrigerado ou um perfil da pessoa. A faixa diz o que o modo pediria agora e o que protege o PC, e o botão ao lado dela é a confirmação.
 - Palavra técnica não entra: nada de curva, histerese, Tctl, VRM, firmware ou cobertura.

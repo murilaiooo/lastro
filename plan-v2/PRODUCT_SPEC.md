@@ -1,10 +1,12 @@
 # Produto
 
-Fonte de verdade sobre o que o aplicativo faz, o que não faz e em que ordem. Nome de trabalho: **Lastro**.
+> **Histórico, não é regra.** Produto como foi pensado para um PC só, antes do app público. O que o Lastro faz hoje está no [README](../README.pt-BR.md), e as mudanças no [DECISION_LOG](DECISION_LOG.md).
+
+Era a fonte de verdade sobre o que o aplicativo faz, o que não faz e em que ordem. Nome de trabalho: **Lastro**.
 
 ## Para quem e para quê
 
-Uma pessoa, um PC, uso contínuo por anos. O PC de referência perde energia sem aviso cerca de uma vez a cada dez dias, e o Windows não guarda o motivo ([ENVIRONMENT.md](ENVIRONMENT.md)). Esse é o problema que o primeiro lançamento resolve.
+Uma pessoa, um PC, uso contínuo por anos. O PC de referência perde energia sem aviso cerca de uma vez a cada dez dias, e o Windows não guarda o motivo (ENVIRONMENT.md). Esse é o problema que o primeiro lançamento resolve.
 
 Frase do produto: **o gravador de voo e o histórico do seu PC.** Ele responde perguntas sobre o tempo. Ele não é um painel de medidores ao vivo.
 

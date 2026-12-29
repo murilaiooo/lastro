@@ -1,6 +1,6 @@
 # Fontes
 
-Consultadas em 12/12/2026. **L** página lida. **T** só trecho de busca, tratar como pista. **R** relato de usuário, não estudo. Medições locais estão em [ENVIRONMENT.md](ENVIRONMENT.md).
+Consultadas em 12/12/2026. **L** página lida. **T** só trecho de busca, tratar como pista. **R** relato de usuário, não estudo. Medições locais estão em ENVIRONMENT.md.
 
 ## Energia e tempo
 

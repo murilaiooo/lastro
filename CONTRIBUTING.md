@@ -55,7 +55,9 @@ Um erro aqui pode superaquecer o PC de alguém. Pull request que quebre uma dest
 
 ### Incluir uma placa-mãe nova
 
-Só com alguém que tenha a placa e aceite testar. Em etapas, uma por pull request:
+**Chip que o Lastro já sabe comandar e devolver, em placa que ninguém provou:** não precisa ter a placa. Ela entra pela conferência (`ControlEngine.Probe`), que devolve a ventoinha se ela não obedecer, e o app diz que falta prova. Informe a fonte pública do modelo e do chip.
+
+**Chip novo, ou jeito novo de comandar:** só com alguém que tenha a peça e aceite testar. Exceção, só com o sim do dono do projeto: jeito documentado de comandar e de devolver, como nos notebooks. Em etapas, uma por pull request:
 
 1. **Identificar**: fabricante, modelo, chip e a fonte pública do mapa de registros. Não copie código de licença incompatível, como GPL.
 2. **Ler**, sem escrever nada, e comparar rotação e temperatura com a BIOS.
@@ -68,7 +70,7 @@ Guarde os números, inclusive os que deram errado, em `docs/resultados`. O exemp
 
 ## Privacidade e textos
 
-- Nada de telemetria. Internet só no clique da pessoa.
+- Nada de telemetria. Internet só no clique da pessoa, fora duas consultas que apenas avisam e podem ser desligadas: versão nova do Lastro, e versões novas de programas e drivers.
 - Telas e textos nascem em português do Brasil, em palavras do dia a dia. Cada texto novo precisa da linha em inglês em `src/Lastro.Contracts/en.tsv`: um teste acusa o que faltar.
 - Imagens do projeto usam só dados inventados: `--dev` com a placa simulada.
 - Sem nomes de pessoas, pastas, redes ou números de série em código, testes, imagens ou commits.

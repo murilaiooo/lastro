@@ -4,11 +4,11 @@ Fonte de verdade sobre permissões, ameaças e o que nunca se faz.
 
 ## O que nunca se faz
 
-1. Instalar, atualizar, abrir ou usar driver de kernel. Isso inclui os que já estão carregados por outros programas.
+1. Trazer driver de kernel no pacote, ou usar outro além do PawnIO e, em notebook, do driver do fabricante que já está nele (DECISION_LOG, 28/12/2026). O PawnIO é opcional, vem pelo winget com a escolha da pessoa, e só o componente de sensores o usa.
 2. Desligar ou enfraquecer proteção do Windows, criar exclusão no Defender ou instalar certificado raiz.
-3. Injetar código, ler memória de outro processo, desenhar sobre jogo, tocar em SMBus, SPD ou controlador da placa.
+3. Injetar código ou ler memória de outro processo. Os números por cima do jogo ficam em janela própria do Lastro. SMBus e controlador da placa só pelo componente de sensores, em peça conhecida, com as travas e a devolução descritas em [ARCHITECTURE.md](ARCHITECTURE.md).
 4. Parar sessão ETW, serviço, driver ou programa de terceiros.
-5. Abrir porta de rede, enviar dados, ou pedir conta. A única consulta sem clique é a de versão nova do Lastro, ao abrir e de hora em hora, com chave para desligar.
+5. Abrir porta de rede, enviar dados, ou pedir conta. Sem clique, só duas consultas, cada uma com chave para desligar: a versão nova do Lastro, ao abrir e de hora em hora, e versões novas de programas e drivers, uma vez por semana. Nenhuma instala nada.
 6. Gravar título de janela, URL, endereço remoto, linha de comando, texto digitado ou conteúdo de tela. Exceção: domínio de destino por aplicativo, opcional, desligado por padrão e só local (DECISION_LOG, 17/12/2026); nunca URL, conteúdo ou endereço cru.
 
 ## O que protegemos e de quem
@@ -61,7 +61,7 @@ Estado da prova: permissões lidas em documentação. A operação de ponta a po
 | --- | --- |
 | Nome do produto e hash com chave do caminho | Caminho com nome de usuário |
 | Tempo por app e por estado | Título, documento, página |
-| Bytes por app e alcance | Endereço, domínio, porta |
+| Bytes por app e alcance | Endereço, porta. Domínio só com a opção ligada pela pessoa |
 | Campos técnicos de eventos, por lista do que é permitido em cada ID | Mensagem, usuário, comentário e caminho. No 1074 ficam motivo, tipo e o app já filtrado |
 | Identidade de dispositivo em hash | Número de série |
 
@@ -86,7 +86,7 @@ O PC pode ter mais de uma conta. O agente encerra se não estiver na conta do do
 | --- | --- | --- |
 | L0 | EMI, NVML, IOCTL de NVMe | Padrão |
 | L1 | Ler a memória compartilhada que outro programa já publica, com a origem marcada | Opt-in, Fase 5. Permissão e presença da temperatura da CPU ainda não confirmadas |
-| L2 | Processo separado e elevado, com três módulos assinados do PawnIO embutidos (desde a 2.0, sem LibreHardwareMonitor), sobre um PawnIO **que a pessoa já instalou**. Sai quando um anticheat listado inicia | Opt-in, Fase 5, com aprovação própria |
+| L2 | Processo separado e elevado, com três módulos assinados do PawnIO embutidos (desde a 2.0, sem LibreHardwareMonitor), sobre o PawnIO, que a pessoa já tinha ou aceitou no instalador. Sai quando um anticheat listado inicia | Em uso desde a 2.0, opcional |
 | L3 | Distribuir driver, SDK do Ryzen Master, WinRing0 | Rejeitado |
 
 ## Anticheat
@@ -96,9 +96,9 @@ Com L0 o Lastro não injeta, não abre processo de jogo com direito de memória 
 
 ## Distribuição
 
-Enquanto for um PC só: compilar localmente, sem assinatura e sem certificado próprio no Windows. O atualizador existe desde a 2.6.0 e está descrito abaixo. Smart App Control está desligado aqui [V]. Se ligado, pode bloquear o programa.
+O app é público, e os arquivos ainda não têm assinatura que o Windows reconheça. O Smart App Control, quando ligado, pode bloquear o programa (DECISION_LOG, 25/12/2026). Nunca aconselhar a desligar essa proteção. O atualizador existe desde a 2.6.0 e está descrito abaixo.
 
-Se distribuir: Azure Artifact Signing, cerca de US$ 9,99 por mês, pessoas físicas só nos EUA e Canadá [V], e isso exige decisão do dono. A assinatura não elimina o aviso do SmartScreen para arquivo novo.
+Uma opção estudada: Azure Artifact Signing, cerca de US$ 9,99 por mês, pessoas físicas só nos EUA e Canadá [V], e isso exige decisão do dono. A assinatura não elimina o aviso do SmartScreen para arquivo novo.
 
 ### Atualização por dentro do Lastro (2.6.0)
 
@@ -120,11 +120,11 @@ O serviço para a si mesmo a pedido do dono, pelo canal que só o dono abre. Ant
 
 ## Verificações de segurança
 
-ACL de pasta, pipe e serviço lidas e comparadas com o esperado. Pasta criada antes por usuário comum. Junção no lugar da pasta. Segundo servidor com o mesmo nome de pipe. 1 milhão de quadros aleatórios. Cliente remoto. Outra conta local. Privilégios do token do serviço. Nenhuma conexão de rede em 24 h. Busca no banco, WAL e backups por caminho de usuário, título, endereço e nome de app marcado privado depois de usado. Nome do pipe ocupado por outro programa com a coleta seguindo. Junção plantada antes de atualizar e de remover. Troca rápida de usuário.
+ACL de pasta, pipe e serviço lidas e comparadas com o esperado. Pasta criada antes por usuário comum. Junção no lugar da pasta. Segundo servidor com o mesmo nome de pipe. 1 milhão de quadros aleatórios. Cliente remoto. Outra conta local. Privilégios do token do serviço. Nenhuma conexão de rede além das atualizações descritas acima. Busca no banco, WAL e backups por caminho de usuário, título, endereço e nome de app marcado privado depois de usado. Nome do pipe ocupado por outro programa com a coleta seguindo. Junção plantada antes de atualizar e de remover. Troca rápida de usuário.
 
-## Componente de sensores (versão 1.3, não instalado)
+## Componente de sensores
 
-Realiza o degrau L2. Instalar, autorizar o comando e testar em peça real pedem, cada um, aprovação do dono.
+Realiza o degrau L2, em uso desde a 2.0. Placa e notebook não provados passam pela conferência antes de seguir a curva (DECISION_LOG, 28/12/2026).
 
 | Ameaça | Barreira |
 | --- | --- |
@@ -133,6 +133,6 @@ Realiza o degrau L2. Instalar, autorizar o comando e testar em peça real pedem,
 | Serviço com defeito pedir valor perigoso | Piso e teto da peça conferidos também no componente |
 | Serviço morrer | Empréstimo de 5 s vence, e o componente devolve |
 | Componente travar | O vigia encerra o processo, e o agendamento abre outro, que leva a 100 % o que ficou |
-| Componente morto à força | **Fica aberto:** o chip mantém o último valor até a volta do componente ou o reinício do PC |
+| Componente morto à força | O vigia, em outro processo, devolve as ventoinhas. Se os dois morrerem juntos, a tarefa agendada reabre o componente em até 1 minuto, e ele devolve |
 | BIOS ou placa trocada | A autorização deixa de valer |
 | Dois programas no comando | O serviço recusa com outro programa de ventoinhas aberto, e sai se perceber outro |
