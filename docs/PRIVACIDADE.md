@@ -14,7 +14,7 @@ Temperaturas, rotações, uso, energia, totais de rede por programa, eventos do 
 | --- | --- | --- |
 | Ao abrir e de hora em hora, para ver se há versão nova. Dá para desligar nas Configurações | GitHub | Um pedido simples, sem nada sobre você ou o seu PC |
 | Quando você clica para atualizar o Lastro | GitHub | O pedido do arquivo |
-| Quando você clica para procurar atualizações de programas ou drivers | Gerenciador de Pacotes do Windows e Windows Update, pelo próprio Windows | O que o Windows envia para eles |
+| Quando você procura atualizações de programas ou drivers, e uma vez por semana sozinho. Dá para mudar o intervalo ou desligar nas Configurações | Gerenciador de Pacotes do Windows e Windows Update, pelo próprio Windows | O que o Windows envia para eles |
 | Na mesma procura, se houver placa NVIDIA | NVIDIA | O modelo da placa e a versão do Windows |
 | Quando você clica para instalar o driver da NVIDIA | NVIDIA | O pedido do arquivo |
 | Quando você aceita o driver PawnIO no instalador | Gerenciador de Pacotes do Windows, do endereço oficial do driver | O que o Windows envia para ele |

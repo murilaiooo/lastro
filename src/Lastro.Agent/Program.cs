@@ -159,7 +159,7 @@ internal static partial class Program
         var state = State();
         _ = Task.Run(async () =>
         {
-            Plans(); Lights();
+            Plans(); Lights(); if (!_args.Contains("--dev")) Awake.Sensors();
             try { await SendAsync(state); _lastOk = Environment.TickCount64; _problem = false; }
             catch (Exception e) when (e is IOException or TimeoutException or OperationCanceledException or InvalidDataException or ServiceError or UnauthorizedAccessException)
             {

@@ -24,7 +24,21 @@ public static class Awake
     {
         // Fechando neste instante: espera terminar, para não ficar pela metade
         for (var i = 0; i < 100 && State() == 3; i++) Thread.Sleep(200);
-        if (State() != 1 || !Start()) return;
+        if (State() == 1 && Start()) Component();
+    }
+
+    private static long _tried; private static int _wait = 1;
+    /// <summary>O componente de sensores caiu com o serviço de pé: abre já, sem esperar o minuto da tarefa. Num PC em que ele não abre, tenta cada vez menos.</summary>
+    public static void Sensors()
+    {
+        try { if (Mutex.TryOpenExisting(@"Global\Lastro.Sensores", out var m)) { m.Dispose(); _wait = 1; return; } }
+        catch (UnauthorizedAccessException) { _wait = 1; return; } // existe, e é do administrador
+        catch (IOException) { return; }
+        if (Environment.TickCount64 - _tried < _wait * 60_000L || State() != 4) return;
+        (_tried, _wait) = (Environment.TickCount64, Math.Min(_wait * 2, 60)); Component();
+    }
+    private static void Component()
+    {
         try
         {
             using var p = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "schtasks.exe"), $"/run /tn \"{Task}\"") { UseShellExecute = false, CreateNoWindow = true });

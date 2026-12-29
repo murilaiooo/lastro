@@ -37,7 +37,7 @@ public static class PlanRules
 
     private static string KnownFile => Path.Combine(Folder, "rede-conhecidos.json");
     /// <summary>Programas que já usaram a internet. Nulo na primeira vez.</summary>
-    public static string[]? KnownOnline() => Read<string[]>(KnownFile);
+    public static string[]? KnownOnline() => Read<string[]>(KnownFile)?.Where(x => x is not null).ToArray();
     public static bool KnowOnline(string[] names) => Write(KnownFile, names);
 
     private static T? Read<T>(string f) where T : class

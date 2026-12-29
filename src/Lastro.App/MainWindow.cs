@@ -103,6 +103,7 @@ internal sealed class MainWindow : Window
             Tick();
             _ = Lamps();
             SelfUpdate.Watch(this);
+            if (Breaker.On) Breaker.Run(this);
             if (Array.IndexOf(args, "--captura") is >= 0 and var k) await Capture(args[k + 1]);
         };
         Closing += async (_, e) =>
@@ -306,6 +307,7 @@ internal sealed class MainWindow : Window
             _head.Resources.Clear(); if (over) Theme.OnlyDark(_head.Resources);
             return;
         }
+        if (SectionOf(page).Length == 0) { _subs.Children.Clear(); return; } // a configuração inicial não está em assunto nenhum
         var pages = Sections.First(s => s.Pages.Contains(page)).Pages;
         if (!_subs.Children.OfType<RadioButton>().Select(r => (string)r.Content).SequenceEqual(pages))
         {

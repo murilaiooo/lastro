@@ -73,6 +73,8 @@ public sealed partial class Recorder : IDisposable
     private volatile NetNowReply _netNow = new(0, false, null, [], false);
     private StatusReply _status = new([], 0, null, null, 0, 0, 0, 0, false, null, null);
     private string? _backupNote;
+    /// <summary>O que aconteceu com o histórico ao abrir. Fica à vista até a próxima cópia boa.</summary>
+    public string? Note { init => _backupNote = value; }
     private long _selfCpuAt;
 
     /// <param name="session">Nome da sessão de rede por aplicativo. O instalado e o de desenvolvimento usam nomes diferentes.</param>
@@ -382,7 +384,7 @@ public sealed partial class Recorder : IDisposable
     private void Loop()
     {
         try { Begin(); }
-        catch (Exception e) { _log("Falha ao começar: " + e); Failed?.Invoke(e); return; }
+        catch (Exception e) { _log("Falha ao começar: " + e); if (Store.Broken(e)) Store.Suspect(_store.Path); Failed?.Invoke(e); return; }
         var due = Environment.TickCount64;
         while (!_stop.IsSet)
         {
@@ -397,6 +399,7 @@ public sealed partial class Recorder : IDisposable
             catch (Microsoft.Data.Sqlite.SqliteException e) when (e.SqliteErrorCode is 11 or 26)
             {
                 _log("O banco está corrompido: " + e.Message);
+                Store.Suspect(_store.Path); // na volta, o arquivo é conferido inteiro e trocado pela cópia
                 Failed?.Invoke(e);
                 return;
             }

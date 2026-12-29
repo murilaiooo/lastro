@@ -45,9 +45,16 @@ public sealed record Lookup(DateTime? TriedUtc = null, bool Terms = false, Found
         var (p, d) => ($"Versão nova em programas ({p}) e em drivers ({d}). Clique para ver.", "Programas instalados"),
     };
 
+    /// <summary>Sem o que veio pela metade: o arquivo pode ter sido cortado ou mexido, e a tela conta com nome e versão.</summary>
+    private Lookup Sound() => this with
+    {
+        Programs = Programs is { Items: not null } p ? p with { Items = [.. p.Items.Where(x => x is { Name: not null, Id: not null, Available: not null })], Catalog = p.Catalog is { } c ? [.. c.Where(x => x is { Name: not null, Id: not null })] : null } : null,
+        Drivers = Drivers is { Items: not null } d ? d with { Items = [.. d.Items.Where(x => x is { Offer: { UpdateId: not null, Title: not null, Maker: not null, Model: not null }, For: { Class: not null, Provider: not null, Device: not null } })], Card = d.Card is { Version: not null } k ? k : null } : null,
+    };
+
     public static Lookup Load()
     {
-        try { if (File.Exists(FileName) && JsonSerializer.Deserialize<Lookup>(File.ReadAllText(FileName)) is { } l && l is { Programs: null or { Items: not null }, Drivers: null or { Items: not null } }) return l; }
+        try { if (File.Exists(FileName) && JsonSerializer.Deserialize<Lookup>(File.ReadAllText(FileName)) is { } l) return l.Sound(); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
         return new();
     }

@@ -395,7 +395,7 @@ internal static class Updates
 
     private static UpdateMemory Load()
     {
-        try { if (!Machine.Sample && File.Exists(FileName) && JsonSerializer.Deserialize<UpdateMemory>(File.ReadAllText(FileName)) is { Ignored: not null, Done: not null } m) return m; }
+        try { if (!Machine.Sample && File.Exists(FileName) && JsonSerializer.Deserialize<UpdateMemory>(File.ReadAllText(FileName)) is { Ignored: not null, Done: not null } m) return new([.. m.Ignored.Where(x => x is not null)], [.. m.Done.Where(d => d is { Id: not null, Name: not null, To: not null, Text: not null })]); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
         return new([], []);
     }

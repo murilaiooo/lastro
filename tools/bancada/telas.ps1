@@ -2,7 +2,7 @@
 #   pwsh .\tools\bancada\telas.ps1 -Saida <pasta nova> [-Modos simples,completo-1] [-So config-dados,config-sobre] [-Idioma en]
 param([Parameter(Mandatory)][string]$Saida, [string[]]$Modos = @('simples', 'completo-1', 'completo-2', 'completo-3', 'completo-4', 'completo-5', 'completo-6', 'notebook'), [string[]]$So, [ValidateSet('pt', 'en')][string]$Idioma = 'pt')
 $ErrorActionPreference = 'Stop'
-$raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath($Saida, $PWD.Path); $entra = "$Saida\entra"; $sai = "$Saida\sai"
+$raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath($Saida, $PWD.ProviderPath); $entra = "$Saida\entra"; $sai = "$Saida\sai"
 if (Test-Path $Saida) { throw 'A pasta de saída precisa ser nova.' }
 if ((wsb.exe list | Out-String).Trim()) { throw 'Já há uma Área Restrita aberta. Feche antes.' }
 New-Item -ItemType Directory "$entra\proj\src\Lastro.App\bin", "$entra\proj\tools\Lastro.Vitrine\bin", "$entra\dotnet", $sai -Force | Out-Null

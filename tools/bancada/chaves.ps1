@@ -2,7 +2,7 @@
 #   pwsh .\tools\bancada\chaves.ps1 -Entrega <pasta montada por preparar.ps1> -Saida <pasta nova>
 param([Parameter(Mandatory)][string]$Entrega, [Parameter(Mandatory)][string]$Saida)
 $ErrorActionPreference = 'Stop'
-$Saida = [IO.Path]::GetFullPath($Saida, $PWD.Path); $entra = "$Saida\entra"; $sai = "$Saida\sai"
+$Saida = [IO.Path]::GetFullPath($Saida, $PWD.ProviderPath); $entra = "$Saida\entra"; $sai = "$Saida\sai"
 if (Test-Path $Saida) { throw 'A pasta de saída precisa ser nova.' }
 if ((wsb.exe list | Out-String).Trim()) { throw 'Já há uma Área Restrita aberta. Feche antes.' }
 $exe = Get-ChildItem $Entrega -Recurse -Filter Lastro.exe | Select-Object -First 1; if (-not $exe) { throw 'Sem o Lastro.exe.' }
@@ -83,18 +83,23 @@ Abre 'Otimizações'; Foto 'otimizar-aberto'
 $ok = Aperta 'Escolher um por um'; Start-Sleep 1; $nomes = @(Chaves | ForEach-Object { $_.Current.Name } | Where-Object { $_ }); Diz "chaves na tela: $($nomes.Count)"
 $boas = 0; foreach ($n in $nomes) { $um = Vira $n; $dois = Vira $n; $certo = $um.Antes -ne $um.Depois -and $dois.Depois -eq $um.Antes; if ($certo) { $boas++ }; "$(if ($certo) { 'PASSOU' } else { 'FALHOU' }) $n | $($um.Antes) > $($um.Depois) > $($dois.Depois)" | Add-Content C:\sai\tela-chaves.txt -Encoding utf8 }
 Diz "chaves que ligam e desligam na tela: $boas de $($nomes.Count)"; Foto 'otimizar-depois'
-Abre 'Programas instalados'; Start-Sleep 4; Foto 'programas-antes'
+# Como fica depois de uma procura: um com versão nova, um ignorado, um em dia. Cada situação é uma linha diferente na tela
+$agora = (Get-Date).ToUniversalTime().ToString('o'); # o Lastro procura os arquivos dele ao lado de tela.json
+@{ TriedUtc = $agora; Terms = $false; Programs = @{ Utc = $agora; Unread = 0; Items = @(@{ Name = 'Ensaio A do PC'; Id = 'Ensaio.A'; Installed = '1.0'; Available = '2.0' }, @{ Name = 'Ensaio B sem aspas'; Id = 'Ensaio.B'; Installed = '1.0'; Available = '2.0' }, @{ Name = 'Ensaio D que desiste'; Id = 'Ensaio.D'; Installed = '1.0'; Available = '2.0' }); Catalog = @(@{ Name = 'Ensaio C da conta'; Id = 'Ensaio.C'; Installed = '1.0'; Available = $null }) } } | ConvertTo-Json -Depth 6 | Set-Content "C:\tela\procura.json" -Encoding ascii
+'{"Ignored":["Ensaio.B"],"Done":[]}' | Set-Content "C:\tela\atualizacoes.json" -Encoding ascii
+$erros = 0; function Erro { if ($A::RootElement.FindFirst([Windows.Automation.TreeScope]::Children, (New-Object Windows.Automation.AndCondition((New-Object Windows.Automation.PropertyCondition($A::ClassNameProperty, '#32770')), (New-Object Windows.Automation.PropertyCondition($A::NameProperty, 'Lastro'))))) -or $w.FindFirst([Windows.Automation.TreeScope]::Children, (New-Object Windows.Automation.PropertyCondition($A::ClassNameProperty, '#32770')))) { $script:erros++; Foto "erro-$script:erros"; [Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 1 } }
+Abre 'Programas instalados'; Start-Sleep 4; Erro; Foto 'programas-antes'
 function Texto { @($w.FindAll($tudo, (New-Object Windows.Automation.PropertyCondition($A::ControlTypeProperty, [Windows.Automation.ControlType]::Text))) | ForEach-Object { $_.Current.Name }) }
 Texto | Set-Content C:\sai\programas-texto.txt -Encoding utf8
 foreach ($n in 'Ensaio A do PC', 'Ensaio B sem aspas', 'Ensaio C da conta', 'Ensaio M do Windows Installer', 'Ensaio L da loja', 'Ensaio D que desiste') {
     $a1 = Aperta "Desinstalar: $n"; Start-Sleep 1; if ($n -like '*A do PC') { Foto 'programas-pergunta' }; $a2 = Aperta "Desinstalar agora: $n"; $fim = 'nada'
-    for ($i = 0; $i -lt 60; $i++) { Start-Sleep 1; $t = Texto; $at = [array]::IndexOf($t, $n); $perto = if ($at -ge 0) { $t[$at..([Math]::Min($at + 4, $t.Count - 1))] -join ' | ' } else { 'sumiu' }; if ($perto -match 'Desinstalado|Ainda está|cancelou|não abriu|não conseguiu') { $fim = $perto; break } }
+    for ($i = 0; $i -lt 60; $i++) { Start-Sleep 1; Erro; $t = Texto; $at = [array]::IndexOf($t, $n); $perto = if ($at -ge 0) { $t[$at..([Math]::Min($at + 4, $t.Count - 1))] -join ' | ' } else { 'sumiu' }; if ($perto -match 'Desinstalado|Ainda está|cancelou|não abriu|não conseguiu') { $fim = $perto; break } }
     Diz "$n | botões $a1 $a2 | $fim"
 }
 Foto 'programas-depois'
 $ainda = @(foreach ($r in 'HKLM:\SOFTWARE\Microsoft', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft', 'HKCU:\SOFTWARE\Microsoft') { Get-ChildItem "$r\Windows\CurrentVersion\Uninstall" -ErrorAction SilentlyContinue | ForEach-Object { $_.GetValue('DisplayName') } | Where-Object { $_ -like 'Ensaio*' } }) + @(Get-AppxPackage Ensaio.Loja | ForEach-Object Name)
 Diz "sobrou no Windows: $($ainda -join ', ')"; Diz "pastas: $((Test-Path 'C:\Program Files\Ensaio A'), (Test-Path 'C:\Program Files (x86)\Ensaio B'), (Test-Path "$env:LOCALAPPDATA\Ensaio C") -join ' ')"
-Diz 'FIM'
+Diz "avisos de erro na tela: $erros"; Diz 'FIM'
 '@ | Set-Content "$entra\roda.ps1" -Encoding utf8BOM
 $liga = 'Networking', 'AudioInput', 'VideoInput', 'ClipboardRedirection', 'PrinterRedirection' | ForEach-Object { "<$_>Disable</$_>" }
 @"

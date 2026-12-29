@@ -14,7 +14,7 @@ Temperatures, speeds, usage, energy, network totals per program, Windows events 
 | --- | --- | --- |
 | When it opens and once an hour, to see if there is a new version. You can turn this off in Settings | GitHub | A plain request, with nothing about you or your PC |
 | When you click to update Lastro | GitHub | The request for the file |
-| When you click to look for updates to programs or drivers | Windows Package Manager and Windows Update, run by Windows itself | What Windows sends for them |
+| When you look for updates to programs or drivers, and once a week by itself. You can change the interval or turn it off in Settings | Windows Package Manager and Windows Update, run by Windows itself | What Windows sends for them |
 | In the same search, if there is an NVIDIA card | NVIDIA | The card model and the Windows version |
 | When you click to install the NVIDIA driver | NVIDIA | The request for the file |
 | When you accept the PawnIO driver in the installer | Windows Package Manager, from the driver's official address | What Windows sends for it |

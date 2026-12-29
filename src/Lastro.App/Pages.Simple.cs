@@ -321,7 +321,7 @@ internal sealed class StartPage : SimplePage
         if (Environment.TickCount64 - _heavyAt < 60_000) return; _heavyAt = Environment.TickCount64;
         AppRow[] l = []; var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         if (!await W.Ask(async p => l = await p.AskAsync<AppRow[]>(Op.Apps, new RangeRequest(now - 600_000, now)))) return;
-        var all = l.GroupBy(a => Known_(a.Name)).Select(g => (Name: g.Key, V: g.Sum(a => a.CpuMs ?? 0))).ToArray(); var sum = all.Sum(x => x.V); var top = all.Where(x => x.Name != Nobody).MaxBy(x => x.V);
+        var all = l.GroupBy(a => Known_(a.Name)).Select(g => (Name: g.Key, V: g.Sum(a => a.CpuMs ?? 0))).ToArray(); var sum = all.Sum(x => x.V); var top = all.Where(x => x.Name != Nobody).DefaultIfEmpty().MaxBy(x => x.V);
         _heavy.Children.Clear(); if (sum <= 0 || top.V <= 0) { _heavy.Children.Add(Soft("Sem medida nos últimos 10 minutos.")); return; }
         foreach (var x in all.Where(x => x.Name != Nobody && x.V > 0).OrderByDescending(x => x.V).Take(_few ? 5 : 6)) _heavy.Children.Add(Ranked(x.Name, (double)x.V / top.V, $"{100.0 * x.V / sum:0} %", "ACpu"));
     }

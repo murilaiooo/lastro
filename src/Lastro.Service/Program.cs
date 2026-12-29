@@ -56,7 +56,7 @@ namespace Lastro.Service
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* O log não pode encerrar o gravador se o volume falhar. */ }
             };
-            _store = new(Path.Combine(data, "lastro.db"));
+            _store = Store.Open(Path.Combine(data, "lastro.db"), backup, DateTime.Now, _log, out var rescued);
             var installed = pipe == PipeClient.Installed;
             var sensors = Path.Combine(data, "sensores");
             List<(string, Func<IThermalProvider>)> sources = simulated ? [("Placa simulada", () => new FakeBoard())] :
@@ -66,7 +66,7 @@ namespace Lastro.Service
                 ("Placa-mãe e processador", () => new BrokerClient(installed ? BrokerClient.Installed : BrokerClient.Development, installed ? [new(WellKnownSidType.BuiltinAdministratorsSid, null)] : [self])),
             ];
             _thermal = new(sources, sensors, () => Clock.Now().InterruptMs, simulated) { Bench = !installed };
-            _recorder = new(_store, backup, _log, installed ? "Lastro-Rede" : "Lastro-Rede-dev", null, _thermal) { Owner = owner };
+            _recorder = new(_store, backup, _log, installed ? "Lastro-Rede" : "Lastro-Rede-dev", null, _thermal) { Owner = owner, Note = rescued };
             _recorder.Failed += e => { Failed?.Invoke(e); };
             _pipe = new(pipe, owner, self, _recorder, _log, quit is null ? null : () => { _log("A pessoa fechou o Lastro por completo"); _thermal.Closing = true; quit(); });
             _recorder.Start();
@@ -90,7 +90,7 @@ namespace Lastro.Service
             Priority(System.Diagnostics.ProcessPriorityClass.High);
             _calm = new(_ => Priority(System.Diagnostics.ProcessPriorityClass.Normal), null, 60_000, Timeout.Infinite);
             // O disco do histórico pode aparecer depois do serviço
-            RequestAdditionalTime(120_000);
+            RequestAdditionalTime(600_000); // um histórico com defeito é conferido inteiro antes de voltar da cópia
             var data = V("Dados");
             for (var i = 0; i < 240 && !Directory.Exists(data); i++) Thread.Sleep(250);
             _host = new(data, V("Backup"), PipeClient.Installed, new(V("Dono")), self, quit: Leave);

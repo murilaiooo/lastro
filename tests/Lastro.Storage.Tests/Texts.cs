@@ -10,7 +10,7 @@ namespace Lastro.Storage.Tests;
 internal static class Texts
 {
     // Linha de comando, resposta para outros programas e gravação das telas ficam em português
-    private static readonly string[] Skip = ["TweakBench.cs", "Command.cs", "Consulta.cs", "Mcp.cs", "Film.cs", "TaskbarRehearsal.cs", "Broker.cs", "PlanRules.cs", "Lang.cs"];
+    private static readonly string[] Skip = ["TweakBench.cs", "Breaker.cs", "Command.cs", "Consulta.cs", "Mcp.cs", "Film.cs", "TaskbarRehearsal.cs", "Broker.cs", "PlanRules.cs", "Lang.cs"];
     public static string Root { get; } = Up(Environment.GetEnvironmentVariable("LASTRO_RAIZ") ?? AppContext.BaseDirectory);
     private static string Up(string at) => File.Exists(Path.Combine(at, "Lastro.sln")) ? at : Up(Path.GetDirectoryName(at)!);
 

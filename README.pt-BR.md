@@ -16,7 +16,7 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 
 ## Baixar e instalar
 
-**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.10.0.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
+**[Baixar o instalador](https://github.com/murilaiooo/lastro/releases/latest)**: na página que abre, em **Assets**, clique em `Instalar-Lastro-2.11.0.exe`. Para Windows 11 de 64 bits. São 62 MB e não precisa baixar mais nada antes.
 
 ![O instalador: explica cada permissão, instala e avisa quando está pronto](docs/imagens/instalador.gif)
 
@@ -35,7 +35,7 @@ Monitor e histórico de hardware para PCs com Windows 11, em português do Brasi
 Abra o Terminal na pasta do arquivo e compare o resultado com o que está no `.sha256` da mesma página:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.10.0.exe
+Get-FileHash .\Instalar-Lastro-2.11.0.exe
 ```
 
 </details>
@@ -74,7 +74,7 @@ Get-FileHash .\Instalar-Lastro-2.10.0.exe
 
 </details>
 
-## Estado da 2.10.0
+## Estado da 2.11.0
 
 As ventoinhas foram provadas com o programa instalado: seis ventoinhas reais obedeceram e voltaram ao firmware quando o programa foi morto de propósito. **Ainda não troque seu controle de ventoinhas por ele**: faltam suspensão, hibernação e vários dias de uso. Ligando o PC do zero, o serviço abriu em 18 segundos e as ventoinhas entraram nas curvas em cerca de 24, numa medição só. Os números estão em [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -97,7 +97,7 @@ Peça que o Lastro não conhece nunca recebe comando: quem cuida dela continua s
 
 ## Tudo o que ele faz
 
-Vale para a versão 2.10.0. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
+Vale para a versão 2.11.0. O sinal 🧪 marca o que está pronto, mas **ainda falta provar em uso real**.
 
 **Vá direto para:** [Instalar](#baixar-e-instalar) · [Notebook](#em-notebook) · [Ventoinhas](#ventoinhas) · [Temperaturas](#temperaturas) · [Peças e discos](#peças-e-discos) · [Drivers e atualizações](#drivers-e-atualizações) · [Energia](#energia) · [Internet](#internet) · [Programas e uso](#programas-e-uso) · [Otimizar o Windows](#otimizar-o-windows) · [Jogos](#jogos) · [Histórico](#histórico-e-problemas) · [Avisos](#avisos-e-ícone-ao-lado-do-relógio) · [Aparência](#aparência-e-facilidade) · [Dados](#seus-dados) · [Automação](#automação) · [**O que vem por aí**](#o-que-vem-por-aí)
 
@@ -214,10 +214,12 @@ Funciona na MSI MAG B650 TOMAHAWK WIFI. A placa aceitou e confirmou os efeitos t
 - Botão para o site do fabricante. A BIOS aparece com a versão instalada, e o Lastro nunca a instala
 - 🧪 Instalar drivers do Windows Update pelo Lastro, um ou todos em fila, com barra de andamento e ponto de restauração quando o Windows permite
 - 🧪 Instalar o driver GeForce pelo Lastro: baixa do site da NVIDIA e só abre se a assinatura dela estiver certa
-- Todos os programas instalados numa lista, com busca, a versão de cada um e quem fez
+- Todos os programas instalados numa lista, com busca, a versão, o tamanho e quem fez
+- Desinstalar um programa por ali: o Lastro abre o desinstalador do próprio programa e confere se ele saiu mesmo
 - Quais têm versão nova no catálogo oficial do winget: atualizar um, vários ou todos em fila, com andamento e o resultado de cada um, ou ignorar
 - O que o catálogo não conhece aparece como "Fora do catálogo", nunca como "Em dia"
 - Lista do que foi atualizado, com a versão anterior
+- Procura de programas e drivers sozinha, uma vez por semana. Dá para mudar o intervalo ou desligar em Configurações
 
 Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quando não dá para saber a versão mais nova, a tela diz onde procurou. A atualização de um programa foi testada de verdade; a instalação de drivers ainda não.
 
@@ -281,7 +283,7 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 ![Otimizar o PC com um clique](docs/imagens/simples-otimizar.gif)
 
 - **Um botão** faz os ajustes recomendados: tira propaganda, sugestões e coleta de dados. Mostra tudo antes de começar, e **Desfazer tudo** devolve cada valor ao que era
-- Um interruptor para cada ajuste, com o que você perde escrito embaixo quando há algo a perder
+- Uma chave para cada ajuste, que diz o que acontece ligada e o que acontece desligada, e mostra como está agora
 - Remover aplicativos que vêm com o Windows, só os que você marcar
 - Escolher o que abre junto com o Windows
 - Apagar arquivos temporários e esvaziar a Lixeira, com o tamanho à vista antes
@@ -291,7 +293,7 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 
 ![Temperaturas e baterias na barra de tarefas, com a cor acompanhando o valor](docs/imagens/barra-de-tarefas.gif)
 
-- Temperatura do processador e da placa de vídeo ao lado do relógio, sempre à vista
+- Download e upload ao vivo ao lado do relógio, seguidos da temperatura do processador e da placa de vídeo
 - Bateria do mouse, teclado, fone e controle sem fio, que aparecem e somem sozinhos
 - Anel com a cor em degradê: do azul ao vermelho no calor, do verde ao vermelho na bateria
 - Some com tela cheia e quando não há espaço. O botão direito escolhe o que aparece

@@ -3,7 +3,7 @@
 #   pwsh .\tools\bancada\abrir.ps1 -Atual <Instalar-Lastro-x.y.z.exe> -Saida <pasta nova> [-Publicadas <pasta com instaladores antigos>]
 param([Parameter(Mandatory)][string]$Atual, [Parameter(Mandatory)][string]$Saida, [string]$Publicadas)
 $ErrorActionPreference = 'Stop'
-$raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath($Saida, $PWD.Path)
+$raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath($Saida, $PWD.ProviderPath)
 if (Test-Path $Saida) { throw 'A pasta de saída precisa ser nova.' }
 if (-not (Get-Command wsb.exe -ErrorAction SilentlyContinue)) { throw 'Ligue a Área Restrita do Windows em Recursos do Windows.' }
 if ((wsb.exe list | Out-String).Trim()) { throw 'Já há uma Área Restrita aberta. Feche antes.' }

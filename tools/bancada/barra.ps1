@@ -2,7 +2,7 @@
 #   pwsh .\tools\bancada\barra.ps1 -Saida <pasta nova>
 param([Parameter(Mandatory)][string]$Saida)
 $ErrorActionPreference = 'Stop'
-$raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath($Saida, $PWD.Path); $entra = "$Saida\entra"; $sai = "$Saida\sai"
+$raiz = Split-Path (Split-Path $PSScriptRoot); $Saida = [IO.Path]::GetFullPath($Saida, $PWD.ProviderPath); $entra = "$Saida\entra"; $sai = "$Saida\sai"
 if (Test-Path $Saida) { throw 'A pasta de saída precisa ser nova.' }
 if ((wsb.exe list | Out-String).Trim()) { throw 'Já há uma Área Restrita aberta. Feche antes.' }
 New-Item -ItemType Directory "$entra\dotnet", $sai -Force | Out-Null

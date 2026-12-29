@@ -18,7 +18,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 
 ## Download and install
 
-**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.10.0.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
+**[Download the installer](https://github.com/murilaiooo/lastro/releases/latest)**: on the page that opens, under **Assets**, click `Instalar-Lastro-2.11.0.exe`. It is for 64-bit Windows 11. The file is 62 MB and nothing else has to be downloaded first.
 
 ![The installer: it explains each permission, installs, and says when it is ready](docs/imagens/en/instalador.gif)
 
@@ -37,7 +37,7 @@ The app and the installer speak English and Brazilian Portuguese. They follow th
 Open Terminal in the file's folder and compare the result with the `.sha256` file on the same page:
 
 ```powershell
-Get-FileHash .\Instalar-Lastro-2.10.0.exe
+Get-FileHash .\Instalar-Lastro-2.11.0.exe
 ```
 
 </details>
@@ -76,7 +76,7 @@ Get-FileHash .\Instalar-Lastro-2.10.0.exe
 
 </details>
 
-## State of 2.10.0
+## State of 2.11.0
 
 Fan control was proven with the installed program: six real fans obeyed, and returned to the firmware when the program was killed on purpose. **Do not replace your fan control with it yet**: sleep, hibernation and several days of use are still missing. From a cold start, the service opened in 18 seconds and the fans followed their curves in about 24, in a single measurement. The numbers are in [docs/resultados](docs/resultados/ventoinhas-fisico-2.0.md).
 
@@ -99,7 +99,7 @@ A part Lastro does not know never receives commands: the board itself keeps look
 
 ## Everything it does
 
-This applies to version 2.10.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
+This applies to version 2.11.0. The 🧪 sign marks what is ready but **still has to be proven in real use**.
 
 **Jump to:** [Install](#download-and-install) · [Laptop](#on-a-laptop) · [Fans](#fans) · [Temperatures](#temperatures) · [Parts and drives](#parts-and-drives) · [Drivers and updates](#drivers-and-updates) · [Energy](#energy) · [Internet](#internet) · [Programs and usage](#programs-and-usage) · [Optimize Windows](#optimize-windows) · [Games](#games) · [History](#history-and-problems) · [Alerts](#alerts-and-the-icon-next-to-the-clock) · [Appearance](#appearance-and-ease-of-use) · [Data](#your-data) · [Automation](#automation) · [**What is coming**](#what-is-coming)
 
@@ -216,10 +216,12 @@ It works on the MSI MAG B650 TOMAHAWK WIFI. The board accepted and confirmed the
 - Button to the manufacturer's site. The BIOS appears with its installed version, and Lastro never installs it
 - 🧪 Install Windows Update drivers from Lastro, one or all of them in line, with a progress bar and a restore point when Windows allows it
 - 🧪 Install the GeForce driver from Lastro: it downloads from NVIDIA's site and only opens if NVIDIA's signature is correct
-- Every installed program in one list, with search, its version and its maker
+- Every installed program in one list, with search, its version, size and maker
+- Uninstall a program from there: Lastro opens the program's own uninstaller and checks that it is really gone
 - Which ones have a new version in the official winget catalog: update one, several or all of them in line, with progress and the result of each one, or ignore
 - What the catalog does not know shows as "Not in the catalog", never as "Up to date"
 - List of what was updated, with the previous version
+- Looks for program and driver updates by itself, once a week. Change the interval or turn it off in Settings
 
 Nothing updates by itself, not even Lastro: it tells you, and you decide. When the newest version cannot be known, the screen says where it looked. Updating a program was tested for real; installing drivers was not yet.
 
@@ -283,7 +285,7 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 ![Optimize the PC with one click](docs/imagens/en/simples-otimizar.gif)
 
 - **One button** applies the recommended tweaks: it removes ads, suggestions and data collection. It shows everything before starting, and **Undo all** puts each value back to what it was
-- One switch for each tweak, with what you lose written below when there is something to lose
+- One switch for each tweak, which says what happens when it is on and when it is off, and shows how it is now
 - Remove apps that come with Windows, only the ones you select
 - Choose what opens with Windows
 - Delete temporary files and empty the Recycle Bin, with the size shown first
@@ -293,7 +295,7 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 
 ![Temperatures and batteries on the taskbar, with the color following the value](docs/imagens/barra-de-tarefas.gif)
 
-- Processor and graphics card temperature next to the clock, always in sight
+- Live download and upload next to the clock, followed by the processor and graphics card temperature
 - Battery of wireless mice, keyboards, headsets and controllers, which appear and disappear on their own
 - A ring with a gradient: blue to red for heat, green to red for battery
 - It hides in full screen and when there is no room. Right-click to choose what it shows

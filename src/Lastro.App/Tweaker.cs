@@ -129,7 +129,7 @@ internal static class Tweaker
 
     private static Dictionary<string, TweakPast> Load()
     {
-        try { return !Machine.Sample && File.Exists(FileName) ? JsonSerializer.Deserialize<Dictionary<string, TweakPast>>(File.ReadAllText(FileName)) ?? [] : []; }
+        try { return !Machine.Sample && File.Exists(FileName) ? (JsonSerializer.Deserialize<Dictionary<string, TweakPast>>(File.ReadAllText(FileName)) ?? []).Where(x => x.Value is { Was: not null }).ToDictionary() : []; }
         catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException) { return []; }
     }
     private static bool Save(Dictionary<string, TweakPast> p)

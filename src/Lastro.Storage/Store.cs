@@ -10,7 +10,7 @@ namespace Lastro.Storage;
 /// <summary>Único escritor do banco. Uma conexão escreve, outra só lê. Regras em DATABASE_DESIGN.md.</summary>
 public sealed partial class Store : IDisposable
 {
-    private readonly SqliteConnection _w, _r;
+    private readonly SqliteConnection _w = null!, _r = null!;
     private readonly Lock _readLock = new();
     private readonly Dictionary<string, SqliteCommand> _cmds = [];
     private SqliteTransaction? _tx;
@@ -26,50 +26,54 @@ public sealed partial class Store : IDisposable
         System.IO.Directory.CreateDirectory(Directory);
         _hashKey = LoadKey(System.IO.Path.Combine(Directory, "chave.bin"));
         _w = Connect(SqliteOpenMode.ReadWriteCreate);
-        var v = Version.Parse(_w.ServerVersion);
-        if (v < new Version(3, 51, 3)) throw new InvalidOperationException($"SQLite {v} é antigo demais.");
-        var version = Convert.ToInt32(Scalar("PRAGMA user_version"), CultureInfo.InvariantCulture);
-        if (version > 6) throw new InvalidOperationException($"O banco é da versão {version}. Atualize o Lastro.");
-        if (version == 0)
+        try
         {
-            Run("PRAGMA page_size=4096");
+            var v = Version.Parse(_w.ServerVersion);
+            if (v < new Version(3, 51, 3)) throw new InvalidOperationException($"SQLite {v} é antigo demais.");
+            var version = Convert.ToInt32(Scalar("PRAGMA user_version"), CultureInfo.InvariantCulture);
+            if (version > 6) throw new InvalidOperationException($"O banco é da versão {version}. Atualize o Lastro.");
+            if (version == 0)
+            {
+                Run("PRAGMA page_size=4096");
+                Run("PRAGMA journal_mode=WAL");
+                Apply("schema_v1.sql");
+            }
             Run("PRAGMA journal_mode=WAL");
-            Apply("schema_v1.sql");
+            Run("PRAGMA synchronous=FULL");
+            if (version < 2)
+            {
+                if (version == 1) CopyBefore("lastro-antes-da-v2.db");
+                Apply("schema_v2.sql");
+            }
+            if (version < 3)
+            {
+                if (version == 2) CopyBefore("lastro-antes-da-v3.db");
+                Apply("schema_v3.sql");
+            }
+            if (version < 4)
+            {
+                if (version == 3) CopyBefore("lastro-antes-da-v4.db");
+                Apply("schema_v4.sql");
+            }
+            if (version < 5)
+            {
+                if (version == 4) CopyBefore("lastro-antes-da-v5.db");
+                Apply("schema_v5.sql");
+            }
+            if (version < 6)
+            {
+                if (version == 5) CopyBefore("lastro-antes-da-v6.db");
+                Apply("schema_v6.sql");
+            }
+            // Mesma página regravada muitas vezes vira uma só gravação no arquivo principal
+            Run("PRAGMA wal_autocheckpoint=2000");
+            Run("PRAGMA secure_delete=ON");
+            // Sem isto, o resumo do dia ordena num arquivo temporário: 1,3 MB de disco a cada 10 min no fim do dia
+            Run("PRAGMA temp_store=MEMORY");
+            _r = Connect(SqliteOpenMode.ReadOnly);
+            using (var c = _r.CreateCommand()) { c.CommandText = "PRAGMA cache_size=-16000; PRAGMA temp_store=MEMORY"; c.ExecuteNonQuery(); }
         }
-        Run("PRAGMA journal_mode=WAL");
-        Run("PRAGMA synchronous=FULL");
-        if (version < 2)
-        {
-            if (version == 1) CopyBefore("lastro-antes-da-v2.db");
-            Apply("schema_v2.sql");
-        }
-        if (version < 3)
-        {
-            if (version == 2) CopyBefore("lastro-antes-da-v3.db");
-            Apply("schema_v3.sql");
-        }
-        if (version < 4)
-        {
-            if (version == 3) CopyBefore("lastro-antes-da-v4.db");
-            Apply("schema_v4.sql");
-        }
-        if (version < 5)
-        {
-            if (version == 4) CopyBefore("lastro-antes-da-v5.db");
-            Apply("schema_v5.sql");
-        }
-        if (version < 6)
-        {
-            if (version == 5) CopyBefore("lastro-antes-da-v6.db");
-            Apply("schema_v6.sql");
-        }
-        // Mesma página regravada muitas vezes vira uma só gravação no arquivo principal
-        Run("PRAGMA wal_autocheckpoint=2000");
-        Run("PRAGMA secure_delete=ON");
-        // Sem isto, o resumo do dia ordena num arquivo temporário: 1,3 MB de disco a cada 10 min no fim do dia
-        Run("PRAGMA temp_store=MEMORY");
-        _r = Connect(SqliteOpenMode.ReadOnly);
-        using (var c = _r.CreateCommand()) { c.CommandText = "PRAGMA cache_size=-16000; PRAGMA temp_store=MEMORY"; c.ExecuteNonQuery(); }
+        catch { Dispose(); throw; } // senão o arquivo fica preso e não dá para trocá-lo
     }
 
     private void Apply(string schema)
@@ -704,7 +708,7 @@ public sealed partial class Store : IDisposable
     public void Dispose()
     {
         foreach (var c in _cmds.Values) c.Dispose();
-        _r.Dispose();
-        _w.Dispose();
+        _r?.Dispose();
+        _w?.Dispose();
     }
 }

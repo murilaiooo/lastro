@@ -78,6 +78,7 @@ public sealed record ThermalProfile(string Id, string Name, Node[] Nodes, Channe
     public string ToJson() => JsonSerializer.Serialize(this, Json);
     public static ThermalProfile FromJson(string json)
     {
+        if (json is null) throw new InvalidDataException("Perfil vazio."); // um arquivo estragado pode trazer nulo aqui
         if (json.Length > 256_000) throw new InvalidDataException("Perfil grande demais.");
         try { return JsonSerializer.Deserialize<ThermalProfile>(json, Json) is { Nodes: not null, Channels: not null } p && p.Nodes.All(n => n is not null) && p.Channels.All(c => c is not null) ? p : throw new InvalidDataException("Perfil vazio."); }
         catch (Exception e) when (e is JsonException or NotSupportedException) { throw new InvalidDataException("Perfil ilegível: " + e.Message, e); }

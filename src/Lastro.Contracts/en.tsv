@@ -132,6 +132,7 @@ A cópia anterior à migração não passou na verificação.	The copy from befo
 A cópia da configuração antiga não serve	The copy of the old setup is not usable
 A cópia de {0} saiu diferente.	The copy of {0} came out different.
 A cópia não passou na verificação.	The copy did not pass verification.
+A cópia não serviu: {0}	The copy did not work: {0}
 A cópia saiu vazia.	The copy came out empty.
 A desinstalação não terminou	The uninstall did not finish
 A devolução ainda não foi confirmada.	The hand-back has not been confirmed yet.
@@ -861,6 +862,7 @@ Código {0}	Code {0}
 Cópia automática	Automatic backup
 Cópia de segurança	Backup
 Cópia de segurança feita e conferida.	Backup made and checked.
+Cópia que também não passou na verificação: {0}	Copy that also failed the check: {0}
 Cópias de segurança	Backups
 Cópias de segurança e exportação	Backups and export
 Cópias recentes	Recent backups
@@ -2524,6 +2526,9 @@ O gravador saiu logo depois de abrir.	The recorder quit right after opening.
 O histórico começa em {0}.	The history starts on {0}.
 O histórico continua em {0}	The history stays in {0}
 O histórico de temperaturas parou: o limite foi atingido.	The temperature history stopped: the limit was reached.
+O histórico estava com defeito e não havia cópia boa. Comecei outro, e o arquivo com defeito ficou guardado	The history was damaged and there was no good copy. I started a new one and kept the damaged file
+O histórico estava com defeito. Voltei a cópia de {0}, e o arquivo com defeito ficou guardado	The history was damaged. I restored the copy from {0} and kept the damaged file
+O histórico não abre: {0}	The history does not open: {0}
 O histórico não está em {0}. Nada foi mudado, para não começar um histórico vazio.	The history is not in {0}. Nothing was changed, so as not to start an empty history.
 O instalador do programa parou no meio. Pode ser que ele esteja aberto: feche e tente de novo	The program's installer stopped partway. It may be open: close it and try again
 O instalador terminou com o código {0}, e a versão continua {1}. Reinicie o PC e confira	The installer finished with code {0}, and the version is still {1}. Restart the PC and check
@@ -4272,6 +4277,7 @@ yyyy-MM-dd HH:mm:ss
 {0} em %	{0} in %
 {0} em RPM	{0} in RPM
 {0} em trechos protegidos, que nunca saem sozinhos	{0} in protected ranges, which never go away on their own
+{0} em {1}	{0} in {1}
 {0} entre {1}	{0} between {1}
 {0} estava desligado no outro programa: continua com o firmware.	{0} was off in the other program: it stays with the firmware.
 {0} estava desligado no outro programa: continua no automático.	{0} was off in the other program: stays on automatic.

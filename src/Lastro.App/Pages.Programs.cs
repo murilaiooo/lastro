@@ -123,14 +123,17 @@ internal sealed class ProgramsHome : SimplePage
 
     private FrameworkElement Line(ProgramRow r)
     {
-        var (p, u) = (r.Program, r.Update); var busy = Updates.Looking || Updates.LookingDrivers || Updates.Running || Updates.Installing is not null && !Updates.ProgramsRunning || Uninstaller.Busy is not null; var left = Left(p); if (left) u = null;
+        var (p, u) = (r.Program, r.Update); var busy = Updates.Looking || Updates.LookingDrivers || Updates.Running || Updates.Installing is not null && !Updates.ProgramsRunning || Uninstaller.Busy is not null; var left = Left(p);
         var (state, ink, latest) = r.State switch
         {
             Fresh.New => ("Tem versão nova", "Warn", u!.Available), Fresh.Current => ("Em dia", "Acc", "É a mais nova"), Fresh.Ignored => ("Ignorado", "Ink2", u!.Available),
             Fresh.Store => ("Instalado", "Ink2", "Pela Microsoft Store"), Fresh.Outside => ("Instalado", "Ink2", "Fora da lista da Microsoft"), Fresh.Self => ("Instalado", "Ink2", "Pelo botão no topo do Lastro"),
             Fresh.Unsure => ("Instalado", "Ink2", r.Why ?? "Não deu para conferir"), _ => ("Instalado", "Ink2", "Ainda não procurei"),
         };
-        var says = Ui.Text(state, 14, ink: ink, wrap: true); if (r.State != Fresh.Unasked) says.ToolTip = null; var where = Soft(latest, 1); UIElement cell = r.State == Fresh.Unasked || left ? says : Ui.Stack(says, where); StackPanel? act = null;
+        if (left) u = null;
+        var says = Ui.Text(state, 14, ink: ink, wrap: true); if (r.State != Fresh.Unasked) says.ToolTip = null; var where = Soft(latest, 1); StackPanel? act = null;
+        // Um elemento só pode estar num lugar: cada situação monta a sua célula uma vez
+        UIElement cell = u is not null ? new StackPanel() : r.State == Fresh.Unasked || left ? says : Ui.Stack(says, where);
         void Act(FrameworkElement b) { b.HorizontalAlignment = HorizontalAlignment.Right; (act ??= new()).Children.Add(b); }
         if (u is not null)
         {

@@ -2,7 +2,7 @@
 #   pwsh .\tools\bancada\ajustes.ps1 -Entrega <pasta montada por preparar.ps1> -Saida <pasta nova>
 param([Parameter(Mandatory)][string]$Entrega, [Parameter(Mandatory)][string]$Saida)
 $ErrorActionPreference = 'Stop'
-$Saida = [IO.Path]::GetFullPath($Saida, $PWD.Path); $entra = "$Saida\entra"; $sai = "$Saida\sai"
+$Saida = [IO.Path]::GetFullPath($Saida, $PWD.ProviderPath); $entra = "$Saida\entra"; $sai = "$Saida\sai"
 if (Test-Path $Saida) { throw 'A pasta de saída precisa ser nova.' }
 if ((wsb.exe list | Out-String).Trim()) { throw 'Já há uma Área Restrita aberta. Feche antes.' }
 $exe = Get-ChildItem $Entrega -Recurse -Filter Lastro.exe | Select-Object -First 1; if (-not $exe) { throw 'Sem o Lastro.exe.' }

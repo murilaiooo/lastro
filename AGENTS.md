@@ -70,6 +70,7 @@ pwsh .\instalador\publicar.ps1 -Exe <instalador> -Notas <arquivo> -Novidades '..
 .\tests\instalador.ps1 -Entrega <pasta> -Anterior <pasta com os programas antigos>
 pwsh .\tools\bancada\abrir.ps1 -Atual <instalador> -Saida <pasta nova>   # Windows 11 limpo na Área Restrita; abre janela, avise antes
 pwsh .\tools\bancada\chaves.ps1 -Entrega <pasta de preparar.ps1> -Saida <pasta nova>   # clica em cada chave do Otimizar e desinstala programas de ensaio, no mesmo Windows descartável
+pwsh .\tools\bancada\quebrar.ps1 -Instalador <Instalar-Lastro-x.y.z.exe> -Saida <pasta nova>   # tenta quebrar o Lastro: todos os botões, ajustes e histórico estragados, processos derrubados. Também só no Windows descartável
 pwsh .\tools\bancada\telas.ps1 -Saida <pasta nova>       # grava as telas da página no mesmo Windows descartável; depois, tools/telas/animar.sh
 tools/Lastro.Bancada <pasta> [--so-leitura]              # hardware real, elevada: só com o dono
 ```
