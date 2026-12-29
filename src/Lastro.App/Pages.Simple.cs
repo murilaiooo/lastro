@@ -344,7 +344,7 @@ internal sealed class StartPage : SimplePage
     public override void Calm(ThermalLive? h)
     {
         // Sem ventoinha que aceite ordem, a escolha não aparece
-        _h = h; _pick.Visibility = h is { Controls.Length: 0 } ? Visibility.Collapsed : Visibility.Visible; if (IsLoaded) { _fans.Heat(h); if (!_busy) Chips(); Lamps(); Heavy(); } Warm();
+        _h = h; _pick.Visibility = h is { } now && now.Controls.All(c => c.Rpm is null) ? Visibility.Collapsed : Visibility.Visible; if (IsLoaded) { _fans.Heat(h); if (!_busy) Chips(); Lamps(); Heavy(); } Warm();
         if (_l is not null) Live(_l); else Say_(); }
     public override void Live(LiveReply? l)
     {
@@ -389,7 +389,7 @@ internal sealed class StartPage : SimplePage
             Put("Bateria", BatteryText.Pct(cell), BatteryText.Now(cell), BatteryText.Ink(cell)); _cards["Bateria"].Box.Visibility = Visibility.Visible;
             if (!cell.Plugged && cell.Pct is < 10) todo.Add(($"Bateria em {BatteryText.Pct(cell)}. Ligue o notebook na tomada", "Ver bateria", () => W.Go("Peças")));
         }
-        _cards["Ventoinhas"].Box.Visibility = _l?.Battery is not null && _h is { Controls.Length: 0 } q && !q.Sensors.Any(s => s is { Kind: SensorKind.Rpm, Present: true }) ? Visibility.Collapsed : Visibility.Visible;
+        _cards["Ventoinhas"].Box.Visibility = _l?.Battery is not null && _h is { } q && q.Controls.All(c => c.Rpm is null) && !q.Sensors.Any(s => s is { Kind: SensorKind.Rpm, Present: true }) ? Visibility.Collapsed : Visibility.Visible;
         long free = 0, all = 0;
         // Com a placa simulada, disco e memória também são de exemplo: nada na tela é deste PC
         foreach (var d in _h?.Simulated == true ? Sample : Drives())

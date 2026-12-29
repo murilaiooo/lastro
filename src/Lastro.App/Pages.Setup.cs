@@ -12,7 +12,7 @@ internal sealed class SetupHome : SimplePage
     public const string Name_ = "Configuração inicial";
     private static int _step; // trocar o tema ou o idioma monta a tela de novo, no mesmo passo
     private readonly bool _fans;
-    public SetupHome(MainWindow w) : base(w, false) { _fans = w.Cool is { Controls.Length: > 0 }; Build(); }
+    public SetupHome(MainWindow w) : base(w, false) { _fans = w.Cool?.Controls.Any(c => c.Rpm is not null) == true; Build(); }
     public static void Again(MainWindow w) { _step = 0; w.Go(Name_); }
 
     private void Build()
