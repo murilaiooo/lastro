@@ -17,7 +17,8 @@ public static class Starter
     {
         SensorDescriptor? Hot(string group) => inv.Sensors.FirstOrDefault(s => s.Kind == SensorKind.Temperature && SensorGroup.Of(s.Key) == group);
         if (Hot("cpu") is not { Key: var cpu } chip) return null;
-        bool Pump(ControlDescriptor c) => !c.Proven && now?.Invoke(c.Key) is { } n && (n.Duty >= PumpDuty || n.Rpm >= PumpRpm);
+        bool Pump(ControlDescriptor c) => !c.Proven && !SensorGroup.Laptop(c.Key) && // ventoinha de notebook gira rápido por ser pequena
+            now?.Invoke(c.Key) is { } n && (n.Duty >= PumpDuty || n.Rpm >= PumpRpm);
         var fans = inv.Controls.Where(c => c.Blocked is null && c.Rpm is not null && SensorGroup.Of(c.Key) != "gpu" && !Pump(c)).ToArray();
         if (fans.Length == 0) return null;
         var card = Hot("gpu"); var gpu = card?.Key;
@@ -55,6 +56,14 @@ public static class Starter
     {
         var top = Math.Clamp(cpu.LimitC ?? CpuLimit.Unknown, 70, 105); var card = Math.Clamp(gpu?.LimitC ?? 88, 80, 95);
         var hold = new Hold(UpC: 2, DownC: 4, UpS: 2, DownS: 6);
+        // Notebook trabalha mais quente por projeto, e todas as ventoinhas dividem o mesmo dissipador
+        if (fans.All(f => SensorGroup.Laptop(f.Key)))
+        {
+            var low = fans.Max(f => f.MinPct);
+            List<Node> book = [new GraphCurve("processador", "Processador", cpu.Key, [new(top - 45, low), new(top - 30, 38), new(top - 17, 65), new(top - 5, 100)], hold)];
+            if (gpu is not null) { book.Add(new GraphCurve("video", "Placa de vídeo", gpu.Key, [new(card - 45, low), new(card - 28, 38), new(card - 14, 65), new(card - 4, 100)], hold)); book.Add(new MixCurve("gabinete", "Quem pedir mais", ["processador", "video"], MixOp.Max)); }
+            return new(id, "Padrão", [.. book], [.. fans.Select(f => new Channel(f.Key, ChannelMode.Curve, gpu is null ? "processador" : "gabinete", MinPct: f.MinPct, MaxPct: f.MaxPct, EmergencyC: Math.Min(top + 3, 105)))]);
+        }
         List<Node> nodes = [new GraphCurve("processador", "Processador", cpu.Key, [new(top - 55, 30), new(top - 35, 40), new(top - 20, 65), new(top - 7, 100)], hold)];
         if (gpu is not null && fans.Any(f => !f.Critical || !f.Proven))
         {

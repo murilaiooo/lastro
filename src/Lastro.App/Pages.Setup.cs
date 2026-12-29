@@ -58,8 +58,8 @@ internal sealed class SetupHome : SimplePage
     private (string, string, UIElement) Fans()
     {
         var go = Ui.Button("Escolher um modo", () => { UserPrefs.Save(UserPrefs.Now with { Setup = true }); W.Go("Ventoinhas"); });
-        return ("As ventoinhas do seu PC", W.Cool is { Control: null, Controls: var all } && all.Any(c => c.Rpm is not null && SensorGroup.Of(c.Key) != "gpu") ? "O Lastro cuida delas no modo Padrão, que acompanha o calor do processador e da placa de vídeo. Dá para trocar ou desligar com um clique." : "Neste PC quem manda nelas é a própria placa, e assim está seguro. O Lastro mostra os números que conseguir ler.", SettingsPage.Group("Ventoinhas",
-            SettingsPage.Line("Quer outro jeito?", "Um clique escolhe entre menos barulho e mais frio, ou devolve tudo à placa-mãe. Isto encerra a configuração inicial e abre a tela das ventoinhas", go)));
+        return ("As ventoinhas do seu PC", W.Cool is { Control: null, Controls: var all } && all.Any(c => c.Rpm is not null && SensorGroup.Of(c.Key) != "gpu") ? "O Lastro cuida delas no modo Padrão, que acompanha o calor do processador e da placa de vídeo. Dá para trocar ou desligar com um clique." : "Aqui quem manda nelas é o próprio PC, e assim está seguro. O Lastro mostra os números que conseguir ler.", SettingsPage.Group("Ventoinhas",
+            SettingsPage.Line("Quer outro jeito?", "Um clique escolhe entre menos barulho e mais frio, ou devolve tudo ao automático do PC. Isto encerra a configuração inicial e abre a tela das ventoinhas", go)));
     }
 
     private (string, string, UIElement) Tune()

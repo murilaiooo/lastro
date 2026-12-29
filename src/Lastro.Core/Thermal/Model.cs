@@ -84,6 +84,8 @@ public static class SensorGroup
 {
     /// <summary>Entrada do chip que parece solta. Aparece na lista de sensores, mas não entra em resumo nem em máxima.</summary>
     public static bool Unsure(string name) => name.Contains("não confirmada", StringComparison.OrdinalIgnoreCase);
+    /// <summary>Ventoinha comandada pelo firmware de um notebook.</summary>
+    public static bool Laptop(string key) => key.Contains("/" + LaptopChip.Prefix, StringComparison.Ordinal);
     /// <returns>cpu, gpu, nvme ou board.</returns>
     public static string Of(string key) => key.Contains("cpu/", StringComparison.OrdinalIgnoreCase) ? "cpu" : key.StartsWith("nvml:", StringComparison.Ordinal) || key.Contains("gpu", StringComparison.OrdinalIgnoreCase) || key.Contains("NVApi", StringComparison.Ordinal) ? "gpu" : key.Contains("nvme", StringComparison.OrdinalIgnoreCase) || key.StartsWith("sata:", StringComparison.Ordinal) ? "nvme" : "board";
 }

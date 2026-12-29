@@ -43,11 +43,13 @@ internal sealed unsafe partial class Wmi : IDisposable
         public string? Text(string name) => Take(name, (_, t, x) => t == 8 ? Marshal.PtrToStringBSTR((nint)x) : null);
         /// <summary>O WMI manda uint32 como inteiro com sinal e uint64 como texto.</summary>
         public ulong? Number(string name) => Take<ulong?>(name, (_, t, x) => t switch { 3 => (uint)x, 2 => (ushort)x, 17 => (byte)x, 8 when ulong.TryParse(Marshal.PtrToStringBSTR((nint)x), out var u) => u, _ => null });
-        public byte[]? Bytes(string name) => Take(name, (_, t, x) =>
+        private T[]? Array<T>(string name, ushort kind) where T : unmanaged => Take(name, (_, t, x) =>
         {
-            if (t != (0x2000 | 17) || SafeArrayGetUBound((nint)x, 1, out var top) < 0 || top is < 0 or > 4096 || SafeArrayAccessData((nint)x, out var data) < 0) return null;
-            try { return new ReadOnlySpan<byte>((void*)data, top + 1).ToArray(); } finally { _ = SafeArrayUnaccessData((nint)x); }
+            if (t != (0x2000 | kind) || SafeArrayGetUBound((nint)x, 1, out var top) < 0 || top is < 0 or > 4096 || SafeArrayAccessData((nint)x, out var data) < 0) return null;
+            try { return new ReadOnlySpan<T>((void*)data, top + 1).ToArray(); } finally { _ = SafeArrayUnaccessData((nint)x); }
         });
+        public byte[]? Bytes(string name) => Array<byte>(name, 17);
+        public uint[]? Numbers(string name) => Array<uint>(name, 3);
         public Item? Inner(string name) => Take(name, (_, t, x) =>
         {
             if (t != 13 || x == 0) return null;
@@ -60,6 +62,8 @@ internal sealed unsafe partial class Wmi : IDisposable
             fixed (char* n = name) Check(((delegate* unmanaged<nint, char*, int, long*, int, int>)Slot(Pointer, 5))(Pointer, n, 0, v, 0));
         }
         public Item Put(string name, uint value) { Give(name, 3, value); return this; }
+        /// <summary>O WMI recebe uint64 como texto.</summary>
+        public Item Put64(string name, ulong value) { var b = Marshal.StringToBSTR(value.ToString(System.Globalization.CultureInfo.InvariantCulture)); try { Give(name, 8, b); } finally { Marshal.FreeBSTR(b); } return this; }
         public Item Put(string name, Item value) { Give(name, 13, value.Pointer); return this; }
         public Item Put(string name, byte[] value)
         {
@@ -104,10 +108,16 @@ internal sealed unsafe partial class Wmi : IDisposable
     }
 
     /// <returns>A resposta do método, ou nulo se o firmware recusou.</returns>
-    public Item? Run(string path, string method, Item? input)
+    public Item? Run(string path, string method, Item? input) => Run(path, method, input, out var o) ? o : null;
+    /// <param name="answer">Nulo também quando o método não tem o que responder.</param>
+    public bool Run(string path, string method, Item? input, out Item? answer)
     {
         nint p = Marshal.StringToBSTR(path), m = Marshal.StringToBSTR(method), o = 0;
-        try { return ((delegate* unmanaged<nint, nint, nint, int, nint, nint, nint*, nint*, int>)Slot(_svc, 24))(_svc, p, m, 0, 0, input?.Pointer ?? 0, &o, null) < 0 || o == 0 ? null : new(o); }
+        try
+        {
+            var ok = ((delegate* unmanaged<nint, nint, nint, int, nint, nint, nint*, nint*, int>)Slot(_svc, 24))(_svc, p, m, 0, 0, input?.Pointer ?? 0, &o, null) >= 0;
+            answer = o == 0 ? null : new(o); return ok;
+        }
         finally { Marshal.FreeBSTR(p); Marshal.FreeBSTR(m); }
     }
 

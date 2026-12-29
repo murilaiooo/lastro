@@ -205,7 +205,6 @@ internal sealed class MainWindow : Window
         var moved = false;
         void Hide(string name, bool gone) { if (_nav.TryGetValue(name, out var r) && (gone && r.IsChecked != true ? Visibility.Collapsed : Visibility.Visible) is var v && r.Visibility != v) (r.Visibility, moved) = (v, true); }
         Hide("Luzes", _dark);
-        Hide("Ventoinhas", _live?.Portable == true && Cool is { Controls.Length: 0 } h && !h.Sensors.Any(s => s is { Kind: Core.Thermal.SensorKind.Rpm, Present: true }));
         if (moved) _compact();
     }
     /// <summary>Procura as luzes algumas vezes: logo que o PC liga, a placa pode demorar a responder. Quem já usou esta tela não a perde por uma leitura que falhou.</summary>

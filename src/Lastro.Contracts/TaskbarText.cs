@@ -19,7 +19,7 @@ public static class TaskbarText
         if (p.BarNet && live is not null) { l.Add(Net("baixa", live.RxMbit)); l.Add(Net("envia", live.TxMbit)); }
         if (p.BarCpu && OverlayText.HasCpu(heat)) l.Add(Heat("cpu", OverlayText.CpuC(heat), p.Fahrenheit));
         if (p.BarGpu && live is { GpuC: not null } or { GpuAsleep: true }) l.Add(Heat("gpu", live!.GpuAsleep ? null : live.GpuC, p.Fahrenheit));
-        if (p.BarBatteries) foreach (var b in batteries.Take(4)) l.Add(new(b.Kind, b.Text.Replace(" %", "%"), b.Percent is { } pct ? pct / 100.0 : b.Word switch { "vazia" => .05, "baixa" => .2, "média" => .6, "cheia" => 1, _ => 0 }, b.Charging, b.AgeMin >= 5, Word(b.Kind)));
+        if (p.BarBatteries) foreach (var b in batteries.Take(4)) l.Add(new(b.Kind, b.Percent is null && b.Word is null ? "–" : b.Text.Replace(" %", "%"), b.Percent is { } pct ? pct / 100.0 : b.Word switch { "vazia" => .05, "baixa" => .2, "média" => .6, "cheia" => 1, _ => 0 }, b.Charging, b.AgeMin >= 5, Word(b.Kind)));
         return [.. l];
     }
     /// <summary>A palavra embaixo do número.</summary>

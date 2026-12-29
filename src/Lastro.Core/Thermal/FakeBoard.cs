@@ -22,6 +22,8 @@ public sealed class FakeBoard : IThermalProvider, IControlWriter
     private double _cpu = 42, _ccd = 40, _gpu = 38, _hot = 46, _ssd = 41, _vrm = 44;
 
     public string Name => "Placa simulada";
+    /// <summary>Finge um notebook com uma ventoinha só.</summary>
+    public bool Laptop { init { if (value) { _fans.Clear(); _fans.Add(new() { Id = "/lpc/laptop-exemplo/control/0", Name = "Ventoinha", MaxRpm = 4600, StartPct = 12, StopPct = 6, Critical = true }); Unproven = true; } } }
     /// <summary>Carga de 0 a 1 do processador e da placa de vídeo em cada instante.</summary>
     public Func<long, (double Cpu, double Gpu)> Load = ms => { var m = ms / 60_000.0; return (Math.Clamp(.22 + .2 * Math.Sin(m / 3) + (m % 17 > 12 ? .45 : 0), 0, 1), Math.Clamp(m % 23 > 11 ? .8 + .1 * Math.Sin(m) : .06, 0, 1)); };
     // Falhas
@@ -71,7 +73,7 @@ public sealed class FakeBoard : IThermalProvider, IControlWriter
                 f.Rpm += ((f.Spinning ? f.MaxRpm * Math.Pow(Math.Max(f.Pct, f.StopPct) / 100, .85) : 0) - f.Rpm) * Math.Min(1, dt / .9);
                 if (f.Rpm < 20) f.Rpm = 0;
             }
-            double Air(int i) => _fans[i].Rpm / _fans[i].MaxRpm;
+            double Air(int i) { var f = _fans[Math.Min(i, _fans.Count - 1)]; return f.Rpm / f.MaxRpm; }
             var box = .5 * Air(1) + .5 * Air(2);
             void To(ref double v, double target, double tau) => v += (target - v) * Math.Min(1, dt / tau);
             To(ref _cpu, 30 + 4 * (1 - box) + c * 62 / (.45 + .75 * Air(0)), 7); To(ref _ccd, _cpu - 2 - 3 * c, 3);

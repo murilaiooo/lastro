@@ -3,7 +3,7 @@ O que vem junto com o Lastro, de quem é e sob qual licença
 Lastro, de murilaiooo: https://github.com/murilaiooo/lastro
     Apache 2.0, em Apache-2.0.txt. Copyright 2026 murilaiooo.
 
-Módulos LpcIO, AMDFamily17, IntelMSR e SmbusPIIX4 do PawnIO, de namazso
+Módulos LpcIO, AMDFamily17, IntelMSR, SmbusPIIX4, LpcThinkpadEC, LpcACPIEC e DellSMM do PawnIO, de namazso
     LGPL 2.1 ou posterior, em LGPL-2.1.txt. Sem alteração, dentro de Lastro.Sensores.exe.
     Código-fonte: https://github.com/namazso/PawnIO.Modules
 PresentMon 2.6.1, da Intel
@@ -19,7 +19,11 @@ Referências, sem código dentro do Lastro
 
 LibreHardwareMonitor (MPL 2.0): https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
     Nomes de sensores e funcionamento dos chips de ventoinhas das placas-mãe.
-Linux, drivers nct6775, asus-wmi, acer-wmi, dell-wmi-ddv, hp-wmi, lenovo-wmi e msi-wmi-platform (GPL 2.0): https://kernel.org
+Linux, drivers nct6775, asus-wmi, acer-wmi, alienware-wmi, dell-smm-hwmon, dell-wmi-ddv, hp-wmi, lenovo-wmi, msi-wmi-platform e thinkpad_acpi (GPL 2.0): https://kernel.org
     Endereços e formato das respostas de cada fabricante. Só os fatos: nenhum trecho foi copiado.
+G-Helper (GPL 3.0): https://github.com/seerge/g-helper
+    Números das ventoinhas dos notebooks ASUS. Só os fatos: nenhum trecho foi copiado.
+Battery Hub (MIT), Copyright (c) 2026 Battery Hub contributors: https://github.com/battery-hub/battery-hub
+    Formato da pergunta e da resposta de bateria de cada marca de mouse.
 AMD, página de especificações dos processadores: https://www.amd.com/en/products/specifications/processors.html
     Temperatura máxima de trabalho de cada modelo.

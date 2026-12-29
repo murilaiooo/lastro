@@ -15,5 +15,8 @@
     <EmbeddedResource Include="..\..\third_party\pawnio-modules\AMDFamily17.bin" LogicalName="AMDFamily17.bin" />
     <EmbeddedResource Include="..\..\third_party\pawnio-modules\IntelMSR.bin" LogicalName="IntelMSR.bin" />
     <EmbeddedResource Include="..\..\third_party\pawnio-modules\SmbusPIIX4.bin" LogicalName="SmbusPIIX4.bin" />
+    <EmbeddedResource Include="..\..\third_party\pawnio-modules\LpcThinkpadEC.bin" LogicalName="LpcThinkpadEC.bin" />
+    <EmbeddedResource Include="..\..\third_party\pawnio-modules\LpcACPIEC.bin" LogicalName="LpcACPIEC.bin" />
+    <EmbeddedResource Include="..\..\third_party\pawnio-modules\DellSMM.bin" LogicalName="DellSMM.bin" />
   </ItemGroup>
 </Project>

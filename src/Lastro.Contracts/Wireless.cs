@@ -8,10 +8,11 @@ namespace Lastro.Contracts;
 /// <param name="AgeMin">Minutos desde a leitura. Aparelho dormindo não responde, e a tela diz a idade do número.</param>
 /// <param name="Detail">Cada parte, quando há mais de uma: fone esquerdo, direito e estojo.</param>
 /// <param name="Word">Quando o aparelho só informa faixas: vazia, baixa, média ou cheia.</param>
-public sealed record WirelessBattery(string Id, string Name, string Kind, int? Percent, string? Word, bool Charging, int AgeMin = 0, string? Detail = null)
+/// <param name="Note">Por que não há número, quando não há.</param>
+public sealed record WirelessBattery(string Id, string Name, string Kind, int? Percent, string? Word, bool Charging, int AgeMin = 0, string? Detail = null, string? Note = null)
 {
     public string Full => (Detail ?? Text) + (Charging ? ", carregando" : "") + (AgeMin >= 5 ? $", lida há {AgeMin} min" : "");
-    public string Text => Percent is { } p ? $"{p} %" : Word ?? "sem leitura";
+    public string Text => Percent is { } p ? $"{p} %" : Word ?? Note ?? "sem leitura";
 }
 
 /// <summary>
@@ -26,12 +27,12 @@ public static class Wireless
     /// <summary>Pergunta a todos, inclusive aos que demoram a responder. Leva de 4 a 15 s.</summary>
     public static WirelessBattery[] Read() { Ask(); return Now(out _); }
 
-    /// <summary>Só a parte demorada: aparelhos da Logitech e fones da Apple.</summary>
+    /// <summary>Só a parte demorada: aparelhos com receptor próprio e fones da Apple.</summary>
     public static void Ask()
     {
         lock (Gate)
         {
-            Logitech.Ask();
+            Logitech.Ask(); Mice.Ask();
             foreach (var model in Bluetooth(false).Select(b => b.Model).Where(m => m > 0).Distinct())
                 if (AppleBuds.Listen(model, 8000) is { Percent: not null } note) lock (Buds) Buds[model] = (note, Environment.TickCount64);
         }
@@ -42,7 +43,7 @@ public static class Wireless
     public static WirelessBattery[] Now(out string who)
     {
             var near = Bluetooth(true); var known = near.Where(n => n.Value is not null).Select(n => n.Value!).ToArray();
-            var all = known.Concat(Logitech.Known(out var paths));
+            var lg = Logitech.Known(out _); var all = known.Concat(lg).Concat(Mice.Known(lg.Length > 0, out var paths));
             var pads = known.All(k => k.Kind != "controle") ? Pads() : [];
             who = string.Join('|', near.Select(n => n.Id).Concat(pads.Select(p => p.Id)).Order()) + "|" + paths;
             return [.. all.Concat(pads).OrderBy(b => Array.IndexOf(Order, b.Kind) is >= 0 and var i ? i : 9).ThenBy(b => b.Name, StringComparer.CurrentCulture)];
@@ -70,6 +71,7 @@ public static class Wireless
             var id = "bt" + box.Key.ToString("N"); var name = Str(Prop(root.Node, Friendly)) is { Length: > 0 } s ? s : "Aparelho Bluetooth";
             if (box.Select(n => Prop(n.Node, Battery)).FirstOrDefault(b => b is { Length: 1 } && b[0] <= 100) is { } level)
                 found.Add(new(id, 0, values ? new(id, name, Kind(box.Select(n => n.Node)), level[0], null, false) : null));
+            else if (box.Any(n => Str(Prop(n.Node, Class)) == "Mouse")) found.Add(new(id, 0, values ? new(id, name, "mouse", null, null, false, Note: "este modelo não informa a bateria ao Windows") : null));
             else if (box.Select(n => Model(n.Id)).FirstOrDefault(m => m > 0) is > 0 and var model)
             {
                 (AppleBuds.Note Note, long At) l; bool heard; lock (Buds) heard = Buds.TryGetValue(model, out l);
@@ -134,6 +136,12 @@ public static class Wireless
         if (!HidD_GetPreparsedData(h, out var p)) return default;
         var c = new ushort[32]; var ok = HidP_GetCaps(p, c) == 0x110000; HidD_FreePreparsedData(p);
         return ok ? (c[1], c[2], c[3]) : default;
+    }
+    internal static (int Usage, int Page, int In, int Out, int Feature) AllCaps(SafeFileHandle h)
+    {
+        if (!HidD_GetPreparsedData(h, out var p)) return default;
+        var c = new ushort[32]; var ok = HidP_GetCaps(p, c) == 0x110000; HidD_FreePreparsedData(p);
+        return ok ? (c[0], c[1], c[2], c[3], c[4]) : default;
     }
     internal static SafeFileHandle Open(string path) => CreateFileW(path, 0xC0000000, 3, 0, 3, 0x40000000, 0);
 

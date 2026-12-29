@@ -171,14 +171,16 @@ internal static unsafe partial class Program
         if (now - _seen >= 3000 && !_seeing)
         {
             (_seeing, _seen) = (true, now);
-            _ = Task.Run(() => { try { _batteries = Wireless.Now(out var who); if (who != _near) { _near = who; _asked = -86_400_000; _changed = true; } } finally { _seeing = false; } });
+            _ = Task.Run(() => { try { var l = Wireless.Now(out var who); _batteries = l; if (Notices.Next(l) is { } tell) _tell.Enqueue(tell); if (who != _near) { _near = who; _asked = -86_400_000; _changed = true; } } finally { _seeing = false; } });
         }
+        if (_tell.TryDequeue(out var say)) { _go = "Configurações"; Tray(1, say.Title, say.Text); }
         if (_asking || now - _asked < 120_000) return;
         var li = new LastInput { Size = 8 }; GetLastInputInfo(ref li);
         if (!_changed && unchecked((uint)Environment.TickCount - li.Time) > 5000) return;
         (_asking, _asked, _changed) = (true, now, false);
         _ = Task.Run(() => { try { Wireless.Ask(); _seen = 0; } finally { _asking = false; } });
     }
+    private static readonly BatteryNotices Notices = new(); private static readonly System.Collections.Concurrent.ConcurrentQueue<(string Title, string Text)> _tell = [];
     private static long _seen; private static volatile bool _seeing, _changed; private static volatile string _near = "";
 
     // Desenho -----------------------------------------------------------------------------------

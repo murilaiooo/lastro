@@ -12,6 +12,10 @@ public interface IBoardChip
     bool Proven { get; }
     /// <summary>Por que o Lastro só lê este chip. Nulo quando pode comandar.</summary>
     string? ReadOnly { get; }
+    /// <summary>A menor velocidade que o Lastro pede numa peça nunca conferida.</summary>
+    double MinPct => 30;
+    /// <summary>O chip garante que as ventoinhas existem, mesmo paradas. Falso: conector que nunca girou pode estar vazio.</summary>
+    bool Fitted => false;
     EcReading Read();
     byte Manual();
     /// <summary>Guarda como a placa deixou o canal, antes do primeiro comando. Falso: a placa já o tem fixo, e não há automático para devolver.</summary>

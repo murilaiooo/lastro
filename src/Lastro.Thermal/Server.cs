@@ -300,7 +300,11 @@ internal sealed class Server(bool fake, SecurityIdentifier owner, SecurityIdenti
         var writer = (IControlWriter)_board!;
         var mine = _leases.Held.Contains(q.Control, StringComparer.Ordinal);
         if (!mine && !Prepare(q.Control)) return false;
-        switch (writer.Set(q.Control, q.Pct, q.LeaseMs))
+        WriteOutcome wrote;
+        // Um erro no meio da conversa também pode ter mudado a peça: conta como comando pela metade
+        try { wrote = writer.Set(q.Control, q.Pct, q.LeaseMs); }
+        catch (Exception e) when (e is IOException or TimeoutException or InvalidDataException) { Log("Comando: " + e.Message); wrote = WriteOutcome.Failed; }
+        switch (wrote)
         {
             case WriteOutcome.Done:
                 _leases.Renew(q.Control, Ms(), q.LeaseMs);

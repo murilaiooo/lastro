@@ -220,7 +220,7 @@ public sealed class ControlEngine(IControlWriter writer)
     private double? Probe(Chan c, double want, double? turns, long now)
     {
         if (c.D.Proven || _answered.Contains(c.D.Key)) return want;
-        if (c.Emergency) { Mute(c, "esquentou antes de o Lastro confirmar que ela obedece. Ficou com a placa-mãe"); return null; }
+        if (c.Emergency) { Mute(c, $"esquentou antes de o Lastro confirmar que ela obedece. {With(c)}"); return null; }
         if (c.ProbeAt < 0) (c.ProbeAt, c.ProbePct, c.ProbeRpm) = (now, Math.Max(want, 40), null);
         var low = Math.Max(want, Math.Min(c.ProbePct, 100 - ProbeStep));
         c.Note = "Conferindo se ela obedece";
@@ -229,17 +229,18 @@ public sealed class ControlEngine(IControlWriter writer)
             if (now - c.ProbeAt < ProbeMs) return low;
             if (turns is not null && low <= 100 - ProbeStep + 1) { (c.ProbeRpm, c.ProbePct, c.ProbeAt) = (turns, low, now); return Math.Min(100, low + ProbeStep); }
             // Sem medidor respondendo ou já perto do máximo não dá para comparar
-            if (turns is null && now - c.ProbeAt > ProbeGiveUpMs) { Mute(c, "sem rotação não dá para confirmar que ela obedece. Ficou com a placa-mãe"); return null; }
+            if (turns is null && now - c.ProbeAt > ProbeGiveUpMs) { Mute(c, $"sem rotação não dá para confirmar que ela obedece. {With(c)}"); return null; }
             return low;
         }
         var high = Math.Max(want, Math.Min(100, c.ProbePct + ProbeStep));
         if (now - c.ProbeAt < ProbeMs) return high;
-        if (turns is null) { if (now - c.ProbeAt > ProbeGiveUpMs) { Mute(c, "o medidor de rotação parou no meio da conferência. Ficou com a placa-mãe"); return null; } return high; }
-        if (turns - before < Math.Max(50, before * .06)) { Mute(c, $"o Lastro pediu mais velocidade e a rotação ficou em {turns:0} RPM. Ficou com a placa-mãe"); return null; }
+        if (turns is null) { if (now - c.ProbeAt > ProbeGiveUpMs) { Mute(c, $"o medidor de rotação parou no meio da conferência. {With(c)}"); return null; } return high; }
+        if (turns - before < Math.Max(50, before * .06)) { Mute(c, $"o Lastro pediu mais velocidade e a rotação ficou em {turns:0} RPM. {With(c)}"); return null; }
         _answered.Add(c.D.Key); c.ProbeAt = -1;
         Say(c, "resposta", 0, $"obedece: foi de {before:0} para {turns:0} RPM"); c.Note = null;
         return want;
     }
+    private static string With(Chan c) => SensorGroup.Laptop(c.D.Key) ? "Ficou com o notebook" : "Ficou com a placa-mãe";
     private void Mute(Chan c, string why) { _muted.Add(c.D.Key); c.C = null; Say(c, "resposta", 1, why); c.State = ChannelState.Releasing; c.RetryAt = 0; TryRelease(c); }
 
     /// <summary>Uma volta. Chamar no máximo a cada segundo e sempre com o tempo do PC.</summary>
@@ -258,6 +259,8 @@ public sealed class ControlEngine(IControlWriter writer)
         {
             if (!_sensors.TryGetValue(key, out var d)) return Value.None("O sensor não existe mais");
             if (!s.Sensors.TryGetValue(key, out var r)) return Value.None("Sem leitura");
+            // Placa de vídeo de notebook desligada para poupar bateria: está fria e não pede ventoinha
+            if (r.Why == Quality.Asleep && d.Kind == SensorKind.Temperature && SensorGroup.Of(key) == "gpu" && now - r.AtMs is >= 0 and <= 10_000) return new(0);
             if (r is not { Value: { } v, Why: Quality.Good }) return Value.None(r.Why switch { Quality.Timeout => "O sensor não respondeu", Quality.Invalid => "O sensor deu um valor impossível", Quality.Asleep => "A peça está em repouso", _ => "Sem leitura" });
             return now < r.AtMs || now - r.AtMs > StaleIntervals * (long)Math.Max(d.CadenceMs, 1000) ? Value.None("Leitura fora do prazo") : new(Scale.Show(d.Kind, v));
         }

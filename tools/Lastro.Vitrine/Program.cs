@@ -60,14 +60,17 @@ while (!File.Exists(stop))
 sealed class Sim(Store s)
 {
     public static bool Notebook;
+    /// <summary>A ventoinha do notebook de exemplo: "comanda", "le" (só mostra) ou nada.</summary>
+    public static readonly string? Fan = Environment.GetEnvironmentVariable("VITRINE_VENTOINHA");
     /// <summary>Placa que o Lastro nunca viu, com uma ventoinha que não obedece. Em notebook, uma ventoinha que só dá para ler.</summary>
     public static readonly bool New = Environment.GetEnvironmentVariable("VITRINE_NOVA") is not null;
     /// <summary>No notebook só há a temperatura do processador, a do SSD e um ponto do fabricante. Nenhuma ventoinha.</summary>
     public static IThermalProvider Board(Func<long, (double Cpu, double Gpu)> load)
     {
-        var b = new FakeBoard { Load = load, Unproven = New }; if (New) b.Stalled.Add("sim:/lpc/it8689e/control/2"); if (!Notebook) return b;
-        foreach (var x in b.Discover().Sensors.Where(x => x.Key is not ("sim:/amdcpu/0/temperature/2" or "sim:/nvme/0/temperature/0") && !(New && x is { Kind: SensorKind.Rpm, Name: "Processador" }))) b.Missing.Add(x.Key);
-        foreach (var x in b.Discover().Controls) b.Missing.Add(x.Key);
+        var b = new FakeBoard { Load = load, Unproven = New, Laptop = Notebook && Fan is not null }; if (New) b.Stalled.Add("sim:/lpc/it8689e/control/2"); if (!Notebook) return b;
+        if (Fan == "le") b.Missing.Add("sim:/lpc/laptop-exemplo/control/0");
+        foreach (var x in b.Discover().Sensors.Where(x => x.Kind != SensorKind.Rpm || Fan is null).Where(x => x.Key is not ("sim:/amdcpu/0/temperature/2" or "sim:/nvme/0/temperature/0") && !(New && x is { Kind: SensorKind.Rpm, Name: "Processador" }))) b.Missing.Add(x.Key);
+        if (Fan is null) foreach (var x in b.Discover().Controls) b.Missing.Add(x.Key);
         return b;
     }
     public static readonly ServiceSettings Settings = new(NetByApp: true, Destinations: true);

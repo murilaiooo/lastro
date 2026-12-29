@@ -62,7 +62,8 @@ Get-FileHash .\Instalar-Lastro-2.12.0.exe
 
 - Shows the battery: charge, how long it should last, how much it is using, health and full cycles, depending on what it reports
 - Integrated graphics, dedicated graphics, or both. A dedicated card that Windows switched off to save battery appears as asleep, and Lastro does not wake it
-- Fans and lights disappear from the menu when Lastro cannot reach them. On most laptops the manufacturer does not let other programs touch the fans
+- Fans: speed, live chart and the same ready-made modes as on a desktop, on the models Lastro knows how to control. On the others, the screen shows what can be read and says why there is no control
+- Lights disappear from the menu when Lastro cannot reach them
 - A temperature the laptop does not report is shown as missing, with the reason
 
 **No real laptop has been tested yet.** The calculations were proven with simulated data, and the installer on clean, disposable Windows installations. If yours is the first, [tell us how it went](https://github.com/murilaiooo/lastro/issues/new/choose).
@@ -93,7 +94,7 @@ Lastro was made and proven on **a single PC**: Ryzen 9000, GeForce RTX 5060, MSI
 | Motherboard fans | MSI MAG B650 TOMAHAWK WIFI (MS-7D75) | Other MSI boards with the NCT6687D chip; ASUS and ASRock with a Nuvoton NCT6779D to NCT6799D chip; Gigabyte with an ITE IT8620E to IT8696E chip | NCT6683D, NCT6686D and the NCT6687D outside MSI: read-only. Other chips: nothing is read or controlled |
 | Motherboard voltages | The same MSI board | | Any other |
 | Motherboard lights | The same MSI board | | Any other |
-| Laptop fan speed | | Lenovo, ASUS, Acer, Dell, MSI and HP, on models where the manufacturer offers the reading | Control: the laptop is in charge |
+| Laptop fans | | Control: Lenovo ThinkPad, Legion and LOQ; ASUS ROG and TUF; Acer Predator and Nitro; HP OMEN and Victus; Alienware and Dell G; some Dell Latitude and Precision; MSI. Only on models whose firmware answers as expected | Control on other laptops: there is no known safe way. Where the manufacturer offers it, the speed is shown |
 | Battery | | Laptops with Windows 11, depending on what the battery reports | |
 | Memory temperature | DDR5 on an AMD platform | | Intel and DDR4 |
 
@@ -119,7 +120,7 @@ This applies to version 2.12.0. The 🧪 sign marks what is ready but **still ha
 - Profiles: save, switch, export, and import curves from another program
 - Protection: a failed reading or a temperature that is too high speeds the fan up or returns it to automatic
 
-Control passed on six real fans, with failures caused on purpose ([result](docs/resultados/ventoinhas-fisico-2.0.md)). Restarting passed once: the curves came back by themselves. Sleep, hibernation and several days of use are still missing. **Do not replace your fan control with it yet.** Only one motherboard is accepted for control: see [Does it work on my PC?](#does-it-work-on-my-pc).
+Control passed on six real fans, with failures caused on purpose ([result](docs/resultados/ventoinhas-fisico-2.0.md)). Restarting passed once: the curves came back by themselves. Sleep, hibernation and several days of use are still missing. **Do not replace your fan control with it yet.** Only one motherboard has been proven: see [Does it work on my PC?](#does-it-work-on-my-pc).
 
 <details>
 <summary>More fan screens</summary>
@@ -301,7 +302,8 @@ Nothing updates by itself, not even Lastro: it tells you, and you decide. When t
 - Battery of wireless mice, keyboards, headsets and controllers, which appear and disappear on their own
 - A ring with a gradient: blue to red for heat, green to red for battery
 - It hides in full screen and when there is no room. Right-click to choose what it shows
-- Proven with a Logitech mouse, an Xbox controller over Bluetooth and AirPods Pro. 🧪 Other Bluetooth devices whose battery Windows shows. Other brands with their own receiver are not supported yet
+- Proven with a Logitech mouse, an Xbox controller over Bluetooth and AirPods Pro. 🧪 Other Bluetooth devices whose battery Windows shows. 🧪 Mice with their own receiver: Kysona, VXE, ATK, Pulsar, Redragon, Razer, SteelSeries, ASUS ROG, Glorious, LAMZU, HyperX and Attack Shark, on models with a known format. A wireless mouse that does not report its battery appears with a dash and the reason, never with an invented number
+- Shows when it is charging, if the device says so, and tells you once at 15% and once when full
 
 ### Games
 
@@ -427,6 +429,7 @@ What is marked with 🧪 also has to be finished, starting with day-to-day fan c
 
 - The installer and the programs do not have a digital signature yet, which is why Windows shows the warning.
 - Motherboard fan control was only proven on the MSI MAG B650 TOMAHAWK WIFI (MS-7D75). On other boards with a known chip it works with the check described above, and the name of each header is not known. Newer Gigabyte boards have a second controller that may undo the command; in that case, the fan stays with the board.
+- Laptop fan control has not been proven on any real laptop. Each fan has to show that it obeys, and goes back to the laptop if it does not. Alienware and Dell G models only accept more speed than the laptop would use, never less.
 - Fans start in Standard mode, which follows the temperature limit of the processor and the graphics card. **Back to automatic**, on the Fans screen, turns it off.
 - Processor temperature and motherboard fans depend on the [PawnIO](https://pawnio.eu) driver. The installer offers to download it from the official address, and you can refuse. Without it, the rest works.
 - If Windows freezes completely, the last speed stays until you restart.

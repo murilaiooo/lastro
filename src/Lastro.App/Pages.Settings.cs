@@ -110,7 +110,7 @@ internal sealed class SettingsPage : Page
     /// <summary>Quem respondeu agora. Os demorados entram alguns segundos depois. A procura só acontece com esta parte aberta.</summary>
     private TextBlock Devices()
     {
-        const string which = "Aparelhos Bluetooth, controles do Xbox, fones da Apple e aparelhos sem fio da Logitech";
+        const string which = "Mouse, teclado, fone e controle sem fio. O Lastro avisa com 15 % e quando a bateria enche";
         var t = Note(which);
         _ = Task.Run(() =>
         {

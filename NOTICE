@@ -6,7 +6,7 @@ Quem redistribuir o Lastro, com ou sem mudanças, deve manter este aviso, como p
 
 Este repositório inclui trabalhos de terceiros, cada um com a sua própria licença:
 
-- Módulos LpcIO, AMDFamily17, IntelMSR e SmbusPIIX4 do PawnIO, de namazso: LGPL 2.1 ou posterior.
+- Módulos LpcIO, AMDFamily17, IntelMSR, SmbusPIIX4, LpcThinkpadEC, LpcACPIEC e DellSMM do PawnIO, de namazso: LGPL 2.1 ou posterior.
 - PresentMon 2.6.1, da Intel: MIT.
 
 A lista completa, com as bibliotecas que entram no programa pronto, está em third_party/licencas/LEIA-ME.txt.

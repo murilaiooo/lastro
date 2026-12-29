@@ -60,7 +60,8 @@ Get-FileHash .\Instalar-Lastro-2.12.0.exe
 
 - Mostra a bateria: carga, quanto deve durar, quanto está gastando, saúde e cargas completas, conforme o que ela informa
 - Placa de vídeo integrada, dedicada ou as duas. A dedicada que o Windows desligou para poupar bateria aparece como dormindo, e o Lastro não a acorda
-- Ventoinhas e luzes somem do menu quando o Lastro não as alcança. Na maioria dos notebooks o fabricante não deixa outro programa mexer nas ventoinhas
+- Ventoinhas: rotação, gráfico ao vivo e os mesmos modos prontos do PC de mesa, nos modelos que o Lastro sabe comandar. Nos outros, a tela mostra o que dá para ler e diz por que não há comando
+- As luzes somem do menu quando o Lastro não as alcança
 - Temperatura que o notebook não informa aparece como falta, com o motivo
 
 **Nenhum notebook de verdade foi testado ainda.** As contas foram provadas com dados simulados, e o instalador, em Windows limpos e descartáveis. Se o seu for o primeiro, [conte como foi](https://github.com/murilaiooo/lastro/issues/new/choose).
@@ -91,7 +92,7 @@ O Lastro foi feito e provado em **um PC só**: Ryzen 9000, GeForce RTX 5060, pla
 | Ventoinhas da placa-mãe | MSI MAG B650 TOMAHAWK WIFI (MS-7D75) | Outras MSI com chip NCT6687D; ASUS e ASRock com chip Nuvoton NCT6779D a NCT6799D; Gigabyte com chip ITE IT8620E a IT8696E | NCT6683D, NCT6686D e o NCT6687D fora da MSI: só leitura. Outros chips: nada é lido nem comandado |
 | Tensões da placa-mãe | A mesma MSI | | Qualquer outra |
 | Luzes da placa-mãe | A mesma MSI | | Qualquer outra |
-| Rotação das ventoinhas de notebook | | Lenovo, ASUS, Acer, Dell, MSI e HP, nos modelos em que o fabricante oferece a leitura | Comandar: quem manda é o notebook |
+| Ventoinhas de notebook | | Comandar: Lenovo ThinkPad, Legion e LOQ; ASUS ROG e TUF; Acer Predator e Nitro; HP OMEN e Victus; Alienware e Dell G; alguns Dell Latitude e Precision; MSI. Só nos modelos em que o firmware responde como esperado | Comandar outros notebooks: não se conhece um jeito seguro. Onde o fabricante oferece, a rotação aparece |
 | Bateria | | Notebooks com Windows 11, conforme o que a bateria informa | |
 | Temperatura da memória | DDR5 em plataforma AMD | | Intel e DDR4 |
 
@@ -117,7 +118,7 @@ Vale para a versão 2.12.0. O sinal 🧪 marca o que está pronto, mas **ainda f
 - Perfis: salvar, trocar, exportar e importar curvas de outro programa
 - Proteção: leitura que falha ou temperatura alta demais acelera a ventoinha ou a devolve ao automático
 
-O comando passou em seis ventoinhas reais, com falhas provocadas de propósito ([resultado](docs/resultados/ventoinhas-fisico-2.0.md)). Reiniciar passou uma vez: as curvas voltaram sozinhas. Ainda faltam suspender, hibernar e o uso por vários dias. **Não troque seu controle de ventoinhas por ele ainda.** Só uma placa-mãe é aceita para comandar: veja [Funciona no meu PC?](#funciona-no-meu-pc).
+O comando passou em seis ventoinhas reais, com falhas provocadas de propósito ([resultado](docs/resultados/ventoinhas-fisico-2.0.md)). Reiniciar passou uma vez: as curvas voltaram sozinhas. Ainda faltam suspender, hibernar e o uso por vários dias. **Não troque seu controle de ventoinhas por ele ainda.** Só uma placa-mãe foi provada: veja [Funciona no meu PC?](#funciona-no-meu-pc).
 
 <details>
 <summary>Mais telas de ventoinhas</summary>
@@ -299,7 +300,8 @@ Nada se atualiza sozinho, nem o próprio Lastro: ele avisa, e você decide. Quan
 - Bateria do mouse, teclado, fone e controle sem fio, que aparecem e somem sozinhos
 - Anel com a cor em degradê: do azul ao vermelho no calor, do verde ao vermelho na bateria
 - Some com tela cheia e quando não há espaço. O botão direito escolhe o que aparece
-- Provado com um mouse Logitech, um controle do Xbox por Bluetooth e fones AirPods Pro. 🧪 Outros aparelhos Bluetooth que mostram a bateria no Windows. Outras marcas com receptor próprio ainda não
+- Provado com um mouse Logitech, um controle do Xbox por Bluetooth e fones AirPods Pro. 🧪 Outros aparelhos Bluetooth que mostram a bateria no Windows. 🧪 Mouse com receptor próprio: Kysona, VXE, ATK, Pulsar, Redragon, Razer, SteelSeries, ASUS ROG, Glorious, LAMZU, HyperX e Attack Shark, nos modelos de formato conhecido. Mouse sem fio que não informa a bateria aparece com um traço e o motivo, nunca com um número inventado
+- Mostra quando está carregando, se o aparelho disser, e avisa uma vez com 15 % e uma vez quando enche
 
 ### Jogos
 
@@ -425,6 +427,7 @@ E falta terminar o que está marcado com 🧪, começando pelas ventoinhas no di
 
 - O instalador e os programas ainda não têm assinatura digital, por isso o aviso do Windows ao abrir.
 - O comando das ventoinhas da placa-mãe só foi provado na MSI MAG B650 TOMAHAWK WIFI (MS-7D75). Nas outras com chip conhecido ele funciona com a conferência descrita acima, e o nome de cada conector não é conhecido. Placas Gigabyte mais novas têm um segundo controlador que pode desfazer o comando; nesse caso, a ventoinha fica com a placa.
+- O comando das ventoinhas de notebook ainda não foi provado em nenhum notebook de verdade. Cada ventoinha precisa mostrar que obedece, e volta para o notebook se não obedecer. Nos Alienware e Dell G só dá para pedir mais velocidade do que o notebook usaria, nunca menos.
 - As ventoinhas já começam no modo Padrão, que segue o limite de temperatura do processador e da placa de vídeo. **Voltar ao automático**, na tela Ventoinhas, desliga.
 - A temperatura do processador e as ventoinhas da placa-mãe dependem do driver [PawnIO](https://pawnio.eu). O instalador oferece baixá-lo do endereço oficial, e você pode recusar. Sem ele, o resto funciona.
 - Com o Windows inteiro congelado, a última velocidade fica até reiniciar.

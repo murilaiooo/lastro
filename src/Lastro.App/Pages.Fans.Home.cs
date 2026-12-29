@@ -168,7 +168,7 @@ internal sealed partial class Editor
         });
         return Card(Ui.Stack(top, numbers, pick, below));
     }
-    private static string AutoName(ControlDescriptor d) => SensorGroup.Of(d.Key) == "gpu" ? "Automático da placa de vídeo" : "Automático da placa-mãe";
+    private static string AutoName(ControlDescriptor d) => SensorGroup.Of(d.Key) == "gpu" ? "Automático da placa de vídeo" : SensorGroup.Laptop(d.Key) ? "Automático do notebook" : "Automático da placa-mãe";
     private string Asks(Channel c, string curve) => Eval(curve) is not { } y ? "–" : c.Rpm ? Time.N(y) + " RPM" : $"{Math.Clamp(y + c.OffsetPct, c.AllowZero ? 0 : c.MinPct, c.MaxPct):0} %";
     /// <summary>A temperatura que está mandando na curva agora, com nome. Numa combinação, a da curva que venceu.</summary>
     private string? Why(string id, int depth = 0)

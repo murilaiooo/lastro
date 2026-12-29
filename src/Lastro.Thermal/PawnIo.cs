@@ -34,15 +34,20 @@ internal sealed unsafe partial class PawnModule : IDisposable
     /// <param name="function">Nome em ASCII.</param>
     public long Call(ReadOnlySpan<byte> function, ReadOnlySpan<long> input, bool answers)
     {
+        Span<long> o = stackalloc long[1];
+        Call(function, input, answers ? o : []);
+        return answers ? o[0] : 0;
+    }
+    public void Call(ReadOnlySpan<byte> function, ReadOnlySpan<long> input, Span<long> output)
+    {
         Span<byte> q = stackalloc byte[NameLength + 8 * Math.Max(1, input.Length)];
         q.Clear();
         function.CopyTo(q);
         MemoryMarshal.AsBytes(input).CopyTo(q[NameLength..]);
-        long o = 0;
         bool ok; uint n;
-        fixed (byte* p = q) ok = DeviceIoControl(_h, Run, p, (uint)(NameLength + 8 * input.Length), answers ? &o : null, answers ? 8u : 0, out n, 0);
+        fixed (byte* p = q) fixed (long* o = output) ok = DeviceIoControl(_h, Run, p, (uint)(NameLength + 8 * input.Length), o, (uint)(8 * output.Length), out n, 0);
         if (!ok) throw new IOException($"O driver recusou {Encoding.ASCII.GetString(function)}", Marshal.GetLastPInvokeError());
-        return answers && n != 8 ? throw new IOException($"Resposta curta em {Encoding.ASCII.GetString(function)}") : o;
+        if (output.Length > 0 && n != 8 * output.Length) throw new IOException($"Resposta curta em {Encoding.ASCII.GetString(function)}");
     }
     public void Dispose() => _h.Dispose();
 
