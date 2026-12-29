@@ -274,7 +274,7 @@ public sealed class MachineTests
                 for (var f = 0; f < 3; f++) for (var k = 0; k < 8; k++) { var (a, b) = (last[f][k], now[f][k]); var d = Math.Max(Math.Abs(a.R - b.R), Math.Max(Math.Abs(a.G - b.G), Math.Abs(a.B - b.B))); if (d > worst) (worst, at) = (d, i / 30.0); }
                 last = now;
             }
-            if (effect != LedBoard.Music) Assert.True(worst <= 51, $"salto de {worst} em {at:0.0} s, velocidade {speed}"); // a música segue o som; quem amacia é o ícone
+            if (!LightArt.Sings(effect)) Assert.True(worst <= 51, $"salto de {worst} em {at:0.0} s, velocidade {speed}"); // a música segue o som; quem amacia é o ícone
         }
     }
     [Fact]
@@ -312,13 +312,12 @@ public sealed class MachineTests
         var (one, two) = LightArt.Wires(f, LightArt.Home); Assert.All(one, c => Assert.Equal(21, c.R)); Assert.All(two[..8], c => Assert.Equal(255, c.R)); Assert.All(two[8..], c => Assert.Equal(74, c.R)); // 255 × (valor / 255)^1,8
     }
     [Fact]
-    public void Termometro_e_volume_sobem_de_baixo_para_cima()
+    public void Termometro_sobe_de_baixo_para_cima()
     {
         static int Sum((byte R, byte G, byte B)[] l) => l.Sum(c => c.R + c.G + c.B);
         var t = new LightSetup(LedBoard.Temperature); var cold = LightArt.Frame(t, 1, LightArt.Home, 8, 45); var hot = LightArt.Frame(t, 1, LightArt.Home, 8, 90);
         Assert.True(Sum(cold[1]) > 4 * Sum(cold[0])); Assert.True(Sum(hot[0]) > 4 * Sum(cold[0])); Assert.True(hot[1][3].R > 200 && hot[1][3].B < 40);
         Assert.All(LightArt.Frame(t, 1, LightArt.Home, 8, double.NaN).SelectMany(x => x), c => Assert.True(c.R == c.G && c.G == c.B && c.R < 20)); // sem leitura não inventa cor
-        var m = new LightSetup(LedBoard.Music, 0, 255, 0); Assert.True(Sum(LightArt.Frame(m, 1, LightArt.Home, 8, 0)[1]) < 5 * 8 * 3); Assert.True(Sum(LightArt.Frame(m, 1, LightArt.Home, 8, .4)[1]) > 4 * Sum(LightArt.Frame(m, 1, LightArt.Home, 8, .4)[0])); Assert.True(Sum(LightArt.Frame(m, 1, LightArt.Home, 8, 1)[0]) > 1000);
     }
     [Fact]
     public void Meteoro_do_Lastro_guarda_o_passo_e_a_pausa_da_placa()

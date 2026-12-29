@@ -178,10 +178,11 @@ O comando passou em seis ventoinhas reais, com falhas provocadas de propósito (
 
 ![Luzes: o desenho se move entre as ventoinhas, igual ao que vai para o PC](docs/imagens/luzes.gif)
 
-- 21 desenhos que usam todas as ventoinhas como uma tela só, cada uma com o seu papel. No eclipse, a de cima é o Sol, a de baixo é o horizonte e as de trás são o céu com estrelas. No prisma, a luz branca vem de trás e se abre em cores na frente. Tem também lâmpada de lava, buraco negro, maré, vaga-lumes, seda, aurora e outros
+- 26 desenhos que usam todas as ventoinhas como uma tela só, cada uma com o seu papel. No eclipse, a de cima é o Sol, a de baixo é o horizonte e as de trás são o céu com estrelas. No prisma, a luz branca vem de trás e se abre em cores na frente. Tem também lâmpada de lava, buraco negro, maré, vaga-lumes, seda, aurora e outros
 - Cada desenho tem as suas próprias cores. Em 16 deles dá para trocar pela sua, e o Lastro cria sombra, vizinha e brilho a partir dela
-- 🧪 A temperatura do processador vira um termômetro que sobe de uma ventoinha para a outra, e o volume do som, um medidor
-- Movimento suave: nenhuma luz muda mais que um quinto da escala de um quadro para o outro, e um teste confere isso em cada desenho, menos no que segue o som
+- 🧪 A temperatura do processador vira um termômetro que sobe de uma ventoinha para a outra
+- 🧪 Cinco efeitos seguem a música que está tocando: batida, equalizador, cometa, fogos e fogo dançante. A Balada sorteia entre os cinco e troca junto com a batida. O som é ouvido só na hora, dentro do PC: nada é gravado nem enviado, e o microfone não é usado
+- Movimento suave: nenhuma luz muda mais que um quinto da escala de um quadro para o outro, e um teste confere isso em cada desenho, menos nos que seguem o som
 - 🧪 Você diz onde ficam as suas: o Lastro acende cada ventoinha de uma cor, e você aponta o lugar. De uma a oito
 - As ventoinhas aparecem no lugar que têm no PC, com a mesma conta que vai para as luzes de verdade
 - Os efeitos originais da placa continuam lá. Eles funcionam com o Lastro fechado e, 🧪 se você quiser, ficam gravados para quando o PC liga

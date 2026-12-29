@@ -15,8 +15,11 @@ public sealed record FanSeat(int Wire, int At, int Place);
 public static class LightArt
 {
     public const int Aurora = -4, Fire = -5, Eight = -6, Duel = -7, Galaxy = -8, Storm = -9, Rain = -10, Heart = -11, Neon = -12, Show = -13,
-        Bow = -14, Meteor = -15, Pair = -16, Breath = -17, Wave = -18, Planets = -19, Radar = -20, Lava = -21, Fireflies = -22;
-    public static bool Is(int effect) => effect is LedBoard.Temperature or LedBoard.Music or (<= Aurora and >= Locate);
+        Bow = -14, Meteor = -15, Pair = -16, Breath = -17, Wave = -18, Planets = -19, Radar = -20, Lava = -21, Fireflies = -22,
+        Bars = -24, Chase = -25, Fireworks = -26, Bonfire = -27, Party = -28;
+    public static bool Is(int effect) => effect is LedBoard.Temperature or LedBoard.Music or (<= Aurora and >= Party);
+    /// <summary>Segue o som que sai das caixas do PC.</summary>
+    public static bool Sings(int effect) => effect is LedBoard.Music or (<= Bars and >= Party);
     /// <summary>A ordem do espetáculo, que troca de desenho a cada <see cref="Scene"/> segundos.</summary>
     public static readonly int[] Scenes = [Neon, Eight, Lava, Duel, Aurora, Pair, Planets, Bow, Fire, Breath, Galaxy, Fireflies, Rain, Wave, Storm, Heart, Radar];
     public const double Scene = 28; private const double Melt = 2.5;
@@ -70,7 +73,7 @@ public static class LightArt
     private static Ink[] Palette(int effect) => effect switch
     {
         Aurora => [new(0, .95, .35), new(0, .8, .7), new(.5, .1, 1), new(1, .15, .6)],
-        Fire => [new(.28, 0, .14), new(.8, .05, 0), new(1, .36, 0), new(1, .84, .36)],
+        Fire or Bonfire => [new(.28, 0, .14), new(.8, .05, 0), new(1, .36, 0), new(1, .84, .36)],
         Eight => [new(.3, 0, .9), new(.95, 0, .55), new(1, .4, .1), new(1, .88, .65)],
         Galaxy => [new(.3, .02, .02), new(.9, .2, .02), new(1, .55, .1), new(1, .93, .75)],
         Rain => [new(1, .05, .55), new(.6, .1, 1), new(0, .9, .85), new(1, .75, .15)],
@@ -83,6 +86,20 @@ public static class LightArt
         Storm => [new(.12, .02, .3), new(.3, .08, .6), new(.1, .45, .55), new(.92, .84, 1)],
         _ => [new(.45, 0, .85), new(1, .05, .45), new(1, .5, .1), new(1, .9, .6)],
     };
+    /// <summary>A força de uma batida: sobe em 0,07 s, sem estalo, e cai macia.</summary>
+    /// <summary>No suave, a batida clareia devagar e a menos da metade. No forte, passa do ponto e vira clarão.</summary>
+    private static double Pulse(double z, bool soft) => !soft ? Pulse(z) : z < 0 ? 0 : z < .22 ? .5 * Ease(z / .22) : .5 * Math.Exp(-(z - .22) * 3.2);
+    private static double Pulse(double z) => z < 0 ? 0 : z < .07 ? Ease(z / .07) : Math.Exp(-(z - .07) * 6.2);
+    /// <summary>As cores da música: sete climas que se dissolvem um no outro, cada um com três cores que dão a volta.</summary>
+    private static readonly Ink[][] Moods = [[new(1, 0, .5), new(.45, 0, 1), new(0, .75, 1)], [new(1, .12, 0), new(1, .5, 0), new(1, 0, .35)], [new(0, .35, 1), new(0, 1, .65), new(.5, .1, 1)], [new(1, 0, .12), new(.8, 0, 1), new(1, .6, .05)], [new(.3, 1, 0), new(0, .8, 1), new(1, 0, .7)], [new(1, .35, 0), new(1, 0, .6), new(.05, .1, 1)], [new(0, 1, .3), new(1, .8, 0), new(1, 0, .1)]];
+    /// <summary>O fogo também troca de cor: brasa, gás azul, cobre verde e neon.</summary>
+    private static readonly Ink[][] Flames = [[new(.28, 0, .14), new(.9, .05, 0), new(1, .4, 0), new(1, .86, .4)], [new(.1, 0, .4), new(0, .12, 1), new(0, .75, 1), new(.75, 1, 1)], [new(0, .14, .2), new(0, .7, .2), new(.55, 1, 0), new(1, 1, .5)], [new(.2, 0, .45), new(.75, 0, 1), new(1, .05, .5), new(1, .7, .8)]];
+    private static Ink Flame(double mood, double u) { mood = Mod(mood, Flames.Length); var k = (int)mood; return Mix(Shade(Flames[k % Flames.Length], u), Shade(Flames[(k + 1) % Flames.Length], u), Ease((mood - k - .7) / .3)); }
+    private static Ink Song(double mood, double u)
+    {
+        static Ink Ring(Ink[] p, double u) { u = Mod(u, 1) * p.Length; var i = (int)u % p.Length; return Mix(p[i], p[(i + 1) % p.Length], Ease(u - (int)u)); }
+        mood = Mod(mood, Moods.Length); var k = (int)mood % Moods.Length; return Mix(Ring(Moods[k], u), Ring(Moods[(k + 1) % Moods.Length], u), Ease((mood - (int)mood - .6) / .4));
+    }
     /// <summary>A cor da pessoa vira uma família: uma sombra, ela mesma, uma vizinha e um brilho.</summary>
     private static Ink[] Family(Ink c) { var h = Tint(c); return [Mix(c, LightPreview.Hue(Mod(h - .09, 1)), .6) * .32, c, Mix(c, LightPreview.Hue(Mod(h + .09, 1)), .55), Mix(c, new(1, 1, 1), .62)]; }
     private static double Tint(Ink c)
@@ -121,20 +138,28 @@ public static class LightArt
     /// <summary>Um quadro inteiro: para cada ventoinha, a cor de cada luz.</summary>
     /// <param name="t">Segundos desde o começo.</param>
     /// <param name="leds">Luzes por ventoinha.</param>
-    /// <param name="level">Temperatura em °C ou volume de 0 a 1, para os dois que seguem o PC. Nulo mostra um passeio; NaN é "ainda sem leitura".</param>
-    public static (byte R, byte G, byte B)[][] Frame(LightSetup s, double t, IReadOnlyList<FanSpot> fans, int leds, double? level = null)
+    /// <param name="level">Temperatura em °C, para o que segue o calor. Nulo mostra um passeio; NaN é "ainda sem leitura".</param>
+    /// <param name="sound">Como está a música agora. Nulo toca uma de mentira.</param>
+    public static (byte R, byte G, byte B)[][] Frame(LightSetup s, double t, IReadOnlyList<FanSpot> fans, int leds, double? level = null, SoundFrame? sound = null)
     {
         var o = new (byte, byte, byte)[fans.Count][]; if (fans.Count == 0) return o;
         if (s.Effect == Locate) return [.. fans.Select(f => { var c = Flags[Flag(f.Wire, f.At)]; return Enumerable.Repeat((c.R, c.G, c.B), leds).ToArray(); })];
+        if (s.Effect == Party)
+        {
+            // Um efeito se dissolve no outro, cada um com as suas cores
+            var heard = sound ?? SoundFrame.Demo(t); var p = heard.Party; (byte R, byte G, byte B)[][] Of((int Effect, double Tint) x) => Frame(s with { Effect = x.Effect, Rainbow = true }, t, fans, leds, null, heard with { Tint = heard.Tint + x.Tint });
+            var next = Of(p.To); return p.Mix >= 1 ? next : Melted(Of(p.From), next, p.Mix);
+        }
         if (s.Effect == Show)
         {
             // Uma cena se dissolve na outra
             t = Math.Max(0, t); var k = (int)(t / Scene); var x = t - k * Scene; LightSetup Of(int j) => s with { Effect = Scenes[j % Scenes.Length], Rainbow = true, R = 255, G = 0, B = 60 };
             var now = Frame(Of(k), x + (k > 0 ? Melt : 0), fans, leds); var into = Ease((x - Scene + Melt) / Melt); if (into <= 0) return now; var next = Frame(Of(k + 1), x - Scene + Melt, fans, leds);
-            return [.. now.Select((f, i) => f.Select((c, j) => { var d = next[i][j]; byte M(byte a, byte b) => (byte)Math.Round(a + (b - a) * into); return (M(c.R, d.R), M(c.G, d.G), M(c.B, d.B)); }).ToArray())];
+            return Melted(now, next, into);
         }
         var pace = s.Speed switch { 0 => .5, 2 => 1.4, _ => .8 };
-        var takes = new (Brush Paint, double Weight)[Takes]; for (var k = 0; k < Takes; k++) { var at = (k + .5) / Takes; var when = Math.Max(0, t + (at - .5) * Blur); takes[k] = (Painter(s, when * pace, when, fans, level), (1 - Math.Cos(Turn * at)) / Takes); }
+        // A música já chega amaciada, e a média de quadros atrasaria a batida
+        var many = Sings(s.Effect) ? 1 : Takes; var takes = new (Brush Paint, double Weight)[many]; if (many == 1) takes[0] = (Painter(s, t, t, fans, level, sound), 1); else for (var k = 0; k < Takes; k++) { var at = (k + .5) / Takes; var when = Math.Max(0, t + (at - .5) * Blur); takes[k] = (Painter(s, when * pace, when, fans, level, null), (1 - Math.Cos(Turn * at)) / Takes); }
         var power = Math.Clamp(s.Bright, 0, 10) / 10.0;
         for (var f = 0; f < fans.Count; f++)
         {
@@ -147,12 +172,13 @@ public static class LightArt
         }
         return o;
     }
+    private static (byte R, byte G, byte B)[][] Melted((byte R, byte G, byte B)[][] now, (byte R, byte G, byte B)[][] next, double into) => [.. now.Select((f, i) => f.Select((c, j) => { var d = next[i][j]; byte M(byte a, byte b) => (byte)Math.Round(a + (b - a) * into); return (M(c.R, d.R), M(c.G, d.G), M(c.B, d.B)); }).ToArray())];
     /// <summary>Ângulo de cada luz a partir do topo, no sentido do relógio. A primeira fica logo à esquerda do topo.</summary>
     private static double Angle(int i, int n) => (i + .5) / n * Turn - .79;
 
     private delegate Ink Brush(int fan, int led, double angle, double x, double y);
 
-    private static Brush Painter(LightSetup s, double v, double t, IReadOnlyList<FanSpot> fans, double? level)
+    private static Brush Painter(LightSetup s, double v, double t, IReadOnlyList<FanSpot> fans, double? level, SoundFrame? sound)
     {
         double top = fans.Min(f => f.Y) - .7, low = fans.Max(f => f.Y) + .7, left = fans.Min(f => f.X) - .7, right = fans.Max(f => f.X) + .7, mx = fans.Average(f => f.X), my = fans.Average(f => f.Y);
         double Up(double y) => (low - y) / (low - top); Ink mine = (s.R, s.G, s.B), white = new(1, 1, 1);
@@ -359,10 +385,73 @@ public static class LightArt
                 var c = level ?? 62.5 - 22.5 * Math.Cos(t * .8); if (double.IsNaN(c)) return (_, _, _, _, _) => white * .04;
                 var fill = Math.Clamp((c - 30) / 60, .06, 1); Ink heat = LedBoard.Heat(c); return (_, _, _, _, y) => { var edge = fill - Up(y); return Mix(heat, white, Clamp(1 - Math.Abs(edge) / .08) * .35) * (.05 + .95 * Ease(edge / .16 + .5)); };
             }
+            case Bars or Chase or Fireworks or Bonfire:
+            {
+                var m = sound ?? SoundFrame.Demo(t); var soft = s.Speed == 0; var hard = s.Speed == 2 ? 1.35 : 1; if (soft) m = m with { Bass = m.Bass * .5, Mid = m.Mid * .8, High = m.High * .45 }; Ink Hue(double u) => own ? Song(m.Tint * .6, u) : Tone(.36 + .3 * Math.Sin(Turn * u)); var (age, force, no) = m.Beats.Length > 0 ? m.Beats[0] : (9, 0, -1); var punch = force * hard * Pulse(age, soft); Brush paint;
+                if (s.Effect == Bars)
+                {
+                    // Cada ventoinha mede uma parte do som, e a luz sobe pelos dois lados dela: grave embaixo, voz no meio, agudo no alto
+                    var order = Enumerable.Range(0, fans.Count).OrderByDescending(i => fans[i].Y).ThenByDescending(i => fans[i].X).ToArray(); var part = new int[fans.Count]; for (var i = 0; i < order.Length; i++) part[order[i]] = fans.Count == 1 ? 3 : i * 3 / fans.Count;
+                    if (fans.Count == 2) part[order[1]] = 4;
+                    double Of(int p) => p switch { 0 => m.Bass, 1 => m.Mid, 2 => m.High, 3 => (m.Bass + m.Mid + m.High) / 2, _ => (m.Mid + m.High) / 1.4 };
+                    paint = (f, _, a, _, _) =>
+                    {
+                        var up = .5 - .5 * Math.Cos(a + Math.PI); var edge = Math.Min(1, Of(part[f])) * 1.25 - up; var c = Hue(m.Tint * .5 + part[f] * .33 + up * .3); return Mix(c, white, .55 * Math.Exp(-Math.Pow((edge - .03) / .2, 2))) * (.03 + .97 * Ease(edge / .8 + .4)) + c * (.35 * punch);
+                    };
+                }
+                else if (s.Effect == Chase)
+                {
+                    // Dois cometas no mesmo caminho. A melodia os leva, e cada batida dá um tranco macio para a frente
+                    var (legs, all) = Route(fans); var head = m.Turn * 1.1 + (no + Ease(age / .28)) * 1.9;
+                    paint = (f, _, a, _, _) =>
+                    {
+                        Ink c = default; for (var j = 0; j < 2; j++)
+                        {
+                            var near = 99.0; foreach (var p in Along(legs, f, a)) near = Math.Min(near, Mod(head + j * all / 2 - p, all)); var tail = Math.Min(4.4 + 2.6 * m.Mid, all / 2); if (near >= tail) continue;
+                            var k = Math.Pow(1 - near / tail, 1.5) * Ease(near / 1.1); c += Mix(Hue(m.Tint + j * .5 + near * .05), white, .6 * Clamp(1 - Math.Abs(near - .8) / .8) * (.35 + .65 * punch)) * (k * (.6 + 1.1 * punch));
+                        }
+                        return c + Hue(m.Tint + .25) * (.03 + .16 * punch);
+                    };
+                }
+                else if (s.Effect == Fireworks)
+                {
+                    // Cada batida estoura em uma ventoinha diferente: abre dos dois lados, clareia as vizinhas e deixa brasas que cintilam
+                    paint = (f, i, a, _, _) =>
+                    {
+                        Ink c = default; foreach (var (old, strong, n) in m.Beats)
+                        {
+                            var here = n % fans.Count == f; var tone = Hue(n * .37); if (!here) { c += tone * ((hard > 1 ? .3 : .14) * strong * Pulse(old, soft)); continue; }
+                            var d = Math.Abs(Math.IEEERemainder(a - Dice(n, 81) * Turn, Turn)); var y = old - d * .045; if (y < 0) continue;
+                            var flash = soft ? Pulse(y, true) : hard * Ease(y / .09) * Math.Exp(-Math.Max(0, y - .09) * 7); var slot = m.T * 7 + Dice(f, i, 82); var q = (int)Math.Floor(slot); var dust = Math.Pow(Math.Sin(Math.PI * (slot - q)), 2) * Dice(f * 64 + i, q, 83); c += (Mix(tone, white, .6 * flash) * (1.15 * flash) + tone * ((.25 + .9 * dust * (.4 + .6 * m.High)) * Ease(y / .1) * Math.Exp(-y * 2.4))) * strong;
+                        }
+                        return c + Hue(m.Tint) * (.03 + .1 * m.Mid);
+                    };
+                }
+                else
+                {
+                    // O grave é a lenha: o fogo cresce com ele, e os agudos soltam fagulhas
+                    var fuel = .1 + .66 * m.Bass + .22 * m.Mid + .12 * punch;
+                    paint = (_, _, _, x, y) =>
+                    {
+                        var up = Up(y); var run = m.T * 1.5 + m.Turn * .7; var heat = Clamp(.25 + fuel - up * .95 + (Cloud(x * 1.5, y * 1.3 + run * 1.5, run * .6) - .5) * .75); var spark = Math.Pow(Cloud(x * 2.4, y * 2.2 + run * 2.4, 20 + run * .5), 5) * 3.2 * m.High;
+                        Ink Hot(double u) => own ? Flame(m.Tint * .4, u) : Tone(u); return Hot(heat) * (.03 + .97 * Ease(heat * 1.45)) + Hot(.95) * (spark * (.3 + .7 * up));
+                    };
+                }
+                return (f, i, a, x, y) => paint(f, i, a, x, y) * ((.6 + .4 * m.Drive) * m.Here) + Hue(m.Tint + .08 * x) * ((.07 + .07 * Math.Sin(m.T * .9 - .5 * y)) * (1 - m.Here));
+            }
             case LedBoard.Music:
             {
-                var fill = Clamp(double.IsNaN(level ?? 0) ? 0 : level ?? Math.Pow(Math.Abs(Math.Sin(t * 5) * .6 + Math.Sin(t * 8.3) * .4), .8));
-                return (_, _, _, _, y) => { var up = Up(y); return (own ? Mix(new(.1, 1, .45), Mix(new(1, .7, .05), new(1, .05, .5), Clamp(up * 2 - 1)), Clamp(up * 2)) : Tone(.33 + .5 * up)) * (.03 + .97 * Ease((fill * 1.12 - up) / .14 + .5) * Clamp(fill * 6)); };
+                // A batida nasce na ventoinha mais baixa, como um alto-falante, e corre pelas outras. Os médios giram duas faixas e os agudos faíscam por cima
+                var m = sound ?? SoundFrame.Demo(t); var soft = s.Speed == 0; var hard = s.Speed == 2 ? 1.35 : 1; var source = fans.MaxBy(f => f.Y)!; Ink Hue(double u) => own ? Song(m.Tint * .6, u) : Tone(.36 + .3 * Math.Sin(Turn * u));
+                return (f, i, a, x, y) =>
+                {
+                    var far = Math.Sqrt((x - source.X) * (x - source.X) + (y - source.Y) * (y - source.Y)); Ink wave = default; var flash = 0.0;
+                    foreach (var (age, force, no) in m.Beats) { var k = force * hard * (.3 * Pulse(age, soft) + .85 * Pulse(age - far / 24, soft)); wave += Mix(Hue(no * .37), white, .28 * k * k) * k; flash = Math.Max(flash, k); }
+                    var way = f % 2 == 0 ? 1 : -1; var arm = Math.Pow(.5 + .5 * Math.Cos(2 * a - way * m.Turn), 3 + 5 * (1 - m.Mid)); var ribbon = Hue(m.Tint + f * .21 + .12 * Math.Sin(a)) * (arm * (.12 + .6 * m.Mid) * (1 - .8 * Clamp(flash)));
+                    var slot = m.T * 5.5 + Dice(f, i, 71); var n = (int)Math.Floor(slot); var lit = Dice(f * 64 + i, n, 72) > .66 ? Math.Pow(Math.Sin(Math.PI * (slot - n)), 2) : 0; var spark = Mix(Hue(m.Tint + .5), white, .7) * (lit * m.High * .95);
+                    var glow = Hue(m.Tint + .12 * y) * (.03 + .1 * m.Bass); var rest = Hue(m.Tint + .08 * x) * (.07 + .07 * Math.Sin(m.T * .9 - .5 * y)); // em silêncio, respira baixinho
+                    return (wave + ribbon + spark + glow) * ((.6 + .4 * m.Drive) * m.Here) + rest * (1 - m.Here);
+                };
             }
             default: // Coração
             {

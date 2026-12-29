@@ -831,7 +831,7 @@ internal sealed class MainWindow : Window
             if (only is null || only.Contains("Aplicativos")) { Go("Aplicativos"); await Shot("s12-aplicativos"); }
             if (only is null || only.Contains("Energia por programa")) { Go("Energia por programa"); await Shot("s13-energia-por-programa"); }
             foreach (var (page, file) in new[] { ("Bloquear internet", "s14-bloquear"), ("Luzes", "s15-luzes") }) if (only is null || only.Contains(page)) { Go(page); await Shot(file); }
-            if (only?.Contains("Luzes") == true) { _page!.Tab("Avançado"); await Shot("s16-luzes-avancado"); _page!.Tab("Cor fixa"); await Shot("s16b-luzes-cor"); }
+            if (only?.Contains("Luzes") == true) { _page!.Tab("Avançado"); await Shot("s16-luzes-avancado"); _page!.Tab("Cor fixa"); await Shot("s16b-luzes-cor"); _page!.Tab("Batida"); await Shot("s16c-luzes-musica"); }
             if (only is null || only.Contains("Luzes")) { Go("Luzes"); _page!.Tab("Minhas ventoinhas"); await Shot("s17-luzes-lugares"); }
             if (only?.Contains("Busca") == true) foreach (var (typed, k) in new[] { ("", 1), ("barulho", 2), ("xyz", 3) }) { var box = Finder.Open(this, _search!, typed, false); await Picture(Path.Combine(dir, $"s18-busca-{k}.png"), box); }
             if (only?.Contains("Dica") == true) { Go("Visão geral"); await Task.Delay(2500); if (Find<Spark>(_page!, s => s.Ink2 is not null) is { } net) net.Peek(.4); if (Find<Spark>(_page!, _ => true) is { } heat) heat.Peek(.9); await Shot("s11-dica", 200); }

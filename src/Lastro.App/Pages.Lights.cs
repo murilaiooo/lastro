@@ -16,17 +16,18 @@ namespace Lastro.App;
 internal sealed class LightsHome : SimplePage
 {
     private static readonly (string Name, byte R, byte G, byte B)[] Inks = [("Branco", 255, 255, 255), ("Vermelho", 255, 0, 0), ("Laranja", 255, 80, 0), ("Amarelo", 255, 200, 0), ("Verde", 0, 255, 0), ("Ciano", 0, 255, 255), ("Azul", 0, 0, 255), ("Roxo", 130, 0, 255), ("Rosa", 255, 0, 110)];
+    private static readonly string[] Forces = ["Suave", "Normal", "Forte"];
     private static string[] Speeds => ["Devagar", Lang.English ? "Medium" : "Média", "Rápida"];
     private static readonly string[] Places = ["Tudo", "Conector JRAINBOW1", "Conector JRAINBOW2"];
-    private readonly Stage _fan = new(); private readonly StackPanel _s = new(), _form = new(), _act = new(); private readonly WrapPanel _effects = new(), _native = new(), _row = new(), _low = new(); private readonly StackPanel _plain = new(); private readonly Border _spill = new() { IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Top, Height = 220 };
+    private readonly Stage _fan = new(); private readonly StackPanel _s = new(), _form = new(), _act = new(); private readonly WrapPanel _effects = new(), _native = new(), _songs = new(), _row = new(), _low = new(); private readonly StackPanel _plain = new(); private readonly Border _spill = new() { IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Top, Height = 220 };
     private readonly TextBlock _now = Ui.Text("", 13.5, ink: "Ink2"), _name = Ui.Text("", 40, wrap: true), _look = Ui.Text("", 14.5, ink: "Ink2", margin: new(0, 4, 0, 0), wrap: true), _said = Ui.Text("", 13.5, margin: new(0, 10, 0, 0), wrap: true);
     private LightBook _book = LightBook.Load(); private LightSetup _pick = new(); private LightSetup? _lit; private int _board; private bool _found, _busy, _more, _exact, _build;
     public LightsHome(MainWindow w) : base(w)
     {
         AutomationProperties.SetLiveSetting(_said, AutomationLiveSetting.Polite); Body.Children.Add(_s);
-        Loaded += (_, _) => { if (!_found) Find(); };
+        Loaded += (_, _) => { if (!_found) Find(); }; IsVisibleChanged += (_, _) => Hear(); _fan.Sound = () => _sound;
     }
-    public override void Tab(string name) { if (name == "Minhas ventoinhas" && _found) { _build = true; Draw(); Show(); return; } if (name == "Cor fixa" && _found) { Change(_pick with { Effect = LedBoard.Effects.First(x => x.Name == name).Id, Rainbow = false }); return; } if (name != "Avançado") return; (_exact, _more) = (true, true); if (_found) { Effects(); Draw(); } }
+    public override void Tab(string name) { if (name == "Minhas ventoinhas" && _found) { _build = true; Draw(); Show(); return; } if (name is "Cor fixa" or "Batida" && _found) { Change(_pick with { Effect = LedBoard.Effects.First(x => x.Name == name).Id, Rainbow = name != "Cor fixa", Speed = 1 }); return; } if (name != "Avançado") return; (_exact, _more) = (true, true); if (_found) { Effects(); Draw(); } }
     private async void Find()
     {
         _s.Children.Clear(); _s.Children.Add(Ui.Text("Lendo as luzes", 26));
@@ -44,7 +45,7 @@ internal sealed class LightsHome : SimplePage
             _s.Children.Add(Soft("Cada placa-mãe tem o seu jeito de falar com as luzes. Até agora só um modelo foi conferido, a MSI MAG B650 TOMAHAWK WIFI. Em outro, escrever sem saber poderia estragar algo, então o Lastro não mexe.", 3));
             var again = Ui.Button("Procurar de novo", Find); (again.HorizontalAlignment, again.Margin) = (HorizontalAlignment.Left, new(0, 14, 0, 0)); _s.Children.Add(again); return;
         }
-        if (LedBoard.Effect(_pick.Effect) is { Basic: false }) _more = true;
+        if (LedBoard.Effect(_pick.Effect) is { Basic: false } && !LightArt.Sings(_pick.Effect)) _more = true;
         _fan.Row = _book.Row ?? new(); _fan.Spots = _book.Spots;
         if (_pick.Effect == LightArt.Locate) _pick = _was = _pick with { Effect = LightArt.Neon, Rainbow = true }; // fechado no meio da procura
         // O palco usa as cores do tema escuro nos dois temas
@@ -70,24 +71,32 @@ internal sealed class LightsHome : SimplePage
     private int Original => Math.Max(_book.Before is { } b ? LedBoard.Lights(b) : 0, _board);
     private void Change(LightSetup s, bool draw = true) { _pick = s; _said.Text = ""; if (draw) Draw(); else Preview(); }
     /// <summary>A cor escolhida, no jeito de cada efeito. O que não aceita cor mostra as dele.</summary>
-    private static LightSetup As(LightSetup s, LightEffect e) => s with { Effect = e.Id, Rainbow = e.Rainbow && (LightArt.Is(e.Id) || s.Rainbow || !e.Color) };
+    private static LightSetup As(LightSetup s, LightEffect e) => s with { Effect = e.Id, Speed = LightArt.Sings(e.Id) && !LightArt.Sings(s.Effect) ? 1 : s.Speed, Rainbow = e.Rainbow && (LightArt.Is(e.Id) || s.Rainbow || !e.Color) };
     private void Preview()
     {
-        var e = LedBoard.Effect(_pick.Effect)!; _fan.Setup = _pick; _name.Text = e.Name; _name.FontSize = e.Name.Length > 15 ? 30 : 40; _look.Text = e.Look + "."; _now.Text = _pick == _lit ? "Aceso no PC" : "Prévia, ainda não aplicada";
-        foreach (var r in _effects.Children.OfType<RadioButton>().Concat(_native.Children.OfType<RadioButton>())) if (r.Tag is int id && r.Content is Panel p) { ((MiniFan)p.Children[0]).Setup = id == _pick.Effect ? _pick : As(_pick, LedBoard.Effect(id)!); r.IsChecked = id == _pick.Effect; }
+        var e = LedBoard.Effect(_pick.Effect)!; _fan.Setup = _pick; Hear(); _name.Text = e.Name; _name.FontSize = e.Name.Length > 15 ? 30 : 40; _look.Text = e.Look + "."; _now.Text = _pick == _lit ? "Aceso no PC" : "Prévia, ainda não aplicada";
+        foreach (var r in _effects.Children.OfType<RadioButton>().Concat(_native.Children.OfType<RadioButton>()).Concat(_songs.Children.OfType<RadioButton>())) if (r.Tag is int id && r.Content is Panel p) { ((MiniFan)p.Children[0]).Setup = id == _pick.Effect ? _pick : As(_pick, LedBoard.Effect(id)!); r.IsChecked = id == _pick.Effect; }
+    }
+    private volatile bool _hear; private volatile SoundFrame? _sound; private Thread? _ear;
+    /// <summary>Com o efeito Música na tela, o desenho segue o som de verdade. Fora dela, ninguém ouve nada.</summary>
+    private void Hear()
+    {
+        _hear = !Machine.Sample && IsVisible && LightArt.Sings(_pick.Effect); if (!_hear || _ear is { IsAlive: true }) return;
+        _ear = new(() => { using var l = new SoundListener(); while (_hear) _sound = l.Wait(15); _sound = null; }) { IsBackground = true, Name = "Som" }; _ear.Start();
     }
     private static TextBlock Small(string s) => Ui.Text(s, 14.5, true, margin: new(0, 18, 0, 8));
     private void Effects()
     {
-        _effects.Children.Clear(); _native.Children.Clear(); _plain.Children.Clear();
+        _effects.Children.Clear(); _native.Children.Clear(); _songs.Children.Clear(); _plain.Children.Clear();
+        _plain.Children.Add(Small("Música")); _plain.Children.Add(Soft("Seguem o som que está tocando no PC.", 0)); _plain.Children.Add(_songs); _songs.Margin = new(0, 10, 0, 0);
         if (_more) { _plain.Children.Add(Small("Originais da placa")); _plain.Children.Add(Soft("Repetem a mesma luz em cada fio, sem formar desenho. Em troca, funcionam com o Lastro fechado e podem ficar gravados para quando o PC liga.", 0)); _plain.Children.Add(_native); _native.Margin = new(0, 10, 0, 0); }
-        foreach (var x in LedBoard.Effects.Where(x => x.Basic || _more))
+        foreach (var x in LedBoard.Effects.Where(x => x.Basic || _more || LightArt.Sings(x.Id)))
         {
             var t = Ui.Text(x.Id == LedBoard.Temperature ? "Temperatura" : x.Name, 13, wrap: true); (t.TextAlignment, t.HorizontalAlignment, t.Margin) = (TextAlignment.Center, HorizontalAlignment.Center, new(0, 6, 0, 0));
             var r = new RadioButton { Tag = x.Id, GroupName = "Efeito", ToolTip = x.Look, Content = Ui.Stack(new MiniFan(As(_pick, x)) { Width = 76, Height = 76 }, t), Width = 120, Margin = new(0, 0, 6, 6) };
-            Theme.OnlyDark(((Panel)r.Content).Resources); AutomationProperties.SetName(r, x.Name + ". " + x.Look); r.SetResourceReference(StyleProperty, "Tile"); var id = x.Id; r.Checked += (_, _) => { if (_pick.Effect != id) Change(As(_pick, x) with { Lights = Original }); }; (LedBoard.Native(id) ? _native : _effects).Children.Add(r);
+            Theme.OnlyDark(((Panel)r.Content).Resources); AutomationProperties.SetName(r, x.Name + ". " + x.Look); r.SetResourceReference(StyleProperty, "Tile"); var id = x.Id; r.Checked += (_, _) => { if (_pick.Effect != id) Change(As(_pick, x) with { Lights = Original }); }; (LedBoard.Native(id) ? _native : LightArt.Sings(id) ? _songs : _effects).Children.Add(r);
         }
-        var more = Ui.Button(_more ? "Mostrar menos" : $"Mais {LedBoard.Effects.Count(x => !x.Basic)}", () => { _more = !_more; Effects(); Preview(); }, _more ? "Mostrar só os principais efeitos" : "Mostrar todos os efeitos"); (more.VerticalAlignment, more.Margin) = (VerticalAlignment.Center, new(4, 0, 0, 8)); _effects.Children.Add(more);
+        var more = Ui.Button(_more ? "Mostrar menos" : $"Mais {LedBoard.Effects.Count(x => !x.Basic && !LightArt.Sings(x.Id))}", () => { _more = !_more; Effects(); Preview(); }, _more ? "Mostrar só os principais efeitos" : "Mostrar todos os efeitos"); (more.VerticalAlignment, more.Margin) = (VerticalAlignment.Center, new(4, 0, 0, 8)); _effects.Children.Add(more);
     }
     private void Draw()
     {
@@ -103,6 +112,7 @@ internal sealed class LightsHome : SimplePage
             Part("Cor", new Border { Child = strip, Background = Disc.Solid(8, 9, 11), CornerRadius = new(8), Padding = new(6) });
             if (focus is not null) strip.Children.OfType<Button>().FirstOrDefault(x => focus.Equals(x.Tag))?.Focus();
         }
+        if (LightArt.Sings(e.Id)) { var tabs = Ui.Tabs("Força das batidas", Forces, Forces[Math.Clamp(_pick.Speed, 0, 2)], x => Change(_pick with { Speed = Array.IndexOf(Forces, x) }, false)); tabs.Height = 46; foreach (FrameworkElement x in tabs.Children) x.VerticalAlignment = VerticalAlignment.Center; Part("Força", tabs); }
         if (e.Speed) { var tabs = Ui.Tabs("Velocidade das luzes", Speeds, Speeds[Math.Clamp(_pick.Speed, 0, 2)], x => Change(_pick with { Speed = Array.IndexOf(Speeds, x) }, false)); tabs.Height = 46; foreach (FrameworkElement x in tabs.Children) x.VerticalAlignment = VerticalAlignment.Center; Part("Velocidade", tabs); }
         if (e.Id != 0)
         {
@@ -118,6 +128,8 @@ internal sealed class LightsHome : SimplePage
             var keep = Ui.Button("Manter ao ligar o PC", () => { if (Parts.Sure(W, "Manter ao ligar o PC", "O efeito escolhido fica gravado na placa-mãe e volta sozinho quando o PC liga, sem precisar de nenhum programa aberto.\n\nEla aguenta um número limitado de gravações: use só quando decidir.")) Do(() => Send(_pick, true), "Pronto. Gravado na placa."); }, "Gravar o efeito de agora na memória da placa");
             (keep.HorizontalAlignment, keep.Margin, keep.IsEnabled) = (HorizontalAlignment.Left, new(0, 10, 0, 0), !_busy); _act.Children.Add(keep);
         }
+        if (LightArt.Sings(e.Id)) _form.Children.Add(Soft("Este efeito pisca com a música. Se luz piscante faz mal a você ou a alguém por perto, use a força Suave ou escolha outro efeito.", 12));
+        if (LightArt.Sings(e.Id)) _form.Children.Add(Soft("Toque uma música e veja aqui também. O Lastro ouve só o que sai das caixas do PC, na hora, para mover as luzes. Nada é gravado nem enviado, e o microfone não é usado.", 12));
         if (e.Live && RulesHome.Trouble("Este efeito", "Ele", new(2, 2, 0)) is { } no) _form.Children.Add(Soft(no, 12));
         else if (e.Live) _form.Children.Add(Soft("Quem pinta este desenho é o ícone do Lastro ao lado do relógio. Com ele fechado, as luzes param no último quadro.", 12));
         // Meteoro e parecidos andam por todas as luzes que a placa acha que existem, mesmo as que não existem. É daí que vem a pausa
@@ -135,7 +147,7 @@ internal sealed class LightsHome : SimplePage
         var build = Ui.Button(_build ? "Fechar minhas ventoinhas" : "Minhas ventoinhas", () => { _build = !_build; Draw(); if (_build) Show(); }); build.Margin = new(0, 0, 10, 8); line.Children.Insert(0, build);
         _form.Children.Add(line); if (_build) Build(); if (_exact) Advanced(e);
         var pause = Ui.Switch("Desenho em movimento", Moving.On, Moving.Switch); var label = Ui.Text("Desenho em movimento", 13.5, ink: "Ink2"); (label.VerticalAlignment, label.Margin) = (VerticalAlignment.Center, new(10, 0, 0, 0)); var move = Ui.Across(pause, label); move.Margin = new(14, 0, 0, 8); move.VerticalAlignment = VerticalAlignment.Center; line.Children.Add(move);
-        _form.Children.Add(Soft(LightArt.Is(e.Id) ? "O que aparece aqui é a mesma conta que vai para as ventoinhas." : "O desenho segue o que foi filmado em um PC de verdade com esta placa, no devagar. O Piscar duplo e parte das outras velocidades são aproximados.", 6));
+        _form.Children.Add(Soft(e.Id == LightArt.Party ? "A Balada sorteia na hora. O desenho daqui e o das ventoinhas podem mostrar efeitos diferentes." : LightArt.Is(e.Id) ? "O que aparece aqui é a mesma conta que vai para as ventoinhas." : "O desenho segue o que foi filmado em um PC de verdade com esta placa, no devagar. O Piscar duplo e parte das outras velocidades são aproximados.", 6));
     }
     private LightSetup? _was; private FrameworkElement? _seat;
     /// <summary>A parte aberta fica abaixo da dobra: a tela desce até ela.</summary>
@@ -245,7 +257,7 @@ internal sealed class LightsHome : SimplePage
         Draw(); Say(bad is null ? live && !read ? "Escolhido. O ícone do Lastro assume as luzes em alguns segundos." : done : bad + ".", bad is null ? "Acc" : "Warn");
     }
     /// <summary>Um efeito que não está entre os principais abre a lista inteira, para aparecer marcado.</summary>
-    private void Reveal(LightSetup s) { if (_more || LedBoard.Effect(s.Effect)!.Basic) return; _more = true; Effects(); }
+    private void Reveal(LightSetup s) { if (_more || LightArt.Sings(s.Effect) || LedBoard.Effect(s.Effect)!.Basic) return; _more = true; Effects(); }
     private void Say(string s, string ink) { _said.Text = s; _said.SetResourceReference(TextBlock.ForegroundProperty, ink); }
     private bool _maker;
     /// <summary>O aviso some quando o outro programa fecha, sem precisar sair da tela.</summary>
@@ -400,6 +412,8 @@ internal sealed class Stage : Moving
     /// <summary>Espaço à direita, dos controles.</summary>
     public double Side { get => _side; set { if (_side == value) return; _side = value; InvalidateVisual(); } }
     private double _side;
+    /// <summary>A música de agora, para o efeito que a segue. Nulo mostra a de exemplo.</summary>
+    public Func<SoundFrame?>? Sound { get; set; }
     public event Action<Color>? Lit;
     public Stage(int fps = 30, int size = 300) : base(fps) { _disc = [.. Enumerable.Range(0, 2 * LightArt.MostSeats).Select(_ => new Disc(size))]; AutomationProperties.SetName(this, "Ventoinhas desenhadas com o efeito escolhido"); ClipToBounds = true; }
 
@@ -432,7 +446,7 @@ internal sealed class Stage : Moving
     private void Scene(DrawingContext d, double w, double h)
     {
         var fans = _spots; double left = fans.Min(f => f.X) - 1.07, right = fans.Max(f => f.X) + 1.07, top = fans.Min(f => f.Y) - 1.07, low = fans.Max(f => f.Y) + 1.07, room = w - Clear - Side - 28;
-        var r = Math.Min((h - 32) / (low - top), room / (right - left)); double x0 = Clear + (room - r * (right - left)) / 2 - left * r, y0 = (h - r * (low - top)) / 2 - top * r; var led = LightArt.Frame(_s, T, fans, _row.Leds);
+        var r = Math.Min((h - 32) / (low - top), room / (right - left)); double x0 = Clear + (room - r * (right - left)) / 2 - left * r, y0 = (h - r * (low - top)) / 2 - top * r; var led = LightArt.Frame(_s, T, fans, _row.Leds, null, Sound?.Invoke());
         Point At(int i) => new(x0 + fans[i].X * r, y0 + fans[i].Y * r);
         for (var i = 0; i < fans.Length; i++) Disc.Glow(d, Disc.Mean(led[i]), At(i), r * 2.2, r * 2, .5);
         for (var i = 0; i < fans.Length; i++) Fan(d, i, led[i], r, At(i));

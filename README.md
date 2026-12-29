@@ -180,10 +180,11 @@ Control passed on six real fans, with failures caused on purpose ([result](docs/
 
 ![Lights: the pattern moves between the fans, the same way it goes to the PC](docs/imagens/en/luzes.gif)
 
-- 21 patterns that use all the fans as a single screen, each fan with its own role. In the eclipse, the top one is the Sun, the bottom one is the horizon and the rear ones are the starry sky. In the prism, white light comes from behind and opens into colors at the front. There are also lava lamp, black hole, tide, fireflies, silk, aurora and others
+- 26 patterns that use all the fans as a single screen, each fan with its own role. In the eclipse, the top one is the Sun, the bottom one is the horizon and the rear ones are the starry sky. In the prism, white light comes from behind and opens into colors at the front. There are also lava lamp, black hole, tide, fireflies, silk, aurora and others
 - Each pattern has its own colors. In 16 of them you can pick your own, and Lastro creates shadow, neighboring color and glow from it
-- 🧪 The processor temperature becomes a thermometer that climbs from one fan to the next, and the sound volume becomes a meter
-- Smooth movement: no light changes by more than a fifth of the scale from one frame to the next, and a test checks that in every pattern except the one that follows sound
+- 🧪 The processor temperature becomes a thermometer that climbs from one fan to the next
+- 🧪 Five effects follow the music that is playing: beat, equalizer, comet, fireworks and dancing fire. Party mode shuffles all five and switches on the beat. The sound is only heard live, inside the PC: nothing is recorded or sent, and the microphone is not used
+- Smooth movement: no light changes by more than a fifth of the scale from one frame to the next, and a test checks that in every pattern except the ones that follow sound
 - 🧪 You say where yours are: Lastro lights each fan in a color and you point to its place. From one to eight
 - Fans appear where they are in the PC, using the same calculation that goes to the real lights
 - The board's original effects are still there. They work with Lastro closed and, 🧪 if you want, are stored for when the PC turns on

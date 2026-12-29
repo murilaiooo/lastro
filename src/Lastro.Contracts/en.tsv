@@ -108,6 +108,7 @@
 @erro|O Windows não deixou o roteiro de instalação rodar (código {0}). Em PC de empresa ou escola, a política pode impedir.	
 @passo|1|Abrindo o pacote	
 A BIOS ou outro programa deixou esta ventoinha em velocidade fixa. Para o Lastro cuidar dela, volte ao automático lá	The BIOS or another program left this fan at a fixed speed. For Lastro to take care of it, set it back to automatic there
+A Balada sorteia na hora. O desenho daqui e o das ventoinhas podem mostrar efeitos diferentes.	Party shuffles live. The drawing here and the fans may show different effects.
 A Microsoft não usa esses dados para sugerir produtos	Microsoft doesn't use that data to suggest products
 A Microsoft não usa o jeito como você usa o PC para oferecer produtos	Microsoft does not use how you use the PC to offer products
 A Microsoft pode usar o jeito como você usa o PC para oferecer produtos	Microsoft can use how you use the PC to offer you products
@@ -557,6 +558,7 @@ Baixando da NVIDIA, {0} %	Downloading from NVIDIA, {0}%
 Baixando e instalando. O Windows pode pedir o seu Sim	Downloading and installing. Windows may ask for your Yes
 Baixando, {0} %	Downloading, {0}%
 Baixo	Down
+Balada	Party
 Banco inteiro do Lastro	Lastro's whole database
 Bare	
 Barra de tarefas	Taskbar
@@ -571,6 +573,7 @@ Bateria dos aparelhos sem fio	Battery of wireless devices
 Bateria em {0}. Ligue o notebook na tomada	Battery at {0}. Plug in the laptop
 Bateria: {0}	Battery: {0}
 Baterias na barra de tarefas	Batteries on the taskbar
+Batida	Beat
 Bloco cortado.	Truncated block.
 Bloco da versão {0}. Atualize o Lastro.	Block from version {0}. Update Lastro.
 Bloco danificado.	Damaged block.
@@ -617,6 +620,8 @@ CPU, média	CPU, average
 CPU, média e máxima	CPU, average and maximum
 Cabem seis sensores. Tire um antes	Six sensors fit. Remove one first
 Cada ajuste de jogo separado, medição de desempenho e regras	Each game tweak on its own, performance measurement and rules
+Cada batida estoura em uma ventoinha diferente	Each beat bursts on a different fan
+Cada batida nasce embaixo e corre pelas ventoinhas	Each beat starts at the bottom and runs through the fans
 Cada cor cobre a anterior, luz por luz	Each color covers the last one, light by light
 Cada indicador é independente. Use as setas para ordenar. Nenhum selecionado oculta o painel sem parar a gravação.	Each item is independent. Use the arrows to reorder. With none selected, the panel hides but recording continues.
 Cada luz pisca no seu tempo, até todas entrarem no mesmo ritmo	Each light blinks in its own time, until they all fall into the same rhythm
@@ -715,6 +720,7 @@ Combina sensores: a maior, a média, a diferença	Combines sensors: the highest,
 Combinada	Combined
 Combinado	Combined
 Cometa em oito	Figure-eight comet
+Cometa no ritmo	Comet on the beat
 Começar	Get started
 Começo	Start
 Começo do trecho marcado. Use as setas e confirme com Enter	Start of the marked range. Use the arrow keys and confirm with Enter
@@ -1037,6 +1043,7 @@ Do histórico do Lastro	Of Lastro's history
 Do jeito que você montou em Aparência dos números	The way you set it up in Look of the numbers
 Do seu jeito	Your way
 Dobras de cor deslizam como tecido ao vento	Folds of color glide like fabric in the wind
+Dois cometas dão um salto a cada batida	Two comets leap forward on every beat
 Dois programas não podem mandar ao mesmo tempo. Para usar um modo do Lastro, feche o {0} primeiro.	Two programs cannot be in charge at the same time. To use a Lastro mode, close {0} first.
 Dois riscos seguidos, um logo atrás do outro	Two streaks, one right after the other
 Domínio	Domain
@@ -1161,6 +1168,7 @@ Envia opiniões à Microsoft	Sends feedback to Microsoft
 Enviado	Uploaded
 Enviando agora	Uploading now
 Enviando pedido ao gravador…	Sending the request to the recorder…
+Equalizador	Equalizer
 Equilibrado	Balanced
 Erro corrigido ou detectado pelo processador, pela memória ou pelo barramento (WHEA). Um ou outro isolado acontece; vários seguidos pedem atenção a memória, overclock e temperatura.	An error corrected or detected by the processor, the memory or the bus (WHEA). An isolated one happens; several in a row call for attention to memory, overclocking and temperature.
 Erro de disco	Drive error
@@ -1257,6 +1265,7 @@ Este arquivo só desinstala. Baixe o instalador completo na página do Lastro.	T
 Este arquivo só desinstala. Baixe o instalador completo.	This file only uninstalls. Download the full installer.
 Este aviso	This alert
 Este efeito	This effect
+Este efeito pisca com a música. Se luz piscante faz mal a você ou a alguém por perto, use a força Suave ou escolha outro efeito.	This effect flashes with the music. If flashing lights affect you or someone nearby, use the Gentle strength or choose another effect.
 Este fabricante não oferece a rotação das ventoinhas	This manufacturer does not provide the fan speed
 Este modelo não informa a rotação. 	This model does not report the fan speed. 
 Este modo não pode ser usado: {0}	This mode cannot be used: {0}
@@ -1403,7 +1412,9 @@ Firmware do notebook	Laptop firmware
 Fixa	Fixed
 Flags	Flags
 Focus	
+Fogo dançante	Dancing fire
 Fogo e gelo aceleram, batem, e um dos dois vence	Fire and ice speed up, clash, and one of them wins
+Fogos	Fireworks
 Fogueira	Campfire
 Folga	Margin
 Folga antes de descer	Margin before going down
@@ -1428,6 +1439,9 @@ ForceApply
 Formato	Format
 Formato desconhecido nesta versão do Windows	Unknown format in this Windows version
 Formato dos números	Format of the numbers
+Forte	Strong
+Força	Strength
+Força das batidas	Beat strength
 FrameTime	
 Frente, em cima	Front, top
 Frente, embaixo	Front, bottom
@@ -1498,6 +1512,7 @@ Gravar o tempo todo ocupa a placa de vídeo e o disco	Recording all the time kee
 Gravação	Recording
 Gravação pausada	Recording paused
 Grave	Severe
+Grave, voz e agudo, cada um em uma ventoinha	Bass, voice and treble, each on its own fan
 Gravidade	Severity
 Gravidade do alerta	Alert severity
 Gráfico	Graph
@@ -2591,6 +2606,7 @@ O final do nome fica escondido	The end of the name stays hidden
 O firmware do notebook ainda não respondeu à pergunta anterior	The laptop firmware has not answered the previous question yet
 O firmware do notebook demorou demais para responder	The laptop firmware took too long to answer
 O firmware manda	The firmware is in charge
+O fogo cresce com o grave e solta fagulhas nos agudos	The fire grows with the bass and throws sparks on the treble
 O gravador ainda não respondeu.	The recorder has not responded yet.
 O gravador está encerrando.	The recorder is shutting down.
 O gravador está parado	The recorder has stopped
@@ -3435,6 +3451,7 @@ Segoe UI Variable Text, Segoe UI
 Segue Mais quente do PC, {0}	Follows Hottest in the PC, {0}
 Segue o que o seu processador e a sua placa de vídeo aguentam. Serve para a maioria dos PCs.	Follows what your processor and graphics card can handle. Suits most PCs.
 Segue {0}{1}	Follows {0}{1}
+Seguem o som que está tocando no PC.	They follow the sound playing on the PC.
 Segundos antes de trocar	Seconds before switching
 Segundos para descer	Seconds to go down
 Segundos para subir	Seconds to go up
@@ -3605,6 +3622,7 @@ Some com o painel de notícias e clima	Removes the news and weather panel
 Some de gravações, transmissões e capturas de tela. Continua na sua tela	Hidden from recordings, streams and screenshots. It stays on your screen
 Soquete do processador	Processor socket
 Soquete do processador (não confirmada)	Processor socket (unconfirmed)
+Sorteia os efeitos de música e as cores, e troca na batida	Shuffles the music effects and colors, and switches on the beat
 Start_IrisRecommendations	Start_IrisRecommendations
 StartupFolder	StartupFolder
 Step	
@@ -3614,6 +3632,7 @@ Sua voz não vai para a internet	Your voice does not go to the internet
 Suas medidas nunca saem deste PC. Você pode desinstalar quando quiser.	Your measurements never leave this PC. You can uninstall whenever you want.
 Suas regras	Your rules
 Suas ventoinhas agora	Your fans now
+Suave	Gentle
 Sub	
 Subir e descer	Up and down
 SubscribedContent-310093Enabled	SubscribedContent-310093Enabled
@@ -3814,6 +3833,7 @@ Todos os drivers estão funcionando	All drivers are working
 Todos os eventos	All events
 Todos os números que o Lastro mede	Every number Lastro measures
 Todos os sensores, alertas e comparações.	All sensors, alerts and comparisons.
+Toque uma música e veja aqui também. O Lastro ouve só o que sai das caixas do PC, na hora, para mover as luzes. Nada é gravado nem enviado, e o microfone não é usado.	Play a song and watch it here too. Lastro only hears what comes out of the PC speakers, live, to move the lights. Nothing is recorded or sent, and the microphone is not used.
 Tornar privado	Make private
 Total	
 Total por programa e velocidade de agora	Total per program and speed right now

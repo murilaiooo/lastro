@@ -48,7 +48,13 @@ public static class LedBoard
         new(LightArt.Meteor, "Meteoro", "Vem de trás, cai na frente e deixa a brasa acesa", true, true, true, false, true),
         new(LightArt.Heart, "Coração", "A batida sai viva da frente e chega escura atrás", true, true, true, false, true),
         new(LightArt.Radar, "Radar", "Um feixe varre o gabinete e acende o que encontra", true, true, true, false, true),
-        new(Music, "Música", "O volume do som sobe de baixo para cima", true, true, false, false, true),
+        // Seguem o som do PC
+        new(LightArt.Party, "Balada", "Sorteia os efeitos de música e as cores, e troca na batida", false, false, false, false, true),
+        new(Music, "Batida", "Cada batida nasce embaixo e corre pelas ventoinhas", true, true, false, false, true),
+        new(LightArt.Bars, "Equalizador", "Grave, voz e agudo, cada um em uma ventoinha", true, true, false, false, true),
+        new(LightArt.Chase, "Cometa no ritmo", "Dois cometas dão um salto a cada batida", true, true, false, false, true),
+        new(LightArt.Fireworks, "Fogos", "Cada batida estoura em uma ventoinha diferente", true, true, false, false, true),
+        new(LightArt.Bonfire, "Fogo dançante", "O fogo cresce com o grave e solta fagulhas nos agudos", true, true, false, false, true),
         // Originais da placa: repetem em cada fio, mas funcionam sem o Lastro e podem ficar gravados
         new(7, "Meteoro da placa", "Um risco de luz que gira", true, true), new(17, "Meteoro duplo", "Dois riscos seguidos, um logo atrás do outro", false, true), new(26, "Arco-íris da placa", "As cores passam girando", false, true),
         new(2, "Respiração da placa", "Acende e apaga devagar", true, false), new(15, "Anel de cores", "Uma faixa com todas as cores passa pelas ventoinhas", false, true), new(23, "Onda de cor", "A luz anda como uma onda", true, true),

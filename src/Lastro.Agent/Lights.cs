@@ -22,10 +22,10 @@ internal static partial class Program
     {
         try
         {
-            var stamp = LightBook.Stamp; var s = LightBook.Load().Now; LightSetup? sent = null; var tries = 0; long wait = 0, began = Environment.TickCount64; using var sound = new SoundLevel();
+            var stamp = LightBook.Stamp; var s = LightBook.Load().Now; LightSetup? sent = null; var tries = 0; long wait = 0, began = Environment.TickCount64;
             while (Live(s))
             {
-                if (LightArt.Is(s!.Effect)) { var from = Environment.TickCount64; Draw(s, stamp, began, sound); tries = Environment.TickCount64 - from > 10_000 ? 0 : tries + 1; for (var i = 0; i < (tries < 4 ? 2 : 60) && LightBook.Stamp == stamp; i++) Thread.Sleep(500); } // outro programa manda: insiste com calma
+                if (LightArt.Is(s!.Effect)) { var from = Environment.TickCount64; Draw(s, stamp, began); tries = Environment.TickCount64 - from > 10_000 ? 0 : tries + 1; for (var i = 0; i < (tries < 4 ? 2 : 60) && LightBook.Stamp == stamp; i++) Thread.Sleep(500); } // outro programa manda: insiste com calma
                 if (LightBook.Stamp is var other && other != stamp) { (stamp, sent, wait, began) = (other, null, 0, Environment.TickCount64); s = LightBook.Load().Now; continue; }
                 if (LightArt.Is(s.Effect)) continue;
                 var now = Environment.TickCount64; LightSetup? want = null;
@@ -47,53 +47,24 @@ internal static partial class Program
         finally { _lightOn = false; }
     }
     /// <summary>Pinta luz por luz até a pessoa escolher outra coisa ou outro programa assumir. A escolha nova é vista a cada quadro.</summary>
-    private static void Draw(LightSetup s, DateTime stamp, long began, SoundLevel sound)
+    private static void Draw(LightSetup s, DateTime stamp, long began)
     {
         using var board = BoardLights.Painter.Start(); if (board is null) return; var book = LightBook.Load(); var (fans, leds) = (book.Spots, book.Leds); var level = double.NaN;
+        using var ear = LightArt.Sings(s.Effect) ? new SoundListener() : null; if (ear is not null) Thread.CurrentThread.Priority = ThreadPriority.AboveNormal; // um quadro atrasado aqui se vê
+        try
+        {
         while (LightBook.Stamp == stamp)
         {
-            var from = Environment.TickCount64; 
+            var from = Environment.TickCount64; SoundFrame? heard = null; if (ear is not null) heard = ear.Wait(5); // a placa leva 14 ms para aceitar um quadro: são uns 70 por segundo
             if (s.Effect == LedBoard.Temperature) { if (CpuNow() is { } c) level = double.IsNaN(level) ? c : level + (c - level) * .06; } // sem leitura, fica a última
-            else if (s.Effect == LedBoard.Music) { var loud = Math.Sqrt(sound.Now()); level = double.IsNaN(level) ? 0 : level + (loud - level) * (loud > level ? .3 : .07); }
-            var (one, two) = LightArt.Wires(LightArt.Frame(s, (from - began) / 1000.0, fans, leds, level), fans);
+            var (one, two) = LightArt.Wires(LightArt.Frame(s, (from - began) / 1000.0, fans, leds, level, heard), fans);
             if (LightBook.Stamp != stamp || !board.Show(one, two)) return;
-            Thread.Sleep((int)Math.Clamp(25 - (Environment.TickCount64 - from), 1, 25));
+            if (ear is null) Thread.Sleep((int)Math.Clamp(25 - (Environment.TickCount64 - from), 1, 25));
         }
+        }
+        finally { Thread.CurrentThread.Priority = ThreadPriority.BelowNormal; }
     }
     private static double? CpuNow() => _heat?.Sensors.Where(x => x.Kind == SensorKind.Temperature && x is { Present: true, Why: Quality.Good, Value: not null } && SensorGroup.Of(x.Key) == "cpu" && !SensorGroup.Unsure(x.Name)).Max(x => x.Value);
-
-    /// <summary>O volume que está saindo agora, de 0 a 1. É o medidor do Windows: nenhum som é ouvido nem gravado.</summary>
-    private sealed class SoundLevel : IDisposable
-    {
-        private IAudioMeterInformation? _m; private long _again;
-        public double Now()
-        {
-            var now = Environment.TickCount64;
-            try
-            {
-                if (_m is null || now >= _again)
-                {
-                    Dispose(); _again = now + 5000; // a saída de som pode ter mudado
-                    var e = (IMMDeviceEnumerator)Activator.CreateInstance(Type.GetTypeFromCLSID(new("BCDE0395-E52F-467C-8E3D-C4579291692E"), true)!)!;
-                    try
-                    {
-                        if (e.GetDefaultAudioEndpoint(0, 1, out var d) != 0) return 0;
-                        var id = typeof(IAudioMeterInformation).GUID; try { if (d.Activate(ref id, 23, 0, out var o) == 0) _m = (IAudioMeterInformation)o; } finally { Marshal.ReleaseComObject(d); }
-                    }
-                    finally { Marshal.ReleaseComObject(e); }
-                }
-                return _m is not null && _m.GetPeakValue(out var v) == 0 && float.IsFinite(v) ? Math.Clamp(v, 0, 1) : 0;
-            }
-            catch (Exception x) when (x is COMException or InvalidCastException) { Dispose(); return 0; }
-        }
-        public void Dispose() { if (_m is not null) Marshal.ReleaseComObject(_m); _m = null; }
-    }
-    [ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IMMDeviceEnumerator { [PreserveSig] int EnumAudioEndpoints(int flow, int state, out nint l); [PreserveSig] int GetDefaultAudioEndpoint(int flow, int role, out IMMDevice d); }
-    [ComImport, Guid("D666063F-1587-4E43-81F1-B948E807363F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IMMDevice { [PreserveSig] int Activate(ref Guid id, int context, nint p, [MarshalAs(UnmanagedType.IUnknown)] out object o); }
-    [ComImport, Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IAudioMeterInformation { [PreserveSig] int GetPeakValue(out float v); }
 
     // Saúde dos discos ---------------------------------------------------------------------
     private static long _lastHealth = Environment.TickCount64 - 28 * 60_000;
