@@ -50,7 +50,7 @@ internal sealed class GameScene : Moving
         {
             // O exemplo não tem sensores: estes quatro entram à mão
             string Fill(string label) => Lang.Show("Temp. CPU") == label ? Say.C(58) : Lang.Show("Memória GPU") == label ? Say.C(72) : label == Lang.Show("Fan GPU 1") || label == Lang.Show("Fan GPU 2") ? "1450 RPM" : "-";
-            var rows = OverlayText.Rows(Frames, Numbers, o).Select(r => r.Value == "-" ? r with { Value = Fill(r.Label) } : r).ToList(); if (rows.Count == 0) return; var dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
+            var rows = OverlayText.Rows(Frames, Numbers, o, fahrenheit: UserPrefs.Now.Fahrenheit).Select(r => r.Value == "-" ? r with { Value = Fill(r.Label) } : r).ToList(); if (rows.Count == 0) return; var dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
             var units = rows.Sum(r => r.Kind == "fps" ? 1.9 : r.Kind == "grafico" ? 1.8 : 1); var line = Math.Min(17, (h - 44) / units); var size = line * .72; double wide = Math.Max(rows.Count == 1 ? 92 : 128, line * 9.2), tall = units * line + 14;
             var (left, top) = Side(o.Corner); double x = left ? 14 : w - wide - 14, y = top ? 14 : h - tall - 14; var accent = o.Palette switch { "Branco" => Ink, "Azul" => Light(0x80, 0xB8, 0xFF), "Âmbar" => Light(0xFF, 0xD1, 0x8A), _ => Light(0x6E, 0xE0, 0xB0) };
             d.DrawRoundedRectangle(Plate, null, new(x, y, wide, tall), 6, 6); y += 7;

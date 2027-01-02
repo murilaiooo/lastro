@@ -33,7 +33,7 @@ public static class Wireless
         lock (Gate)
         {
             Logitech.Ask(); Mice.Ask();
-            foreach (var model in Bluetooth(false).Select(b => b.Model).Where(m => m > 0).Distinct())
+            foreach (var model in Bluetooth(false, out _).Select(b => b.Model).Where(m => m > 0).Distinct())
                 if (AppleBuds.Listen(model, 8000) is { Percent: not null } note) lock (Buds) Buds[model] = (note, Environment.TickCount64);
         }
     }
@@ -42,22 +42,38 @@ public static class Wireless
     /// <param name="who">Muda quando um aparelho chega ou sai: é a hora de perguntar de novo.</param>
     public static WirelessBattery[] Now(out string who)
     {
-            var near = Bluetooth(true); var known = near.Where(n => n.Value is not null).Select(n => n.Value!).ToArray();
-            var lg = Logitech.Known(out _); var all = known.Concat(lg).Concat(Mice.Known(lg.Length > 0, out var paths));
+            var near = Bluetooth(true, out var away); var lg = Logitech.Known(away);
+            var known = Join(near.Where(n => n.Value is not null).Select(n => n.Value!), lg);
+            var all = known.Concat(Mice.Known(lg.Length > 0 || known.Any(k => k.Kind == "mouse"), out var paths));
             var pads = known.All(k => k.Kind != "controle") ? Pads() : [];
             who = string.Join('|', near.Select(n => n.Id).Concat(pads.Select(p => p.Id)).Order()) + "|" + paths;
             return [.. all.Concat(pads).OrderBy(b => Array.IndexOf(Order, b.Kind) is >= 0 and var i ? i : 9).ThenBy(b => b.Name, StringComparer.CurrentCulture)];
+    }
+    /// <summary>O mesmo aparelho Bluetooth pode responder ao Windows e ao Lastro: fica um só. Quem diz o que ele é, é o próprio aparelho; o número é o mais novo.</summary>
+    public static WirelessBattery[] Join(IEnumerable<WirelessBattery> windows, IEnumerable<WirelessBattery> own)
+    {
+        var mine = own.ToDictionary(o => o.Id); var l = new List<WirelessBattery>();
+        foreach (var w in windows)
+        {
+            if (!mine.Remove(w.Id, out var o)) { l.Add(w); continue; }
+            var b = o.Percent is null && o.Word is null && w.Percent is not null || o.AgeMin >= 5 && w.Percent is not null ? w with { Charging = o.Charging && o.AgeMin < 5 } : o;
+            l.Add(b with { Name = w.Name, Kind = o.Kind == "outro" ? w.Kind : o.Kind });
+        }
+        return [.. l, .. mine.Values];
     }
     private static readonly Dictionary<int, (AppleBuds.Note Note, long At)> Buds = [];
     private static readonly string[] Order = ["mouse", "teclado", "fone", "controle"];
 
     // Bluetooth -----------------------------------------------------------------------------
     private static readonly PropKey Battery = new("104EA319-6EE2-4701-BD47-8DDBF425BBE5", 2), Connected = new("83DA6326-97A6-4088-9453-A1923F573B29", 15),
-        Container = new("8C7ED206-3F8A-4827-B3AB-AE9E1FAEFC6C", 2), Friendly = new("A45C254E-DF1C-4EFD-8020-67D146A850E0", 14), Class = new("A45C254E-DF1C-4EFD-8020-67D146A850E0", 9), Hardware = new("A45C254E-DF1C-4EFD-8020-67D146A850E0", 3);
+        Container = new("8C7ED206-3F8A-4827-B3AB-AE9E1FAEFC6C", 2), Friendly = new("A45C254E-DF1C-4EFD-8020-67D146A850E0", 14), Class = new("A45C254E-DF1C-4EFD-8020-67D146A850E0", 9), Hardware = new("A45C254E-DF1C-4EFD-8020-67D146A850E0", 3),
+        Sort = new("2BD67D8B-8BEB-48D5-87E0-6CDA3428040A", 10);
 
     private sealed record Near(string Id, int Model, WirelessBattery? Value);
-    private static Near[] Bluetooth(bool values)
+    /// <param name="away">Os que o Windows diz que estão desconectados agora.</param>
+    private static Near[] Bluetooth(bool values, out HashSet<string> away)
     {
+        away = [];
         var nodes = new List<(string Id, uint Node, Guid Box)>();
         foreach (var bus in new[] { "BTHLE", "BTHLEDEVICE", "BTHENUM", "HID" })
             foreach (var id in Ids(bus))
@@ -67,11 +83,20 @@ public static class Wireless
         {
             // O Windows guarda o último número de quem já saiu: só vale conectado
             var root = box.FirstOrDefault(n => n.Id.StartsWith(@"BTHLE\DEV_", StringComparison.OrdinalIgnoreCase) || n.Id.StartsWith(@"BTHENUM\DEV_", StringComparison.OrdinalIgnoreCase));
-            if (root.Id is null || Prop(root.Node, Connected) is not { Length: > 0 } on || on[0] == 0) continue;
-            var id = "bt" + box.Key.ToString("N"); var name = Str(Prop(root.Node, Friendly)) is { Length: > 0 } s ? s : "Aparelho Bluetooth";
+            if (root.Id is null) continue;
+            var id = "bt" + box.Key.ToString("N"); var ids = box.Select(n => n.Id).ToArray(); var input = ids.Any(i => i.StartsWith(@"HID\", StringComparison.OrdinalIgnoreCase));
+            // Há aparelho em que o Windows não diz se está conectado. Num mouse ou teclado isso não pode esconder a bateria
+            var on = Prop(root.Node, Connected);
+            if (on is { Length: > 0 } ? on[0] == 0 : !input) { away.Add(id); continue; }
+            var name = Str(Prop(root.Node, Friendly)) is { Length: > 0 } s ? s : "Aparelho Bluetooth";
             if (box.Select(n => Prop(n.Node, Battery)).FirstOrDefault(b => b is { Length: 1 } && b[0] <= 100) is { } level)
-                found.Add(new(id, 0, values ? new(id, name, Kind(box.Select(n => n.Node)), level[0], null, false) : null));
-            else if (box.Any(n => Str(Prop(n.Node, Class)) == "Mouse")) found.Add(new(id, 0, values ? new(id, name, "mouse", null, null, false, Note: "este modelo não informa a bateria ao Windows") : null));
+            {
+                if (!values) { found.Add(new(id, 0, null)); continue; }
+                var kind = Kind(ids, [.. box.Select(n => Str(Prop(n.Node, Hardware)))], [.. box.Select(n => Str(Prop(n.Node, Class)))], name, box.Select(n => Prop(n.Node, Sort)).FirstOrDefault(b => b is { Length: 4 }) is { } s4 ? BitConverter.ToInt32(s4) : null);
+                if (kind is not null) found.Add(new(id, 0, new(id, name, kind, level[0], null, false)));
+            }
+            else if (box.Any(n => Str(Prop(n.Node, Class)) == "Mouse")) found.Add(new(id, 0, values ? new(id, name, "mouse", null, null, false, Note: ids.Any(HidPp.Ours) ? "sem resposta agora" : "este modelo não informa a bateria ao Windows") : null));
+            else if (ids.Any(HidPp.Ours)) found.Add(new(id, 0, null)); // chegou um Logitech: é a hora de perguntar a ele
             else if (box.Select(n => Model(n.Id)).FirstOrDefault(m => m > 0) is > 0 and var model)
             {
                 (AppleBuds.Note Note, long At) l; bool heard; lock (Buds) heard = Buds.TryGetValue(model, out l);
@@ -86,13 +111,25 @@ public static class Wireless
     public static int Model(string id) => id.IndexOf("VID&0001004C_PID&", StringComparison.OrdinalIgnoreCase) is >= 0 and var at && id.Length >= at + 21
         && int.TryParse(id.AsSpan(at + 17, 4), System.Globalization.NumberStyles.HexNumber, null, out var m) ? m : 0;
 
-    private static string Kind(IEnumerable<uint> nodes)
+    /// <summary>O que é um aparelho Bluetooth, pelo que o Windows montou para ele. Nulo em celular, relógio, outro computador e tudo que não é de entrada nem de som: a bateria deles não interessa aqui.</summary>
+    /// <param name="sort">A classe que o aparelho Bluetooth clássico anuncia. Nula nos de baixa energia.</param>
+    public static string? Kind(string[] ids, string[] hardware, string[] classes, string name, int? sort)
     {
-        var all = nodes.ToArray();
-        var hard = string.Join('\n', all.Select(n => Str(Prop(n, Hardware)))); var classes = all.Select(n => Str(Prop(n, Class))).ToArray();
-        return hard.Contains("HID_DEVICE_SYSTEM_GAME", StringComparison.OrdinalIgnoreCase) || hard.Contains("IG_00", StringComparison.OrdinalIgnoreCase) || hard.Contains("UP:0001_U:0005", StringComparison.OrdinalIgnoreCase) ? "controle"
-            : classes.Contains("Mouse") ? "mouse" : classes.Contains("Keyboard") ? "teclado" : classes.Contains("MEDIA") ? "fone" : "outro";
+        bool Id(string what) => ids.Any(i => i.Contains(what, StringComparison.OrdinalIgnoreCase));
+        bool Hard(string what) => hardware.Any(h => h.Contains(what, StringComparison.OrdinalIgnoreCase));
+        var major = sort >> 8 & 0x1F; // 1 computador, 2 telefone, 3 rede, 4 som, 5 entrada, 6 imagem, 7 relógio, 8 brinquedo, 9 saúde
+        if (major is 1 or 2 or 3 or 6 or 7 or 8 or 9) return null;
+        // Agenda, mensagens e o lado de quem faz a ligação só existem em telefone; som que só sai dele, também
+        if (major is null && (Id("{0000111F-") || Id("{00001112-") || Id("{0000112F-") || Id("{00001132-") || Id("{0000110A-") && !Id("{0000110B-"))) return null;
+        if (Hard("HID_DEVICE_SYSTEM_GAME") || Hard("IG_00") || Hard("UP:0001_U:0005")) return "controle";
+        bool mouse = classes.Contains("Mouse"), keys = classes.Contains("Keyboard");
+        // Mouse com botões programáveis também se apresenta como teclado, e teclado com roda também como mouse: aí o nome desempata
+        if (mouse && keys) return new[] { "key", "teclado", "tastatur", "clavier" }.Any(w => name.Contains(w, StringComparison.OrdinalIgnoreCase)) ? "teclado" : "mouse";
+        return mouse ? "mouse" : keys ? "teclado" : major == 4 || classes.Contains("MEDIA") ? "fone" : ids.Any(i => i.StartsWith(@"HID\", StringComparison.OrdinalIgnoreCase)) ? "outro" : null;
     }
+
+    /// <summary>O aparelho Bluetooth dono desta porta, com o mesmo nome que ele tem na lista do Windows. Nulo fora do Bluetooth.</summary>
+    internal static string? Owner(string path) => HidPp.Direct(path) && CM_Locate_DevNodeW(out var n, HidPp.Instance(path), 0) == 0 && Prop(n, Container) is { Length: 16 } g ? "bt" + new Guid(g).ToString("N") : null;
 
     private static string[] Ids(string bus)
     {
@@ -177,118 +214,134 @@ public static class HidPp
     /// <returns>Os 16 bytes da resposta; vazio quando o aparelho recusou; nulo quando a mensagem é de outra conversa.</returns>
     public static byte[]? Answer(ReadOnlySpan<byte> got, ReadOnlySpan<byte> asked)
     {
-        if (got.Length < 20 || got[0] != Long || got[1] != asked[1]) return null;
+        // No Bluetooth a pergunta vai para FF, e alguns aparelhos respondem como 00
+        if (got.Length < 20 || got[0] != Long || got[1] != asked[1] && (asked[1] != 0xFF || got[1] != 0)) return null;
         if (got[2] == 0xFF && got[3] == asked[2] && got[4] == asked[3]) return [];
         return got[2] == asked[2] && got[3] == asked[3] ? got[4..20].ToArray() : null;
     }
     public static (int? Percent, string? Word, bool Charging)? Reading(int feature, byte[] r) => feature switch
     {
+        // Carregando, muitos respondem zero, que não é um número. Cheio, eles dizem
+        Unified or Level when r.Length >= 3 && r[0] == 0 && r[2] == 3 => (100, null, true),
         Unified when r.Length >= 3 => (r[0] is > 0 and <= 100 ? r[0] : null, (r[1] & 8) != 0 ? "cheia" : (r[1] & 4) != 0 ? "média" : (r[1] & 2) != 0 ? "baixa" : (r[1] & 1) != 0 ? "vazia" : null, r[2] is 1 or 2 or 3),
         Level when r.Length >= 3 => (r[0] is > 0 and <= 100 ? r[0] : null, null, r[2] is 1 or 2 or 3 or 4),
         _ => null,
     };
-    public static string Kind(int type) => type switch { 0 or 2 => "teclado", 3 or 4 or 5 => "mouse", 8 => "fone", 11 => "controle", _ => "outro" };
+    /// <summary>A porta é de um aparelho da Logitech. No cabo e no receptor o Windows escreve VID_046D; no Bluetooth, VID&02046D ou VID&0002046D.</summary>
+    public static bool Ours(string path) => path.Contains("vid_046d", StringComparison.OrdinalIgnoreCase) || Direct(path);
+    /// <summary>Ligado por Bluetooth, sem receptor no meio.</summary>
+    public static bool Direct(string path) => path.Contains("vid&02046d", StringComparison.OrdinalIgnoreCase) || path.Contains("vid&0002046d", StringComparison.OrdinalIgnoreCase);
+    /// <summary>Com quem falar nesta porta: FF é o próprio aparelho; de 1 a 6, os que estão no receptor. Os receptores têm número C5xx.</summary>
+    public static byte[] Slots(string path) => Direct(path) ? [0xFF] : path.Contains("pid_c5", StringComparison.OrdinalIgnoreCase) ? [1, 2, 3, 4, 5, 6] : [0xFF, 1, 2, 3, 4, 5, 6];
+    /// <summary>Do caminho da porta ao nome do aparelho no Windows.</summary>
+    public static string Instance(string path) { var p = path.StartsWith(@"\\?\", StringComparison.Ordinal) ? path[4..] : path; var end = p.LastIndexOf("#{", StringComparison.Ordinal); return (end > 0 ? p[..end] : p).Replace('#', '\\'); }
+    public static string Kind(int type) => type switch { 0 or 2 => "teclado", 3 or 4 or 5 => "mouse", 8 => "fone", 10 or 11 or 12 => "controle", _ => "outro" };
 }
 
-/// <summary>Aparelhos da Logitech, no receptor ou direto. Procura uma vez e, depois, só pergunta a bateria de quem achou.</summary>
+/// <summary>Aparelhos da Logitech, no receptor, no cabo ou no Bluetooth. Acha cada um e, depois, só pergunta a bateria.</summary>
 internal static class Logitech
 {
-    private sealed record Seat(string Path, byte Device, byte Feature, int Code, string Name, string Kind);
+    private sealed record Seat(string Path, HidPpTalk.Found Who, string Id);
     private static Seat[] _seats = [];
     private static string _paths = "";
     private static long _looked;
-    private static readonly Dictionary<Seat, (WirelessBattery Value, long At)> Last = [];
+    private static readonly Dictionary<string, (WirelessBattery Value, string Path, long At)> Last = [];
 
-    private static string[] Paths() => [.. Wireless.HidPaths().Where(p => p.Contains("vid_046d", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal)];
+    private static string[] Paths() => [.. Wireless.HidPaths().Where(HidPp.Ours).Order(StringComparer.Ordinal)];
 
     public static void Ask()
     {
-        var paths = Paths();
-        var now = Environment.TickCount64; var same = string.Join('|', paths);
-        // Aparelho desligado na hora da procura aparece depois: procura de novo de tempos em tempos
-        if (same != _paths || now - _looked > (_seats.Length == 0 ? 1 : 30) * 60_000)
+        var paths = Paths(); var now = Environment.TickCount64; var same = string.Join('|', paths);
+        // De meia em meia hora confere tudo de novo: outro aparelho pode ter tomado o lugar no receptor
+        if (same != _paths || now - _looked > 30 * 60_000) (_seats, _paths, _looked) = ([], same, now);
+        var seats = new List<Seat>();
+        foreach (var path in paths)
         {
-            var found = paths.SelectMany(Find).ToArray();
-            _seats = same == _paths ? [.. _seats.Where(o => found.All(f => (f.Path, f.Device) != (o.Path, o.Device))), .. found] : found;
-            (_paths, _looked) = (same, now);
-            lock (Last) foreach (var gone in Last.Keys.Except(_seats).ToArray()) Last.Remove(gone);
+            using var talk = Open(path); if (talk is null) continue;
+            // Quem dormia na primeira procura aparece na seguinte: os lugares vazios são chamados toda vez
+            var mine = _seats.Where(s => s.Path == path).ToList(); var empty = HidPp.Slots(path).Except(mine.Select(s => s.Who.Device)).ToArray();
+            if (mine.All(s => s.Who.Device != 0xFF)) foreach (var f in talk.Find(empty)) mine.Add(new(path, f, Wireless.Owner(path) ?? $"lg{path.GetHashCode()}{f.Device}"));
+            foreach (var s in mine)
+                if (talk.Battery(s.Who) is { } b)
+                    lock (Last) Last[s.Id] = (new(s.Id, s.Who.Name, s.Who.Kind, b.Percent, b.Percent is null ? b.Word : null, b.Charging, Note: b.Percent is null && b.Word is null ? "não informa o número enquanto carrega" : null), path, Environment.TickCount64);
+            seats.AddRange(mine);
         }
-        foreach (var s in _seats)
-        {
-            using var talk = Talk.Open(s.Path);
-            if (talk?.Ask(s.Device, s.Feature, (byte)(s.Code == HidPp.Unified ? 1 : 0)) is { } r && HidPp.Reading(s.Code, r) is { } b && (b.Percent ?? (object?)b.Word) is not null)
-                lock (Last) Last[s] = (new("lg" + s.Path.GetHashCode() + s.Device, s.Name, s.Kind, b.Percent, b.Percent is null ? b.Word : null, b.Charging), now);
-        }
+        _seats = [.. seats];
+        lock (Last) foreach (var gone in Last.Keys.Except(seats.Select(s => s.Id)).Where(k => !paths.Contains(Last[k].Path)).ToArray()) Last.Remove(gone);
     }
-    public static WirelessBattery[] Known(out string paths)
+    /// <param name="away">Bluetooth que o Windows diz que saiu.</param>
+    public static WirelessBattery[] Known(HashSet<string> away)
     {
-        var here = Paths(); paths = string.Join('|', here); var now = Environment.TickCount64;
+        var here = Paths(); var now = Environment.TickCount64;
         // Dormindo ele não responde. O número fica por até 30 min, apagado e com a idade à vista; depois some
-        lock (Last) return [.. _seats.Where(s => here.Contains(s.Path) && Last.TryGetValue(s, out var l) && now - l.At < 30 * 60_000).Select(s => Last[s].Value with { AgeMin = (int)((now - Last[s].At) / 60_000) })];
+        lock (Last) return [.. Last.Where(l => here.Contains(l.Value.Path) && !away.Contains(l.Key) && now - l.Value.At < 30 * 60_000).Select(l => l.Value.Value with { AgeMin = (int)((now - l.Value.At) / 60_000) })];
     }
 
-    private static IEnumerable<Seat> Find(string path)
+    private static HidPpTalk? Open(string path)
     {
-        using var talk = Talk.Open(path);
-        if (talk is null) yield break;
-        // 0xFF é o próprio aparelho, no cabo ou no Bluetooth; de 1 a 6, os que estão no receptor
-        foreach (var d in new byte[] { 0xFF, 1, 2, 3, 4, 5, 6 })
+        var h = Wireless.Open(path);
+        if (h.IsInvalid) { h.Dispose(); return null; }
+        if (Wireless.Caps(h) is not { Page: >= 0xFF00, In: 20, Out: 20 }) { h.Dispose(); return null; }
+        try { return new(new FileStream(h, FileAccess.ReadWrite, 0, true)); }
+        catch (Exception e) when (e is IOException or ArgumentException or UnauthorizedAccessException) { h.Dispose(); return null; }
+    }
+}
+
+/// <summary>Uma conversa HID++ 2.0 por uma porta. Recebe qualquer fluxo de bytes, para poder ser provada com um aparelho de mentira.</summary>
+/// <param name="waitMs">Acordando, o rádio leva quase 1 s para a primeira resposta; depois, uns 8 ms.</param>
+public sealed class HidPpTalk(Stream io, int waitMs = 1500) : IDisposable
+{
+    public sealed record Found(byte Device, byte Feature, int Code, string Name, string Kind);
+
+    public IEnumerable<Found> Find(byte[] slots)
+    {
+        foreach (var d in slots)
         {
+            var answered = false;
             foreach (var code in new[] { HidPp.Unified, HidPp.Level })
             {
-                if (talk.Feature(d, code) is not { } f) break; // ninguém aqui
+                if (Feature(d, code) is not { } f) break; // ninguém aqui
+                answered = true;
                 if (f == 0) continue;
                 var (name, kind) = ("Aparelho Logitech", "outro");
-                if (talk.Feature(d, HidPp.NameType) is { } n and > 0)
+                if (Feature(d, HidPp.NameType) is { } n and > 0)
                 {
-                    if (talk.Ask(d, n, 2) is { Length: > 0 } t) kind = HidPp.Kind(t[0]);
-                    if (talk.Ask(d, n, 0) is { Length: > 0 } c && c[0] is > 0 and < 64)
+                    if (Ask(d, n, 2) is { Length: > 0 } t) kind = HidPp.Kind(t[0]);
+                    if (Ask(d, n, 0) is { Length: > 0 } c && c[0] is > 0 and < 64)
                     {
                         var all = new List<byte>();
-                        while (all.Count < c[0] && talk.Ask(d, n, 1, (byte)all.Count) is { Length: > 0 } part) all.AddRange(part);
+                        while (all.Count < c[0] && Ask(d, n, 1, (byte)all.Count) is { Length: > 0 } part) all.AddRange(part);
                         if (all.Count >= c[0]) name = System.Text.Encoding.ASCII.GetString([.. all], 0, c[0]).Trim('\0', ' ');
                     }
                 }
-                yield return new(path, d, f, code, name, kind);
+                yield return new(d, f, code, name, kind);
                 break;
             }
-            if (d == 0xFF && talk.Alone) yield break;
+            if (d == 0xFF && answered) yield break; // respondeu por si: não há outros atrás dele
         }
     }
+    /// <returns>Nulo sem resposta, ou quando ela não diz nada. Sem número e sem palavra, mas carregando, o aparelho está no cabo e não diz quanto tem.</returns>
+    public (int? Percent, string? Word, bool Charging)? Battery(Found who) =>
+        Ask(who.Device, who.Feature, (byte)(who.Code == HidPp.Unified ? 1 : 0)) is { } r && HidPp.Reading(who.Code, r) is { } b && (b.Percent is not null || b.Word is not null || b.Charging) ? b : null;
 
-    private sealed class Talk(FileStream io, int size) : IDisposable
+    /// <returns>O lugar do recurso no aparelho; zero quando ele não tem; nulo quando ninguém respondeu.</returns>
+    private byte? Feature(byte device, int code) => Ask(device, 0, 0, (byte)(code >> 8), (byte)code) is { Length: > 0 } r ? r[0] : null;
+    private byte[]? Ask(byte device, byte feature, byte function, params byte[] args)
     {
-        /// <summary>O aparelho respondeu por si: não é um receptor, não há outros atrás dele.</summary>
-        public bool Alone { get; private set; }
-        public static Talk? Open(string path)
+        var q = HidPp.Ask(device, feature, function, args);
+        using var stop = new CancellationTokenSource(waitMs);
+        try
         {
-            var h = Wireless.Open(path);
-            if (h.IsInvalid) { h.Dispose(); return null; }
-            if (Wireless.Caps(h) is not { Page: >= 0xFF00, In: 20, Out: 20 }) { h.Dispose(); return null; }
-            try { return new(new FileStream(h, FileAccess.ReadWrite, 0, true), 20); }
-            catch (Exception e) when (e is IOException or ArgumentException or UnauthorizedAccessException) { h.Dispose(); return null; }
-        }
-        /// <returns>O lugar do recurso no aparelho; zero quando ele não tem; nulo quando ninguém respondeu.</returns>
-        public byte? Feature(byte device, int code) => Ask(device, 0, 0, (byte)(code >> 8), (byte)code) is { } r ? r.Length > 0 ? r[0] : (byte)0 : null;
-        public byte[]? Ask(byte device, byte feature, byte function, params byte[] args)
-        {
-            var q = HidPp.Ask(device, feature, function, args);
-            // Acordando, o rádio leva quase 1 s para a primeira resposta; depois, uns 8 ms
-            using var stop = new CancellationTokenSource(1500);
-            try
+            io.WriteAsync(q, stop.Token).AsTask().GetAwaiter().GetResult();
+            var b = new byte[20];
+            while (true)
             {
-                io.WriteAsync(q, stop.Token).AsTask().GetAwaiter().GetResult();
-                var b = new byte[size];
-                while (true)
-                {
-                    var n = io.ReadAsync(b, stop.Token).AsTask().GetAwaiter().GetResult();
-                    if (HidPp.Answer(b.AsSpan(0, n), q) is not { } r) continue;
-                    if (device == 0xFF) Alone = true;
-                    return r;
-                }
+                var n = io.ReadAsync(b, stop.Token).AsTask().GetAwaiter().GetResult();
+                if (n == 0) return null;
+                if (HidPp.Answer(b.AsSpan(0, n), q) is { } r) return r;
             }
-            catch (Exception e) when (e is IOException or OperationCanceledException or UnauthorizedAccessException) { return null; }
         }
-        public void Dispose() { try { io.Dispose(); } catch (IOException) { } }
+        catch (Exception e) when (e is IOException or OperationCanceledException or UnauthorizedAccessException) { return null; }
     }
+    public void Dispose() { try { io.Dispose(); } catch (IOException) { } }
 }

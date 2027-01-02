@@ -51,7 +51,7 @@ public sealed class OverlayTextTests
         var prefs = new OverlayPrefs(Items: ["cputemp"]);
         Assert.Equal("49 °C", Assert.Single(OverlayText.Rows(Frames, Live, prefs, heat)).Value);
         Assert.Equal("-", Assert.Single(OverlayText.Rows(Frames, Live, prefs, heat with { Simulated = true })).Value);
-        Assert.Equal("-", Assert.Single(OverlayText.Rows(Frames, Live, prefs, heat with { Sensors = [sensor with { AgeMs = 7000 }] })).Value);
+        Assert.Equal("-", Assert.Single(OverlayText.Rows(Frames, Live, prefs, heat with { Sensors = [sensor with { AgeMs = 10_000 }] })).Value);
     }
 
     [Fact]

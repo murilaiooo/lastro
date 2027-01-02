@@ -64,7 +64,7 @@ internal static class Program
         if (f.On) _lastOn = Environment.TickCount64;
         var now = Environment.TickCount64;
         var rows = OverlayText.Rows(f, now - Interlocked.Read(ref _liveReceived) <= 3000 ? _live : null, prefs,
-            now - Interlocked.Read(ref _heatReceived) <= 6000 ? _heat : null);
+            now - Interlocked.Read(ref _heatReceived) <= 6000 ? _heat : null, UserPrefs.Now.Fahrenheit);
         if (rows.Count == 0)
         {
             if (_shown) { ShowWindow(_hwnd, 0); _shown = false; }
@@ -104,8 +104,13 @@ internal static class Program
                 if (wantLive) { _live = await _pipe.AskAsync<LiveReply>(Op.Live); Interlocked.Exchange(ref _liveReceived, Environment.TickCount64); }
                 if (wantHeat)
                 {
-                    try { _heat = await _pipe.AskAsync<ThermalLive>(Op.ThermalLive, false); Interlocked.Exchange(ref _heatReceived, Environment.TickCount64); }
-                    catch (Exception e) when (e is IOException or TimeoutException or OperationCanceledException or InvalidDataException or ServiceError or UnauthorizedAccessException) { _heat = null; }
+                    try
+                    {
+                        var heat = await _pipe.AskAsync<ThermalLive>(Op.ThermalLive, false); var at = Environment.TickCount64;
+                        if (OverlayText.Replaces(heat, _heat, at - Interlocked.Read(ref _heatReceived))) { _heat = heat; Interlocked.Exchange(ref _heatReceived, at); }
+                        else _lastHeat = at - 2000;
+                    }
+                    catch (Exception e) when (e is IOException or TimeoutException or OperationCanceledException or InvalidDataException or ServiceError or UnauthorizedAccessException) { _lastHeat = Environment.TickCount64 - 2000; } // pergunta de novo em 1 s; o número anterior vence sozinho
                 }
             }
             catch (Exception e) when (e is IOException or TimeoutException or OperationCanceledException or InvalidDataException or ServiceError or UnauthorizedAccessException) { _frames = null; }

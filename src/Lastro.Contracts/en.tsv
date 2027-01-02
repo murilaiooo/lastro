@@ -4221,6 +4221,7 @@ escura
 esquentou antes de o Lastro confirmar que ela obedece. Ficou com a placa-mãe	it got hot before Lastro could confirm that it obeys. Left to the motherboard
 esquentou antes de o Lastro confirmar que ela obedece. {0}	it got hot before Lastro could confirm that it obeys. {0}
 este modelo não informa a bateria ao Windows	this model does not report its battery to Windows
+não informa o número enquanto carrega	does not report the level while charging
 está aberto	is open
 evento	event
 eventos	events

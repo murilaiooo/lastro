@@ -208,7 +208,7 @@ internal static class Mice
             {
                 var id = $"mouse{s.Vid:X4}";
                 if (s.Said is { } v && now - s.At < KeepMs) return new WirelessBattery(id, s.Name, "mouse", v.Percent, null, v.Charging, (int)((now - s.At) / 60_000));
-                return new(id, s.Name, "mouse", null, null, false, Note: s.Away ? "dormindo ou desligado agora" : s.Speaks ? "sem resposta agora" : "este modelo não informa a bateria ao Windows");
+                return new(id, s.Name, "mouse", null, null, false, Note: s.Away ? "dormindo ou desligado agora" : s.Speaks || s.Vid == 0x046D ? "sem resposta agora" : "este modelo não informa a bateria ao Windows");
             })];
     }
     private static bool Speaks(Door d, IEnumerable<Door> all) =>
