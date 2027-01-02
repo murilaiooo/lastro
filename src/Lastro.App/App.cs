@@ -65,6 +65,9 @@ internal static class Program
         };
         app.Resources.MergedDictionaries.Add((ResourceDictionary)Application.LoadComponent(new("/Lastro;component/Theme.xaml", UriKind.Relative)));
         if (args.Contains("--escuro") || args.Contains("--claro")) Theme.Apply(app, args.Contains("--escuro")); else Theme.Apply();
+        // A tela pedida na abertura já faz perguntas ao gravador enquanto a janela é montada. Sem isto, antes de app.Run, a resposta
+        // chega em outra linha de execução, mexe na tela de lá e o Lastro fecha
+        System.Threading.SynchronizationContext.SetSynchronizationContext(new System.Windows.Threading.DispatcherSynchronizationContext(app.Dispatcher));
         var w = new MainWindow(PipeClient.FromArgs(args), args);
         if (instance is not null)
         {
